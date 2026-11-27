@@ -7,14 +7,14 @@ type Gen = { dur: number; marks: number[]; focus: (number | string)[][] };
 const G = GEN as Record<string, Gen>;
 
 // rate: this beat's own speed (else the edit's); hold: seconds to hold its last frame
-export type Beat = { kicker: string; caption: string; from?: number; to?: number; rate?: number; hold?: number; clip?: string };
+export type Beat = { kicker: string; caption: string; from?: number; to?: number; rate?: number; hold?: number; clip?: string; minW?: number };
 export const BEATS: Record<string, Beat> = {
   outline:      { kicker: "Study Outline", caption: "Every daf has a study outline. Open a section for its steps and the shiur's insights." },
   summary:      { kicker: "Study Outline", caption: "A summary of the whole daf, each point linked to its section." },
   chart:        { kicker: "Charts & illustrations", caption: "Charts set the cases side by side, with an icon for each ruling." },
   illustration: { kicker: "Charts & illustrations", caption: "Illustrations draw each case, and how each opinion rules on it." },
   reference:    { kicker: "Terms, measures, sages", caption: "Tap a key term for its definition, or a measure to see it on a scale." },
-  terms:        { kicker: "Terms, measures, sages", caption: "Tap a key term for its definition, its halakhic significance and how the daf uses it. Every key term is in the glossary and at the top of the outline." },
+  terms:        { kicker: "Terms, measures, sages", caption: "Tap a key term for its definition, its halakhic significance and how the daf uses it. Every key term is in the glossary and at the top of the outline.", minW: 700 },
   // the second half of the reference take: a measure on the scale, a coin's buying power
   measures:     { kicker: "Terms, measures, sages", caption: "Tap a measure to see it on a scale, or a coin to see its buying power.", clip: "C_reference", from: 6.4, to: 13.2 },
   sages:        { kicker: "Terms, measures, sages", caption: "Tap a sage to meet him, his teachers and his students." },
@@ -34,10 +34,10 @@ export const BEATS: Record<string, Beat> = {
 // ---------- the camera, from a take's targets ----------
 const TALL_ASPECT = 1080 / (1920 - 360);   // the 9:16 video window under the caption
 const MOVE = 0.9;                          // seconds the camera takes to reach a new target
-function frame(r: number[], fmt: "wide" | "tall"): Omit<Key, "t"> {
+function frame(r: number[], fmt: "wide" | "tall", minW = 1000): Omit<Key, "t"> {
   const [x, y, w, h] = r, cx = x + w / 2, cy = y + h / 2;
   if (fmt === "wide") {
-    const cw = Math.max(w * 1.15, h * (16 / 9) * 1.05, 1000);
+    const cw = Math.max(w * 1.15, h * (16 / 9) * 1.05, minW);
     return cw > 1450 ? { x: 800, y: 450, w: 1600 } : { x: cx, y: cy, w: cw };
   }
   // 9:16: keep the text readable on a phone; a wide target is cut, a tall one is shown from its top
@@ -46,11 +46,11 @@ function frame(r: number[], fmt: "wide" | "tall"): Omit<Key, "t"> {
   const fy = h * 1.04 <= visH ? cy : y + visH / 2 - 10;
   return { x: fx, y: fy, w: cw };
 }
-function camera(clip: string, fmt: "wide" | "tall"): Key[] {
+function camera(clip: string, fmt: "wide" | "tall", minW?: number): Key[] {
   const fs = (G[clip]?.focus || []).filter((f) => f.length < 6 || f[5] === fmt);
   const keys: Key[] = [];
   fs.forEach((f, i) => {
-    const [t, ...r] = f as number[], k = frame(r.slice(0, 4), fmt);
+    const [t, ...r] = f as number[], k = frame(r.slice(0, 4), fmt, minW);
     if (i === 0) { keys.push({ t: 0, ...k }); return; }
     keys.push({ ...keys[keys.length - 1], t: Math.max(t, keys[keys.length - 1].t + 0.01) }, { t: t + MOVE, ...k });
   });
@@ -79,7 +79,7 @@ export const beatScene = (spec0: string, rate: number): Scene => {
     segs: [...parts.map(([from, t]) => ({ from, to: t, rate: r })),
       // a hold: the last frame, played very slowly
       ...(b.hold ? [{ from: to - 0.03, to, rate: 0.03 / b.hold }] : [])],
-    wide: opt === "wide" ? openWide(camera(clip, "wide"), parts[0][0] + 1.0) : camera(clip, "wide"), tall: camera(clip, "tall"),
+    wide: opt === "wide" ? openWide(camera(clip, "wide", b.minW), parts[0][0] + 1.0) : camera(clip, "wide", b.minW), tall: camera(clip, "tall"),
   };
 };
 

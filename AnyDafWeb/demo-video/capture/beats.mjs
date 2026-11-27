@@ -98,10 +98,13 @@ const BEATS = {
     const p = s.page, t = p.locator(`${node("s2")} .ado-term`).first();
     await p.evaluate(() => { prefs.terms = true; applyTerms(); view.open("s2"); });
     await L.scrollToEl(s, "#outPane", head("s2"), 0.02, 10); await L.sleep(800);
+    // 16:9 moves in on the top of the box (the term's entry); 9:16 shows the whole box
+    const gwin = async () => { const b = await p.locator("#gwin").boundingBox(); if (!b) return;
+      await L.focus(s, [b.x, b.y, b.width, Math.min(b.height, 340)], { pad: 20, fmt: "wide" }); await L.focus(s, "#gwin", { pad: 20, fmt: "tall" }); };
     await L.record(s, "C_terms", async () => {
       await L.focus(s, t, { pad: 160 }); await L.sleep(500);
       await L.click(s, t, C);
-      await L.sleep(500); await L.focus(s, "#gwin", { pad: 20 });
+      await L.sleep(500); await gwin();
       await L.sleep(3600);
       // down the box: every key term on the daf
       const list = p.locator("#glist");
@@ -115,7 +118,7 @@ const BEATS = {
       const chip = p.locator("#terms [data-t]").nth(2);
       await L.glide(s, chip, 1100); await L.sleep(400);
       await L.click(s, chip, C);
-      await L.sleep(500); await L.focus(s, "#gwin", { pad: 20 });
+      await L.sleep(500); await gwin();
       await L.sleep(2600);
     });
   },
