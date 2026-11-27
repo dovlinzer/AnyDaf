@@ -10,8 +10,10 @@ Record each line as its own file, named by its id (`title.m4a`, `f1.m4a`, `s1.m4
 - **f2** (Features card): Charts and illustrations.
 - **s4** (chart): Charts set the cases side by side, with an icon for every ruling.
 - **s5** (illustration): Illustrations draw each case, and how each opinion rules on it.
-- **f3** (Features card): Terms, sages, measures.
-- **s6** (reference): Tap a key term for its definition, or a measure to see it on a scale.
+- **f3** (Features card): Terms, measures, sages. *(record again: the card now lists them in the video's order)*
+- **terms** (key terms; also the 30-second Reference cut): Tap a key term for its definition and halakhic significance, along with how it is used on the daf. All key terms from the page appear in the glossary box and at the top of the outline.
+- **measures** (measures; also the 30-second Reference cut): Click on a measure to see it on a scale, or a currency to see its buying power.
+- *(s6, the old terms-and-measures line, is no longer used)*
 - **s7** (sages): Tap a sage to meet him, and explore his teachers and students.
 - **f4** (Features card): Quizzes and games.
 - **s8** (quiz): Test yourself with a quiz on every daf. Each answer links to its place on the daf.
@@ -22,6 +24,10 @@ Record each line as its own file, named by its id (`title.m4a`, `f1.m4a`, `s1.m4
 - **f6** (Features card): Word definitions.
 - **s12** (words): And every word opens to its meaning, and its dictionary entry: Jastrow for the Gemara, and for a verse, Brown-Driver-Briggs.
 - **end**: The Talmud. Explicated. Annotated. Illustrated. italmud dot com.
+
+For the 1-minute cut, the first sentence of the terms line on its own:
+
+- **terms_short** (1-minute cut): Tap a key term for its definition and halakhic significance, along with how it is used on the daf.
 
 For the 30-second cuts, one line each for their opening cards (any length: the card waits for it):
 

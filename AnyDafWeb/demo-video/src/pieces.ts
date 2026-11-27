@@ -5,7 +5,7 @@ import { FPS, Scene, XFADE, sceneFrames } from "./cut";
 // The Features card's list: one line per kicker, in the order the scenes first reach it
 export const FEATURE_LABEL: Record<string, string> = {
   "Outline and Talmud in step": "Outline and Talmud in Step",
-  "Terms, sages, measures": "Terms, Sages, Measures",
+  "Terms, measures, sages": "Terms, Measures, Sages",
   "Charts & illustrations": "Charts & Illustrations",
   "Quizzes & games": "Quizzes & Games",
 };

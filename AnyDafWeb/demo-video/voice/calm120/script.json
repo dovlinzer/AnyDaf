@@ -1,5 +1,5 @@
 {
- "_note": "Narration for the 2-minute cut (calm120). Record each line as its own file named by its id, then: python3 voice/import.py <folder> --edit calm120. The f lines are said over the Features cards (about 2 seconds each): keep them short. The recap card (f7) has no line.",
+ "_note": "Narration for the 2-minute cut (calm120). Record each line as its own file named by its id, then: python3 voice/import.py <folder> --edit calm120. The f lines are said over the Features cards (about 2 seconds each): keep them short. The recap card (the last f card) has no line.",
  "lines": [
   {
    "id": "title",
@@ -35,11 +35,15 @@
   },
   {
    "id": "f3",
-   "text": "Terms, sages, measures."
+   "text": "Terms, measures, sages."
   },
   {
-   "id": "s6",
-   "text": "Tap a key term for its definition, or a measure to see it on a scale."
+   "id": "terms",
+   "text": "Tap a key term for its definition and halakhic significance, along with how it is used on the daf. All key terms from the page appear in the glossary box and at the top of the outline."
+  },
+  {
+   "id": "measures",
+   "text": "Click on a measure to see it on a scale, or a currency to see its buying power."
   },
   {
    "id": "s7",
@@ -92,6 +96,10 @@
   {
    "id": "topic_practice",
    "text": "Quizzes and games."
+  },
+  {
+   "id": "terms_short",
+   "text": "Tap a key term for its definition and halakhic significance, along with how it is used on the daf."
   }
  ]
 }

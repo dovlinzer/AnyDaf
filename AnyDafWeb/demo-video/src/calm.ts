@@ -7,14 +7,17 @@ type Gen = { dur: number; marks: number[]; focus: (number | string)[][] };
 const G = GEN as Record<string, Gen>;
 
 // rate: this beat's own speed (else the edit's); hold: seconds to hold its last frame
-export type Beat = { kicker: string; caption: string; from?: number; to?: number; rate?: number; hold?: number };
+export type Beat = { kicker: string; caption: string; from?: number; to?: number; rate?: number; hold?: number; clip?: string };
 export const BEATS: Record<string, Beat> = {
   outline:      { kicker: "Study Outline", caption: "Every daf has a study outline. Open a section for its steps and the shiur's insights." },
   summary:      { kicker: "Study Outline", caption: "A summary of the whole daf, each point linked to its section." },
   chart:        { kicker: "Charts & illustrations", caption: "Charts set the cases side by side, with an icon for each ruling." },
   illustration: { kicker: "Charts & illustrations", caption: "Illustrations draw each case, and how each opinion rules on it." },
-  reference:    { kicker: "Terms, sages, measures", caption: "Tap a key term for its definition, or a measure to see it on a scale." },
-  sages:        { kicker: "Terms, sages, measures", caption: "Tap a sage to meet him, his teachers and his students." },
+  reference:    { kicker: "Terms, measures, sages", caption: "Tap a key term for its definition, or a measure to see it on a scale." },
+  terms:        { kicker: "Terms, measures, sages", caption: "Tap a key term for its definition, its halakhic significance and how the daf uses it. Every key term is in the glossary and at the top of the outline." },
+  // the second half of the reference take: a measure on the scale, a coin's buying power
+  measures:     { kicker: "Terms, measures, sages", caption: "Tap a measure to see it on a scale, or a coin to see its buying power.", clip: "C_reference", from: 6.4, to: 13.2 },
+  sages:        { kicker: "Terms, measures, sages", caption: "Tap a sage to meet him, his teachers and his students." },
   quiz:         { kicker: "Quizzes & games", caption: "A quiz on every daf. Each answer links to its place on the daf." },
   fillchart:    { kicker: "Quizzes & games", caption: "Or rebuild a chart: drag each card to its place." },
   textsync:     { kicker: "Outline and Talmud in step", caption: "Tap a section, and the Gemara goes there, in Hebrew, English or both." },
@@ -63,19 +66,20 @@ function openWide(keys: Key[], at: number): Key[] {
 // name, or name@from-to to play only part of the take, or name@a-b,c-d to play two parts of it (cut together);
 // a trailing "|wide" starts the scene on the whole screen (16:9) and moves in a second later
 export const beatScene = (spec0: string, rate: number): Scene => {
-  const [spec, opt] = spec0.split("|"), [name, part] = spec.split("@"), g = G["C_" + name];
-  const b = { ...BEATS[name] };
+  const [spec, opt] = spec0.split("|"), [name, part] = spec.split("@");
+  const b = { ...BEATS[name] }, clip = b.clip || "C_" + name, g = G[clip];
   const parts = part ? part.split(",").map((x) => x.split("-").map(Number)) : [[b.from ?? 0.3, b.to ?? Math.max(1, (g?.dur || 8) - 0.15)]];
   if (name === "reference" && parts.length === 1 && parts[0][1] < 6.5) b.caption = "Tap a key term for its definition.";
+  if (name === "terms" && parts.length === 1 && parts[0][1] < 10) b.caption = "Tap a key term for its definition, its halakhic significance and how the daf uses it.";
   // a glimpse (under 4 s of the take): a caption short enough to read in that time
   if (name === "chart" && parts.length === 1 && parts[0][1] - parts[0][0] < 4) b.caption = "Charts set the cases side by side.";
   const r = b.rate ?? rate, to = parts[parts.length - 1][1];
   return {
-    clip: "C_" + name, kicker: b.kicker, caption: b.caption,
+    clip, kicker: b.kicker, caption: b.caption,
     segs: [...parts.map(([from, t]) => ({ from, to: t, rate: r })),
       // a hold: the last frame, played very slowly
       ...(b.hold ? [{ from: to - 0.03, to, rate: 0.03 / b.hold }] : [])],
-    wide: opt === "wide" ? openWide(camera("C_" + name, "wide"), parts[0][0] + 1.0) : camera("C_" + name, "wide"), tall: camera("C_" + name, "tall"),
+    wide: opt === "wide" ? openWide(camera(clip, "wide"), parts[0][0] + 1.0) : camera(clip, "wide"), tall: camera(clip, "tall"),
   };
 };
 
@@ -86,12 +90,12 @@ const edit = (names: string[], rate: number, titleS = 2.6, endS = 5.6, features 
 
 export const CALM: Record<string, Edit> = {
   // about two minutes: every feature, each introduced by the Features card
-  calm120: edit(["outline", "summary@0.8-11.6", "dafsync@1.0-10.6", "chart@0.8-10.6", "illustration", "reference", "sages", "quiz@0.5-16.3", "fillchart@0.3-5.6", "memory@0.5-14.0", "links@0.3-19.2", "words"], 1.25, 2.6, 5.6, true),
+  calm120: edit(["outline", "summary@0.8-11.6", "dafsync@1.0-10.6", "chart@0.8-10.6", "illustration", "terms@1.5-8.6,11.2-16.9", "measures", "sages", "quiz@0.5-16.3", "fillchart@0.3-5.6", "memory@0.5-14.0", "links@0.3-19.2", "words"], 1.25, 2.6, 5.6, true),
   calm90: edit(["outline", "summary@0.8-11.6", "chart@0.8-11.6", "illustration", "reference", "sages", "quiz@0.5-16.3", "textsync", "dafpage", "words"], 1.25),
   // the short cuts are trimmed so each scene runs about as long as its narrated line
-  calm60: edit(["outline", "chart@0.8-3.8", "illustration", "reference@1.5-5.0", "sages@1.5-11.6", "quiz@1.2-14.0", "links@0.3-19.2", "words@0.6-7.4,9.6-14.4|wide"], 1.2, 2.6, 5.6, false, 0.8),
+  calm60: edit(["outline", "chart@0.8-7.8", "illustration", "terms@1.5-8.2", "sages@1.5-11.6", "quiz@1.2-14.0", "links@0.3-19.2", "words@0.6-7.4,9.6-14.4|wide"], 1.2, 2.6, 5.6, false, 0.8),
   // three 30-second cuts, each with its own features
   calm30study: edit(["outline", "chart@0.8-7.8", "illustration"], 1.2, 2.2, 5.0, false, 0.8, "Study Outlines,\nCharts and Illustrations"),
-  calm30reference: edit(["reference@1.5-5.0,7.6-12.0", "sages@1.5-9.6", "words@0.6-7.4,9.6-14.4|wide"], 1.25, 2.2, 5.0, false, 0.8, "Terms, Measures,\nSages, Definitions"),
+  calm30reference: edit(["terms@1.5-8.6,11.2-16.9", "measures", "sages@1.5-9.6", "words@0.6-7.4,9.6-14.4|wide"], 1.25, 2.2, 5.0, false, 0.8, "Terms, Measures,\nSages, Definitions"),
   calm30practice: edit(["quiz@1.2-13.6", "fillchart@0.3-5.6", "memory@2.2-14.0"], 1.3, 2.2, 5.0, false, 0.8, "Quizzes and Games"),
 };

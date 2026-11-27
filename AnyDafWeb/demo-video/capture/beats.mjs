@@ -93,6 +93,32 @@ const BEATS = {
       await L.sleep(1900);
     });
   },
+  // a key term: its definition in the glossary box, which lists all the daf's terms; then the list at the top of the outline
+  async terms(s) {
+    const p = s.page, t = p.locator(`${node("s2")} .ado-term`).first();
+    await p.evaluate(() => { prefs.terms = true; applyTerms(); view.open("s2"); });
+    await L.scrollToEl(s, "#outPane", head("s2"), 0.02, 10); await L.sleep(800);
+    await L.record(s, "C_terms", async () => {
+      await L.focus(s, t, { pad: 160 }); await L.sleep(500);
+      await L.click(s, t, C);
+      await L.sleep(500); await L.focus(s, "#gwin", { pad: 20 });
+      await L.sleep(3600);
+      // down the box: every key term on the daf
+      const list = p.locator("#glist");
+      await L.glide(s, list, 700); await L.sleep(200);
+      for (let i = 0; i < 20; i++) { await p.mouse.wheel(0, 40); await L.sleep(60); }
+      await L.sleep(1800);
+      await L.click(s, p.locator("#gwinClose"), { ms: 700 });
+      await L.scrollToEl(s, "#outPane", "#terms", 0.02, 900);
+      await L.sleep(300); await L.focus(s, "#terms", { pad: 120 });
+      await L.sleep(1200);
+      const chip = p.locator("#terms [data-t]").nth(2);
+      await L.glide(s, chip, 1100); await L.sleep(400);
+      await L.click(s, chip, C);
+      await L.sleep(500); await L.focus(s, "#gwin", { pad: 20 });
+      await L.sleep(2600);
+    });
+  },
   // a sage: his card, his teachers and students, and the diagram re-centring on one of them
   async sages(s) {
     const p = s.page, sg = p.locator(`${node("s2")} .ado-sage`).first();

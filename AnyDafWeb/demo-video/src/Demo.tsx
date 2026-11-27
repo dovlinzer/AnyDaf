@@ -15,19 +15,24 @@ export const cardsOf = (edit: string) => (CALM[edit] ? { titleS: CALM[edit].titl
 // endBeats: when the recorded end line says each word (voice/import.py finds them), so the card shows each as it is said
 const vo = (dir: string, j: Record<string, unknown>) => { const { end_beats, ...dur } = j; return { dir, dur: dur as Record<string, number>, endBeats: end_beats as number[] | undefined }; };
 export const VOICES: Record<string, { dir: string; dur: Record<string, number>; endBeats?: number[]; file?: Record<string, string> }> = {
-  "90": vo("voice", VOICE), calm90: vo("voice/calm90", VOICE_CALM90), calm120: vo("voice/calm120", VOICE_CALM120) };
+  "90": vo("voice", VOICE), calm90: vo("voice/calm90", VOICE_CALM90) };
+// the 2-minute cut's recordings, by the names they were recorded under (s1.., terms, measures, f1.., topic_..)
+const REC120 = vo("voice/calm120", VOICE_CALM120);
 // the shorter cuts reuse the 2-minute cut's recordings: scene i plays line ids[i] ("" = no line: the scene runs silent),
 // with the same title and end; topic: the line for the cut's opening card (recorded with the others, e.g. topic_study)
-const reuse = (from: string, ids: string[], topic?: string) => { const b = VOICES[from];
+// (the Features card lines f1.. come along too)
+const reuse = (b: typeof REC120, ids: string[], topic?: string) => {
   const file: Record<string, string> = Object.fromEntries(ids.map((id, i) => ["s" + (i + 1), id]).filter(([, id]) => id));
   if (topic) file.topic = topic;
-  return { ...b, file, dur: { title: b.dur.title, end: b.dur.end, ...(topic ? { topic: b.dur[topic] || 0 } : {}),
+  const feats = Object.fromEntries(Object.entries(b.dur).filter(([k]) => /^f\d+$/.test(k)));
+  return { ...b, file, dur: { ...feats, title: b.dur.title, end: b.dur.end, ...(topic ? { topic: b.dur[topic] || 0 } : {}),
     ...Object.fromEntries(ids.map((id, i) => ["s" + (i + 1), id ? b.dur[id] : 0])) } }; };
 Object.assign(VOICES, {
-  calm60: reuse("calm120", ["s1", "", "s5", "", "s7", "s8", "s11", "s12"]),
-  calm30study: reuse("calm120", ["s1", "s4", "s5"], "topic_study"),
-  calm30reference: reuse("calm120", ["s6", "s7", "s12"], "topic_reference"),
-  calm30practice: reuse("calm120", ["s8", "s9", "s10"], "topic_practice"),
+  calm120: reuse(REC120, ["s1", "s2", "s3", "s4", "s5", "terms", "measures", "s7", "s8", "s9", "s10", "s11", "s12"]),
+  calm60: reuse(REC120, ["s1", "s4", "s5", "terms_short", "s7", "s8", "s11", "s12"]),
+  calm30study: reuse(REC120, ["s1", "s4", "s5"], "topic_study"),
+  calm30reference: reuse(REC120, ["terms", "measures", "s7", "s12"], "topic_reference"),
+  calm30practice: reuse(REC120, ["s8", "s9", "s10"], "topic_practice"),
 });
 export const featuresOf = (edit: string) => !!CALM[edit]?.features;
 // the whole timeline of an edit (silent or voiced): pieces and total frames
