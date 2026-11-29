@@ -23,9 +23,11 @@ The Illustrated Talmud puts a study outline of the daf beside the daf itself. Th
 - **Daf Yomi** (in the text pane's header) jumps to today's daf. [[show:dafyomi]]
 - Every daf has its own link, e.g. `…/#Bava_Metzia/11`. Copy it from the address bar to share a daf.
 
-## The outline
+## Outline, Charts and Illustrations
 
-The outline follows the Gemara's own order and nests each step of the argument under the question it answers. Every heading is a short statement or question that sums up its section.
+These three are the heart of the site. The outline lays out the daf's argument step by step; the charts and illustrations make its cases visible at a glance.
+
+**The outline.** It follows the Gemara's own order and nests each step of the argument under the question it answers. Every heading is a short statement or question that sums up its section.
 
 **Opening and folding sections** [[show:fold]]
 
@@ -39,13 +41,27 @@ The outline follows the Gemara's own order and nests each step of the argument u
 
 **Detail level.** Settings → Outline offers *Headlines*, *Standard* and *Detailed*. *Shiur insights* adds or hides the points drawn from the shiur, which are marked as such. [[show:detail]]
 
-**Charts.** Rows are the parties or positions and columns are the cases. A small icon marks each outcome (permitted, forbidden, acquires, pays…), with its key below the chart. The ruling words are set larger in the outcome's colour. *Icons in charts* turns the icons off; the words stay. [[show:chart]]
+**Charts.** Wherever the Gemara compares cases, a chart lays them side by side. Each is numbered and titled. The rows are the parties or positions and the columns are the cases, so you can read across for one view or down for one case. [[show:chart]]
+
+- Each outcome gets a small icon: permitted, forbidden, acquires, pays, divides, takes an oath and the like, with a key under the chart.
+- The ruling words are set larger, in the outcome's colour.
+- A share shows each party's portion (½, ½), and a disputed cell carries both outcomes.
+- *Icons in charts* in Settings turns the icons off; the words stay.
 
 ![A chart: positions in the rows, cases in the columns, an icon for each outcome](img/chart.png)
 
-**Illustrations.** Several numbered pictures per daf show the cases side by side. Speech bubbles carry each opinion, and green or red marks give the ruling. Pictures read left to right in the order the Gemara gives them, unless they show a real physical layout. [[show:illustration]]
+**Illustrations.** Each daf has several numbered, titled pictures of its cases. [[show:illustration]]
+
+- The people in the case and the sages each have their own figure, so you can tell at a glance who is a party and who is ruling.
+- Each opinion speaks in its own bubble, and each outcome sits on the object or person it applies to.
+- Rulings are marked in green or red, and an oath or a division in blue or amber.
+- Cases run left to right in the order the Gemara gives them, unless the picture shows a real place, such as a courtyard or the Temple, which keeps its own layout.
 
 ![An illustration of the case and each opinion's ruling](img/illustration.png)
+
+## Key Terms, Sages and Measures
+
+Key terms, sages' names and amounts are links in the outline: tap one to learn more without leaving the daf.
 
 **Key terms.** The legal concepts the sugya turns on (*chatzer*, *migo*, *ona'ah*…) are highlighted where they first appear. Tap one for its definition, its halakhic significance, and how it is used on this daf. The Key terms window lists them all, *As they appear* or A–Z. *Key terms list* in Settings also shows them at the top of the outline. [[show:term]]
 
@@ -58,6 +74,16 @@ The outline follows the Gemara's own order and nests each step of the argument u
 **Measures and money.** Amounts like "four cubits" or "two hundred zuz" are underlined with dots. Tap one to see it on a scale, or a coin's buying power. Choose *U.S.* or *Metric* in Settings. [[show:measure]]
 
 ![A coin on the scale of coins, with what it bought](img/measure.png)
+
+**The Sages chart.** The bearded-face button on the bar (or *All sages* in a Sages window) opens a chart of all the Tannaim and Amoraim by generation and region. Click a sage for their relationship map: teachers, students, colleagues and family, which re-centres on whoever you click next. *Sages chart: show every sage* in Settings lists every name in each box. [[show:sageschart]]
+
+![The Sages chart, by generation](img/sageschart.png)
+
+![A sage's relationship map: teachers above, students below, colleagues beside](img/relationships.png)
+
+**Weights, measures and money.** The ruler button opens the full reference: lengths, areas, volumes, weights, and coins with their buying power. [[show:ruler]]
+
+**Glossary.** The Key terms window shows every term on the daf. Terms first defined on another daf of the same tractate also link, and say which daf they come from.
 
 ## The text side
 
@@ -92,20 +118,7 @@ The text side shows one of three views, chosen in its header, and stays in step 
 
 **Sizing.** Each side has a text-size slider at its foot. Drag the dividers to resize the columns; double-click a divider to reset it. *Swap sides* in Settings puts the text on the left.
 
-## Listening to the shiur
-
-Press **Listen** at the foot of the text side to open the audio panel. The shiur then plays with the text following along: the line being read is marked in the Gemara, the shiur and on the daf page. [[show:listen]]
-
-- **Controls:** play/pause, back 15 and ahead 15 seconds, a scrubber along the panel's top, and playback speed. × closes the panel and stops the audio.
-- **Start anywhere:** click any Gemara line, shiur quote or line on the daf page. While playing, the audio jumps there; while stopped, the shiur is set to start there.
-- **Skimming:** scroll the text while listening, and that side stops following. *Back to the audio* returns you to the line being read. Pressing play also brings it back.
-- **Changing daf:** the audio keeps playing when you turn to another daf. The panel offers *Go to it* or *Play this daf instead*.
-- **Lock screen:** on phones and tablets the shiur can be paused and skipped from the lock screen.
-- A daf whose shiur covers each amud separately plays straight from the first recording into the second.
-
-![The audio panel](img/audio.png)
-
-## Looking things up
+## Dictionaries and Cross-References
 
 Most lookups open in a window on the page, so you never lose your place.
 
@@ -130,17 +143,7 @@ Any source opens in a window with its full chapter, the cited passage marked. A 
 
 ![A Rambam opened in place, the cited halakha marked](img/source.png)
 
-**The Sages chart.** The bearded-face button on the bar (or *All sages* in a Sages window) opens a chart of all the Tannaim and Amoraim by generation and region. Click a sage for their relationship map: teachers, students, colleagues and family, which re-centres on whoever you click next. *Sages chart: show every sage* in Settings lists every name in each box. [[show:sageschart]]
-
-![The Sages chart, by generation](img/sageschart.png)
-
-![A sage's relationship map: teachers above, students below, colleagues beside](img/relationships.png)
-
-**Weights, measures and money.** The ruler button opens the full reference: lengths, areas, volumes, weights, and coins with their buying power. [[show:ruler]]
-
-**Glossary.** The Key terms window shows every term on the daf. Terms first defined on another daf of the same tractate also link, and say which daf they come from.
-
-## Quizzes & Games, and Resources
+## Quizzes & Games
 
 **Quizzes & Games** reviews the daf you are on. Each game ends with links back to the outline sections it drew from. [[show:games]]
 
@@ -156,11 +159,24 @@ Any source opens in a window with its full chapter, the cited passage marked. A 
 
 ![A quiz question answered, with links to its place in the outline and on the daf](img/quiz.png)
 
+## Shiur and Resources
+
+**Listening to the shiur.** Press **Listen** at the foot of the text side to open the audio panel. The shiur then plays with the text following along: the line being read is marked in the Gemara, the shiur and on the daf page. [[show:listen]]
+
+- **Controls:** play/pause, back 15 and ahead 15 seconds, a scrubber along the panel's top, and playback speed. × closes the panel and stops the audio.
+- **Start anywhere:** click any Gemara line, shiur quote or line on the daf page. While playing, the audio jumps there; while stopped, the shiur is set to start there.
+- **Skimming:** scroll the text while listening, and that side stops following. *Back to the audio* returns you to the line being read. Pressing play also brings it back.
+- **Changing daf:** the audio keeps playing when you turn to another daf. The panel offers *Go to it* or *Play this daf instead*.
+- **Lock screen:** on phones and tablets the shiur can be paused and skipped from the lock screen.
+- A daf whose shiur covers each amud separately plays straight from the first recording into the second.
+
+![The audio panel](img/audio.png)
+
 **Resources** lists what the YCT Torah Library has on this daf: articles, teshuvot from psak.yctorah.org, and audio shiurim and podcasts. Items are grouped as on this daf, within two dafim, or elsewhere in the tractate, and open on the library's site. [[show:resources]]
 
 ![Resources from the YCT Torah Library](img/resources.png)
 
-## Settings reference
+## Settings
 
 The gear on the bar opens Settings; ×, Esc or a click elsewhere closes it. Every choice is remembered in your browser. [[show:settings]]
 
