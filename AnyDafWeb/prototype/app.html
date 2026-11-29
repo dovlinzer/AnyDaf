@@ -2604,6 +2604,8 @@ body.helpleft #helpGrip{left:auto;right:-4px}
 #helpPanel .hx{border:1px solid var(--line);background:var(--panel);color:var(--muted);width:28px;height:28px;border-radius:999px;cursor:pointer;font-size:15px}
 #helpBody{flex:1;overflow:auto;padding:4px 16px 40px}
 #helpPanel .htoc{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px 9px;border-bottom:1px solid var(--line);background:var(--panel)}
+#helpPanel .htoc[hidden]{display:none}
+#helpPanel .hx[aria-pressed=true]{color:var(--blue);border-color:var(--blue)}
 #helpPanel .htoc a.on{background:var(--blue);color:var(--panel);border-color:var(--blue)}
 #helpPanel .htoc a{font-size:12.5px;padding:3px 9px;border:1px solid var(--line);border-radius:999px;color:var(--blue);text-decoration:none}
 #helpBody h2{font:600 17px var(--serif,Georgia);color:var(--blue);margin:22px 0 6px;padding-top:12px;border-top:1px solid var(--line)}
@@ -2639,7 +2641,7 @@ body.helpleft #helpGrip{left:auto;right:-4px}
 </style>
 <aside id="helpPanel" hidden aria-label="Help">
  <div id="helpGrip" title="Drag to resize"></div>
- <div class="hhead"><h2>Help</h2><input id="helpFind" type="search" placeholder="Search help" aria-label="Search help"><button class="hx" id="helpSide" type="button" aria-label="Move help to the other side" title="Move to the other side">⇄</button><button class="hx" id="helpClose" type="button" aria-label="Close help">×</button></div>
+ <div class="hhead"><h2>Help</h2><input id="helpFind" type="search" placeholder="Search help" aria-label="Search help"><button class="hx" id="helpTocBtn" type="button" aria-label="Show or hide the sections" title="Show or hide the sections" aria-pressed="true">☰</button><button class="hx" id="helpSide" type="button" aria-label="Move help to the other side" title="Move to the other side">⇄</button><button class="hx" id="helpClose" type="button" aria-label="Close help">×</button></div>
  <div id="helpBody">__HELP__</div>
 </aside>
 <div id="helpZoom" hidden></div>
@@ -2668,6 +2670,9 @@ const tocOn=()=>{const top=$('helpBody').getBoundingClientRect().top+40;let cur=
  if(!cur){const f=[...document.querySelectorAll('#helpBody .hsec')].find(x=>!x.hidden);cur=f&&f.id}
  toc.querySelectorAll('a').forEach(a=>{const h=a.getAttribute('href');a.classList.toggle('on',h==='#'+cur);a.hidden=!!document.querySelector(h)?.hidden})};
 $('helpBody').addEventListener('scroll',tocOn,{passive:true});tocOn();
+// the pill box can be folded away for room; remembered (prefs.helpToc)
+const setToc=on=>{toc.hidden=!on;$('helpTocBtn').setAttribute('aria-pressed',String(on));prefs.helpToc=on;savePrefs()};
+setToc(prefs.helpToc!==false);$('helpTocBtn').onclick=()=>setToc(toc.hidden);
 toc.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();const t=document.querySelector(a.getAttribute('href'));if(t){$('helpBody').scrollTop+=t.getBoundingClientRect().top-$('helpBody').getBoundingClientRect().top;tocOn()}});
 // pictures open full size
 $('helpBody').addEventListener('click',e=>{const im=e.target.closest('.hfig img');if(im){const z=$('helpZoom');z.innerHTML=`<img src="${im.src}" alt="">`;z.hidden=false;return}
