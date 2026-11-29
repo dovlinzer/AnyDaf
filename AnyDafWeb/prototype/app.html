@@ -2600,9 +2600,11 @@ body.helpleft #helpGrip{left:auto;right:-4px}
 #helpPanel .hhead input{flex:0 1 150px;min-width:0;font:13px var(--sans);padding:5px 9px;border:1px solid var(--line);border-radius:999px;background:var(--ground);color:var(--ink)}
 #helpPanel .hx{border:1px solid var(--line);background:var(--panel);color:var(--muted);width:28px;height:28px;border-radius:999px;cursor:pointer;font-size:15px}
 #helpBody{flex:1;overflow:auto;padding:4px 16px 40px}
-#helpBody .htoc{display:flex;flex-wrap:wrap;gap:6px;padding:10px 0 4px}
-#helpBody .htoc a{font-size:12.5px;padding:3px 9px;border:1px solid var(--line);border-radius:999px;color:var(--blue);text-decoration:none}
+#helpPanel .htoc{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px 9px;border-bottom:1px solid var(--line);background:var(--panel)}
+#helpPanel .htoc a.on{background:var(--blue);color:var(--panel);border-color:var(--blue)}
+#helpPanel .htoc a{font-size:12.5px;padding:3px 9px;border:1px solid var(--line);border-radius:999px;color:var(--blue);text-decoration:none}
 #helpBody h2{font:600 17px var(--serif,Georgia);color:var(--blue);margin:22px 0 6px;padding-top:12px;border-top:1px solid var(--line)}
+#helpBody .hsec:first-child h2{border-top:0;margin-top:8px;padding-top:0}
 #helpBody p,#helpBody li{margin:6px 0}
 #helpBody ul,#helpBody ol{padding-left:20px;margin:6px 0}
 #helpBody code{font-size:12px;background:var(--ground);padding:1px 4px;border-radius:4px}
@@ -2650,16 +2652,23 @@ if(prefs.help&&prefs.helpOpen)setHelp(true);
 $('helpGrip').addEventListener('pointerdown',e=>{e.preventDefault();const mv=ev=>{const w=Math.max(300,Math.min(innerWidth*.6,sideL()?ev.clientX:innerWidth-ev.clientX));
  document.body.style.setProperty('--helpw',w+'px');prefs.helpw=Math.round(w)},up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);savePrefs();dispatchEvent(new Event('resize'))};
  addEventListener('pointermove',mv);addEventListener('pointerup',up)});
-// contents links scroll the panel; pictures open full size
-$('helpBody').addEventListener('click',e=>{const a=e.target.closest('.htoc a');if(a){e.preventDefault();const t=document.querySelector(a.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth',block:'start'});return}
- const im=e.target.closest('.hfig img');if(im){const z=$('helpZoom');z.innerHTML=`<img src="${im.src}" alt="">`;z.hidden=false;return}
+// the section pills stay in a fixed box above the scrolling text, and light up the section in view
+const toc=document.querySelector('#helpBody .htoc');P.insertBefore(toc,$('helpBody'));
+const tocOn=()=>{const top=$('helpBody').getBoundingClientRect().top+40;let cur=null;
+ document.querySelectorAll('#helpBody .hsec').forEach(sec=>{if(!sec.hidden&&sec.getBoundingClientRect().top<=top)cur=sec.id});
+ if(!cur){const f=[...document.querySelectorAll('#helpBody .hsec')].find(x=>!x.hidden);cur=f&&f.id}
+ toc.querySelectorAll('a').forEach(a=>{const h=a.getAttribute('href');a.classList.toggle('on',h==='#'+cur);a.hidden=!!document.querySelector(h)?.hidden})};
+$('helpBody').addEventListener('scroll',tocOn,{passive:true});tocOn();
+toc.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();const t=document.querySelector(a.getAttribute('href'));if(t){$('helpBody').scrollTop+=t.getBoundingClientRect().top-$('helpBody').getBoundingClientRect().top;tocOn()}});
+// pictures open full size
+$('helpBody').addEventListener('click',e=>{const im=e.target.closest('.hfig img');if(im){const z=$('helpZoom');z.innerHTML=`<img src="${im.src}" alt="">`;z.hidden=false;return}
  const b=e.target.closest('.hshow');if(b){if(narrow.matches)setHelp(false);setTimeout(()=>show(b.dataset.show),narrow.matches?80:0)}});
 $('helpZoom').onclick=()=>{$('helpZoom').hidden=true};
 // search: keep the blocks that mention every word
 $('helpFind').addEventListener('input',()=>{const w=$('helpFind').value.toLowerCase().split(/\s+/).filter(Boolean);
  document.querySelectorAll('#helpBody .hsec').forEach(sec=>{let any=false;[...sec.children].forEach(el=>{if(el.tagName==='H2')return;
   const hit=!w.length||w.every(x=>el.textContent.toLowerCase().includes(x));el.hidden=!hit;if(hit)any=true});sec.hidden=!any});
- document.querySelector('#helpBody .htoc').hidden=!!w.length});
+ tocOn()});
 // "Show me": ring a part of the page, opening or doing what the guide describes
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function until(f,ms=8000){const t=Date.now();while(Date.now()-t<ms){try{const v=f();if(v)return v}catch(e){}await sleep(150)}return null}
