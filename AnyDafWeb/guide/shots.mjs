@@ -13,14 +13,20 @@ const node = (id) => `#outline .ado-node[data-id="${id}"]`;
 const head = (id) => `${node(id)} > .ado-head`;
 
 const clean = (p) => p.evaluate(() => document.querySelectorAll("body > div").forEach((d) => { if (+d.style.zIndex >= 2147483646) d.remove(); }));
-async function shot(s, name, target, { pad = 12 } = {}) {
+// The whole screen, with the feature ringed in amber and the rest dimmed a little, so the reader sees where it is.
+async function shot(s, name, target, { pad = 8 } = {}) {
   const p = s.page; await clean(p); await L.sleep(400);
   const f = path.join(OUT, `${name}.png`);
   if (!target) { await p.screenshot({ path: f }); return; }
-  let b = Array.isArray(target) ? { x: target[0], y: target[1], width: target[2], height: target[3] } : await p.locator(target).first().boundingBox();
-  const x = Math.max(0, b.x - pad), y = Math.max(0, b.y - pad);
-  const clip = { x, y, width: Math.min(s.width - x, b.width + 2 * pad), height: Math.min(s.height - y, b.height + 2 * pad) };
-  await p.screenshot({ path: f, clip });
+  const b = Array.isArray(target) ? { x: target[0], y: target[1], width: target[2], height: target[3] } : await p.locator(target).first().boundingBox();
+  await p.evaluate(({ x, y, w, h }) => {
+    const d = document.createElement("div"); d.id = "__ring";
+    Object.assign(d.style, { position: "fixed", left: x + "px", top: y + "px", width: w + "px", height: h + "px", border: "4px solid #e8a020",
+      borderRadius: "10px", boxShadow: "0 0 0 9999px rgba(20,20,30,.22)", zIndex: 2147483647, pointerEvents: "none", boxSizing: "border-box" });
+    document.body.appendChild(d);
+  }, { x: Math.max(2, b.x - pad), y: Math.max(2, b.y - pad), w: Math.min(s.width - 4, b.width + 2 * pad), h: Math.min(s.height - 4, b.height + 2 * pad) });
+  await p.screenshot({ path: f });
+  await p.evaluate(() => document.getElementById("__ring")?.remove());
 }
 const tap = (p, sel) => p.locator(sel).first().click();
 
@@ -133,7 +139,7 @@ const SHOTS = {
 const want = process.argv.slice(2);
 for (const [k, fn] of Object.entries(SHOTS)) {
   if (want.length && !want.includes(k)) continue;
-  const s = await L.open({ width: 1440, height: k === "settings" ? 1250 : 860, scale: 2 });
+  const s = await L.open({ width: 1440, height: k === "settings" ? 1100 : 860, scale: 2 });
   await L.load(s, DAF);
   console.log(k);
   try { await fn(s); } catch (e) { console.log("  FAILED:", e.message.split("\n")[0]); await s.page.screenshot({ path: path.join(OUT, `_fail_${k}.png`) }); } finally { await s.browser.close(); }

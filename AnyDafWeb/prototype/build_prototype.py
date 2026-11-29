@@ -627,6 +627,11 @@ def main():
     (out / "reference.html").write_text(reference_page(html), encoding="utf-8")
     (out / "sages.html").write_text(sages_page(html), encoding="utf-8")
     html = html.replace("__MEASURES__", measures_embed())
+    # the Help panel: the user's guide (AnyDafWeb/guide/guide.md) and its screenshots
+    sys.path.insert(0, str(HERE.parent / "guide"))
+    from build_help import help_fragment, copy_help_images
+    html = html.replace("__HELP__", help_fragment())
+    copy_help_images(out)
     copy_measure_images(out)
     (out / "sages").mkdir(exist_ok=True)          # the sages kit's data, loaded when the box opens
     for f in ("sages.json", "quoted.json"):

@@ -1,0 +1,228 @@
+<!-- The in-site Help panel's text. Kept in step with the Claude Doc "Illustrated Talmud: User's Guide (draft)"
+     (https://claude.ai/artifact/KLFUcaXkAgkHTysDF8EDwp), less its Appendix. [[show:x]] = a "Show me" button
+     that runs the action x in app.html's HELP_SHOW. Built into the site by build_prototype.py (build_help.py). -->
+
+## Getting started
+
+The Illustrated Talmud puts a study outline of the daf beside the daf itself. The outline lays out the sugya's logic, with charts, illustrations, key terms and the Sages. Next to it you can show the printed Vilna page, the Gemara text with translation, or the written shiur, and you can listen to the shiur while you read.
+
+![The outline beside the Gemara, on Bava Metzia 3](img/overview.png)
+
+*Follow along on the example daf:* [[show:example|Open Bava Metzia 3]]
+
+**The screen at a glance**
+
+- **Top bar:** the daf picker, the language button (English / עברית), the light-blue study tools (Quizzes & Games, Resources), the ruler (weights, measures and money), the bearded-face button (the Sages chart), the gear (Settings), and ? (this Help).
+- **Outline side:** the daf's title and a one-sentence summary, Open all / Collapse all, then the outline itself.
+- **Text side:** a header with Daf / Gemara / Shiur, section pills, and its own masechet, daf and amud pickers. Under it is the text, and at its foot the Listen button.
+
+**Choosing a daf** [[show:picker]]
+
+- The bar's daf menu lists the dafim that have an outline so far. ‹ › and the ← → keys step through that list.
+- The text pane's own pickers reach any daf in Shas. A daf without an outline still shows its page, its Gemara and its shiur.
+- **Daf Yomi** (in the text pane's header) jumps to today's daf. [[show:dafyomi]]
+- Every daf has its own link, e.g. `…/#Bava_Metzia/11`. Copy it from the address bar to share a daf.
+
+## The outline
+
+The outline follows the Gemara's own order and nests each step of the argument under the question it answers. Every heading is a short statement or question that sums up its section.
+
+**Opening and folding sections** [[show:fold]]
+
+- Each heading has an arrow that opens or closes its own text, charts and pictures. Subsection headings always show, so you can scan the whole structure folded.
+- **Open all / Collapse all** sit under the daf's summary.
+- **Daf summary** opens a recap of the whole daf at the end of the outline, with links back to each section. [[show:summary]]
+- Clicking a heading, a Gemara line or a section pill opens that section.
+- By default each daf opens folded. To open everything, turn on *Start with sections open* in Settings. To see the classic full outline with an *At a glance* contents list, turn off *Collapsible outline*.
+
+![The outline folded: headings only, each with its arrow](img/folded.png)
+
+**Detail level.** Settings → Outline offers *Headlines*, *Standard* and *Detailed*. *Shiur insights* adds or hides the points drawn from the shiur, which are marked as such. [[show:detail]]
+
+**Charts.** Rows are the parties or positions and columns are the cases. A small icon marks each outcome (permitted, forbidden, acquires, pays…), with its key below the chart. The ruling words are set larger in the outcome's colour. *Icons in charts* turns the icons off; the words stay. [[show:chart]]
+
+![A chart: positions in the rows, cases in the columns, an icon for each outcome](img/chart.png)
+
+**Illustrations.** Several numbered pictures per daf show the cases side by side. Speech bubbles carry each opinion, and green or red marks give the ruling. Pictures read left to right in the order the Gemara gives them, unless they show a real physical layout. [[show:illustration]]
+
+![An illustration of the case and each opinion's ruling](img/illustration.png)
+
+**Key terms.** The legal concepts the sugya turns on (*chatzer*, *migo*, *ona'ah*…) are highlighted where they first appear. Tap one for its definition, its halakhic significance, and how it is used on this daf. The Key terms window lists them all, *As they appear* or A–Z. *Key terms list* in Settings also shows them at the top of the outline. [[show:term]]
+
+![A key term's definition, with every key term on the daf below it](img/term.png)
+
+**Sages.** A sage's name links the first time it appears. Tap it for a card with their era, region, teachers and students, and where they appear in this outline. From the card, *Relationships* opens their teacher–student–family map. [[show:sage]]
+
+![The Sages window: the daf's sages by generation and region, and a sage's card](img/sage.png)
+
+**Measures and money.** Amounts like "four cubits" or "two hundred zuz" are underlined with dots. Tap one to see it on a scale, or a coin's buying power. Choose *U.S.* or *Metric* in Settings. [[show:measure]]
+
+![A coin on the scale of coins, with what it bought](img/measure.png)
+
+## The text side
+
+The text side shows one of three views, chosen in its header, and stays in step with the outline as you read.
+
+| View | What it shows | Language button |
+| --- | --- | --- |
+| Daf | The printed Vilna page, live: lines and comments respond to taps | — |
+| Gemara | The Gemara line by line, with Sefaria's translation | א Hebrew/Aramaic · אA both · A English |
+| Shiur | The written shiur, with each quoted passage of Gemara | — |
+
+[[show:daf|Show the Daf]] [[show:gemara|Show the Gemara]] [[show:shiur|Show the Shiur]]
+
+![The Gemara view: Hebrew/Aramaic and English, with section pills and margin sources](img/gemara.png)
+
+**Staying in step.** Scroll the outline and the text follows to the section you are reading. Click a Gemara line, a shiur quote or a line on the daf page, and the outline jumps to its section. *Follow the outline* in Settings turns the first direction off.
+
+**Section pills.** The pills in the text header are the shiur's sections. A pill moves the text, the outline and the audio together. Drag the strip, or scroll it with the wheel, to see more. [[show:pills]]
+
+**The daf page.** [[show:daf]]
+
+- The current section's Gemara lines are outlined in blue. The line the shiur is reading is outlined in teal.
+- ‹ › beside the page turn an amud at a time, and carry on into the next or previous daf.
+- Zoom with the size slider at the foot of the pane, and drag to pan.
+- Right-click a passage (on a touch screen, press and hold) to read that Gemara line, Rashi or Tosafot in a window, in Hebrew, English or both. A plain tap moves the outline and the audio.
+
+![The daf page: the current section outlined, sources in the margin](img/dafpage.png)
+
+**Moving between dafim.** The Gemara and the shiur end with *Previous daf* and *Next daf* buttons.
+
+**Two text panes.** Turn on *Two text panes* in Settings (wider screens only) to put, say, the daf page beside the Gemara. Each pane has its own Daf / Gemara / Shiur switch. A click in one pane moves the other to the same line. [[show:twopanes]]
+
+**Sizing.** Each side has a text-size slider at its foot. Drag the dividers to resize the columns; double-click a divider to reset it. *Swap sides* in Settings puts the text on the left.
+
+## Listening to the shiur
+
+Press **Listen** at the foot of the text side to open the audio panel. The shiur then plays with the text following along: the line being read is marked in the Gemara, the shiur and on the daf page. [[show:listen]]
+
+- **Controls:** play/pause, back 15 and ahead 15 seconds, a scrubber along the panel's top, and playback speed. × closes the panel and stops the audio.
+- **Start anywhere:** click any Gemara line, shiur quote or line on the daf page. While playing, the audio jumps there; while stopped, the shiur is set to start there.
+- **Skimming:** scroll the text while listening, and that side stops following. *Back to the audio* returns you to the line being read. Pressing play also brings it back.
+- **Changing daf:** the audio keeps playing when you turn to another daf. The panel offers *Go to it* or *Play this daf instead*.
+- **Lock screen:** on phones and tablets the shiur can be paused and skipped from the lock screen.
+- A daf whose shiur covers each amud separately plays straight from the first recording into the second.
+
+![The audio panel](img/audio.png)
+
+## Looking things up
+
+Most lookups open in a window on the page, so you never lose your place.
+
+**Word lookup.** Right-click (or press and hold) a passage on the daf page and its text opens in a window. Every Hebrew or Aramaic word there is clickable. [[show:words|Try it on Hullin 88a]]
+
+- On dafim with a saved word glossary, a Gemara word first shows what it means in this line, the dictionary entry opened at that sense, and a link to the sage when it is a name.
+- *More from the dictionaries* shows every entry that could fit, with prefixes and suffixes worked out for you.
+- Words in a verse quoted by the Gemara are glossed by their meaning in the verse itself.
+- *Report a mistake* sends a note on a wrong gloss.
+
+![A Gemara line opened from the daf page, with a word's Jastrow and Klein entries](img/words.png)
+
+**Margin sources.** Gemara lines show where they are cited elsewhere: [[show:margin]]
+
+- **Halakha** (blue): the Rambam and Shulchan Arukh rulings, grouped by the words of the Gemara they rule on.
+- **Shas** (amber): parallel passages in other Gemarot, the Mishnah, Tosefta and Midrash.
+- **Verse:** the verses quoted on the line.
+
+![Margin sources beside a Gemara line: Rambam, Shulchan Arukh, Sifra, and the verse](img/margin.png)
+
+Any source opens in a window with its full chapter, the cited passage marked. A Gemara source also offers *Go to this daf*. Ctrl/Cmd-click opens it on Sefaria instead. In Settings, *Margin sources* chooses *Under the line* (pills), *In the margin* (a column beside the text, which folds with its arrow), or *Off*. *Rambam references* switches book names between English and Hebrew. On the daf page, coloured dots in the gutter mark lines with sources; click one to open the margin panel. [[show:source|Open a source]]
+
+![A Rambam opened in place, the cited halakha marked](img/source.png)
+
+**The Sages chart.** The bearded-face button on the bar (or *All sages* in a Sages window) opens a chart of all the Tannaim and Amoraim by generation and region. Click a sage for their relationship map: teachers, students, colleagues and family, which re-centres on whoever you click next. *Sages chart: show every sage* in Settings lists every name in each box. [[show:sageschart]]
+
+![The Sages chart, by generation](img/sageschart.png)
+
+![A sage's relationship map: teachers above, students below, colleagues beside](img/relationships.png)
+
+**Weights, measures and money.** The ruler button opens the full reference: lengths, areas, volumes, weights, and coins with their buying power. [[show:ruler]]
+
+**Glossary.** The Key terms window shows every term on the daf. Terms first defined on another daf of the same tractate also link, and say which daf they come from.
+
+## Quizzes & Games, and Resources
+
+**Quizzes & Games** reviews the daf you are on. Each game ends with links back to the outline sections it drew from. [[show:games]]
+
+| Game | How it works |
+| --- | --- |
+| Quiz | Multiple-choice questions on the daf's main points, each with an explanation |
+| Fill in the chart | Drag each card into its place in one of the daf's charts |
+| Term match | Flip two cards at a time to pair a key term with its meaning |
+| Kosher or pasul | Swipe right or left (or tap) to rule on each case |
+| Who said it | Match each sage or school to the position they hold |
+
+![The Quizzes & Games window](img/games.png)
+
+![A quiz question answered, with links to its place in the outline and on the daf](img/quiz.png)
+
+**Resources** lists what the YCT Torah Library has on this daf: articles, teshuvot from psak.yctorah.org, and audio shiurim and podcasts. Items are grouped as on this daf, within two dafim, or elsewhere in the tractate, and open on the library's site. [[show:resources]]
+
+![Resources from the YCT Torah Library](img/resources.png)
+
+## Settings reference
+
+The gear on the bar opens Settings; ×, Esc or a click elsewhere closes it. Every choice is remembered in your browser. [[show:settings]]
+
+![The Settings panel](img/settings.png)
+
+| Group | Setting | Default | What it does |
+| --- | --- | --- | --- |
+| Outline | Headlines / Standard / Detailed | Standard | How much of each section shows |
+| Outline | Shiur insights | On | Points drawn from the shiur |
+| Outline | Key terms list | Off | The terms listed at the top of the outline |
+| Outline | Icons in charts | On | An icon on each outcome in a chart |
+| Outline | Collapsible outline | On | Fold/open arrows on headings; off gives the full outline with *At a glance* |
+| Outline | Start with sections open | Off | Each daf opens unfolded |
+| Sages | Sages chart: show every sage | Off | Every name in each box of the chart |
+| Measures | U.S. / Metric | U.S. | Units in the measures popup |
+| Text | Follow the outline | On | The text scrolls with the outline |
+| Text | Margin sources | Under the line | Pills, a margin column, or off |
+| Text | Rambam references | English | Book names in English or Hebrew transliteration |
+| Layout | Outline / Both / Text | Both | What is on screen |
+| Layout | Contents | Off | A contents column beside the outline |
+| Layout | Two text panes | Off | A second text pane (wide screens) |
+| — | Flags on headings | Off | A Flag button on each heading for notes |
+| — | Feedback | — | Send a note on this outline, or see your notes |
+
+Settings also links to two pages worth bookmarking: the [Sages chart](sages.html) and the [weights, measures and money reference](reference).
+
+## Hebrew, phones and shortcuts
+
+**Hebrew interface.** The English / עברית button reloads the site in Hebrew at the same daf. In Hebrew: [[show:lang]]
+
+- The page reads right to left, with tractates and dafim named in Hebrew.
+- Outlines are in Hebrew, with the pictures mirrored to read right to left.
+- The Gemara shows Steinsaltz's Hebrew explanation in place of the English (א / א+ביאור / ביאור).
+- The English shiur and audio are hidden.
+- A daf with only an English outline offers to show it.
+
+![The Hebrew interface: a Hebrew outline beside the Gemara with Steinsaltz](img/hebrew.png)
+
+Add `?lang=he` or `?lang=en` to a link to open it in that language.
+
+**On a phone.** One side shows at a time: the Outline button joins Daf / Gemara / Shiur on the bar. Switching sides keeps your place, and the audio panel runs across the foot of the screen.
+
+![On a phone: Outline / Daf / Gemara / Shiur on the bar](img/phone.png)
+
+**Keyboard.**
+
+| Key | Action |
+| --- | --- |
+| ← → | Previous / next daf (swapped in Hebrew) |
+| Esc | Close Settings or a window |
+| Double-click a divider | Reset the column width |
+
+## Things you might miss
+
+1. **Right-click the daf page** (or long-press it) to read any Gemara line, Rashi or Tosafot in translation, then click any word for its meaning.
+2. **Click any line to start the shiur there.** You don't need to scrub through the audio.
+3. **Section pills move everything at once:** the text, the outline and the audio.
+4. **Fold the whole outline** to see the daf's argument as headings only, then open just the step you need.
+5. **Two panes:** the daf page beside the Gemara, kept on the same line.
+6. **Margin sources open in place.** Read the Rambam or the parallel sugya without leaving the daf, and jump to that daf with one click.
+7. **The relationship map re-centres** on whichever sage you click, so you can walk from teacher to student across generations.
+8. **Chart icons have a key** under each chart. Shared outcomes (e.g. ½, ½) show each party's portion.
+9. **Daf links are shareable**, including the outline version (`/M`, `/H`) and language (`?lang=he`).
+10. **The audio keeps going** when you browse another daf, and offers to bring you back.
+11. **Keyboard ← →** steps through the dafim.
