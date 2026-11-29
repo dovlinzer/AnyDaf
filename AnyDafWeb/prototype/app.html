@@ -2606,6 +2606,12 @@ body.helpleft #helpGrip{left:auto;right:-4px}
 #helpBody h2{font:600 17px var(--serif,Georgia);color:var(--blue);margin:22px 0 6px;padding-top:12px;border-top:1px solid var(--line)}
 #helpBody .hsec:first-child h2{border-top:0;margin-top:8px;padding-top:0}
 #helpBody p,#helpBody li{margin:6px 0}
+#helpPanel{--hsub:#6B3FA0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #helpPanel{--hsub:#C4A8EC}}
+:root[data-theme="dark"] #helpPanel{--hsub:#C4A8EC}
+#helpBody .hlead{margin-top:14px;padding-top:12px;border-top:1px solid color-mix(in srgb,var(--line) 55%,transparent)}
+#helpBody .hlead>b:first-child{color:var(--hsub)}
+#helpBody h2+.hlead{border-top:0;padding-top:0;margin-top:6px}
 #helpBody ul,#helpBody ol{padding-left:20px;margin:6px 0}
 #helpBody code{font-size:12px;background:var(--ground);padding:1px 4px;border-radius:4px}
 #helpBody a{color:var(--blue)}

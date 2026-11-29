@@ -64,7 +64,8 @@ def help_fragment():
         while i < len(lines) and lines[i].strip() and not re.match(r"(## |\||- |\d+\. )", lines[i]):
             para.append(lines[i]); i += 1
         p = inline(" ".join(para))
-        out.append(p if p.startswith("<figure") else f"<p>{p}</p>")
+        # a paragraph that opens in bold ("**Hebrew interface.** ...") starts a subsection
+        out.append(p if p.startswith("<figure") else f'<p class="hlead">{p}</p>' if p.startswith("<b>") else f"<p>{p}</p>")
     if open_sec: out.append("</section>")
     return '<nav class="htoc">' + "".join(toc) + "</nav>" + "\n".join(out)
 
