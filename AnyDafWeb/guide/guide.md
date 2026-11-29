@@ -81,9 +81,7 @@ Key terms, sages' names and amounts are links in the outline: tap one to learn m
 
 ![A sage's relationship map: teachers above, students below, colleagues beside](img/relationships.png)
 
-**Weights, measures and money.** The ruler button opens the full reference: lengths, areas, volumes, weights, and coins with their buying power. [[show:ruler]]
-
-**Glossary.** The Key terms window shows every term on the daf. Terms first defined on another daf of the same tractate also link, and say which daf they come from.
+**Weights, measures and money.** The ruler button opens the full reference: lengths, areas, volumes, weights, and coins with their buying power. Click any one item and every other item is shown in relation to it. [[show:ruler]]
 
 ## The text side
 
