@@ -2589,9 +2589,12 @@ document.addEventListener('click',e=>{const a=e.target.closest('.sgx a[href^="#"
 <style>
 .bar .helpbtn{font:700 16px var(--sans);line-height:1}
 body.helpopen{padding-right:var(--helpw,400px)}
+body.helpopen.helpleft{padding-right:0;padding-left:var(--helpw,400px)}
 #helpPanel{position:fixed;top:0;right:0;bottom:0;width:var(--helpw,400px);z-index:60;background:var(--panel);border-left:1px solid var(--line);
  display:flex;flex-direction:column;box-shadow:-6px 0 18px rgba(0,0,0,.06);font:14px/1.55 var(--sans);color:var(--ink)}
 #helpPanel[hidden]{display:none}
+body.helpleft #helpPanel{right:auto;left:0;border-left:0;border-right:1px solid var(--line);box-shadow:6px 0 18px rgba(0,0,0,.06)}
+body.helpleft #helpGrip{left:auto;right:-4px}
 #helpPanel .hhead{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line)}
 #helpPanel .hhead h2{margin:0;font:600 16px var(--serif,Georgia);flex:1}
 #helpPanel .hhead input{flex:0 1 150px;min-width:0;font:13px var(--sans);padding:5px 9px;border:1px solid var(--line);border-radius:999px;background:var(--ground);color:var(--ink)}
@@ -2621,11 +2624,11 @@ body.helpopen{padding-right:var(--helpw,400px)}
 .helpring{position:fixed;z-index:2147483500;pointer-events:none;border:4px solid #e8a020;border-radius:10px;box-shadow:0 0 0 4px rgba(232,160,32,.25);animation:helpring 1.1s ease-in-out 3}
 .helpring b{position:absolute;left:0;top:100%;margin-top:6px;background:#e8a020;color:#fff;font:600 12.5px var(--sans);padding:4px 10px;border-radius:999px;white-space:nowrap}
 @keyframes helpring{50%{box-shadow:0 0 0 10px rgba(232,160,32,.12)}}
-@media (max-width:860px){body.helpopen{padding-right:0}#helpPanel{width:100%;left:0}#helpGrip{display:none}}
+@media (max-width:860px){body.helpopen,body.helpopen.helpleft{padding:0}#helpPanel{width:100%;left:0}#helpGrip{display:none}}
 </style>
 <aside id="helpPanel" hidden aria-label="Help">
  <div id="helpGrip" title="Drag to resize"></div>
- <div class="hhead"><h2>Help</h2><input id="helpFind" type="search" placeholder="Search help" aria-label="Search help"><button class="hx" id="helpClose" type="button" aria-label="Close help">×</button></div>
+ <div class="hhead"><h2>Help</h2><input id="helpFind" type="search" placeholder="Search help" aria-label="Search help"><button class="hx" id="helpSide" type="button" aria-label="Move help to the other side" title="Move to the other side">⇄</button><button class="hx" id="helpClose" type="button" aria-label="Close help">×</button></div>
  <div id="helpBody">__HELP__</div>
 </aside>
 <div id="helpZoom" hidden></div>
@@ -2636,12 +2639,15 @@ const q=new URLSearchParams(location.search);
 if(q.has('help')){prefs.help=q.get('help')!=='0';if(prefs.help)prefs.helpOpen=true;savePrefs()}
 const P=$('helpPanel'),B=$('helpBtn');B.hidden=!prefs.help;
 if(prefs.helpw)document.body.style.setProperty('--helpw',prefs.helpw+'px');
+// which side: left unless moved (prefs.helpSide)
+const sideL=()=>prefs.helpSide!=='right';document.body.classList.toggle('helpleft',sideL());
+$('helpSide').onclick=()=>{prefs.helpSide=sideL()?'right':'left';savePrefs();document.body.classList.toggle('helpleft',sideL());dispatchEvent(new Event('resize'))};
 function setHelp(open){P.hidden=!open;document.body.classList.toggle('helpopen',open);B.setAttribute('aria-expanded',String(open));
  prefs.helpOpen=open;savePrefs();dispatchEvent(new Event('resize'))}
 B.onclick=()=>setHelp(P.hidden);$('helpClose').onclick=()=>setHelp(false);
 if(prefs.help&&prefs.helpOpen)setHelp(true);
 // resize by the left edge
-$('helpGrip').addEventListener('pointerdown',e=>{e.preventDefault();const mv=ev=>{const w=Math.max(300,Math.min(innerWidth*.6,innerWidth-ev.clientX));
+$('helpGrip').addEventListener('pointerdown',e=>{e.preventDefault();const mv=ev=>{const w=Math.max(300,Math.min(innerWidth*.6,sideL()?ev.clientX:innerWidth-ev.clientX));
  document.body.style.setProperty('--helpw',w+'px');prefs.helpw=Math.round(w)},up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);savePrefs();dispatchEvent(new Event('resize'))};
  addEventListener('pointermove',mv);addEventListener('pointerup',up)});
 // contents links scroll the panel; pictures open full size
