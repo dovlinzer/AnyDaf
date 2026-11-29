@@ -2692,6 +2692,7 @@ async function ring(el,label){if(typeof el==='string')el=document.querySelector(
  if(label)d.innerHTML=`<b>${label}</b>`;document.body.append(d);const end=Date.now()+(label?5000:3600);
  // follow the element while the page scrolls it into place
  (function place(){const r=el.getBoundingClientRect();Object.assign(d.style,{left:r.left-6+'px',top:r.top-6+'px',width:r.width+12+'px',height:r.height+12+'px'});
+  const lb=d.firstChild;if(lb){const far=r.left+260>innerWidth;lb.style.left=far?'auto':'0';lb.style.right=far?'0':'auto'}
   if(Date.now()<end&&el.isConnected)requestAnimationFrame(place);else d.remove()})();await sleep(300)}
 function needText(){if(typeof curView==='function'&&curView()==='outline')setView('both')}
 function needOutline(){if(typeof curView==='function'&&curView()==='text')setView('both')}
@@ -2700,6 +2701,8 @@ async function inOutline(sel){needOutline();const el=await until(()=>document.qu
  el.scrollIntoView({block:'center',behavior:'smooth'});await sleep(500);return el}
 async function onDaf(t,n){if(!(navAt&&navAt.t===t&&+navAt.n===n)){goDaf(t,n);await until(()=>navAt&&navAt.t===t&&+navAt.n===n&&secs.length);await sleep(1200)}}
 async function firstRef(){needText();if(mode!=='text')setPane('text');return until(()=>[...document.querySelectorAll('#text .xchips,#text .xmg')].find(vis))}
+async function pageRef(){needText();if(prefs.xrMode==='off')xrSetMode('under');if(mode!=='page')setPane('page');pgShut(false);
+ return until(()=>[...document.querySelectorAll('#pageMg .pgm')].find(x=>x.querySelector('a[data-ref]')&&x.getBoundingClientRect().height>0))}
 const HELP_SHOW={
  example:()=>goDaf('Bava Metzia',3,'Example'),
  picker:()=>ring('#outPick','The daf menu'),
@@ -2721,6 +2724,10 @@ const HELP_SHOW={
  words:async()=>{await onDaf('Hullin',88);needText();setPane('page');if(typeof showAmud==='function')showAmud('88a');await sleep(1500);
   const r=await until(()=>document.querySelector('#pageLay rect.g[data-l="88a.10"]'));ring(r||'#gem','Right-click (or press and hold) this line')},
  margin:async()=>ring(await firstRef(),'Sources for this line'),
+ // the same sources beside their lines on the printed page (margin panel open, sources on)
+ marginpage:async()=>{const b=await pageRef();if(!b)return;const ln=document.querySelector(`#pageLay rect.g[data-l="${b.dataset.l}"]`);
+  if(ln)ring(ln,'This line\u2026');ring(b,'\u2026and its sources')},
+ sourcepage:async()=>{const b=await pageRef();const a=b&&b.querySelector('a[data-ref]');if(a){await ring(a);setTimeout(()=>xrOpen(a.dataset.ref,a.href),900)}},
  source:async()=>{const a=await until(()=>document.querySelector('#text a[data-ref]'));if(a)xrOpen(a.dataset.ref,a.href)},
  sageschart:()=>$('sagesBtn').click(),
  ruler:()=>$('refBtn').click(),

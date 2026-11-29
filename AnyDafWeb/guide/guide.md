@@ -131,7 +131,7 @@ Most lookups open in a window on the page, so you never lose your place.
 
 ![A Gemara line opened from the daf page, with a word's Jastrow and Klein entries](img/words.png)
 
-**Margin sources.** Gemara lines show where they are cited elsewhere: [[show:margin]]
+**Margin sources.** Gemara lines show where they are cited elsewhere. [[show:marginpage|Show me on the daf]] [[show:margin|on the Gemara]]
 
 - **Halakha** (blue): the Rambam and Shulchan Arukh rulings, grouped by the words of the Gemara they rule on.
 - **Shas** (amber): parallel passages in other Gemarot, the Mishnah, Tosefta and Midrash.
@@ -139,7 +139,7 @@ Most lookups open in a window on the page, so you never lose your place.
 
 ![Margin sources beside a Gemara line: Rambam, Shulchan Arukh, Sifra, and the verse](img/margin.png)
 
-Any source opens in a window with its full chapter, the cited passage marked. A Gemara source also offers *Go to this daf*. Ctrl/Cmd-click opens it on Sefaria instead. In Settings, *Margin sources* chooses *Under the line* (pills), *In the margin* (a column beside the text, which folds with its arrow), or *Off*. *Rambam references* switches book names between English and Hebrew. On the daf page, coloured dots in the gutter mark lines with sources; click one to open the margin panel. [[show:source|Open a source]]
+Any source opens in a window with its full chapter, the cited passage marked. A Gemara source also offers *Go to this daf*. Ctrl/Cmd-click opens it on Sefaria instead. In Settings, *Margin sources* chooses *Under the line* (pills), *In the margin* (a column beside the text, which folds with its arrow), or *Off*. *Rambam references* switches book names between English and Hebrew. On the daf page, coloured dots in the gutter mark lines with sources; click one to open the margin panel. [[show:sourcepage|Open a source from the daf]]
 
 ![A Rambam opened in place, the cited halakha marked](img/source.png)
 
