@@ -10,6 +10,8 @@ The Illustrated Talmud puts a study outline of the daf beside the daf itself. Th
 
 *Follow along on the example daf:* [[show:example|Open Bava Metzia 3]]
 
+*New to the site?* [[show:tour|Take the tour]] for a step-by-step look at each part of the page.
+
 **The screen at a glance**
 
 - **Top bar:** the daf picker, the language button (English / עברית), the light-blue study tools (Quizzes & Games, Resources), the ruler (weights, measures and money), the bearded-face button (the Sages chart), the gear (Settings), and ? (this Help).

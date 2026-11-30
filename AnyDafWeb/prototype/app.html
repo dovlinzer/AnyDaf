@@ -2781,12 +2781,26 @@ body.helpleft #helpGrip{left:auto;right:-4px}
 #helpZoom img{max-width:100%;max-height:100%;border-radius:8px;box-shadow:0 10px 40px rgba(0,0,0,.4)}
 .helpring{position:fixed;z-index:2147483500;pointer-events:none;border:4px solid #e8a020;border-radius:10px;box-shadow:0 0 0 4px rgba(232,160,32,.25);animation:helpring 1.1s ease-in-out 3}
 .helpring b{position:absolute;left:0;top:100%;margin-top:6px;background:#e8a020;color:#fff;font:600 12.5px var(--sans);padding:4px 10px;border-radius:999px;white-space:nowrap}
+#helpPanel .hx.tourbtn{width:auto;padding:0 10px;font:600 12.5px var(--sans);color:var(--blue);border-color:var(--blue)}
+/* the guided tour: an outline that follows the part shown, and a small card with Back / Next */
+.tourring{position:fixed;z-index:2147483500;pointer-events:none;border:3px solid #e8a020;border-radius:10px;box-shadow:0 0 0 9999px rgba(10,14,24,.28);transition:all .25s ease}
+.tourcard{position:fixed;z-index:2147483600;width:min(340px,calc(100vw - 32px));background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:14px 16px 12px;font:14.5px/1.5 var(--sans);transition:top .25s ease,left .25s ease}
+.tourcard h3{margin:0 0 6px;font:650 16px/1.3 var(--sans);color:var(--blue)}
+.tourcard p{margin:0 0 12px}
+.tourcard .tnav{display:flex;align-items:center;gap:8px}
+.tourcard .tnav .n{flex:1;color:var(--muted);font-size:12.5px}
+.tourcard button{font:600 13px var(--sans);border-radius:999px;padding:6px 14px;cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.tourcard button.next{background:var(--blue);border-color:var(--blue);color:var(--panel)}
+.tourcard .tx{position:absolute;top:6px;right:8px;border:0;background:none;padding:4px 6px;font-size:18px;color:var(--muted)}
+.touroffer{position:fixed;z-index:2147483600;left:50%;bottom:20px;transform:translateX(-50%);background:var(--panel);border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow);padding:8px 10px 8px 18px;display:flex;align-items:center;gap:10px;font:14px var(--sans);color:var(--ink);max-width:calc(100vw - 32px)}
+.touroffer button{font:600 13px var(--sans);border-radius:999px;padding:6px 14px;cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.touroffer button.go{background:var(--blue);border-color:var(--blue);color:var(--panel)}
 @keyframes helpring{50%{box-shadow:0 0 0 10px rgba(232,160,32,.12)}}
 @media (max-width:860px){body.helpopen,body.helpopen.helpleft{padding:0}#helpPanel{width:100%;left:0}#helpGrip{display:none}}
 </style>
 <aside id="helpPanel" hidden aria-label="Help">
  <div id="helpGrip" title="Drag to resize"></div>
- <div class="hhead"><h2>Help</h2><input id="helpFind" type="search" placeholder="Search help" aria-label="Search help"><button class="hx" id="helpTocBtn" type="button" aria-label="Show or hide the sections" title="Show or hide the sections" aria-pressed="true">☰</button><button class="hx" id="helpSide" type="button" aria-label="Move help to the other side" title="Move to the other side">⇄</button><button class="hx" id="helpClose" type="button" aria-label="Close help">×</button></div>
+ <div class="hhead"><h2>Help</h2><input id="helpFind" type="search" placeholder="Search help" aria-label="Search help"><button class="hx" id="helpTocBtn" type="button" aria-label="Show or hide the sections" title="Show or hide the sections" aria-pressed="true">☰</button><button class="hx" id="helpSide" type="button" aria-label="Move help to the other side" title="Move to the other side">⇄</button><button class="hx tourbtn" id="helpTour" type="button" title="A step-by-step tour of the page">Tour</button><button class="hx" id="helpClose" type="button" aria-label="Close help">×</button></div>
  <div id="helpBody">__HELP__</div>
 </aside>
 <div id="helpZoom" hidden></div>
@@ -2882,6 +2896,67 @@ const HELP_SHOW={
  settings:()=>{setMore(true);ring('#more')},
  lang:()=>ring('#uiBtn','English / Hebrew'),
 };
+// ---------- the guided tour: one part of the page at a time, outlined, with a card (Back / Next / step n of N) ----------
+// A step is skipped when its part isn't on this daf (no chart, no shiur ...). It starts on a daf with an outline.
+const inText=async sel=>{needText();if(mode!=='text')setPane('text');return until(()=>[...document.querySelectorAll(sel)].find(vis),3000)};
+const TOUR=[
+ {t:'Welcome',x:'This tour shows the parts of the page, one at a time. Use Next and Back (or the arrow keys); Esc ends it. You can take it again from the ? button.',el:()=>$('outPick')||document.querySelector('.bar')},
+ {t:'The outline',x:'The daf’s argument, section by section, in the order the Gemara gives it. Click a heading’s arrow to open it.',el:async()=>{setOutMode('outline');return inOutline('.ado-node')}},
+ {t:'Open, fold, summarize',x:'Open every section at once, fold them back, or jump to the summary of the whole daf.',el:()=>document.querySelector('#outHead .ado-foldbar')},
+ {t:'The argument map',x:'The same sections as boxes, with arrows showing what answers, challenges or returns to what. Click a box to go there.',el:()=>{const m=$('outMode');return m&&!m.hidden?m:null}},
+ {t:'Charts',x:'Where the Gemara lays out several cases or opinions, a chart puts them side by side. The icons show each outcome.',el:()=>inOutline('.ado-chartw')},
+ {t:'Illustrations',x:'Pictures of the cases the Gemara discusses.',el:()=>inOutline('.ado-ill')},
+ {t:'Key terms',x:'Underlined terms open their definition. Settings can show every term on the daf, not only the key ones.',el:()=>inOutline('.ado-term')},
+ {t:'Sages',x:'A sage’s name opens who they were, when and where they lived, and their teachers and students.',el:()=>inOutline('.ado-sage')},
+ {t:'The text',x:'Beside the outline: the printed daf, the Gemara in Hebrew and English, or the written shiur. It follows the outline as you read, and a click on a line moves the outline there.',el:()=>{needText();if(mode!=='text')setPane('text');return $('gem')}},
+ {t:'Sections of the shiur',x:'Jump the text, the outline and the audio to a section of the shiur.',el:()=>{const g=$('gPills');return g&&!g.hidden&&vis(g)?g:null}},
+ {t:'Sources in the margin',x:'Where each line is cited in the codes, the rest of the Talmud and Tanakh. Click one to read it here.',el:()=>firstRef()},
+ {t:'Word lookup',x:'Right-click (or press and hold) any Hebrew or Aramaic word for its translation and the dictionary entries.',el:()=>inText('#text .item .he')},
+ {t:'Listen',x:'Play the shiur. The text follows the audio as it is read.',el:()=>{const b=$('aListen');return b&&!b.hidden&&vis(b)?b:null}},
+ {t:'Quizzes & Games',x:'Review the daf with a quiz and a few games.',el:()=>{const b=$('practiceBtn');return b&&!b.hidden?b:null}},
+ {t:'Resources',x:'Articles, teshuvot and shiurim on this daf from the YCT Torah Library.',el:()=>$('resBtn')},
+ {t:'Reference tools',x:'Weights, measures and money, and the chart of all the sages of the Talmud.',el:()=>$('refBtn')},
+ {t:'Settings',x:'Layout, detail level, colors by speaker, all terms, margin sources and more.',el:()=>$('moreBtn')},
+ {t:'Help',x:'The full guide, with a “Show me” for each part. That’s the tour!',el:()=>$('helpBtn')},
+];
+let tourAt=-1,tourEl=null,tourCard=null,tourRingEl=null,tourTok=0;
+function tourPlace(){if(tourAt<0)return;const c=tourCard,r=tourEl&&tourEl.isConnected?tourEl.getBoundingClientRect():null,W=innerWidth,H=innerHeight,cw=c.offsetWidth,ch=c.offsetHeight;
+ if(r&&r.width){Object.assign(tourRingEl.style,{display:'',left:r.left-6+'px',top:r.top-6+'px',width:r.width+12+'px',height:r.height+12+'px'});
+  let top=r.bottom+14,left=Math.min(Math.max(16,r.left),W-cw-16);
+  if(top+ch>H-12)top=r.top-ch-14;
+  if(top<12){top=Math.max(12,Math.min(H-ch-12,r.top));left=r.right+14+cw<W?r.right+14:Math.max(16,r.left-cw-14)}
+  Object.assign(c.style,{top:top+'px',left:left+'px'})}
+ else{tourRingEl.style.display='none';Object.assign(c.style,{top:(H-ch)/2+'px',left:(W-cw)/2+'px'})}
+ requestAnimationFrame(tourPlace)}
+async function tourGo(i,dir=1){const tok=++tourTok;
+ while(i>=0&&i<TOUR.length){const st=TOUR[i];let el=null;try{el=await Promise.race([st.el(),sleep(2500).then(()=>null)])}catch(e){}
+  if(tok!==tourTok)return;
+  if(el&&vis(el)||i===0||i===TOUR.length-1){tourAt=i;tourEl=el;break}i+=dir}
+ if(i<0||i>=TOUR.length)return tourEnd();
+ const st=TOUR[tourAt];if(tourEl)tourEl.scrollIntoView({block:'nearest',behavior:'smooth'});
+ const shown=TOUR.length;
+ tourCard.innerHTML=`<button class="tx" data-t="end" aria-label="End the tour">×</button><h3>${esc(st.t)}</h3><p>${esc(st.x)}</p>
+  <div class="tnav"><span class="n">${tourAt+1} of ${shown}</span>${tourAt>0?'<button data-t="back">Back</button>':''}<button class="next" data-t="next">${tourAt===TOUR.length-1?'Done':'Next'}</button></div>`;
+ tourCard.querySelector('.next').focus({preventScroll:true})}
+async function tourStart(){tourEnd();setHelp(false);setMore(false);
+ // the tour needs a daf with an outline: the example (again if the page's own first load lands after it)
+ for(let k=0;k<4&&!(D&&D.outline&&secs.length);k++){goDaf('Bava Metzia',3,'Example');await until(()=>D&&D.outline&&secs.length,4000);await sleep(700)}
+ if(typeof curView==='function'&&curView()!=='both'&&!narrow.matches)setView('both');
+ tourRingEl=document.createElement('div');tourRingEl.className='tourring';tourCard=document.createElement('div');tourCard.className='tourcard';
+ tourCard.setAttribute('role','dialog');tourCard.setAttribute('aria-label','Tour of the page');document.body.append(tourRingEl,tourCard);
+ tourCard.onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;const t=b.dataset.t;
+  if(t==='end'||(t==='next'&&tourAt===TOUR.length-1))tourEnd();else if(t==='next')tourGo(tourAt+1,1);else tourGo(tourAt-1,-1)};
+ tourAt=0;prefs.tourSeen=true;savePrefs();await tourGo(0);requestAnimationFrame(tourPlace)}
+function tourEnd(){tourTok++;tourAt=-1;tourEl=null;tourCard&&tourCard.remove();tourRingEl&&tourRingEl.remove();tourCard=tourRingEl=null}
+addEventListener('keydown',e=>{if(tourAt<0)return;if(e.key==='Escape'){tourEnd();e.stopPropagation()}
+ else if(e.key==='ArrowRight'){e.preventDefault();e.stopImmediatePropagation();tourAt===TOUR.length-1?tourEnd():tourGo(tourAt+1,1)}
+ else if(e.key==='ArrowLeft'){e.preventDefault();e.stopImmediatePropagation();if(tourAt>0)tourGo(tourAt-1,-1)}},true);
+$('helpTour').onclick=tourStart;HELP_SHOW.tour=tourStart;window.startTour=tourStart;
+// offered once, on a first visit (English interface; ?tour in a link starts it)
+if(!RTL&&q.has('tour'))until(()=>D).then(()=>setTimeout(tourStart,2500));   // after the page's own first daf has settled
+else if(!RTL&&!prefs.tourSeen)until(()=>D,15000).then(ok=>{if(!ok||prefs.tourSeen||tourAt>=0)return;const o=document.createElement('div');o.className='touroffer';
+ o.innerHTML='<span>New here? Take a one-minute tour of the page.</span><button class="go">Start the tour</button><button>No thanks</button>';document.body.append(o);
+ o.onclick=e=>{const b=e.target.closest('button');if(!b)return;prefs.tourSeen=true;savePrefs();o.remove();if(b.classList.contains('go'))tourStart()}});
 function show(k){const f=HELP_SHOW[k];if(f)Promise.resolve(f()).catch(e=>console.warn('help',k,e))}
 window.helpShow=show;
 if(q.get('show'))until(()=>secs.length).then(()=>setTimeout(()=>show(q.get('show')),800));
