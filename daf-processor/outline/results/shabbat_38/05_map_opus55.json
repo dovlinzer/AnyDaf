@@ -1,0 +1,176 @@
+{
+ "s1": {
+  "box": "May one eat food left to cook on Shabbat?",
+  "move": "question",
+  "links": []
+ },
+ "s2": {
+  "box": "*Halakha is no different*: two readings given",
+  "move": "statement",
+  "links": []
+ },
+ "s3": {
+  "box": "Baraita challenges Rabba/Rav Yosef's reading",
+  "move": "challenge",
+  "links": [
+   {
+    "to": "s2",
+    "kind": "challenges"
+   }
+  ]
+ },
+ "s4": {
+  "box": "Fully cooked food: R. Meir vs. R. Yehuda",
+  "move": "baraita",
+  "links": []
+ },
+ "s5": {
+  "box": "Dating the baraita resolves one view, not other",
+  "move": "resolution",
+  "links": [
+   {
+    "to": "s2",
+    "kind": "qualifies"
+   },
+   {
+    "to": "s4",
+    "kind": "continues"
+   }
+  ]
+ },
+ "s6": {
+  "box": "Decree: *kenas* even on those who forgot",
+  "move": "statement",
+  "links": [
+   {
+    "to": "s2",
+    "kind": "returns_to"
+   }
+  ]
+ },
+ "s7": {
+  "box": "Tannaim's rulings here contradict chapter's opening",
+  "move": "resolution",
+  "links": [
+   {
+    "to": "s4",
+    "kind": "returns_to"
+   }
+  ]
+ },
+ "s8": {
+  "box": "Does one who left a pot face a *kenas*?",
+  "move": "question",
+  "links": []
+ },
+ "s9": {
+  "box": "Shriveled eggs improve with long cooking",
+  "move": "proof",
+  "links": [
+   {
+    "to": "s8",
+    "kind": "supports"
+   }
+  ]
+ },
+ "s10": {
+  "box": "Does *chazarah* apply on Shabbat itself?",
+  "move": "question",
+  "links": []
+ },
+ "s11": {
+  "box": "*Chazarah* permitted even on Shabbat itself",
+  "move": "statement",
+  "links": []
+ },
+ "s12": {
+  "box": "Pot in hand vs. set on ground",
+  "move": "dispute",
+  "links": [
+   {
+    "to": "s11",
+    "kind": "qualifies"
+   }
+  ]
+ },
+ "s13": {
+  "box": "Original intention to return it matters",
+  "move": null,
+  "links": [
+   {
+    "to": "s12",
+    "kind": "qualifies"
+   }
+  ]
+ },
+ "s14": {
+  "box": "Stick, bed, second urn: unresolved cases",
+  "move": "question",
+  "links": [
+   {
+    "to": "s13",
+    "kind": "continues"
+   }
+  ]
+ },
+ "s15": {
+  "box": "Mishnah: *tanur* and *kupach* rules",
+  "move": "mishnah",
+  "links": []
+ },
+ "s16": {
+  "box": "*Tanur* always forbidden; *kupach* follows fuel",
+  "move": "mishnah",
+  "links": []
+ },
+ "s17": {
+  "box": "May one lean a pot against a *tanur*?",
+  "move": "dispute",
+  "links": [
+   {
+    "to": "s16",
+    "kind": "continues"
+   }
+  ]
+ },
+ "s18": {
+  "box": "Why does *kupach*'s status depend on fuel?",
+  "move": "question",
+  "links": [
+   {
+    "to": "s16",
+    "kind": "continues"
+   }
+  ]
+ },
+ "s19": {
+  "box": "*Kupach* holds one pot, stove two",
+  "move": "statement",
+  "links": []
+ },
+ "s20": {
+  "box": "Mishnah: roasting eggs and Tiberias pipe",
+  "move": "mishnah",
+  "links": []
+ },
+ "s21": {
+  "box": "Forbidden ways to roast an egg indirectly",
+  "move": "mishnah",
+  "links": []
+ },
+ "s22": {
+  "box": "Tiberias hot-spring pipe water forbidden",
+  "move": "ruling",
+  "links": []
+ },
+ "s23": {
+  "box": "One who roasted the egg: liable to *chatat*",
+  "move": "ruling",
+  "links": [
+   {
+    "to": "s21",
+    "kind": "continues"
+   }
+  ]
+ }
+}

@@ -184,9 +184,18 @@ class Local:
             # which took the prophet Shmuel in the Gemara's verse for the Amora
             from outline_pass import EXAMPLE_SAGES
             o["sages"] = EXAMPLE_SAGES
+            mp = DP / "outline" / "example_chagigah_6.map.json"
+            if mp.exists():
+                o["map"] = json.loads(mp.read_text(encoding="utf-8"))
             return o, t["key_terms"]
         r = DP / "outline" / "results" / key
         o = json.loads((r / f"04_outline_{tag}.json").read_text(encoding="utf-8"))
+        # the argument map (daf-processor/map_pass.py); a Hebrew outline shares the Medium outline's
+        # sections, so it takes that map's moves and arrows and keeps its own titles in the boxes
+        mp = r / f"05_map_{'opus55_medium' if tag == 'he' else tag}.json"
+        if mp.exists():
+            m = json.loads(mp.read_text(encoding="utf-8"))
+            o["map"] = {k: ({**v, "box": None} if tag == "he" else v) for k, v in m.items()}
         if o.get("key_terms"):                       # newer outlines carry their key terms inside
             return o, o["key_terms"]
         tp = r / "05_key_terms_opus55.json"
@@ -431,6 +440,10 @@ def build_daf(spec, src, pages, out):
     tractate, daf = parse_dir_name(key)
     outline, terms = src.aids(key, tractate, daf, tag) if tag else src.aids(key, tractate, daf)
     terms = list(terms or []) + shared_terms(key, tractate, daf, outline, terms or [])
+    # the rest of the daf's terms (daf-processor/more_terms_pass.py), shown with Settings "All terms on the daf"
+    mt = DP / "outline" / "results" / key / f"05_more_terms_{tag or 'opus55'}.json"
+    if mt.exists():
+        terms += [{**t, "more": t.get("group") or "legal"} for t in json.loads(mt.read_text(encoding="utf-8"))]
     outline = {k: v for k, v in outline.items() if k not in EDITORIAL and k != "key_terms"}
     clean(outline.get("sections"))
 

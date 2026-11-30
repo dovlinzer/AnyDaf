@@ -79,6 +79,48 @@ EN_ROLE = [(r"^(§\s*)?(The Gemara|The Sages|It is|We learned|Come and hear)?.{0
            (r"^(§\s*)?.{0,40}?\b(relates|related|tells of|incident)\b", "story")]
 
 
+# Davidson writes his own words (not bold) where the voice changes; the Talmud's words are bold. So each of
+# his narrator phrases marks a turn, and how far into the line's bold words it falls says roughly where in
+# the Hebrew the turn is. Each is snapped to the nearest sentence start.
+CUES = [(r"The Gemara (?:asks|inquires|raises a dilemma|poses a question)|asked:|asks:", "question"),
+        (r"The Gemara (?:raises an objection|challenges|raises a contradiction|refutes|rejects)|raised an objection|objects", "challenge"),
+        (r"The Gemara (?:answers|responds|resolves|replies)|answered:|answers:", "answer"),
+        (r"(?:The Sages taught|It is taught|It was taught|it is taught|is taught in (?:a|another) \*?baraita|"
+         r"(?:We|we) learned in (?:a|another) \*?baraita|A tanna taught|taught a \*?baraita)", "source"),
+        (r"The Gemara concludes|conclusive refutation|shall stand unresolved|The Gemara rules", "conclusion"),
+        (r"The Gemara (?:relates|tells)|[Tt]here was an incident", "story"),
+        (r"The Gemara (?:explains|clarifies|comments|notes|suggests|proves|cites|states|discusses|analyzes|returns|"
+         r"continues|elaborates|says|infers|offers|interprets|resumes|now)|The mishna (?:teaches|states)", "gemara")]
+
+
+def en_cues(en, sents, n_words):
+    """{sentence index: role} from Davidson's narrator phrases in the line's English.
+
+    The turn phrases ("The Gemara answers", "raises an objection") count only where Davidson writes them
+    himself (not bold); a baraita's opening is often the Talmud's own words in bold ("The Sages taught"),
+    so the source phrases are looked for in the whole text."""
+    if not en or not sents:
+        return {}
+    words = []                                   # (word, bold) in order
+    for p in re.split(r"(\*\*.*?\*\*)", en):
+        b = p.startswith("**")
+        words += [(w, b) for w in p.replace("**", "").split()]
+    bold_total = sum(1 for _, b in words if b) or 1
+    plain = " ".join(w for w, _ in words)
+    starts = [a for a, *_ in sents]
+    out = {}
+    for pat, role in CUES:
+        for m in re.finditer(pat, plain):
+            k = len(plain[:m.start()].split())       # words before the phrase
+            if role != "source" and k < len(words) and words[k][1]:
+                continue                             # the Talmud's words, not Davidson's
+            est = sum(1 for _, b in words[:k] if b) / bold_total * n_words
+            si = min(range(len(starts)), key=lambda i: abs(starts[i] - est))
+            if si not in out or out[si] == "gemara":
+                out[si] = role
+    return out
+
+
 def en_role(en):
     e = re.sub(r"\*", "", en or "").strip()
     for pat, r in EN_ROLE:
@@ -87,6 +129,7 @@ def en_role(en):
     return None
 VERSE_IN = re.compile(r"^(ו?כתיב|ד?כתיב|ודכתיב|שנאמר|ושנאמר|שנא|קרא|דקרא|וקרא|אמר|דכתיב|כדכתיב|"
                       r"ת?ל|תלמוד|וכתוב|הכתוב|כתוב|אומר|דאמר|ואומר|דרש|דרשינן|ונאמר|נאמר|כדכתיב)$")
+AMORA = {"רב", "רבא", "אביי", "רבה", "רבינא", "מר", "שמואל", "עולא", "אמימר", "רבנא"}
 SPEAKER_TITLES = {"רב", "רבי", "רבן", "מר", "רבה", "רבא", "אביי", "שמואל", "רבינא", "עולא", "לוי", "רבנן",
                   "רבה", "ריש", "חזקיה", "זעירי", "חזקיה", "אמימר"}
 
@@ -192,16 +235,47 @@ def amud_roles(lines, st):
             in_source = False
         if in_story and (e0.startswith("The Gemara") or hint not in (None, "story")):
             in_story = False
-        for si, (a, b, raw, end) in enumerate(sentences(he)):
+        sents = sentences(he)
+        cues = en_cues(en, sents, len(ws))
+        for si, (a, b, raw, end) in enumerate(sents):
             toks = tokens(raw)
             role = classify(toks, end, raw)
             if not role and any(SOURCE_IN.match(t) for t in toks[1:6]):
                 role = "source"
-            if si == 0 and hint == "source":
-                role = "source"
-            # inside a tannaitic source, Hebrew sentences stay the source (its own questions and sages)
-            if in_source and role in (None, "question", "statement", "answer") and aramaic_score(toks) == 0 \
-                    and len(toks) >= 3:
+            cue = cues.get(si)
+            if cue:
+                # Davidson marks a turn here: a baraita running before it has ended (a story ends only at
+                # a real turn: he comments inside stories too)
+                if cue == "gemara":
+                    role = role if role in ("source", "question", "challenge", "statement", "conclusion") else None
+                    if in_story and role is None:
+                        role = "story"
+                    elif role in (None, "statement") and answer_here:
+                        role = "answer"
+                elif cue == "source" and role == "challenge":
+                    pass                     # "והא תניא: ..." is a challenge quoting a baraita, split below
+                elif not (cue == "answer" and role in ("statement", "challenge")):
+                    role = cue
+                in_source = role == "source"
+                in_story = role == "story" or (in_story and cue == "gemara")
+                if role == "challenge":
+                    c = speech_after_colon(ws, a, b)
+                    rest = tokens(" ".join(ws[c:b])) if c else []
+                    if c and c < b and len(rest) > 3 and (cue == "source" or aramaic_score(rest) <= 1):
+                        spans += [[a, c, "challenge"], [c, b, "source"]]
+                        in_source, answer_left, answer_here = True, 2, False
+                        continue
+                if role:
+                    spans.append([a, b, role])
+                    if role in ("question", "challenge"):
+                        answer_left, answer_here = 2, False
+                    elif role == "answer":
+                        answer_here = True
+                    continue
+            # no turn marked: inside a tannaitic source the sentence is still the source (its own questions
+            # and tannaim), unless an amora speaks or it reads as Aramaic
+            amora = len(toks) > 1 and (toks[0] in AMORA or toks[1] in AMORA)
+            if in_source and not amora and aramaic_score(toks) <= 1 and role != "challenge":
                 spans.append([a, b, "source"]); continue
             if si == 0 and hint and role is None:
                 role = hint

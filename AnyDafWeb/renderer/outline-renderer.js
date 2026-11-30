@@ -74,8 +74,10 @@
 
   // Interface words, by the outline's language (outline.lang: "he" lays the outline out right to left).
   const WORDS = {
-    en: { chart: "Chart", picture: "Illustration", key: "Key", openAll: "Open all", closeAll: "Collapse all", fold: "Show or hide this section", glance: "At a glance", depth: "Depth", depthLabel: "Contents depth", returns: "Returns to", onDaf: "On this daf", onOther: "On", noTerms: "No key terms for this daf.", summary: "Daf summary", takeaways: "Key takeaways", debates: "Key debates", sumTerms: "Key terms", see: "See", outcome: "Outcome", daf: "Daf" },
-    he: { chart: "טבלה", picture: "איור", key: "מקרא", openAll: "פתיחת הכול", closeAll: "קיפול הכול", fold: "הצגה או הסתרה של הקטע", glance: "במבט על", depth: "עומק", depthLabel: "עומק התוכן", returns: "חוזר אל", onDaf: "בדף זה", onOther: "ב", noTerms: "אין מושגי מפתח לדף זה.", summary: "סיכום הדף", takeaways: "עיקרי הדברים", debates: "מחלוקות מרכזיות", sumTerms: "מושגי מפתח", see: "ראו", outcome: "הכרעה", daf: "דף" },
+    en: { chart: "Chart", picture: "Illustration", key: "Key", openAll: "Open all", closeAll: "Collapse all", fold: "Show or hide this section", glance: "At a glance", depth: "Depth", depthLabel: "Contents depth", returns: "Returns to", onDaf: "On this daf", onOther: "On", noTerms: "No key terms for this daf.", summary: "Daf summary", takeaways: "Key takeaways", debates: "Key debates", sumTerms: "Key terms", see: "See", outcome: "Outcome", daf: "Daf",
+      more: { legal: "Legal term", background: "Background", realia: "Everyday life" } },
+    he: { chart: "טבלה", picture: "איור", key: "מקרא", openAll: "פתיחת הכול", closeAll: "קיפול הכול", fold: "הצגה או הסתרה של הקטע", glance: "במבט על", depth: "עומק", depthLabel: "עומק התוכן", returns: "חוזר אל", onDaf: "בדף זה", onOther: "ב", noTerms: "אין מושגי מפתח לדף זה.", summary: "סיכום הדף", takeaways: "עיקרי הדברים", debates: "מחלוקות מרכזיות", sumTerms: "מושגי מפתח", see: "ראו", outcome: "הכרעה", daf: "דף",
+      more: { legal: "מושג הלכתי", background: "רקע", realia: "חיי יום־יום" } },
   };
   const words = (lang) => WORDS[lang] || WORDS.en;
   const isHe = (o) => (o && o.lang) === "he";
@@ -609,7 +611,7 @@
     const alphaKey = (t) => String(t.term || "").normalize("NFKD").replace(/[^A-Za-z \u05D0-\u05EA]/g, "").toLowerCase();
     const items = (keyTerms || []).map((t, i) => `
       <article class="ado-gterm" data-i="${i}" tabindex="-1">
-        <h3><span class="ado-gname">${esc(t.term)}</span>${t.hebrew && t.hebrew !== t.term ? `<span class="ado-heb" lang="he" dir="rtl">${esc(t.hebrew)}</span>` : ""}</h3>
+        <h3><span class="ado-gname">${esc(t.term)}</span>${t.hebrew && t.hebrew !== t.term ? `<span class="ado-heb" lang="he" dir="rtl">${esc(t.hebrew)}</span>` : ""}${t.more ? `<span class="ado-gmore">${esc(W.more[t.more] || t.more)}</span>` : ""}</h3>
         <p class="ado-gsense">${esc(t.sense)}</p>
         <p>${md(t.definition)}</p>
         <p class="ado-gdaf"><span>${t.from ? `${W.onOther} ${esc(t.from)}` : W.onDaf}</span>${md(t.on_this_daf)}</p>

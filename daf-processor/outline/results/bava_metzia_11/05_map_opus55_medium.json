@@ -1,0 +1,141 @@
+{
+ "s1": {
+  "box": "Agent not bound, or could refuse?",
+  "move": "dispute",
+  "links": []
+ },
+ "s2": {
+  "box": "*Chatzer* as hand beyond *get*",
+  "move": "question",
+  "links": []
+ },
+ "s3": {
+  "box": "All agree *chatzer* gives a *get*",
+  "move": "resolution",
+  "links": []
+ },
+ "s4": {
+  "box": "Or: minor girl vs. boy, or no dispute",
+  "move": "resolution",
+  "links": [
+   {
+    "to": "s3",
+    "kind": "qualifies"
+   }
+  ]
+ },
+ "s5": {
+  "box": "Field acquires only what cannot flee",
+  "move": "mishnah",
+  "links": []
+ },
+ "s6": {
+  "box": "Owner must stand beside unsecured field",
+  "move": "statement",
+  "links": []
+ },
+ "s7": {
+  "box": "Secured vs. unsecured *chatzer* distinguished",
+  "move": "answer",
+  "links": []
+ },
+ "s8": {
+  "box": "Source for standing beside field",
+  "move": "question",
+  "links": []
+ },
+ "s9": {
+  "box": "Sheaf remembered then forgotten shows *chatzer*",
+  "move": "proof",
+  "links": [
+   {
+    "to": "s7",
+    "kind": "supports"
+   }
+  ]
+ },
+ "s10": {
+  "box": "Is field/town difference a Torah edict?",
+  "move": "challenge",
+  "links": [
+   {
+    "to": "s9",
+    "kind": "challenges"
+   }
+  ]
+ },
+ "s11": {
+  "box": "Ulla, Rabba bar bar Chana concur",
+  "move": "statement",
+  "links": [
+   {
+    "to": "s7",
+    "kind": "supports"
+   }
+  ]
+ },
+ "s12": {
+  "box": "Ship tithes challenge the standing rule",
+  "move": "question",
+  "links": [
+   {
+    "to": "s11",
+    "kind": "challenges"
+   }
+  ]
+ },
+ "s13": {
+  "box": "Recipients were not beside the field",
+  "move": "challenge",
+  "links": [
+   {
+    "to": "s11",
+    "kind": "challenges"
+   }
+  ]
+ },
+ "s14": {
+  "box": "Movables transferred via land, not *chatzer*",
+  "move": "answer",
+  "links": [
+   {
+    "to": "s13",
+    "kind": "answers"
+   }
+  ]
+ },
+ "s15": {
+  "box": "*Tovat hana'ah* can't pass via land",
+  "move": "challenge",
+  "links": [
+   {
+    "to": "s14",
+    "kind": "challenges"
+   }
+  ]
+ },
+ "s16": {
+  "box": "Tithes must be given, land suffices",
+  "move": "resolution",
+  "links": [
+   {
+    "to": "s14",
+    "kind": "returns_to"
+   },
+   {
+    "to": "s15",
+    "kind": "challenges"
+   }
+  ]
+ },
+ "s17": {
+  "box": "Giver's intent needs no standing",
+  "move": "answer",
+  "links": [
+   {
+    "to": "s13",
+    "kind": "answers"
+   }
+  ]
+ }
+}

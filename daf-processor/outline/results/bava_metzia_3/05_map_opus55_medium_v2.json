@@ -1,0 +1,195 @@
+{
+ "s1": {
+  "box": "Oath is a rabbinic *takanah* against theft",
+  "move": "answer",
+  "links": []
+ },
+ "s2": {
+  "box": "Why divide here, not *yehei munach*?",
+  "move": "question",
+  "links": []
+ },
+ "s3": {
+  "box": "R. Yosi: what did the swindler lose?",
+  "move": "dispute",
+  "links": []
+ },
+ "s4": {
+  "box": "Rabbis divide only if split may be true",
+  "move": "answer",
+  "links": [
+   {
+    "to": "s3",
+    "kind": "continues"
+   }
+  ]
+ },
+ "s5": {
+  "box": "Shouldn't R. Yosi also withhold the garment?",
+  "move": "question",
+  "links": [
+   {
+    "to": "s3",
+    "kind": "continues"
+   }
+  ]
+ },
+ "s6": {
+  "box": "No one is surely lying over garment",
+  "move": "answer",
+  "links": [
+   {
+    "to": "s5",
+    "kind": "answers"
+   }
+  ]
+ },
+ "s7": {
+  "box": "Hold must cost the swindler something",
+  "move": "answer",
+  "links": [
+   {
+    "to": "s5",
+    "kind": "answers"
+   },
+   {
+    "to": "s6",
+    "kind": "returns_to"
+   }
+  ]
+ },
+ "s8": {
+  "box": "Why both storekeeper and laborer swear and collect",
+  "move": "resolution",
+  "links": []
+ },
+ "s9": {
+  "box": "Witnesses to part of a debt obligate oath",
+  "move": "statement",
+  "links": []
+ },
+ "s10": {
+  "box": "Witnesses prove 50 of a denied 100",
+  "move": "baraita",
+  "links": []
+ },
+ "s11": {
+  "box": "Garment grip parallels witnesses to part of claim",
+  "move": "proof",
+  "links": [
+   {
+    "to": "s10",
+    "kind": "supports"
+   }
+  ]
+ },
+ "s12": {
+  "box": "Rabba: debtor denies only to buy time",
+  "move": "answer",
+  "links": [
+   {
+    "to": "s11",
+    "kind": "challenges"
+   }
+  ]
+ },
+ "s13": {
+  "box": "Deriving oath from admission and one witness",
+  "move": "proof",
+  "links": []
+ },
+ "s14": {
+  "box": "Admission exempts *kenas*; witnesses can impose it",
+  "move": "answer",
+  "links": [
+   {
+    "to": "s12",
+    "kind": "continues"
+   }
+  ]
+ },
+ "s15": {
+  "box": "R. Meir: witnesses can obligate a *korban*",
+  "move": "resolution",
+  "links": [
+   {
+    "to": "s14",
+    "kind": "challenges"
+   }
+  ]
+ },
+ "s16": {
+  "box": "Same R. Meir answer covers *asham*, added fifth",
+  "move": "resolution",
+  "links": [
+   {
+    "to": "s15",
+    "kind": "continues"
+   }
+  ]
+ },
+ "s17": {
+  "box": "Admission can't be contradicted; one witness considered",
+  "move": "challenge",
+  "links": [
+   {
+    "to": "s16",
+    "kind": "challenges"
+   }
+  ]
+ },
+ "s18": {
+  "box": "Rav Pappa: derive oath from *gilgul shevuah*",
+  "move": "answer",
+  "links": [
+   {
+    "to": "s17",
+    "kind": "continues"
+   }
+  ]
+ },
+ "s19": {
+  "box": "*Mah ha'tzad* combines admission and one witness",
+  "move": "resolution",
+  "links": [
+   {
+    "to": "s17",
+    "kind": "continues"
+   },
+   {
+    "to": "s18",
+    "kind": "continues"
+   }
+  ]
+ },
+ "s20": {
+  "box": "Is a contradicted debtor a *kafran*?",
+  "move": "resolution",
+  "links": [
+   {
+    "to": "s19",
+    "kind": "challenges"
+   }
+  ]
+ },
+ "s21": {
+  "box": "Does *hazamah* set two witnesses apart?",
+  "move": "resolution",
+  "links": [
+   {
+    "to": "s19",
+    "kind": "challenges"
+   }
+  ]
+ },
+ "s22": {
+  "box": "Mishnah matches *heilakh*, not witness case",
+  "move": null,
+  "links": [
+   {
+    "to": "s11",
+    "kind": "returns_to"
+   }
+  ]
+ }
+}

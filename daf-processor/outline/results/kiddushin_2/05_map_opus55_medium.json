@@ -1,0 +1,112 @@
+{
+ "s1": {
+  "box": "Mishnah: three ways in, two out",
+  "move": "mishnah",
+  "links": []
+ },
+ "s2": {
+  "box": "*Kesef*, *shtar*, *bi'ah* are *kiddushin* acts",
+  "move": "mishnah",
+  "links": []
+ },
+ "s3": {
+  "box": "Beit Shammai: *dinar*; Beit Hillel: *perutah*",
+  "move": "dispute",
+  "links": []
+ },
+ "s4": {
+  "box": "Leaving by *get*/death; *yevamah* by *bi'ah*/*chalitzah*",
+  "move": "mishnah",
+  "links": []
+ },
+ "s5": {
+  "box": "Why does the Mishnah say *nikneit*?",
+  "move": "question",
+  "links": []
+ },
+ "s6": {
+  "box": "*Kesef* learned from Efron's field by *gezerah shavah*",
+  "move": "answer",
+  "links": [
+   {
+    "to": "s5",
+    "kind": "answers"
+   }
+  ]
+ },
+ "s7": {
+  "box": "*Kiddushin* forbids her to all, like *hekdesh*",
+  "move": "answer",
+  "links": [
+   {
+    "to": "s6",
+    "kind": "continues"
+   }
+  ]
+ },
+ "s8": {
+  "box": "Why not '*ha'ish koneh*' instead?",
+  "move": "question",
+  "links": [
+   {
+    "to": "s5",
+    "kind": "returns_to"
+   }
+  ]
+ },
+ "s9": {
+  "box": "Matches '*ve'konah et atzmah*'; death frees her from Heaven",
+  "move": "answer",
+  "links": [
+   {
+    "to": "s8",
+    "kind": "answers"
+   }
+  ]
+ },
+ "s10": {
+  "box": "*Nikneit* teaches *kiddushin* requires *mida'atah*",
+  "move": "answer",
+  "links": [
+   {
+    "to": "s8",
+    "kind": "answers"
+   }
+  ]
+ },
+ "s11": {
+  "box": "Why *shalosh* and not *sheloshah*?",
+  "move": "question",
+  "links": []
+ },
+ "s12": {
+  "box": "Because *derekh* is feminine, per Shemot 18:20",
+  "move": "answer",
+  "links": [
+   {
+    "to": "s11",
+    "kind": "answers"
+   }
+  ]
+ },
+ "s13": {
+  "box": "But *derekh* appears masculine for war and the *zav*",
+  "move": "challenge",
+  "links": [
+   {
+    "to": "s12",
+    "kind": "challenges"
+   }
+  ]
+ },
+ "s14": {
+  "box": "Why not '*devarim*'? To include *bi'ah* as *derekh*",
+  "move": "question",
+  "links": [
+   {
+    "to": "s13",
+    "kind": "continues"
+   }
+  ]
+ }
+}
