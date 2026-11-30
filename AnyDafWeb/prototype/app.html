@@ -2646,19 +2646,20 @@ body.helpleft #helpGrip{left:auto;right:-4px}
 </aside>
 <div id="helpZoom" hidden></div>
 <script>
-// Help panel. prefs.help shows the ? button (?help turns it on, ?help=0 off); the panel's own state is prefs.helpOpen.
+// Help panel: the ? button on the bar, for everyone (the guide is English only, so not in the Hebrew interface).
+// Open or closed is remembered (prefs.helpOpen); ?help in a link opens it.
 (function(){
 const q=new URLSearchParams(location.search);
-if(q.has('help')){prefs.help=q.get('help')!=='0';if(prefs.help)prefs.helpOpen=true;savePrefs()}
-const P=$('helpPanel'),B=$('helpBtn');B.hidden=!prefs.help;
+if(q.has('help')&&q.get('help')!=='0'){prefs.helpOpen=true;savePrefs()}
+const P=$('helpPanel'),B=$('helpBtn');B.hidden=RTL;
 if(prefs.helpw)document.body.style.setProperty('--helpw',prefs.helpw+'px');
 // which side: left unless moved (prefs.helpSide)
 const sideL=()=>prefs.helpSide!=='right';document.body.classList.toggle('helpleft',sideL());
 $('helpSide').onclick=()=>{prefs.helpSide=sideL()?'right':'left';savePrefs();document.body.classList.toggle('helpleft',sideL());dispatchEvent(new Event('resize'))};
 function setHelp(open){P.hidden=!open;document.body.classList.toggle('helpopen',open);B.setAttribute('aria-expanded',String(open));
- prefs.helpOpen=open;savePrefs();dispatchEvent(new Event('resize'))}
+ prefs.helpOpen=open;savePrefs();dispatchEvent(new Event('resize'));if(open&&window.helpTocOn)requestAnimationFrame(helpTocOn)}
 B.onclick=()=>setHelp(P.hidden);$('helpClose').onclick=()=>setHelp(false);
-if(prefs.help&&prefs.helpOpen)setHelp(true);
+if(!RTL&&prefs.helpOpen)setHelp(true);
 // resize by the left edge
 $('helpGrip').addEventListener('pointerdown',e=>{e.preventDefault();const mv=ev=>{const w=Math.max(300,Math.min(innerWidth*.6,sideL()?ev.clientX:innerWidth-ev.clientX));
  document.body.style.setProperty('--helpw',w+'px');prefs.helpw=Math.round(w)},up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);savePrefs();dispatchEvent(new Event('resize'))};
@@ -2669,7 +2670,7 @@ const tocOn=()=>{const top=$('helpBody').getBoundingClientRect().top+40;let cur=
  document.querySelectorAll('#helpBody .hsec').forEach(sec=>{if(!sec.hidden&&sec.getBoundingClientRect().top<=top)cur=sec.id});
  if(!cur){const f=[...document.querySelectorAll('#helpBody .hsec')].find(x=>!x.hidden);cur=f&&f.id}
  toc.querySelectorAll('a').forEach(a=>{const h=a.getAttribute('href');a.classList.toggle('on',h==='#'+cur);a.hidden=!!document.querySelector(h)?.hidden})};
-$('helpBody').addEventListener('scroll',tocOn,{passive:true});tocOn();
+$('helpBody').addEventListener('scroll',tocOn,{passive:true});tocOn();window.helpTocOn=tocOn;
 // the pill box can be folded away for room; remembered (prefs.helpToc)
 const setToc=on=>{toc.hidden=!on;$('helpTocBtn').setAttribute('aria-pressed',String(on));prefs.helpToc=on;savePrefs()};
 setToc(prefs.helpToc!==false);$('helpTocBtn').onclick=()=>setToc(toc.hidden);
