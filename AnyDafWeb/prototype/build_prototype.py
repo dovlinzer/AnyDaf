@@ -644,6 +644,10 @@ def main():
     (out / "glossary").mkdir(exist_ok=True)
     for f in (DP / "outline" / "word_gloss" / "site").glob("*.json"):
         (out / "glossary" / f.name).write_bytes(f.read_bytes())
+    # colour by speaker / role, one file per amud (daf-processor/voice_rules.py)
+    (out / "voices").mkdir(exist_ok=True)
+    for f in (DP / "outline" / "voices").glob("*.json"):
+        (out / "voices" / f.name).write_bytes(f.read_bytes())
     (out / "index.html").write_text(html, encoding="utf-8")
     size = sum(f.stat().st_size for f in out.rglob("*") if f.is_file())
     print(f"wrote {out}/index.html + {len(index)} dafim ({size / 1e6:.1f} MB total)")
