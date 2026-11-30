@@ -109,10 +109,13 @@ body.voices #text .item .he{color:var(--muted)}
 body.voices .vc{color:var(--vc)}
 body.voices .vc-conclusion{font-weight:700}
 .vc-mishnah{--vc:var(--vc-mishnah)}.vc-source{--vc:var(--vc-source)}.vc-verse{--vc:var(--vc-verse)}.vc-question{--vc:var(--vc-question)}.vc-challenge{--vc:var(--vc-challenge)}.vc-answer{--vc:var(--vc-answer)}.vc-statement{--vc:var(--vc-statement)}.vc-story{--vc:var(--vc-story)}.vc-conclusion{--vc:var(--vc-conclusion)}
-.vkey{display:none;flex-wrap:wrap;gap:.25rem .8rem;font:500 .74rem/1.4 var(--sans,system-ui);color:var(--muted);padding:.5rem .1rem .7rem;border-bottom:1px solid var(--line);margin-bottom:.6rem}
-body.voices .vkey{display:flex}
+.vkey{display:flex;flex-wrap:wrap;gap:.2rem .75rem;font:500 .72rem/1.4 var(--sans,system-ui);color:var(--muted);padding:6px 2px 2px}
+.vkey[hidden],body:not(.voices) .vkey,body:not(.voices) .vcl{display:none}
+#gem[data-mode="shiur"] .vkey{display:none}
+.vkey .vnote{cursor:help}
+#pageLay .vcl{mix-blend-mode:lighten}#pageLay .vcl rect{fill:var(--vc)}
 .vkey span{display:inline-flex;align-items:center;gap:.3rem}.vkey i{width:.7rem;height:.7rem;border-radius:2px;background:var(--vc);display:inline-block}
-.vkey .vnote{flex-basis:100%;font-weight:400;font-size:.7rem}
+
 .item .en{margin:4px 0 0;font-size:14px;color:var(--muted)}
 .item .en b{color:var(--ink);font-weight:600}
 .item .note{font:600 10.5px var(--sans);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
@@ -167,6 +170,20 @@ body.xr-margin .xchips,body.xr-margin .xrl{display:none}
  body.xr-margin .xmg,body.xr-margin .xtick,body.xr-margin .xmtog{display:none!important}
  body.xr-margin .xchips{display:flex}body.xr-margin .xrl:not([hidden]){display:grid}}
 body.xr-off .xchips,body.xr-off .xrl,body.xr-off .xmg{display:none!important}
+/* Dots beside the line (the default): the text runs on unbroken; a stack of colored dots at the line's side opens its
+   sources in a small box */
+body.xr-dots .item,body.xr-dots .quote{position:relative}
+body.xr-dots #text,body.xr-dots #shiur{padding-right:28px}
+body.xr-dots .xchips,body.xr-dots .xrl,body.xr-dots .xmg{display:none!important}
+body.xr-dots .xtick{display:flex;right:-22px;top:12px;padding:3px;border-radius:6px}
+body.xr-dots .xtick i{width:7px;height:7px}
+body.xr-dots .xtick:hover,.xtick.open{background:var(--grey-soft)}
+.xrpop{position:fixed;z-index:60;width:min(320px,calc(100vw - 16px));max-height:min(60vh,460px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:10px 12px 8px;font:13px/1.5 var(--sans)}
+.xrpop[hidden]{display:none}
+.xrpop .xrpx{position:absolute;top:4px;right:6px;border:0;background:none;color:var(--muted);font-size:17px;cursor:pointer}
+.xrpop .xpk{border-inline-start:3px solid var(--k);padding:2px 0 2px 9px;margin-bottom:8px}
+.xrpop .xph{font:600 11px var(--sans);text-transform:uppercase;letter-spacing:.04em;color:var(--k);margin-bottom:2px}
+.xrpop .xn{display:grid}.xrpop .xwr a{color:var(--k)}
 .item.xflash,.quote.xflash{background:var(--range)}
 /* the source window (as on the YCT Torah Library site) */
 .xsrc{width:min(640px,calc(100vw - 2rem));max-height:min(78vh,720px);padding:0;border:0;border-radius:12px;box-shadow:var(--shadow);color:var(--ink);background:var(--panel);overflow:hidden;display:none;flex-direction:column}
@@ -712,7 +729,7 @@ __SPRITE__
    <label class="tog"><input type="checkbox" id="vcTog"> Color the Gemara by speaker</label>
   </div>
   <div class="grp"><span class="gl">Margin sources</span>
-   <div class="seg" id="xrSeg" role="group" aria-label="Margin sources"><button data-x="under">Under the line</button><button data-x="margin">In the margin</button><button data-x="off">Off</button></div>
+   <div class="seg" id="xrSeg" role="group" aria-label="Margin sources"><button data-x="dots">Dots beside the line</button><button data-x="under">Under the line</button><button data-x="margin">In the margin</button><button data-x="off">Off</button></div>
   </div>
   <div class="grp"><span class="gl">Rambam references</span>
    <div class="seg" id="rmSeg" role="group" aria-label="Rambam references"><button data-r="en">English</button><button data-r="tr">Hebrew</button></div>
@@ -745,6 +762,7 @@ __SPRITE__
    <div class="seg lang" id="langSeg" role="group" aria-label="Language"><button data-l="he" aria-label="Hebrew only">א</button><button data-l="both" aria-pressed="true" aria-label="Hebrew and English">אA</button><button data-l="en" aria-label="English only">A</button></div>
    <div class="now" id="now" hidden></div>
    <div class="pills" id="gPills" role="group" aria-label="Sections of the shiur: go to" hidden></div>
+   <div class="vkey" id="vkey" hidden></div>
   </div>
   <div class="pane" id="textPane"><div class="text zoomable" id="text"></div></div>
   <div class="pane" id="shiurPane" hidden><div class="shiur zoomable" id="shiur"></div></div>
@@ -858,7 +876,7 @@ function savePrefs(){try{localStorage.setItem('adw',JSON.stringify(prefs))}catch
 // the code goes through tr(), keyed by the English.
 const UI=(()=>{const q=new URLSearchParams(location.search).get('lang');if(q==='he'||q==='en'){prefs.ui=q;savePrefs()}return prefs.ui==='he'?'he':'en'})();
 const RTL=UI==='he';
-const HEW={'Key terms':'מושגי מפתח','All terms on the daf':'כל המושגים בדף','Outline':'מתווה','Map':'מפה','Statement':'מימרא','Resolution':'הכרעה','Proof':'ראיה','Dispute':'מחלוקת','Ruling':'הלכה','Aside':'אגב','answers':'עונה על','challenges':'מקשה על','supports':'מסייע ל','qualifies':'מסייג את','continues':'ממשיך את','returns to':'חוזר אל','Each box is a section of the outline; an arrow runs from a section to the earlier one it answers, challenges or returns to. Click a box to go there in the text.':'כל תיבה היא פרק במתווה; חץ יוצא מפרק אל הפרק הקודם שהוא עונה עליו, מקשה עליו או חוזר אליו. לחיצה על תיבה מובילה למקומה בטקסט.','Color the Gemara by speaker':'צביעת הגמרא לפי דובר','Mishnah':'משנה','Baraita / tannaitic source':'ברייתא / מקור תנאי','Verse':'פסוק','Question':'שאלה','Challenge':'קושיה','Answer':'תשובה','An amora’s statement':'מימרא של אמורא','Story':'מעשה','Conclusion':'מסקנה','Grey: the Gemara’s own connecting words. Marked by rules, so some lines will be off.':'אפור: לשון הגמרא עצמה. הסימון נעשה לפי כללים, ולכן חלק מהשורות אינן מדויקות.','Hebrew':'עברית','Common Aramaic word':'מילה ארמית נפוצה','In English':'באנגלית','or':'או','Jastrow refers to':'יאסטרוב מפנה אל','See':'ראו','Steinsaltz':'שטיינזלץ','Looking up':'מחפש את','No dictionary entry found for':'לא נמצא ערך במילון עבור','Entries for the form':'ערכים לצורה','Other possible forms:':'צורות אפשריות נוספות:','More':'עוד','from':'מתוך','Sefaria has no English translation of this passage.':'אין בספריא תרגום לאנגלית לקטע זה.','Sources':'מקורות','Rambam references':'הפניות לרמב"ם','Show the sources':'הצגת המקורות','Hide the sources':'הסתרת המקורות','Off':'כבוי','Margin sources':'מראי מקומות','Under the line':'מתחת לשורה','In the margin':'בשוליים','Halakha':'הלכה','Shas':'ש"ס','Verse':'פסוק','Go to this daf':'לדף זה','Open on Sefaria':'פתיחה בספריא','Show the passage':'הצגת הקטע','Hide the passage':'הסתרת הקטע','Loading…':'טוען…','Sefaria has no text for this reference.':'אין בספריא טקסט למקור זה.','Couldn’t load this passage. Use “Open on Sefaria” below.':'לא ניתן לטעון את הקטע. אפשר לפתוח אותו בספריא.','Ein Mishpat':'עין משפט','Mesoret HaShas':'מסורת הש"ס','Verses':'פסוקים','Daf summary':'סיכום הדף','Relationships':'קשרים','All sages':'כל החכמים','Sages':'חכמים','Sages chart: show every sage':'לוח החכמים: כל החכמים','The chart as a page ↗':'הלוח בעמוד נפרד ↗','Sages of the Talmud':'חכמי התלמוד',
+const HEW={'Dots beside the line':'נקודות לצד השורה','Close':'סגירה','Key terms':'מושגי מפתח','All terms on the daf':'כל המושגים בדף','Outline':'מתווה','Map':'מפה','Statement':'מימרא','Resolution':'הכרעה','Proof':'ראיה','Dispute':'מחלוקת','Ruling':'הלכה','Aside':'אגב','answers':'עונה על','challenges':'מקשה על','supports':'מסייע ל','qualifies':'מסייג את','continues':'ממשיך את','returns to':'חוזר אל','Each box is a section of the outline; an arrow runs from a section to the earlier one it answers, challenges or returns to. Click a box to go there in the text.':'כל תיבה היא פרק במתווה; חץ יוצא מפרק אל הפרק הקודם שהוא עונה עליו, מקשה עליו או חוזר אליו. לחיצה על תיבה מובילה למקומה בטקסט.','Color the Gemara by speaker':'צביעת הגמרא לפי דובר','Mishnah':'משנה','Baraita / tannaitic source':'ברייתא / מקור תנאי','Verse':'פסוק','Question':'שאלה','Challenge':'קושיה','Answer':'תשובה','An amora’s statement':'מימרא של אמורא','Story':'מעשה','Conclusion':'מסקנה','Grey: the Gemara’s own connecting words. Marked by rules, so some lines will be off.':'אפור: לשון הגמרא עצמה. הסימון נעשה לפי כללים, ולכן חלק מהשורות אינן מדויקות.','Hebrew':'עברית','Common Aramaic word':'מילה ארמית נפוצה','In English':'באנגלית','or':'או','Jastrow refers to':'יאסטרוב מפנה אל','See':'ראו','Steinsaltz':'שטיינזלץ','Looking up':'מחפש את','No dictionary entry found for':'לא נמצא ערך במילון עבור','Entries for the form':'ערכים לצורה','Other possible forms:':'צורות אפשריות נוספות:','More':'עוד','from':'מתוך','Sefaria has no English translation of this passage.':'אין בספריא תרגום לאנגלית לקטע זה.','Sources':'מקורות','Rambam references':'הפניות לרמב"ם','Show the sources':'הצגת המקורות','Hide the sources':'הסתרת המקורות','Off':'כבוי','Margin sources':'מראי מקומות','Under the line':'מתחת לשורה','In the margin':'בשוליים','Halakha':'הלכה','Shas':'ש"ס','Verse':'פסוק','Go to this daf':'לדף זה','Open on Sefaria':'פתיחה בספריא','Show the passage':'הצגת הקטע','Hide the passage':'הסתרת הקטע','Loading…':'טוען…','Sefaria has no text for this reference.':'אין בספריא טקסט למקור זה.','Couldn’t load this passage. Use “Open on Sefaria” below.':'לא ניתן לטעון את הקטע. אפשר לפתוח אותו בספריא.','Ein Mishpat':'עין משפט','Mesoret HaShas':'מסורת הש"ס','Verses':'פסוקים','Daf summary':'סיכום הדף','Relationships':'קשרים','All sages':'כל החכמים','Sages':'חכמים','Sages chart: show every sage':'לוח החכמים: כל החכמים','The chart as a page ↗':'הלוח בעמוד נפרד ↗','Sages of the Talmud':'חכמי התלמוד',
  'Choose a daf':'בחירת דף','Continue Learning':'להמשך הלימוד',"Today's Learning":'הלימוד היום',"This Week's Learning":'הלימוד השבוע',"This Month's Learning":'הלימוד החודש','Illustrated Talmud':'התלמוד המאויר','Yeshivat Chovevei Torah':'ישיבת חובבי תורה','Previous daf':'הדף הקודם','Previous daf (←)':'הדף הקודם (→)','Masechet':'מסכת','Daf':'דף','Next daf':'הדף הבא','Next daf (→)':'הדף הבא (←)',
  "Go to today's daf yomi":'לדף היומי של היום','Daf Yomi':'הדף היומי','Origin':'מקור','verse':'פסוק','Listen':'האזנה','Key terms list':'רשימת המושגים','Collapsible outline':'מתווה מתקפל','Icons in charts':'סמלים בטבלאות','Start with sections open':'הסעיפים פתוחים בפתיחת הדף','{0} tagged to this daf, more nearby and across the tractate':'{0} מתויגים לדף זה, ועוד בדפים הסמוכים ובמסכת','Flags on headings':'כפתורי הערה ליד הכותרות','Choose a daf…':'בחירת דף…','Two text panes':'שתי חלוניות טקסט','Show a second text beside the first':'טקסט שני לצד הראשון','Close the audio player':'סגירת נגן השמע','Settings':'הגדרות','Close settings':'סגירת ההגדרות','Quizzes & Games':'חידונים ומשחקים','Quizzes and games on this daf':'חידונים ומשחקים על הדף','Study tools':'כלי לימוד','Outline version':'גרסת המתווה','Show':'תצוגה','Only the outline':'המתווה בלבד','Outline':'מתווה',
  'The outline with the text beside it':'המתווה והטקסט זה לצד זה','Both':'שניהם','Only the Gemara, shiur or daf page':'הגמרא או צילום הדף בלבד','Text':'טקסט',
@@ -1088,7 +1106,8 @@ function drawLayout(a){const L=layOf(a),svg=$('pageLay');closePop();hovEl=null;
  const r=(b,cls,attr)=>`<rect class="${cls}" ${attr} x="${b[0]}" y="${b[1]}" width="${b[2]}" height="${b[3]}"/>`;
  svg.innerHTML=Object.entries(L.g).map(([l,bs])=>bs.map(b=>r(b,'g',`data-l="${esc(l)}"`)).join('')).join('')
   +L.c.map((c,i)=>c.boxes.map(b=>r(b,'c',`data-c="${i}"`)).join('')).join('');
- if(current)markLayout(secs.find(x=>x.id===current))}
+ if(current)markLayout(secs.find(x=>x.id===current));
+ paintPageVoices(a)}
 function markLayout(s){const L=layOf(amudShown);if(!L||!s)return;const on=o=>s.a!=null&&o!=null&&o>=s.a&&o<=s.b;
  $('pageLay').querySelectorAll('rect').forEach(el=>{const l=el.dataset.l??L.c[+el.dataset.c].on;el.classList.toggle('on',on(D.order[l]))});
  $('pageLay').querySelectorAll('.secp').forEach(e=>e.remove());
@@ -1260,14 +1279,29 @@ addEventListener('resize',()=>{const d=$('argmap')._draw;if(mapOn&&d)d()});
 const VOICE={},VLAB={mishnah:'Mishnah',source:'Baraita / tannaitic source',verse:'Verse',question:'Question',challenge:'Challenge',
  answer:'Answer',statement:'An amora’s statement',story:'Story',conclusion:'Conclusion'};
 const voiceFile=(book,am)=>{const k=book.replace(/ /g,'_')+'_'+am;return VOICE[k]||(VOICE[k]=fetch('voices/'+encodeURIComponent(k)+'.json').then(r=>r.ok?r.json():null).catch(()=>null))};
-function paintVoices(){const on=!!prefs.voices;document.body.classList.toggle('voices',on);const T=TR[navAt.t];if(!on||!D||!T)return;
- const book=T.text||T.name,txt=$('text');
- const key=()=>{if(!txt.querySelector('.vkey'))txt.insertAdjacentHTML('afterbegin',`<div class="vkey">${Object.entries(VLAB).map(([r,l])=>`<span class="vc-${r}"><i></i>${esc(tr(l))}</span>`).join('')}<span class="vnote">${esc(tr('Grey: the Gemara’s own connecting words. Marked by rules, so some lines will be off.'))}</span></div>`)};
- [...new Set((D.items||[]).map(it=>it.l.split('.')[0]))].forEach(am=>voiceFile(book,am).then(v=>{if(!v)return;key();
+// The key is a strip in the text side's header, so it stays in view; it shows only where this daf has colors.
+function paintVoices(){const on=!!prefs.voices;document.body.classList.toggle('voices',on);const T=TR[navAt.t];
+ const vk=$('vkey');vk.hidden=true;if(!on||!D||!T){paintPageVoices(amudShown);return}
+ if(!vk.innerHTML)vk.innerHTML=Object.entries(VLAB).map(([r,l])=>`<span class="vc-${r}"><i></i>${esc(tr(l))}</span>`).join('')
+  +`<span class="vnote" title="${esc(tr('Grey: the Gemara’s own connecting words. Marked by rules, so some lines will be off.'))}">ⓘ</span>`;
+ const book=T.text||T.name,d=D;
+ [...new Set((D.items||[]).map(it=>it.l.split('.')[0]))].forEach(am=>voiceFile(book,am).then(v=>{if(!v||D!==d)return;vk.hidden=false;
   itemEls.forEach((el,i)=>{const it=D.items[i];if(!it||it.l.split('.')[0]!==am)return;const sp=v[it.l.split('.')[1]],p=el.querySelector('.he');
    if(!sp||!p||p.dataset.vc)return;const ws=it.he.split(/\s+/);if(sp.some(x=>x[1]>ws.length))return;
    let h='',k=0;sp.forEach(([a,b,r])=>{if(a>k)h+=esc(ws.slice(k,a).join(' '))+' ';h+=`<span class="vc vc-${r}" title="${esc(tr(VLAB[r]))}">${esc(ws.slice(a,b).join(' '))}</span> `;k=b});
-   if(k<ws.length)h+=esc(ws.slice(k).join(' '));p.innerHTML=h.trim();p.dataset.vc=1})}))}
+   if(k<ws.length)h+=esc(ws.slice(k).join(' '));p.innerHTML=h.trim();p.dataset.vc=1});
+  if(am===amudShown)paintPageVoices(am)}))}
+// On the printed daf: each word's box (the compact layout's word rows) filled with its role's color and blended with
+// `lighten`, which turns the black ink that color and leaves the paper white. Word places there count Hebrew words
+// (HWRE), the voice spans count whitespace tokens, so the two are matched token by token.
+async function paintPageVoices(a){const svg=$('pageLay');svg.querySelectorAll('.vcl').forEach(g=>g.remove());
+ const L=layOf(a),T=navAt&&TR[navAt.t];if(!prefs.voices||!L||!L.w||!T)return;
+ const v=await voiceFile(T.text||T.name,a);if(!v||a!==amudShown)return;svg.querySelectorAll('.vcl').forEach(g=>g.remove());
+ let out='';
+ for(const [l,rows] of Object.entries(L.w)){const [am,n]=l.split('.'),sp=v[n],it=(D.items||[]).find(x=>x.l===l);if(am!==a||!sp||!it)continue;
+  const role=[];let hw=0;it.he.split(/\s+/).forEach((tok,ti)=>{const c=(tok.match(HWRE)||[]).length;const r=(sp.find(([x,y])=>ti>=x&&ti<y)||[])[2];for(let j=0;j<c;j++)role[hw++]=r});
+  for(const w of rows)for(let k=2;k<w.length;k+=3){const r=role[w[k+2]];if(r)out+=`<rect class="vc-${r}" x="${w[k]/1e4}" y="${w[0]/1e4}" width="${w[k+1]/1e4}" height="${w[1]/1e4}"/>`}}
+ if(out)svg.insertAdjacentHTML('afterbegin',`<g class="vcl">${out}</g>`)}
 $('vcTog').checked=!!prefs.voices;$('vcTog').onchange=()=>{prefs.voices=$('vcTog').checked;savePrefs();paintVoices()};
 function textWord(e){const he=e.target.closest('#text .item .he,#shiur .quote .q-he');if(!he)return false;
  const w=wordIn(he,e.clientX,e.clientY);if(!w)return false;let l,i=w.i;
@@ -1711,7 +1745,23 @@ function xrMount(el,rows,host){if(el.querySelector('.xchips'))return;const g=xrS
  chips._rows=g;(host||el).append(chips);
  const mg=document.createElement('div');mg.className='xmg';
  mg.innerHTML=ks.map(k=>`<div class="xc ${k}" title="${esc(tr(XR_KIND[k]))}">${xrBody(k,g[k],true)}</div>`).join('');el.prepend(mg);
- const tk=document.createElement('span');tk.className='xtick';tk.title=tr('Show the sources');tk.innerHTML=ks.map(k=>`<i class="xc ${k}"></i>`).join('');el.append(tk)}
+ const tk=document.createElement('span');tk.className='xtick';tk.title=tr('Show the sources');tk.innerHTML=ks.map(k=>`<i class="xc ${k}"></i>`).join('');tk._rows=g;tk._ks=ks;el.append(tk)}
+// Dots beside the line: a click on a line's dots opens its sources in a small box beside them
+let xrPopEl=null;
+function xrPop(tk){if(!xrPopEl){xrPopEl=document.createElement('div');xrPopEl.className='xrpop';xrPopEl.setAttribute('role','dialog');document.body.append(xrPopEl);
+  xrPopEl.onclick=e=>{if(e.target.closest('.xrpx')){xrPopClose();return}const a=e.target.closest('a[data-ref]');
+   if(a&&!(e.metaKey||e.ctrlKey||e.shiftKey||e.button)){e.preventDefault();xrOpen(a.dataset.ref,a.href)}}}
+ if(xrPopEl._tk===tk&&!xrPopEl.hidden){xrPopClose();return}
+ xrPopEl._tk=tk;xrPopEl.innerHTML=`<button class="xrpx" type="button" aria-label="${esc(tr('Close'))}">×</button>`
+  +tk._ks.map(k=>`<div class="xpk xc ${k}"><div class="xph">${esc(tr(XR_KIND[k]))}</div>${xrBody(k,tk._rows[k])}</div>`).join('');
+ xrPopEl.hidden=false;document.querySelectorAll('.xtick.open').forEach(x=>x.classList.remove('open'));tk.classList.add('open');
+ const r=tk.getBoundingClientRect(),w=xrPopEl.offsetWidth,h=xrPopEl.offsetHeight;
+ let left=r.left-w-8;if(left<8)left=Math.min(innerWidth-w-8,r.right+8);
+ xrPopEl.style.left=Math.max(8,left)+'px';xrPopEl.style.top=Math.max(8,Math.min(innerHeight-h-8,r.top-8))+'px'}
+function xrPopClose(){if(xrPopEl){xrPopEl.hidden=true;xrPopEl._tk=null}document.querySelectorAll('.xtick.open').forEach(x=>x.classList.remove('open'))}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&xrPopEl&&!xrPopEl.hidden)xrPopClose()});
+addEventListener('pointerdown',e=>{if(xrPopEl&&!xrPopEl.hidden&&!e.target.closest('.xrpop,.xtick'))xrPopClose()},true);
+[textPane,shiurPane].forEach(p=>p.addEventListener('scroll',()=>{if(xrPopEl&&!xrPopEl.hidden&&p.contains(xrPopEl._tk))xrPopClose()},{passive:true}));
 async function decorateXrefs(d){const T=TR[navAt.t];if(!T)return;const data=await xrData(T.text||T.name);if(D!==d)return;
  const rowsOf=l=>{const [am,n]=(l||'').split('.');return (data.amudim[am]||{})[n]};
  xrPage={d,data};drawPageXr(amudShown);
@@ -1720,7 +1770,7 @@ async function decorateXrefs(d){const T=TR[navAt.t];if(!T)return;const data=awai
  xrFit();
  if(xrLand){const i=d.items.findIndex(it=>it.l===xrLand.label),el=itemEls[i];xrLand=null;
   if(el){el.scrollIntoView({block:'center'});el.classList.add('xflash');setTimeout(()=>el.classList.remove('xflash'),1800)}}}
-function xrClick(e){if(e.target.closest('.xtick')){xrShut(false);return true}
+function xrClick(e){const tk=e.target.closest('.xtick');if(tk){if(prefs.xrMode==='dots'||!prefs.xrMode)xrPop(tk);else xrShut(false);return true}
  const b=e.target.closest('.xb');
  if(b){const chips=b.parentElement,open=b.getAttribute('aria-expanded')!=='true';
   chips.querySelectorAll('.xb').forEach(x=>x.setAttribute('aria-expanded',x===b&&open));
@@ -1801,7 +1851,7 @@ function xrShut(shut){prefs.xrShut=shut;savePrefs();document.body.classList.togg
  t.firstChild.onclick=()=>xrShut(!document.body.classList.contains('xr-shut'));p.prepend(t)});
 xrShut(!!prefs.xrShut);
 // Settings: under the line / in the margin / off
-function xrSetMode(m){prefs.xrMode=m;savePrefs();['under','margin','off'].forEach(x=>document.body.classList.toggle('xr-'+x,x===m));xrFit();
+function xrSetMode(m){prefs.xrMode=m;savePrefs();['dots','under','margin','off'].forEach(x=>document.body.classList.toggle('xr-'+x,x===m));xrFit();xrPopClose();
  $('xrSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.x===m))}
 $('xrSeg').querySelectorAll('button').forEach(b=>b.onclick=()=>xrSetMode(b.dataset.x));
 // Rambam book names: English or transliterated; redraws the sources already on the page
@@ -1810,7 +1860,7 @@ $('rmSeg').querySelectorAll('button').forEach(b=>b.onclick=()=>{rmSet(b.dataset.
  document.querySelectorAll('.xchips,.xmg,.xtick,.xrl').forEach(x=>x.remove());if(D)decorateXrefs(D)});
 if(RTL){$('rmSeg').querySelector('[data-r=en]').textContent='אנגלית';$('rmSeg').querySelector('[data-r=tr]').textContent='עברית'}
 rmSet(prefs.rmNames||'en');
-xrSetMode(prefs.xrMode||(prefs.xrefs===false?'off':'under'));
+xrSetMode(prefs.xrMode||(prefs.xrefs===false?'off':'dots'));
 
 // ---------- size sliders (AnyTorah web's six steps) ----------
 const FONT_LEVELS=[-2,-1,0,2,4,6],FONT_LABELS=Object.fromEntries(Object.entries({'-2':'Smallest','-1':'Small','0':'Default','2':'Large','4':'Larger','6':'Largest'}).map(([k,v])=>[k,tr(v)]));
@@ -1894,7 +1944,7 @@ let mode2=null;
 const PANE_EL={text:textPane,shiur:shiurPane,page:$('pagePane')};
 const splitOn=()=>!!mode2&&!narrow.matches&&curView()!=='outline';
 const visibleModes=()=>textHidden()?[]:splitOn()?[mode,mode2]:[mode];
-function layoutPanes(){const sp=splitOn();
+function layoutPanes(){$('gem').dataset.mode=mode;const sp=splitOn();
  for(const [m,el] of Object.entries(PANE_EL)){const box=sp&&m===mode2?$('gem2'):$('gem'),foot=sp&&m===mode2?$('gemFoot2'):$('gemFoot');
   if(el.parentElement!==box)box.insertBefore(el,foot);el.hidden=!(m===mode||(sp&&m===mode2))}
  $('gem2').hidden=!sp;$('main').classList.toggle('split',sp);
@@ -1907,7 +1957,7 @@ function layoutPanes(){const sp=splitOn();
  $('splitTog').checked=sp;$('splitOpt').hidden=narrow.matches||curView()==='outline';
  document.querySelectorAll('#pane2Seg button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.p===mode2)));
  if(typeof setWidths==='function')setWidths();setupGemSlider()}
-function setPane(p){if(p===mode2)mode2=mode;mode=p;prefs.pane=p;prefs.pane2=mode2||prefs.pane2;savePrefs();
+function setPane(p){if(p===mode2)mode2=mode;mode=p;prefs.pane=p;prefs.pane2=mode2||prefs.pane2;savePrefs();$('gem').dataset.mode=p;
  layoutPanes();markPaneSeg();if(current){const c=current;current=null;setCurrent(c)}}
 function setPane2(p){if(p===mode)mode=mode2;mode2=p;prefs.pane=mode;prefs.pane2=p;prefs.split=true;savePrefs();
  layoutPanes();markPaneSeg();if(current){const c=current;current=null;setCurrent(c)}}
@@ -2860,7 +2910,7 @@ function openTo(el){const ids=[];let n=el.closest('.ado-node');while(n){ids.unsh
 async function inOutline(sel){needOutline();const el=await until(()=>document.querySelector('#outline '+sel));if(!el)return null;openTo(el);await sleep(250);
  el.scrollIntoView({block:'center',behavior:'smooth'});await sleep(500);return el}
 async function onDaf(t,n){if(!(navAt&&navAt.t===t&&+navAt.n===n)){goDaf(t,n);await until(()=>navAt&&navAt.t===t&&+navAt.n===n&&secs.length);await sleep(1200)}}
-async function firstRef(){needText();if(mode!=='text')setPane('text');return until(()=>[...document.querySelectorAll('#text .xchips,#text .xmg')].find(vis))}
+async function firstRef(){needText();if(mode!=='text')setPane('text');return until(()=>[...document.querySelectorAll('#text .xchips,#text .xmg,#text .xtick')].find(vis))}
 async function pageRef(){needText();if(prefs.xrMode==='off')xrSetMode('under');if(mode!=='page')setPane('page');pgShut(false);
  return until(()=>[...document.querySelectorAll('#pageMg .pgm')].find(x=>x.querySelector('a[data-ref]')&&x.getBoundingClientRect().height>0))}
 const HELP_SHOW={
