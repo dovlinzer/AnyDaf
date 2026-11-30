@@ -1152,14 +1152,42 @@ function flashPageLine(l){const run=()=>{const L=layOf(amudShown),bs=L&&L.g[l];i
 // switchable as in the source window), from Sefaria. Rashi and Tosafot often have no English there; then only the
 // Hebrew shows, with a note.
 const heNorm=t=>(t||'').replace(/<[^>]+>/g,'').replace(/[֑-ׇ]/g,'').replace(/[^א-ת ]/g,' ').replace(/\s+/g,' ').trim();
-function pageHelp(h){const L=layOf(amudShown),T=TR[navAt.t];if(!L||!T)return;const book=T.text||T.name;
+// A right-click (or a long press) on a word, on the daf page or in the Gemara or shiur, opens its line in the passage
+// window with the dictionary already showing that word. The word is named by its place in the line (the daf page's
+// layout counts as Sefaria does) and, from the text panes, its letters: the window's word with the same letters
+// nearest that place wins, so a missing quotation mark or a shiur quote that starts mid-line doesn't throw it off.
+const HWRE=/[א-ת][א-ת֑-ׇ"'׳״]*/g,hwKey=t=>heNorm(t).replace(/ /g,'');
+function pickWord(body,p){const sp=[...body.querySelectorAll('.he .hw')];if(!sp.length||p.i==null)return null;
+ if(p.t){const k=hwKey(p.t),same=sp.map((x,i)=>[x,i]).filter(([x])=>hwKey(x.textContent)===k);
+  if(same.length)return same.sort((a,b)=>Math.abs(a[1]-p.i)-Math.abs(b[1]-p.i))[0][0]}
+ return sp[p.i]||null}
+// the printed word under the pointer on the daf page (layout rows: y, h, then x, width, place for each word)
+function wordAt(x,y,h){const L=layOf(amudShown),rows=L&&(h.l!=null?(L.w||{})[h.l]:(L.c[h.c]||{}).w);if(!rows)return null;
+ const r=$('pageEl').getBoundingClientRect(),fx=(x-r.left)/r.width*1e4,fy=(y-r.top)/r.height*1e4;let best=null,bd=40;
+ for(const w of rows){if(fy<w[0]-30||fy>w[0]+w[1]+30)continue;
+  for(let k=2;k<w.length;k+=3){const d=fx<w[k]?w[k]-fx:fx>w[k]+w[k+1]?fx-w[k]-w[k+1]:0;if(d<bd){bd=d;best={i:w[k+2]}}}}
+ return best}
+// the word under the pointer in a Hebrew paragraph of the text panes: its letters and its place in the paragraph
+function wordIn(el,x,y){let n,o;if(document.caretPositionFromPoint){const c=document.caretPositionFromPoint(x,y);if(c){n=c.offsetNode;o=c.offset}}
+ else if(document.caretRangeFromPoint){const c=document.caretRangeFromPoint(x,y);if(c){n=c.startContainer;o=c.startOffset}}
+ if(!n||!el.contains(n))return null;const r=document.createRange();r.setStart(el,0);r.setEnd(n,o);const pos=r.toString().length,t=el.textContent;
+ let i=0,m;HWRE.lastIndex=0;while((m=HWRE.exec(t))){if(pos>=m.index&&pos<=m.index+m[0].length)return{i,t:m[0]};if(m.index>pos)return null;i++}return null}
+function textWord(e){const he=e.target.closest('#text .item .he,#shiur .quote .q-he');if(!he)return false;
+ const w=wordIn(he,e.clientX,e.clientY);if(!w)return false;let l,i=w.i;
+ if(he.classList.contains('q-he')){l=he.closest('.quote').querySelector('.q-lab')?.textContent.trim();
+  // a shiur quote can start mid-line: count from where it starts in the line
+  const it=(D.items||[]).find(x=>x.l===l),lw=it?(it.he.match(HWRE)||[]).map(hwKey):[],qw=(he.textContent.match(HWRE)||[]).map(hwKey).slice(0,3);
+  const at=qw.length?lw.findIndex((_,k)=>qw.every((q,j)=>lw[k+j]===q)):-1;if(at>0)i+=at}
+ else l=(D.items||[])[+he.closest('.item').dataset.i]?.l;
+ if(!l||!/^\d+[ab]\.\d+$/.test(l))return false;pageHelp({l},{i,t:w.t});return true}
+function pageHelp(h,pick){const L=layOf(amudShown),T=TR[navAt.t];if(!T||h.l==null&&!L)return;const book=T.text||T.name;
  const one=(he,en,where)=>`<div class="xsrc-seg">${he?`<p class="he" lang="he">${xrClean(he)}</p>`:''}`
   +(en?`<p class="en">${xrClean(en)}</p>`:`<p class="en"><i>${esc(tr('Sefaria has no English translation of this passage.'))}</i></p>`)+'</div>';
  if(h.l!=null){const [am,n]=h.l.split('.'),ref=`${book} ${am}:${n}`;
   const it=(D.items||[]).find(x=>x.l===h.l);
-  xrOpen(ref,xrUrl(ref),{words:true,hx:it&&it.hx,heb:isMishnah(h.l),line:{book,am,n},title:`${book} ${am}:${n}`,load:()=>xrApi(ref,0).then(d=>({html:one(xrFlat(d.he).join(' '),xrFlat(d.text).join(' ')),heRef:d.heRef}))});return}
+  xrOpen(ref,xrUrl(ref),{words:true,pick,hx:it&&it.hx,heb:isMishnah(h.l),line:{book,am,n},title:`${book} ${am}:${n}`,load:()=>xrApi(ref,0).then(d=>({html:one(xrFlat(d.he).join(' '),xrFlat(d.text).join(' ')),heRef:d.heRef}))});return}
  const c=L.c[h.c],[am,n]=c.on.split('.'),who=c.who,lineRef=`${who} on ${book} ${am}:${n}`;
- xrOpen(lineRef,xrUrl(lineRef),{words:true,heb:true,title:`${RTL&&RASHI_HE[who]||who} · ${book} ${am}`,load:()=>xrApi(lineRef,0).then(d=>{
+ xrOpen(lineRef,xrUrl(lineRef),{words:true,pick,heb:true,title:`${RTL&&RASHI_HE[who]||who} · ${book} ${am}`,load:()=>xrApi(lineRef,0).then(d=>{
   const he=xrFlat(d.he),en=xrFlat(d.text),key=heNorm(c.dh||c.text).split(' ').slice(0,4).join(' ');
   let i=he.findIndex(x=>heNorm(x).startsWith(key));if(i<0)i=he.findIndex(x=>heNorm(x).includes(key));
   const idx=i<0?he.map((_,k)=>k):[i];   // not found: all of this line's comments, still nothing beyond the line
@@ -1463,7 +1491,7 @@ function tapPage(x,y){const h=hitAt(x,y);if(!h||$('pageLay').classList.contains(
 // nothing else moves. A plain tap still moves the outline and the audio.
 let longAt=0;   // when a long press last opened a passage: Android then also sends contextmenu, which mustn't open it twice
 function helpAt(x,y){const h=hitAt(x,y);if(!h)return false;
- $('pageLay').querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));$('pageLay').querySelectorAll(hitSel(h)).forEach(x=>x.classList.add('sel'));pageHelp(h);return true}
+ $('pageLay').querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));$('pageLay').querySelectorAll(hitSel(h)).forEach(x=>x.classList.add('sel'));pageHelp(h,wordAt(x,y,h));return true}
 $('pageImg').addEventListener('contextmenu',e=>{if(e.target.closest('#pageMg,.pgtog,.pgdot'))return;
  if(Date.now()-longAt<1500){e.preventDefault();return}
  if(hitAt(e.clientX,e.clientY)){e.preventDefault();helpAt(e.clientX,e.clientY)}});
@@ -1525,6 +1553,16 @@ outPane.addEventListener('scroll',()=>{if(raf||Date.now()<outHold||!secs.length)
 ['wheel','touchmove','keydown'].forEach(ev=>[textPane,shiurPane].forEach(p=>p.addEventListener(ev,()=>{textHold=Date.now()+1500;textMoved=true},{passive:true})));
 $('text').onclick=e=>{if(e.target.closest('.mu'))return;if(xrClick(e))return;const it=e.target.closest('.item');if(it)fromPane('text',itemOrd[+it.dataset.i])};
 $('shiur').onclick=e=>{if(e.target.closest('.mu'))return;if(xrClick(e))return;const q=e.target.closest('.quote');if(q)fromPane('shiur',+q.dataset.o)};
+// A right-click on a Hebrew word, or a long press on a touch screen, opens the dictionary at it; the release of a
+// long press is then not a click, so the outline and the audio stay where they are.
+{let lp=null,lpAt=0;
+ [$('text'),$('shiur')].forEach(el=>{
+  el.addEventListener('contextmenu',e=>{if(Date.now()-lpAt<1500){e.preventDefault();return}if(textWord(e))e.preventDefault()});
+  el.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||!e.target.closest('.he,.q-he'))return;const x=e.clientX,y=e.clientY,t=e.target;
+   lp={x,y,timer:setTimeout(()=>{if(lp&&textWord({target:t,clientX:x,clientY:y})){lpAt=Date.now();navigator.vibrate?.(15);window.getSelection()?.removeAllRanges()}lp=null},500)}});
+  el.addEventListener('pointermove',e=>{if(lp&&Math.hypot(e.clientX-lp.x,e.clientY-lp.y)>8){clearTimeout(lp.timer);lp=null}});
+  ['pointerup','pointercancel'].forEach(ev=>el.addEventListener(ev,()=>{if(lp){clearTimeout(lp.timer);lp=null}}));
+  el.addEventListener('click',e=>{if(Date.now()-lpAt<800){e.stopImmediatePropagation();e.preventDefault()}},true)})}
 
 // ---------- Vilna margin references on Gemara lines and shiur quotes ----------
 // Data: xrefs/<Tractate>.json from daf-processor/build_xrefs_site.py (Sefaria's links, corrected, doubtful ones held
@@ -1644,7 +1682,8 @@ function xrOpen(ref,href,opt){if(!xrDlg)xrBuild();xrCur=ref;const q=s=>xrDlg.que
  q('.xsrc-go').hidden=!!opt||!xrBavli(ref);q('.xsrc-dict').hidden=true;curHx=opt&&opt.hx||'';curHeb=!!(opt&&opt.heb);curLine=opt&&opt.line||null;body.innerHTML=`<p class="xsrc-msg">${esc(tr('Loading…'))}</p>`;if(!xrDlg.open)xrDlg.showModal();
  (opt&&opt.load?opt.load():xrLoad(ref)).then(({html,heRef})=>{if(xrCur!==ref)return;q('.xsrc-he').textContent=heRef||'';
    body.innerHTML=html||`<p class="xsrc-msg">${esc(tr('Sefaria has no text for this reference.'))}</p>`;if(opt&&opt.words)wrapWords(body);
-   const h=body.querySelector('.hit');body.scrollTop=h?Math.max(0,h.offsetTop-body.offsetTop-12):0})
+   const h=body.querySelector('.hit');body.scrollTop=h?Math.max(0,h.offsetTop-body.offsetTop-12):0;
+   const sp=opt&&opt.pick&&pickWord(body,opt.pick);if(sp){showWord(sp);requestAnimationFrame(()=>sp.scrollIntoView({block:'nearest'}))}})
   .catch(()=>{if(xrCur===ref)body.innerHTML=`<p class="xsrc-msg">${esc(tr('Couldn’t load this passage. Use “Open on Sefaria” below.'))}</p>`})}
 // a margin block taller than its line pushes the next line down, so the blocks never overlap
 function xrFit(){const on=document.body.classList.contains('xr-margin');

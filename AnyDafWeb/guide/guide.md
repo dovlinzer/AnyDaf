@@ -106,7 +106,7 @@ The text side shows one of three views, chosen in its header, and stays in step 
 - The current section's Gemara lines are outlined in blue. The line the shiur is reading is outlined in teal.
 - ‹ › beside the page turn an amud at a time, and carry on into the next or previous daf.
 - Zoom with the size slider at the foot of the pane, and drag to pan.
-- Right-click a passage (on a touch screen, press and hold) to read that Gemara line, Rashi or Tosafot in a window, in Hebrew, English or both. A plain tap moves the outline and the audio.
+- Right-click a word (on a touch screen, press and hold) to read that Gemara line, Rashi or Tosafot in a window, in Hebrew, English or both, with the word looked up. A plain tap moves the outline and the audio.
 
 ![The daf page: the current section outlined, sources in the margin](img/dafpage.png)
 
@@ -120,7 +120,7 @@ The text side shows one of three views, chosen in its header, and stays in step 
 
 Most lookups open in a window on the page, so you never lose your place.
 
-**Word lookup.** Right-click (or press and hold) a passage on the daf page and its text opens in a window. Every Hebrew or Aramaic word there is clickable. [[show:words|Try it on Hullin 88a]]
+**Word lookup.** Right-click (or press and hold) a Hebrew or Aramaic word on the daf page, or in the Gemara or shiur pane. Its line opens in a window with that word already looked up, and every other word there is clickable too. [[show:words|Try it on Hullin 88a]]
 
 - On dafim with a saved word glossary, a Gemara word first shows what it means in this line, the dictionary entry opened at that sense, and a link to the sage when it is a name.
 - *More from the dictionaries* shows every entry that could fit, with prefixes and suffixes worked out for you.
@@ -229,7 +229,7 @@ Add `?lang=he` or `?lang=en` to a link to open it in that language.
 
 ## Things you might miss
 
-1. **Right-click the daf page** (or long-press it) to read any Gemara line, Rashi or Tosafot in translation, then click any word for its meaning.
+1. **Right-click a word** on the daf page or in the Gemara (or long-press it) to see its meaning, with its whole line in translation.
 2. **Click any line to start the shiur there.** You don't need to scrub through the audio.
 3. **Section pills move everything at once:** the text, the outline and the audio.
 4. **Fold the whole outline** to see the daf's argument as headings only, then open just the step you need.
