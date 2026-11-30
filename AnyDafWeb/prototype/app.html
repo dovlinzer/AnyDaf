@@ -186,6 +186,7 @@ body.xr-dots .xtick:hover,.xtick.open{background:var(--grey-soft)}
 .xrpop .xn{display:grid}.xrpop .xwr a{color:var(--k)}
 .item.xflash,.quote.xflash{background:var(--range)}
 /* the source window (as on the YCT Torah Library site) */
+.xsrc.tourshow{position:fixed;inset:10vh 0 auto;margin:0 auto;z-index:2147483400}
 .xsrc{width:min(640px,calc(100vw - 2rem));max-height:min(78vh,720px);padding:0;border:0;border-radius:12px;box-shadow:var(--shadow);color:var(--ink);background:var(--panel);overflow:hidden;display:none;flex-direction:column}
 .xsrc[open]{display:flex}
 .xsrc::backdrop{background:rgba(10,12,40,.45)}
@@ -498,6 +499,34 @@ body.dragging{cursor:col-resize;user-select:none}
 .rlist .none{color:var(--muted);font-size:13.5px;margin:12px 0}
 .outhead{margin:0 0 18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .outmode{margin-top:10px}
+/* ---------- Daf at center (trial): the text side is the page; the study tools open as windows ---------- */
+.frail{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:2px;padding:6px 4px;background:var(--panel);border:1px solid var(--line);border-right:0;border-radius:12px 0 0 12px;box-shadow:var(--shadow)}
+.frail[hidden]{display:none}
+.frail button{display:flex;flex-direction:column;align-items:center;gap:1px;width:62px;padding:6px 2px;border:0;border-radius:8px;background:none;color:var(--muted);font:600 10.5px/1.15 var(--sans);cursor:pointer}
+.frail button span{font-size:17px;line-height:1.1;color:var(--blue)}
+.frail button:hover{background:var(--grey-soft);color:var(--ink)}
+.frail button[aria-pressed="true"]{background:var(--range);color:var(--blue)}
+body.focus #main{padding-left:var(--dockL,0px);padding-right:calc(var(--dockR,0px) + 74px);box-sizing:border-box}
+.fwin{position:fixed;z-index:45;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);overflow:hidden;resize:both;min-width:260px;min-height:180px}
+.fwin[hidden]{display:none}
+.fwin.docked{border-radius:0;resize:none;box-shadow:none}
+.fwin .fwh{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid var(--line);cursor:move;user-select:none;background:var(--grey-soft)}
+.fwin .fwh b{flex:1;font:650 14px var(--sans);color:var(--blue)}
+.fwin .fwh button{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:6px;min-width:26px;height:26px;cursor:pointer;font:600 13px var(--sans)}
+.fwin .fwh button:hover{color:var(--blue);border-color:var(--blue)}
+.fwin .fwb{flex:1;overflow:auto;padding:12px 14px}
+.fwin #outPane{height:100%}
+.fwin.fw-outline .fwb{padding:0}
+.fwitem{margin:0 0 18px;padding-bottom:14px;border-bottom:1px solid var(--line);cursor:pointer;border-radius:8px}
+.fwitem.cur{box-shadow:0 0 0 2px var(--range-edge);background:var(--range)}
+.fwitem .fwsec{display:block;margin:0 0 6px;font:600 12.5px var(--sans);color:var(--l2)}
+/* marks in the Gemara where a chart or picture belongs */
+.fmk{display:none}
+body.focus .item{position:relative}
+body.focus .fmk{display:flex;flex-direction:column;gap:3px;position:absolute;left:-30px;top:10px}
+body.focus .fmk button{width:24px;height:22px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--blue);font-size:13px;cursor:pointer;padding:0}
+body.focus .fmk button:hover{border-color:var(--blue)}
+body.focus #text{padding-left:38px}
 /* the argument map: one box per outline section, arrows between them in lanes down the side */
 body.mapmode #outline,body.mapmode #terms{display:none}
 .argmap{position:relative;padding:4px 0 8px;--am-lanes:0}
@@ -735,7 +764,7 @@ __SPRITE__
    <div class="seg" id="rmSeg" role="group" aria-label="Rambam references"><button data-r="en">English</button><button data-r="tr">Hebrew</button></div>
   </div>
   <div class="grp layout"><span class="gl">Layout</span>
-   <div class="seg" id="showSeg" role="group" aria-label="Show"><button data-s="outline" title="Only the outline">Outline</button><button data-s="both" title="The outline with the text beside it">Both</button><button data-s="text" title="Only the Gemara, shiur or daf page">Text</button></div>
+   <div class="seg" id="showSeg" role="group" aria-label="Show"><button data-s="outline" title="Only the outline">Outline</button><button data-s="both" title="The outline with the text beside it">Both</button><button data-s="text" title="Only the Gemara, shiur or daf page">Text</button><button data-s="focus" title="The daf in the middle; the outline, charts and pictures open as windows (trial)">Daf at center</button></div>
    <button class="btn" id="railBtn" aria-pressed="false" title="Show the contents beside the outline (wide screens)">Contents</button>
    <label class="tog" id="splitOpt" title="Show a second text beside the first"><input type="checkbox" id="splitTog"> Two text panes</label>
    <button class="btn" id="sideBtn" type="button" aria-label="Move the text to the other side">⇄ Swap sides</button>
@@ -747,6 +776,16 @@ __SPRITE__
  </div>
 </div>
 <p class="dedline" id="dedLine" hidden></p>
+<nav class="frail" id="frail" aria-label="Study tools" hidden>
+ <button type="button" data-fw="outline"><span>☰</span>Outline</button>
+ <button type="button" data-fw="map"><span>⧉</span>Map</button>
+ <button type="button" data-fw="charts"><span>▦</span>Charts</button>
+ <button type="button" data-fw="pictures"><span>◩</span>Pictures</button>
+ <button type="button" data-fw="summary"><span>≡</span>Summary</button>
+ <button type="button" data-fw="glossary"><span>Aa</span>Terms</button>
+ <button type="button" data-fw="sages"><span>☺</span>Sages</button>
+ <button type="button" data-fw="measures"><span>⟷</span>Measures</button>
+</nav>
 <div class="main" id="main" data-view="both">
  <nav class="railp" aria-label="At a glance"><div class="railtop"><button class="btn" id="railClose" type="button" aria-label="Close Contents">Close</button></div><div class="zoomable" id="rail"></div></nav>
  <div class="col" id="outCol">
@@ -876,7 +915,7 @@ function savePrefs(){try{localStorage.setItem('adw',JSON.stringify(prefs))}catch
 // the code goes through tr(), keyed by the English.
 const UI=(()=>{const q=new URLSearchParams(location.search).get('lang');if(q==='he'||q==='en'){prefs.ui=q;savePrefs()}return prefs.ui==='he'?'he':'en'})();
 const RTL=UI==='he';
-const HEW={'Dots beside the line':'נקודות לצד השורה','Close':'סגירה','Key terms':'מושגי מפתח','All terms on the daf':'כל המושגים בדף','Outline':'מתווה','Map':'מפה','Statement':'מימרא','Resolution':'הכרעה','Proof':'ראיה','Dispute':'מחלוקת','Ruling':'הלכה','Aside':'אגב','answers':'עונה על','challenges':'מקשה על','supports':'מסייע ל','qualifies':'מסייג את','continues':'ממשיך את','returns to':'חוזר אל','Each box is a section of the outline; an arrow runs from a section to the earlier one it answers, challenges or returns to. Click a box to go there in the text.':'כל תיבה היא פרק במתווה; חץ יוצא מפרק אל הפרק הקודם שהוא עונה עליו, מקשה עליו או חוזר אליו. לחיצה על תיבה מובילה למקומה בטקסט.','Color the Gemara by speaker':'צביעת הגמרא לפי דובר','Mishnah':'משנה','Baraita / tannaitic source':'ברייתא / מקור תנאי','Verse':'פסוק','Question':'שאלה','Challenge':'קושיה','Answer':'תשובה','An amora’s statement':'מימרא של אמורא','Story':'מעשה','Conclusion':'מסקנה','Grey: the Gemara’s own connecting words. Marked by rules, so some lines will be off.':'אפור: לשון הגמרא עצמה. הסימון נעשה לפי כללים, ולכן חלק מהשורות אינן מדויקות.','Hebrew':'עברית','Common Aramaic word':'מילה ארמית נפוצה','In English':'באנגלית','or':'או','Jastrow refers to':'יאסטרוב מפנה אל','See':'ראו','Steinsaltz':'שטיינזלץ','Looking up':'מחפש את','No dictionary entry found for':'לא נמצא ערך במילון עבור','Entries for the form':'ערכים לצורה','Other possible forms:':'צורות אפשריות נוספות:','More':'עוד','from':'מתוך','Sefaria has no English translation of this passage.':'אין בספריא תרגום לאנגלית לקטע זה.','Sources':'מקורות','Rambam references':'הפניות לרמב"ם','Show the sources':'הצגת המקורות','Hide the sources':'הסתרת המקורות','Off':'כבוי','Margin sources':'מראי מקומות','Under the line':'מתחת לשורה','In the margin':'בשוליים','Halakha':'הלכה','Shas':'ש"ס','Verse':'פסוק','Go to this daf':'לדף זה','Open on Sefaria':'פתיחה בספריא','Show the passage':'הצגת הקטע','Hide the passage':'הסתרת הקטע','Loading…':'טוען…','Sefaria has no text for this reference.':'אין בספריא טקסט למקור זה.','Couldn’t load this passage. Use “Open on Sefaria” below.':'לא ניתן לטעון את הקטע. אפשר לפתוח אותו בספריא.','Ein Mishpat':'עין משפט','Mesoret HaShas':'מסורת הש"ס','Verses':'פסוקים','Daf summary':'סיכום הדף','Relationships':'קשרים','All sages':'כל החכמים','Sages':'חכמים','Sages chart: show every sage':'לוח החכמים: כל החכמים','The chart as a page ↗':'הלוח בעמוד נפרד ↗','Sages of the Talmud':'חכמי התלמוד',
+const HEW={'Daf at center':'הדף במרכז','Charts':'טבלאות','Pictures':'איורים','Daf summary':'סיכום הדף','Terms':'מושגים','Measures':'מידות','Dock on the left':'הצמדה לשמאל','Dock on the right':'הצמדה לימין','Open the chart':'פתיחת הטבלה','Open the picture':'פתיחת האיור','No charts on this daf.':'אין טבלאות בדף זה.','No pictures on this daf.':'אין איורים בדף זה.','No summary for this daf yet.':'אין עדיין סיכום לדף זה.','No outline for this daf yet.':'אין עדיין מתווה לדף זה.','Dots beside the line':'נקודות לצד השורה','Close':'סגירה','Key terms':'מושגי מפתח','All terms on the daf':'כל המושגים בדף','Outline':'מתווה','Map':'מפה','Statement':'מימרא','Resolution':'הכרעה','Proof':'ראיה','Dispute':'מחלוקת','Ruling':'הלכה','Aside':'אגב','answers':'עונה על','challenges':'מקשה על','supports':'מסייע ל','qualifies':'מסייג את','continues':'ממשיך את','returns to':'חוזר אל','Each box is a section of the outline; an arrow runs from a section to the earlier one it answers, challenges or returns to. Click a box to go there in the text.':'כל תיבה היא פרק במתווה; חץ יוצא מפרק אל הפרק הקודם שהוא עונה עליו, מקשה עליו או חוזר אליו. לחיצה על תיבה מובילה למקומה בטקסט.','Color the Gemara by speaker':'צביעת הגמרא לפי דובר','Mishnah':'משנה','Baraita / tannaitic source':'ברייתא / מקור תנאי','Verse':'פסוק','Question':'שאלה','Challenge':'קושיה','Answer':'תשובה','An amora’s statement':'מימרא של אמורא','Story':'מעשה','Conclusion':'מסקנה','Grey: the Gemara’s own connecting words. Marked by rules, so some lines will be off.':'אפור: לשון הגמרא עצמה. הסימון נעשה לפי כללים, ולכן חלק מהשורות אינן מדויקות.','Hebrew':'עברית','Common Aramaic word':'מילה ארמית נפוצה','In English':'באנגלית','or':'או','Jastrow refers to':'יאסטרוב מפנה אל','See':'ראו','Steinsaltz':'שטיינזלץ','Looking up':'מחפש את','No dictionary entry found for':'לא נמצא ערך במילון עבור','Entries for the form':'ערכים לצורה','Other possible forms:':'צורות אפשריות נוספות:','More':'עוד','from':'מתוך','Sefaria has no English translation of this passage.':'אין בספריא תרגום לאנגלית לקטע זה.','Sources':'מקורות','Rambam references':'הפניות לרמב"ם','Show the sources':'הצגת המקורות','Hide the sources':'הסתרת המקורות','Off':'כבוי','Margin sources':'מראי מקומות','Under the line':'מתחת לשורה','In the margin':'בשוליים','Halakha':'הלכה','Shas':'ש"ס','Verse':'פסוק','Go to this daf':'לדף זה','Open on Sefaria':'פתיחה בספריא','Show the passage':'הצגת הקטע','Hide the passage':'הסתרת הקטע','Loading…':'טוען…','Sefaria has no text for this reference.':'אין בספריא טקסט למקור זה.','Couldn’t load this passage. Use “Open on Sefaria” below.':'לא ניתן לטעון את הקטע. אפשר לפתוח אותו בספריא.','Ein Mishpat':'עין משפט','Mesoret HaShas':'מסורת הש"ס','Verses':'פסוקים','Daf summary':'סיכום הדף','Relationships':'קשרים','All sages':'כל החכמים','Sages':'חכמים','Sages chart: show every sage':'לוח החכמים: כל החכמים','The chart as a page ↗':'הלוח בעמוד נפרד ↗','Sages of the Talmud':'חכמי התלמוד',
  'Choose a daf':'בחירת דף','Continue Learning':'להמשך הלימוד',"Today's Learning":'הלימוד היום',"This Week's Learning":'הלימוד השבוע',"This Month's Learning":'הלימוד החודש','Illustrated Talmud':'התלמוד המאויר','Yeshivat Chovevei Torah':'ישיבת חובבי תורה','Previous daf':'הדף הקודם','Previous daf (←)':'הדף הקודם (→)','Masechet':'מסכת','Daf':'דף','Next daf':'הדף הבא','Next daf (→)':'הדף הבא (←)',
  "Go to today's daf yomi":'לדף היומי של היום','Daf Yomi':'הדף היומי','Origin':'מקור','verse':'פסוק','Listen':'האזנה','Key terms list':'רשימת המושגים','Collapsible outline':'מתווה מתקפל','Icons in charts':'סמלים בטבלאות','Start with sections open':'הסעיפים פתוחים בפתיחת הדף','{0} tagged to this daf, more nearby and across the tractate':'{0} מתויגים לדף זה, ועוד בדפים הסמוכים ובמסכת','Flags on headings':'כפתורי הערה ליד הכותרות','Choose a daf…':'בחירת דף…','Two text panes':'שתי חלוניות טקסט','Show a second text beside the first':'טקסט שני לצד הראשון','Close the audio player':'סגירת נגן השמע','Settings':'הגדרות','Close settings':'סגירת ההגדרות','Quizzes & Games':'חידונים ומשחקים','Quizzes and games on this daf':'חידונים ומשחקים על הדף','Study tools':'כלי לימוד','Outline version':'גרסת המתווה','Show':'תצוגה','Only the outline':'המתווה בלבד','Outline':'מתווה',
  'The outline with the text beside it':'המתווה והטקסט זה לצד זה','Both':'שניהם','Only the Gemara, shiur or daf page':'הגמרא או צילום הדף בלבד','Text':'טקסט',
@@ -1007,6 +1046,7 @@ function renderDaf(d){
   applyOptions();
   secs=view.sections.map(s=>({...s,a:d.order[s.from],b:d.order[s.to],am:firstAmud(s)}));
   $('outMode').hidden=!d.outline.map;drawArgMap();setOutMode(prefs.outMode==='map'?'map':'outline');
+  if(focusOn()){['charts','pictures','summary'].forEach(fwFill);requestAnimationFrame(fwMarks)}
  }else{
   $('outMode').hidden=true;$('argmap').innerHTML='';setOutMode('outline');
   $('outHead').hidden=true;
@@ -1236,6 +1276,84 @@ function wordIn(el,x,y){let n,o;if(document.caretPositionFromPoint){const c=docu
  else if(document.caretRangeFromPoint){const c=document.caretRangeFromPoint(x,y);if(c){n=c.startContainer;o=c.startOffset}}
  if(!n||!el.contains(n))return null;const r=document.createRange();r.setStart(el,0);r.setEnd(n,o);const pos=r.toString().length,t=el.textContent;
  let i=0,m;HWRE.lastIndex=0;while((m=HWRE.exec(t))){if(pos>=m.index&&pos<=m.index+m[0].length)return{i,t:m[0]};if(m.index>pos)return null;i++}return null}
+// ---------- Daf at center (trial) ----------
+// Settings → Layout → "Daf at center": the text side fills the page, a strip of tools sits at the right, and each tool
+// opens as a window that can be moved, resized (its corner), or docked to the left or right edge (the page then makes
+// room). The outline window holds the real outline (moved, not copied), so all the syncing keeps working. Charts and
+// pictures are gathered from the outline into their own windows, each tied to its section: a click shows its lines
+// in the text and on the daf, and marks in the Gemara open the chart or picture that belongs there.
+const FW={};
+function fwMake(k,title){if(FW[k])return FW[k];const w=document.createElement('section');w.className='fwin fw-'+k;w.hidden=true;
+ w.innerHTML=`<div class="fwh"><b>${esc(tr(title))}</b><button type="button" data-d="left" title="${esc(tr('Dock on the left'))}">⇤</button><button type="button" data-d="right" title="${esc(tr('Dock on the right'))}">⇥</button><button type="button" data-d="x" aria-label="${esc(tr('Close'))}">×</button></div><div class="fwb"></div>`;
+ document.body.append(w);FW[k]=w;
+ const st=(prefs.fw||{})[k]||{};w._dock=st.dock||null;
+ Object.assign(w.style,{left:(st.x??(innerWidth-560-90))+'px',top:(st.y??120)+'px',width:(st.w??520)+'px',height:(st.h??Math.min(620,innerHeight-160))+'px'});
+ const save=()=>{const r=w.getBoundingClientRect();prefs.fw=prefs.fw||{};prefs.fw[k]={x:Math.round(r.left),y:Math.round(r.top),w:Math.round(r.width),h:Math.round(r.height),dock:w._dock,open:!w.hidden};savePrefs()};
+ w._save=save;
+ w.querySelector('.fwh').addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;if(w._dock){fwDock(w,null)}
+  const r=w.getBoundingClientRect(),ox=e.clientX-r.left,oy=e.clientY-r.top;e.preventDefault();
+  const mv=ev=>{w.style.left=Math.max(0,Math.min(innerWidth-80,ev.clientX-ox))+'px';w.style.top=Math.max(0,Math.min(innerHeight-40,ev.clientY-oy))+'px'},
+   up=ev=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);
+    // let go near an edge: dock there
+    if(ev.clientX<30)fwDock(w,'left');else if(ev.clientX>innerWidth-30)fwDock(w,'right');save()};
+  addEventListener('pointermove',mv);addEventListener('pointerup',up)});
+ w.querySelector('.fwh').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;
+  if(b.dataset.d==='x')fwClose(k);else fwDock(w,w._dock===b.dataset.d?null:b.dataset.d);save()});
+ new ResizeObserver(()=>{if(!w.hidden&&w._dock)fwLayoutDocks();if(!w.hidden)clearTimeout(w._rt),w._rt=setTimeout(save,300)}).observe(w);
+ w.addEventListener('pointerdown',()=>{w.style.zIndex=++fwZ},true);
+ return w}
+let fwZ=45;
+function fwDock(w,side){w._dock=side;w.classList.toggle('docked',!!side);if(!side){w.style.height=Math.min(620,innerHeight-160)+'px'}fwLayoutDocks()}
+// docked windows stand beside the page from below the bar to the bottom, and the page makes room for them
+function fwLayoutDocks(){const top=$('main').getBoundingClientRect().top;let L=0,R=0;
+ // docked windows together leave the page at least 40% of the width
+ const dk=Object.values(FW).filter(w=>!w.hidden&&w._dock),cap=Math.max(280,(innerWidth-74)*.6/Math.max(1,dk.length));
+ dk.forEach(w=>{const wd=Math.max(280,Math.min(cap,w.offsetWidth||420));
+  Object.assign(w.style,{top:top+'px',height:(innerHeight-top)+'px',width:wd+'px',left:w._dock==='left'?L+'px':(innerWidth-74-R-wd)+'px'});
+  if(w._dock==='left')L+=wd;else R+=wd});
+ document.body.style.setProperty('--dockL',L+'px');document.body.style.setProperty('--dockR',R+'px')}
+function fwOpen(k){if(!focusOn())return;
+ if(k==='glossary'){openGloss(null);return}if(k==='sages'){$('sagesBtn').click();return}if(k==='measures'){$('refBtn').click();return}
+ const key=k==='map'?'outline':k,title={outline:'Outline',charts:'Charts',pictures:'Pictures',summary:'Daf summary'}[key];
+ const w=fwMake(key,title);if(key==='outline'){setOutMode(k==='map'?'map':'outline')}else fwFill(key);
+ w.hidden=false;w.style.zIndex=++fwZ;if(w._dock)fwDock(w,w._dock);w._save();fwMark()}
+function fwClose(k){const w=FW[k];if(!w)return;w.hidden=true;w._save();fwLayoutDocks();fwMark()}
+function fwMark(){document.querySelectorAll('#frail [data-fw]').forEach(b=>{const k=b.dataset.fw,w=FW[k==='map'?'outline':k];
+ b.setAttribute('aria-pressed',String(!!w&&!w.hidden&&(k!=='map'&&k!=='outline'||(k==='map')===mapOn)))})}
+// charts / pictures / summary, gathered from the rendered outline
+function fwFill(k){const w=FW[k];if(!w)return;const body=w.querySelector('.fwb');body.classList.add('ado');   // the renderer's styles are scoped to .ado
+ if(!D||!D.outline){body.innerHTML=`<p>${esc(tr('No outline for this daf yet.'))}</p>`;return}
+ if(k==='summary'){const sm=$('outline').querySelector('.ado-sumbody');body.innerHTML=sm?sm.innerHTML:`<p>${esc(tr('No summary for this daf yet.'))}</p>`;return}
+ const sel=k==='charts'?'.ado-chartw':'.ado-ill',items=[...$('outline').querySelectorAll(sel)];
+ body.innerHTML=items.length?'':`<p>${esc(tr(k==='charts'?'No charts on this daf.':'No pictures on this daf.'))}</p>`;
+ items.forEach(el=>{const n=el.closest('.ado-node'),id=n&&n.dataset.id,sx=secs.find(x=>x.id===id);
+  const d=document.createElement('div');d.className='fwitem';d.dataset.id=id||'';
+  d.innerHTML=`<span class="fwsec">${sx?md(sx.title):''}</span>`;d.append(el.cloneNode(true));body.append(d)});
+ body.onclick=e=>{const it=e.target.closest('.fwitem');if(it&&it.dataset.id)setCurrent(it.dataset.id,true)};
+ fwMarkCur()}
+function fwMarkCur(){['charts','pictures'].forEach(k=>{const w=FW[k];if(!w||w.hidden)return;
+ w.querySelectorAll('.fwitem').forEach(it=>it.classList.toggle('cur',it.dataset.id===current))})}
+// marks in the Gemara: at the first line of each section with a chart or picture
+function fwMarks(){document.querySelectorAll('#text .fmk').forEach(x=>x.remove());if(!D||!D.outline||!secs.length)return;
+ const at={};secs.forEach(s=>{if(s.a==null)return;const n=$('outline').querySelector(`.ado-node[data-id="${CSS.escape(s.id)}"]`);if(!n)return;
+  const own=x=>[...n.querySelectorAll(x)].some(e=>e.closest('.ado-node')===n);
+  const kinds=[own('.ado-chartw')&&'charts',own('.ado-ill')&&'pictures'].filter(Boolean);if(!kinds.length)return;
+  const i=itemOrd.findIndex(o=>o>=s.a);if(i<0)return;(at[i]=at[i]||[]).push(...kinds.map(k=>[k,s.id]))});
+ Object.entries(at).forEach(([i,ks])=>{const m=document.createElement('span');m.className='fmk';
+  m.innerHTML=ks.map(([k,id])=>`<button type="button" data-k="${k}" data-id="${esc(id)}" title="${esc(tr(k==='charts'?'Open the chart':'Open the picture'))}">${k==='charts'?'▦':'◩'}</button>`).join('');
+  itemEls[+i].prepend(m)})}
+function fwShowItem(k,id){fwOpen(k);setCurrent(id,true);const w=FW[k],it=w&&w.querySelector(`.fwitem[data-id="${CSS.escape(id)}"]`);if(it)it.scrollIntoView({block:'start',behavior:'smooth'})}
+// switching the layout on and off: the outline moves into its window and back
+function setFocus(on){const was=document.body.classList.contains('focus');document.body.classList.toggle('focus',on);$('frail').hidden=!on;
+ if(on===was&&!(on&&!FW.outline))return;
+ if(on){const w=fwMake('outline','Outline');w.querySelector('.fwb').append($('outPane'));
+  const st=(prefs.fw||{});Object.keys(st).forEach(k=>{if(st[k].open&&k!=='outline')fwOpen(k)});if(!st.outline||st.outline.open!==false)fwOpen('outline');
+  fwMarks()}
+ else{$('outCol').prepend($('outPane'));Object.values(FW).forEach(w=>w.hidden=true);document.body.style.setProperty('--dockL','0px');document.body.style.setProperty('--dockR','0px')}
+ fwLayoutDocks();fwMark()}
+$('frail').onclick=e=>{const b=e.target.closest('[data-fw]');if(!b)return;const k=b.dataset.fw,w=FW[k==='map'?'outline':k];
+ if(w&&!w.hidden&&b.getAttribute('aria-pressed')==='true')fwClose(k==='map'?'outline':k);else fwOpen(k)};
+addEventListener('resize',()=>{if(focusOn())fwLayoutDocks()});
 // ---------- the argument map (daf-processor/map_pass.py: outline.map = {section id: {box, move, links}}) ----------
 const MOVE_LAB={mishnah:'Mishnah',baraita:'Baraita',statement:'Statement',question:'Question',answer:'Answer',challenge:'Challenge',
  resolution:'Resolution',proof:'Proof',dispute:'Dispute',ruling:'Ruling',story:'Story',aside:'Aside'};
@@ -1271,7 +1389,7 @@ function mapMark(id){const el=$('argmap');el.querySelectorAll('.am-box').forEach
  if(mapOn){const b=el.querySelector(`.am-box[data-id="${CSS.escape(id)}"]`);if(b&&Date.now()>outHold)b.scrollIntoView({block:'nearest'})}}
 function setOutMode(m){mapOn=m==='map'&&!!(D&&D.outline&&D.outline.map);document.body.classList.toggle('mapmode',mapOn);$('argmap').hidden=!mapOn;
  $('outMode').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.om===(mapOn?'map':'outline'))));
- prefs.outMode=mapOn?'map':'outline';savePrefs();if(mapOn&&$('argmap')._draw)requestAnimationFrame($('argmap')._draw)}
+ prefs.outMode=mapOn?'map':'outline';savePrefs();if(typeof fwMark==='function')fwMark();if(mapOn&&$('argmap')._draw)requestAnimationFrame($('argmap')._draw)}
 $('outMode').onclick=e=>{const b=e.target.closest('[data-om]');if(b)setOutMode(b.dataset.om)};
 addEventListener('resize',()=>{const d=$('argmap')._draw;if(mapOn&&d)d()});
 // ---------- colour by speaker / role (daf-processor/voice_rules.py: voices/<Tractate>_<amud>.json) ----------
@@ -1634,7 +1752,7 @@ $('layTog').checked=true;   // the page is always highlighted, and a tap shows n
 // ---------- sync ----------
 function setCurrent(id,fromClick){
  const s=secs.find(x=>x.id===id);if(!s||(current===id&&!fromClick))return;
- current=id;view.markCurrent(id);railView&&railView.mark(id);mapMark(id);
+ current=id;view.markCurrent(id);railView&&railView.mark(id);mapMark(id);if(focusOn())fwMarkCur();
  // a jump to a section (a click on it, a line, a pill) opens it in a collapsible outline
  if(fromClick&&!audioDriven&&view.open)view.open(id);
  const ranged=s.a!=null&&s.b!=null;
@@ -1682,7 +1800,7 @@ function sectionAtLine(){const line=outPane.getBoundingClientRect().top+110;let 
  return best||passed||secs[0]}
 outPane.addEventListener('scroll',()=>{if(raf||Date.now()<outHold||!secs.length)return;raf=requestAnimationFrame(()=>{raf=0;setCurrent(sectionAtLine().id)})},{passive:true});
 ['wheel','touchmove','keydown'].forEach(ev=>[textPane,shiurPane].forEach(p=>p.addEventListener(ev,()=>{textHold=Date.now()+1500;textMoved=true},{passive:true})));
-$('text').onclick=e=>{if(e.target.closest('.mu'))return;if(xrClick(e))return;const it=e.target.closest('.item');if(it)fromPane('text',itemOrd[+it.dataset.i])};
+$('text').onclick=e=>{if(e.target.closest('.mu'))return;const fm=e.target.closest('.fmk button');if(fm){fwShowItem(fm.dataset.k,fm.dataset.id);return}if(xrClick(e))return;const it=e.target.closest('.item');if(it)fromPane('text',itemOrd[+it.dataset.i])};
 $('shiur').onclick=e=>{if(e.target.closest('.mu'))return;if(xrClick(e))return;const q=e.target.closest('.quote');if(q)fromPane('shiur',+q.dataset.o)};
 // A right-click on a Hebrew word, or a long press on a touch screen, opens the dictionary at it; the release of a
 // long press is then not a click, so the outline and the audio stay where they are.
@@ -1984,7 +2102,8 @@ if(!prefs.layout){prefs.layout=prefs.nav||!ENTRY_TEXT?'both':'text';
  // the AnyDaf address is for learning the daf: the page and the shiur, side by side (author, 2026-10-09)
  if(ENTRY_TEXT&&!prefs.nav){prefs.pane='page';prefs.pane2='shiur';prefs.split=true}
  savePrefs()}
-function curView(){if(narrow.matches)return phoneView;const l=prefs.layout;return l==='outline'&&noOutline?'text':l}
+function curView(){if(narrow.matches)return phoneView;const l=prefs.layout==='focus'?'text':prefs.layout;return l==='outline'&&noOutline?'text':l}
+const focusOn=()=>prefs.layout==='focus'&&!narrow.matches;
 const textHidden=()=>curView()==='outline';
 function markPaneSeg(){const v=curView();document.querySelectorAll('#paneSeg button').forEach(x=>x.setAttribute('aria-pressed',String(
  narrow.matches&&v==='outline'?x.dataset.p==='outline':x.dataset.p===mode)));
@@ -1996,7 +2115,8 @@ function textSection(){const cur=secs.find(x=>x.id===current);if(!textMoved||mod
  const els=mode==='text'?itemEls:quoteEls,i=els.findIndex(el=>{const r=el.getBoundingClientRect();return r.height&&r.bottom>top});
  if(i<0)return cur;const o=mode==='text'?itemOrd[i]:+els[i].dataset.o;
  return cur&&cur.a!=null&&o>=cur.a&&o<=cur.b?cur:(sectionForOrder(o)||cur)}
-function applyView(){document.body.classList.toggle('textonly',!narrow.matches&&curView()==='text');   // no outline on screen: no section highlight on the daf page
+function applyView(){document.body.classList.toggle('textonly',!narrow.matches&&curView()==='text'&&!focusOn());
+ if(typeof setFocus==='function')setFocus(focusOn());   // no outline on screen: no section highlight on the daf page
  const v=curView();$('main').dataset.view=v;
  document.body.classList.toggle('oneside',v!=='both');document.body.classList.toggle('outonly',v==='outline'&&!narrow.matches);
  layoutPanes();markPaneSeg();if(typeof placeAbar==='function')placeAbar()}
@@ -2949,6 +3069,10 @@ const HELP_SHOW={
 // ---------- the guided tour: one part of the page at a time, outlined, with a card (Back / Next / step n of N) ----------
 // A step is skipped when its part isn't on this daf (no chart, no shiur ...). It starts on a daf with an outline.
 const inText=async sel=>{needText();if(mode!=='text')setPane('text');return until(()=>[...document.querySelectorAll(sel)].find(vis),3000)};
+// a Hebrew word in the Gemara, at its place on screen, for showing the dictionary
+function firstHebWord(){const he=[...document.querySelectorAll('#text .item .he')].find(vis);if(!he)return null;
+ const tw=document.createTreeWalker(he,NodeFilter.SHOW_TEXT);let n;while((n=tw.nextNode())){const m=/[א-ת][^\s]*/.exec(n.data);if(m){const r=document.createRange();r.setStart(n,m.index);r.setEnd(n,m.index+m[0].length);return{he,r:r.getBoundingClientRect()}}}return null}
+const shown=sel=>until(()=>[...document.querySelectorAll(sel)].find(vis),3000);
 const TOUR=[
  {t:'Welcome',x:'This tour shows the parts of the page, one at a time. Use Next and Back (or the arrow keys); Esc ends it. You can take it again from the ? button.',el:()=>$('outPick')||document.querySelector('.bar')},
  {t:'The outline',x:'The daf’s argument, section by section, in the order the Gemara gives it. Click a heading’s arrow to open it.',el:async()=>{setOutMode('outline');return inOutline('.ado-node')}},
@@ -2957,16 +3081,33 @@ const TOUR=[
  {t:'Charts',x:'Where the Gemara lays out several cases or opinions, a chart puts them side by side. The icons show each outcome.',el:()=>inOutline('.ado-chartw')},
  {t:'Illustrations',x:'Pictures of the cases the Gemara discusses.',el:()=>inOutline('.ado-ill')},
  {t:'Key terms',x:'Underlined terms open their definition. Settings can show every term on the daf, not only the key ones.',el:()=>inOutline('.ado-term')},
- {t:'Sages',x:'A sage’s name opens who they were, when and where they lived, and their teachers and students.',el:()=>inOutline('.ado-sage')},
- {t:'The text',x:'Beside the outline: the printed daf, the Gemara in Hebrew and English, or the written shiur. It follows the outline as you read, and a click on a line moves the outline there.',el:()=>{needText();if(mode!=='text')setPane('text');return $('gem')}},
+ {t:'Sages',x:'A sage’s name opens a card on who they were, when and where they lived, and their teachers and students.',
+  el:async()=>{const t=await inOutline('.ado-sage');if(!t)return null;t.click();return shown('#swin')},leave:()=>{$('swin').hidden=true}},
+ {t:'The printed daf',x:'Beside the outline, the Vilna page itself. The lines of the section you are reading are outlined, and a click on a line moves the outline there.',
+  el:()=>{needText();setPane('page');return $('gem')}},
+ {t:'The Gemara text',x:'The Gemara in Hebrew and Aramaic with its English translation, line by line (א, אA, A choose the languages). It follows the outline as you read.',
+  el:()=>{needText();setPane('text');return $('gem')}},
+ {t:'The written shiur',x:'The shiur on this daf written out, with the lines of Gemara it explains set into it. Use the Listen button to hear it.',
+  el:()=>{needText();if(HE)return null;setPane('shiur');return $('gem')}},
  {t:'Sections of the shiur',x:'Jump the text, the outline and the audio to a section of the shiur.',el:()=>{const g=$('gPills');return g&&!g.hidden&&vis(g)?g:null}},
- {t:'Sources in the margin',x:'Where each line is cited in the codes, the rest of the Talmud and Tanakh. Click one to read it here.',el:()=>firstRef()},
- {t:'Word lookup',x:'Right-click (or press and hold) any Hebrew or Aramaic word for its translation and the dictionary entries.',el:()=>inText('#text .item .he')},
+ {t:'Sources in the margin',x:'Each line’s sources: where it is codified in the halakha, where else in Shas it appears, and the verses it quotes. A click on the dots opens them; a click on a source opens it here.',
+  el:async()=>{needText();setPane('text');if(prefs.xrMode==='off')xrSetMode('dots');const tk=await shown('#text .xtick');
+   if(tk&&(prefs.xrMode||'dots')==='dots'){tk.scrollIntoView({block:'center'});await sleep(300);xrPop(tk);return xrPopEl}return firstRef()},leave:()=>xrPopClose()},
+ {t:'Word lookup',x:'Right-click (or press and hold) any Hebrew or Aramaic word: its translation, and the dictionary entries for it.',
+  el:async()=>{needText();setPane('text');await shown('#text .item .he');const w=firstHebWord();if(!w)return null;
+   w.he.dispatchEvent(new MouseEvent('contextmenu',{bubbles:true,cancelable:true,clientX:w.r.left+w.r.width/2,clientY:w.r.top+w.r.height/2}));
+   const d=await shown('dialog.xsrc[open]');if(d){d.close();d.classList.add('tourshow');d.show()}   // not modal, so the tour card stays on top and usable
+   return d},leave:()=>{if(xrDlg){xrDlg.classList.remove('tourshow');if(xrDlg.open)xrDlg.close()}}},
  {t:'Listen',x:'Play the shiur. The text follows the audio as it is read.',el:()=>{const b=$('aListen');return b&&!b.hidden&&vis(b)?b:null}},
- {t:'Quizzes & Games',x:'Review the daf with a quiz and a few games.',el:()=>{const b=$('practiceBtn');return b&&!b.hidden?b:null}},
- {t:'Resources',x:'Articles, teshuvot and shiurim on this daf from the YCT Torah Library.',el:()=>$('resBtn')},
- {t:'Reference tools',x:'Weights, measures and money, and the chart of all the sages of the Talmud.',el:()=>$('refBtn')},
- {t:'Settings',x:'Layout, detail level, colors by speaker, all terms, margin sources and more.',el:()=>$('moreBtn')},
+ {t:'Measures',x:'Weights, measures and money: each one shown against things you know, in U.S. or metric units. Measures named in the outline open it too.',
+  el:async()=>{if(RTL||!window.openRef)return null;await sleep(80);   // after the Next click is done, or the box takes it as a click outside and closes
+   if(!document.querySelector('.mpop'))openRef('volume');return shown('.mpop')},leave:()=>{if(document.querySelector('.mpop'))openRef('volume')}},
+ {t:'Quizzes & Games',x:'Review the daf with a quiz and a few games.',el:async()=>{const b=$('practiceBtn');if(!b||b.hidden)return null;if($('pwin').hidden)b.click();return shown('#pwin')},
+  leave:()=>{if(!$('pwin').hidden)$('practiceBtn').click()}},
+ {t:'Resources',x:'Articles, teshuvot and shiurim on this daf from the YCT Torah Library.',el:async()=>{if($('rwin').hidden)$('resBtn').click();return shown('#rwin')},
+  leave:()=>{if(!$('rwin').hidden)$('resBtn').click()}},
+ {t:'The Sages of the Talmud',x:'All the sages, by generation and place, and how they are connected.',el:()=>$('sagesBtn')},
+ {t:'Settings',x:'Layout (including “Daf at center”), detail level, colors by speaker, all terms, margin sources and more.',el:()=>$('moreBtn')},
  {t:'Help',x:'The full guide, with a “Show me” for each part. That’s the tour!',el:()=>$('helpBtn')},
 ];
 let tourAt=-1,tourEl=null,tourCard=null,tourRingEl=null,tourTok=0;
@@ -2978,7 +3119,7 @@ function tourPlace(){if(tourAt<0)return;const c=tourCard,r=tourEl&&tourEl.isConn
   Object.assign(c.style,{top:top+'px',left:left+'px'})}
  else{tourRingEl.style.display='none';Object.assign(c.style,{top:(H-ch)/2+'px',left:(W-cw)/2+'px'})}
  requestAnimationFrame(tourPlace)}
-async function tourGo(i,dir=1){const tok=++tourTok;
+async function tourGo(i,dir=1){const tok=++tourTok;const pv=TOUR[tourAt];if(pv&&pv.leave)try{pv.leave()}catch(e){}
  while(i>=0&&i<TOUR.length){const st=TOUR[i];let el=null;try{el=await Promise.race([st.el(),sleep(2500).then(()=>null)])}catch(e){}
   if(tok!==tourTok)return;
   if(el&&vis(el)||i===0||i===TOUR.length-1){tourAt=i;tourEl=el;break}i+=dir}
@@ -2997,7 +3138,7 @@ async function tourStart(){tourEnd();setHelp(false);setMore(false);
  tourCard.onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;const t=b.dataset.t;
   if(t==='end'||(t==='next'&&tourAt===TOUR.length-1))tourEnd();else if(t==='next')tourGo(tourAt+1,1);else tourGo(tourAt-1,-1)};
  tourAt=0;prefs.tourSeen=true;savePrefs();await tourGo(0);requestAnimationFrame(tourPlace)}
-function tourEnd(){tourTok++;tourAt=-1;tourEl=null;tourCard&&tourCard.remove();tourRingEl&&tourRingEl.remove();tourCard=tourRingEl=null}
+function tourEnd(){const pv=TOUR[tourAt];if(pv&&pv.leave)try{pv.leave()}catch(e){}tourTok++;tourAt=-1;tourEl=null;tourCard&&tourCard.remove();tourRingEl&&tourRingEl.remove();tourCard=tourRingEl=null}
 addEventListener('keydown',e=>{if(tourAt<0)return;if(e.key==='Escape'){tourEnd();e.stopPropagation()}
  else if(e.key==='ArrowRight'){e.preventDefault();e.stopImmediatePropagation();tourAt===TOUR.length-1?tourEnd():tourGo(tourAt+1,1)}
  else if(e.key==='ArrowLeft'){e.preventDefault();e.stopImmediatePropagation();if(tourAt>0)tourGo(tourAt-1,-1)}},true);
