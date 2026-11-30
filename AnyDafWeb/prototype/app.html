@@ -169,6 +169,13 @@ body.xr-off .xchips,body.xr-off .xrl,body.xr-off .xmg{display:none!important}
 .xsrc-modes button[aria-pressed="true"]{background:var(--panel);color:var(--blue)}
 .xsrc-close{flex-shrink:0;width:32px;height:32px;margin:-4px -6px 0 0;border:0;border-radius:50%;background:transparent;color:var(--panel);font-size:1.5rem;line-height:1;cursor:pointer}
 .xsrc-body{flex:1 1 auto;min-height:0;overflow-y:auto;padding:4px 18px 12px;position:relative}
+/* a right-click on a word: the dictionary first, the passage folded under it (opened by .xsrc-pass) */
+.xsrc-pass{display:none;order:3;width:100%;text-align:start;border:0;border-top:1px solid var(--line);background:var(--panel);color:var(--blue);font:600 13px var(--sans);padding:9px 18px;cursor:pointer}
+.xsrc-pass::before{content:'▸';display:inline-block;width:1.1em;transition:transform .15s}[dir=rtl] .xsrc-pass::before{transform:scaleX(-1)}
+.xsrc.wordmode .xsrc-pass{display:block}.xsrc.wordmode .xsrc-dict{order:2;flex:0 1 auto;max-height:none;border-top:0;background:var(--panel);padding-top:14px}
+.xsrc.wordmode .xsrc-body{order:4;border-top:1px solid var(--line);padding-top:10px}.xsrc.wordmode .xsrc-foot{order:5}
+.xsrc.wordmode.shut .xsrc-body,.xsrc.wordmode.shut .xsrc-modes{display:none}.xsrc.wordmode.shut .xsrc-dict{flex:1 1 auto}
+.xsrc.wordmode:not(.shut) .xsrc-pass::before{transform:rotate(90deg)}.xsrc.wordmode:not(.shut) .xsrc-dict{max-height:45%}
 /* the daf page's passage window: each Hebrew word looks itself up (Sefaria's dictionaries: Jastrow first) */
 .xsrc .hw{cursor:pointer;border-radius:3px}.xsrc .hw:hover{background:var(--term)}.xsrc .hw.on{background:var(--amber-soft);box-shadow:0 0 0 1px var(--amber)}
 .xsrc-dict{flex:0 1 auto;max-height:45%;overflow-y:auto;border-top:1px solid var(--line);padding:10px 18px 12px;font-size:14px;line-height:1.5;background:var(--grey-soft)}
@@ -817,7 +824,7 @@ function savePrefs(){try{localStorage.setItem('adw',JSON.stringify(prefs))}catch
 // the code goes through tr(), keyed by the English.
 const UI=(()=>{const q=new URLSearchParams(location.search).get('lang');if(q==='he'||q==='en'){prefs.ui=q;savePrefs()}return prefs.ui==='he'?'he':'en'})();
 const RTL=UI==='he';
-const HEW={'Hebrew':'עברית','Common Aramaic word':'מילה ארמית נפוצה','In English':'באנגלית','or':'או','Jastrow refers to':'יאסטרוב מפנה אל','See':'ראו','Steinsaltz':'שטיינזלץ','Looking up':'מחפש את','No dictionary entry found for':'לא נמצא ערך במילון עבור','Entries for the form':'ערכים לצורה','Other possible forms:':'צורות אפשריות נוספות:','More':'עוד','from':'מתוך','Sefaria has no English translation of this passage.':'אין בספריא תרגום לאנגלית לקטע זה.','Sources':'מקורות','Rambam references':'הפניות לרמב"ם','Show the sources':'הצגת המקורות','Hide the sources':'הסתרת המקורות','Off':'כבוי','Margin sources':'מראי מקומות','Under the line':'מתחת לשורה','In the margin':'בשוליים','Halakha':'הלכה','Shas':'ש"ס','Verse':'פסוק','Go to this daf':'לדף זה','Open on Sefaria':'פתיחה בספריא','Loading…':'טוען…','Sefaria has no text for this reference.':'אין בספריא טקסט למקור זה.','Couldn’t load this passage. Use “Open on Sefaria” below.':'לא ניתן לטעון את הקטע. אפשר לפתוח אותו בספריא.','Ein Mishpat':'עין משפט','Mesoret HaShas':'מסורת הש"ס','Verses':'פסוקים','Daf summary':'סיכום הדף','Relationships':'קשרים','All sages':'כל החכמים','Sages':'חכמים','Sages chart: show every sage':'לוח החכמים: כל החכמים','The chart as a page ↗':'הלוח בעמוד נפרד ↗','Sages of the Talmud':'חכמי התלמוד',
+const HEW={'Hebrew':'עברית','Common Aramaic word':'מילה ארמית נפוצה','In English':'באנגלית','or':'או','Jastrow refers to':'יאסטרוב מפנה אל','See':'ראו','Steinsaltz':'שטיינזלץ','Looking up':'מחפש את','No dictionary entry found for':'לא נמצא ערך במילון עבור','Entries for the form':'ערכים לצורה','Other possible forms:':'צורות אפשריות נוספות:','More':'עוד','from':'מתוך','Sefaria has no English translation of this passage.':'אין בספריא תרגום לאנגלית לקטע זה.','Sources':'מקורות','Rambam references':'הפניות לרמב"ם','Show the sources':'הצגת המקורות','Hide the sources':'הסתרת המקורות','Off':'כבוי','Margin sources':'מראי מקומות','Under the line':'מתחת לשורה','In the margin':'בשוליים','Halakha':'הלכה','Shas':'ש"ס','Verse':'פסוק','Go to this daf':'לדף זה','Open on Sefaria':'פתיחה בספריא','Show the passage':'הצגת הקטע','Hide the passage':'הסתרת הקטע','Loading…':'טוען…','Sefaria has no text for this reference.':'אין בספריא טקסט למקור זה.','Couldn’t load this passage. Use “Open on Sefaria” below.':'לא ניתן לטעון את הקטע. אפשר לפתוח אותו בספריא.','Ein Mishpat':'עין משפט','Mesoret HaShas':'מסורת הש"ס','Verses':'פסוקים','Daf summary':'סיכום הדף','Relationships':'קשרים','All sages':'כל החכמים','Sages':'חכמים','Sages chart: show every sage':'לוח החכמים: כל החכמים','The chart as a page ↗':'הלוח בעמוד נפרד ↗','Sages of the Talmud':'חכמי התלמוד',
  'Choose a daf':'בחירת דף','Continue Learning':'להמשך הלימוד',"Today's Learning":'הלימוד היום',"This Week's Learning":'הלימוד השבוע',"This Month's Learning":'הלימוד החודש','Illustrated Talmud':'התלמוד המאויר','Yeshivat Chovevei Torah':'ישיבת חובבי תורה','Previous daf':'הדף הקודם','Previous daf (←)':'הדף הקודם (→)','Masechet':'מסכת','Daf':'דף','Next daf':'הדף הבא','Next daf (→)':'הדף הבא (←)',
  "Go to today's daf yomi":'לדף היומי של היום','Daf Yomi':'הדף היומי','Origin':'מקור','verse':'פסוק','Listen':'האזנה','Key terms list':'רשימת המושגים','Collapsible outline':'מתווה מתקפל','Icons in charts':'סמלים בטבלאות','Start with sections open':'הסעיפים פתוחים בפתיחת הדף','{0} tagged to this daf, more nearby and across the tractate':'{0} מתויגים לדף זה, ועוד בדפים הסמוכים ובמסכת','Flags on headings':'כפתורי הערה ליד הכותרות','Choose a daf…':'בחירת דף…','Two text panes':'שתי חלוניות טקסט','Show a second text beside the first':'טקסט שני לצד הראשון','Close the audio player':'סגירת נגן השמע','Settings':'הגדרות','Close settings':'סגירת ההגדרות','Quizzes & Games':'חידונים ומשחקים','Quizzes and games on this daf':'חידונים ומשחקים על הדף','Study tools':'כלי לימוד','Outline version':'גרסת המתווה','Show':'תצוגה','Only the outline':'המתווה בלבד','Outline':'מתווה',
  'The outline with the text beside it':'המתווה והטקסט זה לצד זה','Both':'שניהם','Only the Gemara, shiur or daf page':'הגמרא או צילום הדף בלבד','Text':'טקסט',
@@ -1644,11 +1651,13 @@ function xrBuild(){xrDlg=document.createElement('dialog');xrDlg.className='xsrc'
  xrDlg.innerHTML=`<div class="xsrc-head"><div class="xsrc-titles"><h2 class="xsrc-title" id="xsrcT"></h2><div class="xsrc-he" lang="he" dir="rtl"></div></div>
   <div class="xsrc-modes" role="group" aria-label="${esc(tr('Language'))}"><button type="button" data-m="he" lang="he">א</button><button type="button" data-m="both">אA</button><button type="button" data-m="en">A</button></div>
   <button type="button" class="xsrc-close" aria-label="${esc(tr('Close'))}">&times;</button></div>
+  <button type="button" class="xsrc-pass" aria-expanded="false"></button>
   <div class="xsrc-body" tabindex="0"></div>
   <div class="xsrc-dict" hidden aria-live="polite"></div>
   <div class="xsrc-foot"><button type="button" class="xsrc-go" hidden>${esc(tr('Go to this daf'))}</button><a class="xsrc-out" target="_blank" rel="noopener">${esc(tr('Open on Sefaria'))} →</a></div>`;
  document.body.append(xrDlg);
  xrDlg.querySelector('.xsrc-close').onclick=()=>xrDlg.close();
+ xrDlg.querySelector('.xsrc-pass').onclick=()=>xrPassShut(!xrDlg.classList.contains('shut'));
  xrDlg.addEventListener('click',e=>{if(e.target===xrDlg)xrDlg.close()});
  const setM=m=>{prefs.xrLang=m;savePrefs();xrDlg.dataset.mode=m;xrDlg.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m))};
  xrDlg.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>setM(b.dataset.m));setM(prefs.xrLang||'both');
@@ -1677,14 +1686,19 @@ async function xrLoad(ref){const b=xrBavli(ref);
  const lo=deep?from[from.length-1]:0,hi=deep?to[to.length-1]:0;
  return {html:xrSegs(d,k=>deep&&k>=lo&&k<=hi,deep,''),heRef:d.heRef}}
 // opt (the daf page's "help" window): {title, load, go:false} shows one passage, not its whole section
+let xrPick=null;
+function xrPassShut(shut){const b=xrDlg.querySelector('.xsrc-pass');xrDlg.classList.toggle('shut',shut);
+ b.textContent=tr(shut?'Show the passage':'Hide the passage');b.setAttribute('aria-expanded',!shut);
+ if(!shut&&xrPick)requestAnimationFrame(()=>xrPick.scrollIntoView({block:'center'}))}
 function xrOpen(ref,href,opt){if(!xrDlg)xrBuild();xrCur=ref;const q=s=>xrDlg.querySelector(s),body=q('.xsrc-body');
+ xrPick=null;xrDlg.classList.toggle('wordmode',!!(opt&&opt.pick));xrPassShut(!!(opt&&opt.pick));
  q('.xsrc-title').textContent=opt&&opt.title||xrLabel(ref);q('.xsrc-he').textContent='';q('.xsrc-out').href=href||xrUrl(ref);
  q('.xsrc-go').hidden=!!opt||!xrBavli(ref);q('.xsrc-dict').hidden=true;curHx=opt&&opt.hx||'';curHeb=!!(opt&&opt.heb);curLine=opt&&opt.line||null;body.innerHTML=`<p class="xsrc-msg">${esc(tr('Loading…'))}</p>`;if(!xrDlg.open)xrDlg.showModal();
  (opt&&opt.load?opt.load():xrLoad(ref)).then(({html,heRef})=>{if(xrCur!==ref)return;q('.xsrc-he').textContent=heRef||'';
    body.innerHTML=html||`<p class="xsrc-msg">${esc(tr('Sefaria has no text for this reference.'))}</p>`;if(opt&&opt.words)wrapWords(body);
    const h=body.querySelector('.hit');body.scrollTop=h?Math.max(0,h.offsetTop-body.offsetTop-12):0;
-   const sp=opt&&opt.pick&&pickWord(body,opt.pick);if(sp){showWord(sp);requestAnimationFrame(()=>sp.scrollIntoView({block:'nearest'}))}})
-  .catch(()=>{if(xrCur===ref)body.innerHTML=`<p class="xsrc-msg">${esc(tr('Couldn’t load this passage. Use “Open on Sefaria” below.'))}</p>`})}
+   const sp=opt&&opt.pick&&pickWord(body,opt.pick);if(sp){xrPick=sp;showWord(sp)}else if(opt&&opt.pick){xrDlg.classList.remove('wordmode','shut')}})
+  .catch(()=>{if(xrCur===ref)xrDlg.classList.remove('wordmode','shut');if(xrCur===ref)body.innerHTML=`<p class="xsrc-msg">${esc(tr('Couldn’t load this passage. Use “Open on Sefaria” below.'))}</p>`})}
 // a margin block taller than its line pushes the next line down, so the blocks never overlap
 function xrFit(){const on=document.body.classList.contains('xr-margin');
  document.querySelectorAll('#text .item,#shiur .quote').forEach(el=>{const m=el.querySelector(':scope>.xmg');
