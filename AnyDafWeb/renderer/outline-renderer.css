@@ -193,3 +193,15 @@
 .ado .ado-amudline{display:flex;align-items:center;gap:12px;margin:24px 0 16px;color:var(--ado-blue);font:700 12px var(--ado-sans);letter-spacing:.09em;text-transform:uppercase}
 .ado .ado-amudline::before,.ado .ado-amudline::after{content:"";flex:1;border-top:2px dotted currentColor;opacity:.45}
 .ado .ado-amudline span{white-space:nowrap}
+/* the study tools without the outline (visuals()): each visual under its section's path, heading and summary line */
+.ado.ado-vis .ado-vsec{position:relative;margin:0 0 26px;padding:12px 14px 4px;border:1px solid var(--ado-line);border-radius:10px;cursor:pointer}
+.ado.ado-vis .ado-vsec:hover{border-color:color-mix(in srgb,var(--ado-blue) 40%,var(--ado-line))}
+.ado.ado-vis .ado-vsec.ado-current{border-color:var(--ado-current);box-shadow:0 0 0 2px color-mix(in srgb,var(--ado-current) 25%,transparent)}
+.ado.ado-vis .ado-vpath{margin:0 0 2px;font:500 11.5px/1.35 var(--ado-sans);color:var(--ado-muted)}
+.ado.ado-vis .ado-vhead .ado-t{font:600 1.12rem/1.3 var(--ado-serif);color:var(--ado-blue)}
+.ado.ado-vis .ado-gist{margin:4px 0 2px;color:var(--ado-muted)}
+.ado.ado-vis .ado-none{color:var(--ado-muted);font-style:italic}
+/* the outline with its visuals elsewhere: a small mark where each one belongs */
+.ado .ado-vmk{display:inline-flex;gap:3px;margin-inline-start:4px}
+.ado .ado-vmk button{font:13px/1 var(--ado-sans);padding:2px 5px;border:1px solid var(--ado-line);border-radius:5px;background:none;color:var(--ado-blue);cursor:pointer}
+.ado .ado-vmk button:hover{border-color:var(--ado-blue)}

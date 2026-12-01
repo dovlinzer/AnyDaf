@@ -4,7 +4,7 @@
 
 ## Getting started
 
-The Illustrated Talmud puts a study outline of the daf beside the daf itself. The outline lays out the sugya's logic, with charts, illustrations, key terms and the Sages. Next to it you can show the printed Vilna page, the Gemara text with translation, or the written shiur, and you can listen to the shiur while you read.
+The Illustrated Talmud puts study tools for the daf beside the daf itself: an outline of the sugya's logic, charts, illustrations and (soon) diagrams of the argument, with key terms and the Sages linked throughout. You choose which tools to see. Next to it you can show the printed Vilna page, the Gemara text with translation, or the written shiur, and you can listen to the shiur while you read.
 
 ![The outline beside the Gemara, on Bava Metzia 3](img/overview.png)
 
@@ -15,7 +15,7 @@ The Illustrated Talmud puts a study outline of the daf beside the daf itself. Th
 **The screen at a glance**
 
 - **Top bar:** the daf picker, the language button (English / עברית), the light-blue study tools (Quizzes & Games, Resources), the ruler (weights, measures and money), the bearded-face button (the Sages chart), the gear (Settings), and ? (this Help).
-- **Outline side:** the daf's title and a one-sentence summary, Open all / Collapse all, then the outline itself.
+- **Study tools side:** switches for Outline, Charts, Illustrations and Diagrams, then the daf's title and a one-sentence summary, Open all / Collapse all, and the tools you've chosen.
 - **Text side:** a header with Daf / Gemara / Shiur, section pills, and its own masechet, daf and amud pickers. Under it is the text, and at its foot the Listen button.
 
 **Choosing a daf** [[show:picker]]
@@ -25,9 +25,18 @@ The Illustrated Talmud puts a study outline of the daf beside the daf itself. Th
 - **Daf Yomi** (in the text pane's header) jumps to today's daf. [[show:dafyomi]]
 - Every daf has its own link, e.g. `…/#Bava_Metzia/11`. Copy it from the address bar to share a daf.
 
-## Outline, Charts and Illustrations
+## The study tools
 
-These three are the heart of the site. The outline lays out the daf's argument step by step; the charts and illustrations make its cases visible at a glance.
+The outline, the charts, the illustrations and the diagrams are four separate ways of summarizing and showing the daf. The outline lays out its argument step by step; the charts and illustrations make its cases visible at a glance; the diagrams, coming soon, will map each sugya's argument.
+
+**Choosing your tools** [[show:tools]]
+
+- The switches at the top of the study-tools side turn each tool on or off, in any combination. Your choice is remembered.
+- With the outline on, each chart and illustration sits in its own section of the outline.
+- With the outline off, each chart and illustration shows under its section's heading, with the sections above it and the section's summary line, so you know where it belongs. Click one and the text (and the audio) moves there. Sections with nothing to show are skipped.
+- A tool that has nothing on this daf is shown dashed. Diagrams are on their way.
+- **In their own panel:** Settings → Layout → *Charts and illustrations in their own panel* puts the outline in one panel and the visuals in another beside it (on wide screens). The visuals follow the section you're reading, and a ▦ or ◩ in an outline heading marks a visual in the other panel. Click a visual and the outline and the text move there. [[show:vispanel]]
+- **Daf at center:** each tool opens as a window of its own, from the strip at the right of the page.
 
 **The outline.** It follows the Gemara's own order and nests each step of the argument under the question it answers. Every heading is a short statement or question that sums up its section.
 
@@ -41,7 +50,7 @@ These three are the heart of the site. The outline lays out the daf's argument s
 
 ![The outline folded: headings only, each with its arrow](img/folded.png)
 
-**Detail level.** Settings → Outline offers *Headlines*, *Standard* and *Detailed*. *Shiur insights* adds or hides the points drawn from the shiur, which are marked as such. [[show:detail]]
+**Detail level.** Settings → Study tools offers *Headlines*, *Standard* and *Detailed*. *Shiur insights* adds or hides the points drawn from the shiur, which are marked as such. [[show:detail]]
 
 **Charts.** Wherever the Gemara compares cases, a chart lays them side by side. Each is numbered and titled. The rows are the parties or positions and the columns are the cases, so you can read across for one view or down for one case. [[show:chart]]
 
@@ -184,22 +193,25 @@ The gear on the bar opens Settings; ×, Esc or a click elsewhere closes it. Ever
 
 | Group | Setting | Default | What it does |
 | --- | --- | --- | --- |
-| Outline | Headlines / Standard / Detailed | Standard | How much of each section shows |
-| Outline | Shiur insights | On | Points drawn from the shiur |
-| Outline | Key terms list | Off | The terms listed at the top of the outline |
-| Outline | Icons in charts | On | An icon on each outcome in a chart |
-| Outline | Collapsible outline | On | Fold/open arrows on headings; off gives the full outline with *At a glance* |
-| Outline | Start with sections open | Off | Each daf opens unfolded |
+| Study tools | Headlines / Standard / Detailed | Standard | How much of each section shows |
+| Study tools | Shiur insights | On | Points drawn from the shiur |
+| Study tools | Key terms list | Off | The terms listed at the top of the outline |
+| Study tools | Icons in charts | On | An icon on each outcome in a chart |
+| Study tools | Collapsible outline | On | Fold/open arrows on headings; off gives the full outline with *At a glance* |
+| Study tools | Start with sections open | Off | Each daf opens unfolded |
 | Sages | Sages chart: show every sage | Off | Every name in each box of the chart |
 | Measures | U.S. / Metric | U.S. | Units in the measures popup |
 | Text | Follow the outline | On | The text scrolls with the outline |
 | Text | Margin sources | Under the line | Pills, a margin column, or off |
 | Text | Rambam references | English | Book names in English or Hebrew transliteration |
-| Layout | Outline / Both / Text | Both | What is on screen |
+| Layout | Outline / Both / Text / Daf at center | Both | What is on screen |
+| Layout | Charts and illustrations in their own panel | Off | The visuals in a panel beside the outline (wide screens) |
 | Layout | Contents | Off | A contents column beside the outline |
 | Layout | Two text panes | Off | A second text pane (wide screens) |
 | — | Flags on headings | Off | A Flag button on each heading for notes |
 | — | Feedback | — | Send a note on this outline, or see your notes |
+
+The switches for Outline, Charts, Illustrations and Diagrams are at the top of the study-tools side, not in Settings.
 
 Settings also links to two pages worth bookmarking: the [Sages chart](sages.html) and the [weights, measures and money reference](reference).
 
@@ -217,9 +229,9 @@ Settings also links to two pages worth bookmarking: the [Sages chart](sages.html
 
 Add `?lang=he` or `?lang=en` to a link to open it in that language.
 
-**On a phone.** One side shows at a time: the Outline button joins Daf / Gemara / Shiur on the bar. Switching sides keeps your place, and the audio panel runs across the foot of the screen.
+**On a phone.** One side shows at a time: the Study button joins Daf / Gemara / Shiur on the bar, and the tool switches scroll sideways at the top of the study side. Switching sides keeps your place, and the audio panel runs across the foot of the screen.
 
-![On a phone: Outline / Daf / Gemara / Shiur on the bar](img/phone.png)
+![On a phone: Study / Daf / Gemara / Shiur on the bar](img/phone.png)
 
 **Keyboard.**
 

@@ -366,6 +366,25 @@ body.pg-shut .pgmg,body.xr-off .pgmg{display:none!important}
 @media (min-width:1100px){.main.rail .g-rail{display:block}}
 body.dragging{cursor:col-resize;user-select:none}
 .col>.pane{flex:1}
+/* the study tools: switches at the top of the outline side; with the visuals in their own panel, a second pane beside the outline */
+.outrow{flex:1;display:flex;min-height:0;min-width:0}
+.outrow>.pane{flex:1;min-width:0}
+.main.textleft .outrow{flex-direction:row-reverse}
+#visPane{flex:0 0 var(--visw,45%);border-inline-start:1px solid var(--line);background:var(--ground)}
+.main.textleft #visPane{border-inline-start:0;border-inline-end:1px solid var(--line)}
+.vgut{flex:none;width:8px;margin:0 -4px;cursor:col-resize;position:relative;z-index:3}
+.vgut:hover,.vgut.drag{background:color-mix(in srgb,var(--blue) 25%,transparent)}
+.toolrow{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 28px;background:color-mix(in srgb,var(--panel) 94%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.toolrow button{display:inline-flex;align-items:center;gap:6px;font:500 12.5px var(--sans);border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:4px 11px 4px 8px;border-radius:999px;cursor:pointer}
+.toolrow button::before{content:"";width:12px;height:12px;border:1.5px solid currentColor;border-radius:3px;box-sizing:border-box}
+.toolrow button[aria-pressed="true"]{border-color:var(--blue);color:var(--blue);background:var(--range)}
+.toolrow button[aria-pressed="true"]::before{content:"✓";display:grid;place-items:center;font:700 9px/1 var(--sans);background:var(--blue);border-color:var(--blue);color:var(--panel)}
+.toolrow button.none{color:var(--muted);opacity:.6;border-style:dashed}
+.toolrow button:hover{border-color:var(--blue)}
+#outline[data-hide-charts] .ado-chartw,#outline[data-hide-ills] .ado-ill,#outline[data-hide-diagrams] .ado-diagram{display:none}
+.toolsnone{padding:30px 0;color:var(--muted);font:15px/1.6 var(--serif)}
+.toolsnone div{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.frail hr{width:70%;border:0;border-top:1px solid var(--line);margin:4px auto}
 .foot{display:flex;align-items:center;justify-content:flex-end;gap:6px;padding:6px 14px;border-top:1px solid var(--line);background:var(--panel);font-size:11px;color:var(--muted)}
 .foot .fa{opacity:.6;line-height:1}
 .foot .fa.sm{font-size:10px}.foot .fa.lg{font-size:14px}
@@ -527,38 +546,6 @@ body.focus .fmk{display:flex;flex-direction:column;gap:3px;position:absolute;lef
 body.focus .fmk button{width:24px;height:22px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--blue);font-size:13px;cursor:pointer;padding:0}
 body.focus .fmk button:hover{border-color:var(--blue)}
 body.focus #text{padding-left:38px}
-/* the argument map: one box per outline section, arrows between them in lanes down the side */
-body.mapmode #outline,body.mapmode #terms{display:none}
-.argmap{position:relative;padding:4px 0 8px;--am-lanes:0}
-.argmap .am-list{display:flex;flex-direction:column;gap:6px;margin-inline-end:calc(16px + var(--am-lanes)*11px)}
-.am-box{display:flex;align-items:flex-start;gap:8px;width:100%;text-align:start;background:var(--panel);border:1px solid var(--line);border-inline-start:3px solid var(--mv,var(--line));border-radius:8px;padding:7px 10px;font:500 .92rem/1.35 var(--sans,system-ui);color:var(--ink);cursor:pointer;box-shadow:0 1px 2px rgba(20,30,60,.05)}
-.am-box:hover,.am-box.hot{border-color:var(--mv,var(--blue));box-shadow:0 2px 8px rgba(20,30,60,.12)}
-.am-box.cur{background:var(--range);border-color:var(--range-edge)}
-.am-box.d0{font-weight:650;font-size:.98rem;background:var(--grey-soft)}.am-box.d0.cur{background:var(--range)}
-.am-box .n{flex:none;min-width:1.5em;height:1.5em;border-radius:99px;display:grid;place-items:center;font-size:.72rem;font-weight:600;color:var(--muted);background:var(--ground)}
-.am-box .t{flex:1}.am-box .t em{font-style:italic}
-.am-box.am-step{font-weight:500}
-.am-box.am-step .n{background:none;color:var(--mv,var(--muted));font-size:.9rem}
-.am-box.mv-answer{background:color-mix(in srgb,var(--vc-answer) 7%,var(--panel))}
-.am-box.rej{opacity:.75}.am-box.rej .t{text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--vc-challenge) 60%,transparent)}
-.am-box .rj{display:inline-block;margin-inline-start:6px;font:600 .7rem var(--sans);color:var(--vc-challenge);text-decoration:none}
-.am-sugya{margin:18px 0 2px;padding-top:12px;border-top:1px solid var(--line);font:600 1.15rem/1.3 var(--serif);color:var(--blue);cursor:pointer}
-.am-list>.am-sugya:first-child{margin-top:0;border-top:0;padding-top:0}
-.am-sugya:hover,.am-sugya.cur{text-decoration:underline;text-decoration-color:var(--line)}
-.am-amud{display:flex;align-items:center;gap:10px;margin:14px 0 4px;font:600 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.am-amud::before,.am-amud::after{content:"";flex:1;border-top:1px dashed var(--line)}
-.am-box[aria-expanded="true"]{border-color:var(--mv,var(--blue));border-bottom-left-radius:0;border-bottom-right-radius:0}
-.am-open{margin-top:-6px;padding:10px 14px 6px;border:1px solid var(--line);border-top:0;border-radius:0 0 8px 8px;background:var(--panel);font-size:.95rem;max-width:100%;box-sizing:border-box}
-.am-open .am-none{color:var(--muted);font-style:italic;margin:0 0 4px}
-.mv-explanation{--mv:var(--teal)}
-.am-box .mv{flex:none;font-size:.68rem;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:var(--mv,var(--muted));margin-top:2px}
-.argmap svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-.argmap path{fill:none;stroke:var(--k);stroke-width:1.6;opacity:.75}.argmap path.hot{stroke-width:2.6;opacity:1}
-.am-key{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:16px;padding-top:10px;border-top:1px solid var(--line);font:.75rem/1.4 var(--sans,system-ui);color:var(--muted)}
-.am-key span{display:inline-flex;align-items:center;gap:5px}.am-key i{width:16px;height:2px;background:var(--k);display:inline-block}
-.am-key .note{flex-basis:100%}
-.mv-mishnah{--mv:var(--vc-mishnah)}.mv-baraita{--mv:var(--vc-source)}.mv-statement{--mv:var(--vc-statement)}.mv-question{--mv:var(--vc-question)}.mv-answer{--mv:var(--vc-answer)}.mv-challenge{--mv:var(--vc-challenge)}.mv-resolution,.mv-ruling{--mv:var(--vc-conclusion)}.mv-proof{--mv:var(--vc-verse)}.mv-dispute{--mv:var(--amber)}.mv-story{--mv:var(--vc-story)}.mv-aside{--mv:var(--muted)}
-.k-answers{--k:var(--vc-answer)}.k-challenges{--k:var(--vc-challenge)}.k-supports{--k:var(--vc-verse)}.k-qualifies{--k:var(--vc-statement)}.k-continues{--k:var(--muted)}.k-returns_to{--k:var(--link)}
 .outhead h1{margin:0;font:600 1.7rem/1.2 var(--serif);color:var(--blue)}
 .outhead p{margin:8px 0 0;font:15px/1.55 var(--serif);color:var(--muted)}
 .outhead p b{font-weight:600;color:var(--ink)}
@@ -641,6 +628,7 @@ html[lang="he"] .outhead h1,html[lang="he"] .outhead p{font-family:var(--hebrew)
  .gutter{display:none!important}
  .gem,.main.textleft .gem{border:0}
  .out{padding:14px 16px 30vh}.text{padding:6px 10px 30vh}
+ .toolrow{padding:7px 16px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.toolrow button{flex:none}
  .bar h1{flex-basis:100%}
  .bar h1.brand img{height:32px}.bar h1.brand .bt{font-size:1.05rem}
  .gwin{left:0;right:0;top:auto;bottom:0;width:auto;height:60%;border-radius:12px 12px 0 0;resize:none;padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -683,7 +671,7 @@ dialog.fb .fine{font-size:12px;color:var(--muted);margin:8px 0 0}
 #gem2 .gemhead{gap:8px}
 #split2Close{font-size:16px;line-height:1;padding:3px 10px}
 body.hemode #pane2Seg [data-p="shiur"]{display:none}
-@media (max-width:860px){#splitOpt,#gem2{display:none!important}}
+@media (max-width:860px){#splitOpt,#gem2,#visPanelOpt,#visPanelOpt+.sh{display:none!important}}
 /* the day's dedication: a line above the bar while it lasts, and a window once a day */
 .dedline{margin:0;padding:4px 16px;text-align:center;font:italic 13px/1.4 var(--serif);color:var(--muted);background:var(--panel);border-bottom:1px solid var(--line)}
 dialog.ded{text-align:center;width:min(380px,calc(100vw - 32px))}
@@ -707,7 +695,7 @@ html[lang="he"] .pick{font-family:var(--hebrew)}
    left, and in Hebrew it comes first), the outline on the left. So the grid and the outline column
    stay ltr, and only what is inside them runs right to left. */
 html[lang="he"] .main,html[lang="he"] #outCol{direction:ltr}
-html[lang="he"] .railp>*,html[lang="he"] #outCol>.pane,html[lang="he"] #outCol>.foot,html[lang="he"] #outCol>.backaud,html[lang="he"] .gem>*{direction:rtl}
+html[lang="he"] .railp>*,html[lang="he"] #outCol>.pane,html[lang="he"] .outrow>.pane,html[lang="he"] #outCol>.foot,html[lang="he"] #outCol>.backaud,html[lang="he"] .gem>*{direction:rtl}
 /* Hebrew, with the contents column open: Gemara, contents, outline (right to left), and the
    mirror image when the sides are swapped. */
 @media (min-width:1100px){
@@ -745,7 +733,7 @@ __SPRITE__
  <button class="btn" id="uiBtn" type="button"></button>
  <div class="seg" id="verSeg" role="group" aria-label="Outline version" hidden></div>
  <span class="spacer"></span>
- <div class="seg" id="paneSeg" role="group" aria-label="Beside the outline"><button data-p="outline" class="ph">Outline</button><button data-p="page">Daf</button><button data-p="text" aria-pressed="true">Gemara</button><button data-p="shiur">Shiur</button></div>
+ <div class="seg" id="paneSeg" role="group" aria-label="Beside the outline"><button data-p="outline" class="ph">Study</button><button data-p="page">Daf</button><button data-p="text" aria-pressed="true">Gemara</button><button data-p="shiur">Shiur</button></div>
  <div class="tools" role="group" aria-label="Study tools">
   <button class="btn tool" id="practiceBtn" aria-pressed="false" title="Quizzes and games on this daf" hidden>Quizzes &amp; Games</button>
   <button class="btn tool" id="resBtn" aria-pressed="false" title="Articles, teshuvot and shiurim from the YCT Torah Library on this daf">Resources</button>
@@ -756,17 +744,19 @@ __SPRITE__
  <button class="iconbtn gear" id="moreBtn" type="button" aria-expanded="false" aria-controls="more" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6a.5.5 0 0 0 .1-.6l-2-3.5a.5.5 0 0 0-.6-.2l-2.5 1a7.4 7.4 0 0 0-1.7-1l-.4-2.6a.5.5 0 0 0-.5-.4h-4a.5.5 0 0 0-.5.4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1a.5.5 0 0 0-.6.2l-2 3.5a.5.5 0 0 0 .1.6L4.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6a.5.5 0 0 0-.1.6l2 3.5a.5.5 0 0 0 .6.2l2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.6a.5.5 0 0 0 .5.4h4a.5.5 0 0 0 .5-.4l.4-2.6a7.4 7.4 0 0 0 1.7-1l2.5 1a.5.5 0 0 0 .6-.2l2-3.5a.5.5 0 0 0-.1-.6zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg></button>
  <div class="more opts" id="more" role="dialog" aria-label="Settings">
   <div class="morehead"><span class="mt">Settings</span><button class="iconbtn" id="moreClose" type="button" aria-label="Close settings">×</button></div>
-  <div class="stabs" id="stabs" role="tablist" aria-label="Settings sections"><button role="tab" data-st="layout">Layout</button><button role="tab" data-st="outline">Outline</button><button role="tab" data-st="text">Text</button><button role="tab" data-st="ref">Reference</button><button role="tab" data-st="fb">Feedback</button></div>
+  <div class="stabs" id="stabs" role="tablist" aria-label="Settings sections"><button role="tab" data-st="layout">Layout</button><button role="tab" data-st="outline">Study tools</button><button role="tab" data-st="text">Text</button><button role="tab" data-st="ref">Reference</button><button role="tab" data-st="fb">Feedback</button></div>
   <div class="stab" data-st="layout" role="tabpanel">
    <div class="grp layout"><span class="gl">What the page shows</span>
-    <div class="seg" id="showSeg" role="group" aria-label="Show"><button data-s="outline" title="Only the outline">Outline</button><button data-s="both" title="The outline with the text beside it">Both</button><button data-s="text" title="Only the Gemara, shiur or daf page">Text</button><button data-s="focus" title="The daf in the middle; the outline, charts and pictures open as windows (trial)">Daf at center</button></div>
-    <p class="sh"><b>Daf at center</b> (trial): the daf, Gemara or shiur fills the page, and the outline, charts and pictures open as windows you can move, resize or dock to a side.</p>
+    <div class="seg" id="showSeg" role="group" aria-label="Show"><button data-s="outline" title="Only the outline">Outline</button><button data-s="both" title="The outline with the text beside it">Both</button><button data-s="text" title="Only the Gemara, shiur or daf page">Text</button><button data-s="focus" title="The daf in the middle; the study tools open as windows (trial)">Daf at center</button></div>
+    <p class="sh"><b>Daf at center</b> (trial): the daf, Gemara or shiur fills the page, and the outline, charts, illustrations and diagrams open as windows you can move, resize or dock to a side.</p>
    </div>
    <div class="grp"><span class="gl">Arrangement</span>
     <button class="btn" id="railBtn" aria-pressed="false" title="Show the contents beside the outline (wide screens)">Contents</button>
     <p class="sh">A list of the outline’s sections in a column of its own.</p>
     <label class="tog" id="splitOpt" title="Show a second text beside the first"><input type="checkbox" id="splitTog"> Two text panes</label>
     <p class="sh">For example the daf page beside the Gemara text; the two move together.</p>
+    <label class="tog" id="visPanelOpt"><input type="checkbox" id="visPanelTog"> Charts and illustrations in their own panel</label>
+    <p class="sh">The outline in one panel and its charts, illustrations and diagrams in another beside it, following the section you’re reading. On wide screens.</p>
     <button class="btn" id="sideBtn" type="button" aria-label="Move the text to the other side">⇄ Swap sides</button>
    </div>
   </div>
@@ -828,7 +818,9 @@ __SPRITE__
 <nav class="frail" id="frail" aria-label="Study tools" hidden>
  <button type="button" data-fw="outline"><span>☰</span>Outline</button>
  <button type="button" data-fw="charts"><span>▦</span>Charts</button>
- <button type="button" data-fw="pictures"><span>◩</span>Pictures</button>
+ <button type="button" data-fw="pictures"><span>◩</span>Illustrations</button>
+ <button type="button" data-fw="diagrams"><span>⤳</span>Diagrams</button>
+ <hr>
  <button type="button" data-fw="summary"><span>≡</span>Summary</button>
  <button type="button" data-fw="glossary"><span>Aa</span>Terms</button>
  <button type="button" data-fw="sages"><span>☺</span>Sages</button>
@@ -837,7 +829,11 @@ __SPRITE__
 <div class="main" id="main" data-view="both">
  <nav class="railp" aria-label="At a glance"><div class="railtop"><button class="btn" id="railClose" type="button" aria-label="Close Contents">Close</button></div><div class="zoomable" id="rail"></div></nav>
  <div class="col" id="outCol">
-  <div class="pane" id="outPane"><div class="out zoomable" id="outZoom"><header class="outhead" id="outHead" hidden><h1 id="outTitle"></h1><p id="outSum" hidden></p><div class="seg outmode" id="outMode" role="group" aria-label="Outline or map" hidden><button data-om="outline" aria-pressed="true">Outline</button><button data-om="map">Map</button></div></header><div class="terms" id="terms"></div><div id="outline"><p class="loading">Loading…</p></div><div id="argmap" class="argmap" hidden></div></div></div>
+  <div class="outrow" id="outRow">
+  <div class="pane" id="outPane"><div class="toolrow" id="tools" role="group" aria-label="Study tools" hidden><button type="button" data-tool="outline">Outline</button><button type="button" data-tool="charts">Charts</button><button type="button" data-tool="ills">Illustrations</button><button type="button" data-tool="diagrams">Diagrams</button></div><div class="out zoomable" id="outZoom"><header class="outhead" id="outHead" hidden><h1 id="outTitle"></h1><p id="outSum" hidden></p></header><div class="terms" id="terms"></div><div id="outline"><p class="loading">Loading…</p></div><div id="vis" hidden></div><div class="toolsnone" id="toolsNone" hidden></div></div></div>
+  <div class="vgut" id="gVis" role="separator" aria-orientation="vertical" aria-label="Resize the visuals panel" title="Drag to resize · double-click to reset" hidden></div>
+  <div class="pane vispane" id="visPane" hidden><div class="out zoomable" id="visZoom"><div id="vis2"></div></div></div>
+  </div>
   <div class="foot" id="outFoot"></div>
   <button class="backaud" id="backOut" type="button" hidden>↩ Back to the audio</button>
   <div class="gutter g-gem" id="gGem" role="separator" aria-orientation="vertical" aria-label="Resize the text side" title="Drag to resize · double-click to reset"></div>
@@ -963,7 +959,14 @@ function savePrefs(){try{localStorage.setItem('adw',JSON.stringify(prefs))}catch
 // the code goes through tr(), keyed by the English.
 const UI=(()=>{const q=new URLSearchParams(location.search).get('lang');if(q==='he'||q==='en'){prefs.ui=q;savePrefs()}return prefs.ui==='he'?'he':'en'})();
 const RTL=UI==='he';
-const HEW={'Layout':'פריסה','Text':'טקסט','Reference':'עזרים','Feedback':'משוב','What the page shows':'מה מוצג בעמוד','Arrangement':'סידור','Detail':'פירוט','Sections':'פרקים','Terms':'מושגים','Charts':'טבלאות','Reading':'קריאה','Rambam references':'הפניות לרמב"ם','Your notes on this daf':'ההערות שלך על הדף','Key terms list at the top of the outline':'רשימת מושגי המפתח בראש המתווה','(trial): the daf, Gemara or shiur fills the page, and the outline, charts and pictures open as windows you can move, resize or dock to a side.':'(ניסיוני): הדף, הגמרא או השיעור ממלאים את העמוד, והמתווה, הטבלאות והאיורים נפתחים בחלונות שאפשר להזיז, לשנות את גודלם או להצמיד לצד.','A list of the outline’s sections in a column of its own.':'רשימת פרקי המתווה בעמודה משלה.','For example the daf page beside the Gemara text; the two move together.':'למשל צילום הדף לצד טקסט הגמרא; השניים זזים יחד.','Points from the recorded shiur, marked as such, beside the Gemara’s own.':'נקודות מהשיעור המוקלט, מסומנות ככאלה, לצד דברי הגמרא.','Headings only, each opening with its arrow. Off: the whole outline at once.':'כותרות בלבד, וכל אחת נפתחת בחץ שלה. כבוי: כל המתווה בבת אחת.','Key terms are the few the sugya turns on. All terms adds the other legal terms, background and everyday words, in the glossary and as links.':'מושגי המפתח הם המעטים שהסוגיה סובבת עליהם. "כל המושגים" מוסיף את שאר המושגים ההלכתיים, מושגי הרקע ומילים מחיי היום־יום, במילון וכקישורים.','The text moves to each section as you read the outline.':'הטקסט עובר לכל פרק בזמן קריאת המתווה.','Mishnah, baraita, questions, challenges, answers and verses in their own colors, in the text and on the daf. On a few dafim so far.':'משנה, ברייתא, שאלות, קושיות, תשובות ופסוקים, כל אחד בצבעו, בטקסט ועל הדף. בינתיים בדפים מעטים.','Where each line is codified in halakha, where else in Shas it appears, and the verses it quotes.':'היכן נפסקה כל שורה להלכה, היכן עוד היא מופיעה בש"ס, והפסוקים שהיא מביאה.','Off: the chart lists the best-known sages in each box, with the rest a click away.':'כבוי: בכל תיבה מופיעים החכמים הידועים, והשאר בלחיצה.','A flag beside each heading, to send a note on that section.':'דגל ליד כל כותרת, לשליחת הערה על אותו פרק.','Explanation':'ביאור','The subsections below carry this part.':'הפרקים שלהלן מפרטים חלק זה.','Daf at center':'הדף במרכז','Charts':'טבלאות','Pictures':'איורים','Daf summary':'סיכום הדף','Terms':'מושגים','Measures':'מידות','Dock on the left':'הצמדה לשמאל','Dock on the right':'הצמדה לימין','Open the chart':'פתיחת הטבלה','Open the picture':'פתיחת האיור','No charts on this daf.':'אין טבלאות בדף זה.','No pictures on this daf.':'אין איורים בדף זה.','No summary for this daf yet.':'אין עדיין סיכום לדף זה.','No outline for this daf yet.':'אין עדיין מתווה לדף זה.','Dots beside the line':'נקודות לצד השורה','Close':'סגירה','Key terms':'מושגי מפתח','All terms on the daf':'כל המושגים בדף','Outline':'מתווה','Map':'מפה','Statement':'מימרא','Resolution':'הכרעה','Proof':'ראיה','Dispute':'מחלוקת','Ruling':'הלכה','Aside':'אגב','answers':'עונה על','challenges':'מקשה על','supports':'מסייע ל','qualifies':'מסייג את','continues':'ממשיך את','returns to':'חוזר אל','Each box is a part of the sugya, nested under what it answers or develops; an arrow shows a box responding to something further up. Click a box to open that part of the outline.':'כל תיבה היא חלק מהסוגיה, משובצת תחת מה שהיא עונה עליו או מפתחת; חץ מראה תיבה המגיבה למשהו שלמעלה ממנה. לחיצה על תיבה פותחת את החלק הזה של המתווה.','rejected':'נדחה','The parts below carry this one.':'החלקים שלהלן מפרטים חלק זה.','Color the Gemara by speaker':'צביעת הגמרא לפי דובר','Mishnah':'משנה','Baraita / tannaitic source':'ברייתא / מקור תנאי','Verse':'פסוק','Question':'שאלה','Challenge':'קושיה','Answer':'תשובה','An amora’s statement':'מימרא של אמורא','Story':'מעשה','Conclusion':'מסקנה','Uncolored: the Gemara’s own voice (stam). Marked automatically, so some lines may be off.':'ללא צבע: לשון הגמרא עצמה (סתמא). הסימון נעשה אוטומטית, ולכן ייתכנו טעויות.','Hebrew':'עברית','Common Aramaic word':'מילה ארמית נפוצה','In English':'באנגלית','or':'או','Jastrow refers to':'יאסטרוב מפנה אל','See':'ראו','Steinsaltz':'שטיינזלץ','Looking up':'מחפש את','No dictionary entry found for':'לא נמצא ערך במילון עבור','Entries for the form':'ערכים לצורה','Other possible forms:':'צורות אפשריות נוספות:','More':'עוד','from':'מתוך','Sefaria has no English translation of this passage.':'אין בספריא תרגום לאנגלית לקטע זה.','Sources':'מקורות','Rambam references':'הפניות לרמב"ם','Show the sources':'הצגת המקורות','Hide the sources':'הסתרת המקורות','Off':'כבוי','Margin sources':'מראי מקומות','Under the line':'מתחת לשורה','In the margin':'בשוליים','Halakha':'הלכה','Shas':'ש"ס','Verse':'פסוק','Go to this daf':'לדף זה','Open on Sefaria':'פתיחה בספריא','Show the passage':'הצגת הקטע','Hide the passage':'הסתרת הקטע','Loading…':'טוען…','Sefaria has no text for this reference.':'אין בספריא טקסט למקור זה.','Couldn’t load this passage. Use “Open on Sefaria” below.':'לא ניתן לטעון את הקטע. אפשר לפתוח אותו בספריא.','Ein Mishpat':'עין משפט','Mesoret HaShas':'מסורת הש"ס','Verses':'פסוקים','Daf summary':'סיכום הדף','Relationships':'קשרים','All sages':'כל החכמים','Sages':'חכמים','Sages chart: show every sage':'לוח החכמים: כל החכמים','The chart as a page ↗':'הלוח בעמוד נפרד ↗','Sages of the Talmud':'חכמי התלמוד',
+const HEW={'Illustrations':'איורים','Diagrams':'תרשימים','Study':'לימוד','Charts and illustrations in their own panel':'טבלאות ואיורים בחלונית נפרדת',
+ 'The outline in one panel and its charts, illustrations and diagrams in another beside it, following the section you’re reading. On wide screens.':'המתווה בחלונית אחת, והטבלאות, האיורים והתרשימים בחלונית לצדה, העוקבת אחרי הקטע שקוראים. במסכים רחבים.',
+ '(trial): the daf, Gemara or shiur fills the page, and the outline, charts, illustrations and diagrams open as windows you can move, resize or dock to a side.':'(ניסיוני): הדף, הגמרא או השיעור ממלאים את העמוד, והמתווה, הטבלאות, האיורים והתרשימים נפתחים בחלונות שאפשר להזיז, לשנות את גודלם או להצמיד לצד.',
+ 'The daf in the middle; the study tools open as windows (trial)':'הדף במרכז; כלי הלימוד נפתחים בחלונות (ניסיוני)',
+ 'No illustrations on this daf.':'אין איורים בדף זה.','No diagrams on this daf yet.':'אין עדיין תרשימים בדף זה.','No charts on this daf':'אין טבלאות בדף זה',
+ 'No illustrations on this daf':'אין איורים בדף זה','No diagrams on this daf yet':'אין עדיין תרשימים בדף זה','Open the illustration':'פתיחת האיור','Open the diagram':'פתיחת התרשים',
+ 'Every study tool is off. Turn one on:':'כל כלי הלימוד כבויים. הפעילו אחד:','Nothing to show with these tools on this daf.':'אין מה להציג בכלים אלה בדף זה.',
+ 'Resize the visuals panel':'שינוי רוחב חלונית האיורים','Layout':'פריסה','Text':'טקסט','Reference':'עזרים','Feedback':'משוב','What the page shows':'מה מוצג בעמוד','Arrangement':'סידור','Detail':'פירוט','Sections':'פרקים','Terms':'מושגים','Charts':'טבלאות','Reading':'קריאה','Rambam references':'הפניות לרמב"ם','Your notes on this daf':'ההערות שלך על הדף','Key terms list at the top of the outline':'רשימת מושגי המפתח בראש המתווה','(trial): the daf, Gemara or shiur fills the page, and the outline, charts and pictures open as windows you can move, resize or dock to a side.':'(ניסיוני): הדף, הגמרא או השיעור ממלאים את העמוד, והמתווה, הטבלאות והאיורים נפתחים בחלונות שאפשר להזיז, לשנות את גודלם או להצמיד לצד.','A list of the outline’s sections in a column of its own.':'רשימת פרקי המתווה בעמודה משלה.','For example the daf page beside the Gemara text; the two move together.':'למשל צילום הדף לצד טקסט הגמרא; השניים זזים יחד.','Points from the recorded shiur, marked as such, beside the Gemara’s own.':'נקודות מהשיעור המוקלט, מסומנות ככאלה, לצד דברי הגמרא.','Headings only, each opening with its arrow. Off: the whole outline at once.':'כותרות בלבד, וכל אחת נפתחת בחץ שלה. כבוי: כל המתווה בבת אחת.','Key terms are the few the sugya turns on. All terms adds the other legal terms, background and everyday words, in the glossary and as links.':'מושגי המפתח הם המעטים שהסוגיה סובבת עליהם. "כל המושגים" מוסיף את שאר המושגים ההלכתיים, מושגי הרקע ומילים מחיי היום־יום, במילון וכקישורים.','The text moves to each section as you read the outline.':'הטקסט עובר לכל פרק בזמן קריאת המתווה.','Mishnah, baraita, questions, challenges, answers and verses in their own colors, in the text and on the daf. On a few dafim so far.':'משנה, ברייתא, שאלות, קושיות, תשובות ופסוקים, כל אחד בצבעו, בטקסט ועל הדף. בינתיים בדפים מעטים.','Where each line is codified in halakha, where else in Shas it appears, and the verses it quotes.':'היכן נפסקה כל שורה להלכה, היכן עוד היא מופיעה בש"ס, והפסוקים שהיא מביאה.','Off: the chart lists the best-known sages in each box, with the rest a click away.':'כבוי: בכל תיבה מופיעים החכמים הידועים, והשאר בלחיצה.','A flag beside each heading, to send a note on that section.':'דגל ליד כל כותרת, לשליחת הערה על אותו פרק.','Explanation':'ביאור','The subsections below carry this part.':'הפרקים שלהלן מפרטים חלק זה.','Daf at center':'הדף במרכז','Charts':'טבלאות','Pictures':'איורים','Daf summary':'סיכום הדף','Terms':'מושגים','Measures':'מידות','Dock on the left':'הצמדה לשמאל','Dock on the right':'הצמדה לימין','Open the chart':'פתיחת הטבלה','Open the picture':'פתיחת האיור','No charts on this daf.':'אין טבלאות בדף זה.','No pictures on this daf.':'אין איורים בדף זה.','No summary for this daf yet.':'אין עדיין סיכום לדף זה.','No outline for this daf yet.':'אין עדיין מתווה לדף זה.','Dots beside the line':'נקודות לצד השורה','Close':'סגירה','Key terms':'מושגי מפתח','All terms on the daf':'כל המושגים בדף','Outline':'מתווה','Map':'מפה','Statement':'מימרא','Resolution':'הכרעה','Proof':'ראיה','Dispute':'מחלוקת','Ruling':'הלכה','Aside':'אגב','answers':'עונה על','challenges':'מקשה על','supports':'מסייע ל','qualifies':'מסייג את','continues':'ממשיך את','returns to':'חוזר אל','Each box is a part of the sugya, nested under what it answers or develops; an arrow shows a box responding to something further up. Click a box to open that part of the outline.':'כל תיבה היא חלק מהסוגיה, משובצת תחת מה שהיא עונה עליו או מפתחת; חץ מראה תיבה המגיבה למשהו שלמעלה ממנה. לחיצה על תיבה פותחת את החלק הזה של המתווה.','rejected':'נדחה','The parts below carry this one.':'החלקים שלהלן מפרטים חלק זה.','Color the Gemara by speaker':'צביעת הגמרא לפי דובר','Mishnah':'משנה','Baraita / tannaitic source':'ברייתא / מקור תנאי','Verse':'פסוק','Question':'שאלה','Challenge':'קושיה','Answer':'תשובה','An amora’s statement':'מימרא של אמורא','Story':'מעשה','Conclusion':'מסקנה','Uncolored: the Gemara’s own voice (stam). Marked automatically, so some lines may be off.':'ללא צבע: לשון הגמרא עצמה (סתמא). הסימון נעשה אוטומטית, ולכן ייתכנו טעויות.','Hebrew':'עברית','Common Aramaic word':'מילה ארמית נפוצה','In English':'באנגלית','or':'או','Jastrow refers to':'יאסטרוב מפנה אל','See':'ראו','Steinsaltz':'שטיינזלץ','Looking up':'מחפש את','No dictionary entry found for':'לא נמצא ערך במילון עבור','Entries for the form':'ערכים לצורה','Other possible forms:':'צורות אפשריות נוספות:','More':'עוד','from':'מתוך','Sefaria has no English translation of this passage.':'אין בספריא תרגום לאנגלית לקטע זה.','Sources':'מקורות','Rambam references':'הפניות לרמב"ם','Show the sources':'הצגת המקורות','Hide the sources':'הסתרת המקורות','Off':'כבוי','Margin sources':'מראי מקומות','Under the line':'מתחת לשורה','In the margin':'בשוליים','Halakha':'הלכה','Shas':'ש"ס','Verse':'פסוק','Go to this daf':'לדף זה','Open on Sefaria':'פתיחה בספריא','Show the passage':'הצגת הקטע','Hide the passage':'הסתרת הקטע','Loading…':'טוען…','Sefaria has no text for this reference.':'אין בספריא טקסט למקור זה.','Couldn’t load this passage. Use “Open on Sefaria” below.':'לא ניתן לטעון את הקטע. אפשר לפתוח אותו בספריא.','Ein Mishpat':'עין משפט','Mesoret HaShas':'מסורת הש"ס','Verses':'פסוקים','Daf summary':'סיכום הדף','Relationships':'קשרים','All sages':'כל החכמים','Sages':'חכמים','Sages chart: show every sage':'לוח החכמים: כל החכמים','The chart as a page ↗':'הלוח בעמוד נפרד ↗','Sages of the Talmud':'חכמי התלמוד',
  'Choose a daf':'בחירת דף','Continue Learning':'להמשך הלימוד',"Today's Learning":'הלימוד היום',"This Week's Learning":'הלימוד השבוע',"This Month's Learning":'הלימוד החודש','Illustrated Talmud':'התלמוד המאויר','Yeshivat Chovevei Torah':'ישיבת חובבי תורה','Previous daf':'הדף הקודם','Previous daf (←)':'הדף הקודם (→)','Masechet':'מסכת','Daf':'דף','Next daf':'הדף הבא','Next daf (→)':'הדף הבא (←)',
  "Go to today's daf yomi":'לדף היומי של היום','Daf Yomi':'הדף היומי','Origin':'מקור','verse':'פסוק','Listen':'האזנה','Key terms list':'רשימת המושגים','Collapsible outline':'מתווה מתקפל','Icons in charts':'סמלים בטבלאות','Start with sections open':'הסעיפים פתוחים בפתיחת הדף','{0} tagged to this daf, more nearby and across the tractate':'{0} מתויגים לדף זה, ועוד בדפים הסמוכים ובמסכת','Flags on headings':'כפתורי הערה ליד הכותרות','Choose a daf…':'בחירת דף…','Two text panes':'שתי חלוניות טקסט','Show a second text beside the first':'טקסט שני לצד הראשון','Close the audio player':'סגירת נגן השמע','Settings':'הגדרות','Close settings':'סגירת ההגדרות','Quizzes & Games':'חידונים ומשחקים','Quizzes and games on this daf':'חידונים ומשחקים על הדף','Study tools':'כלי לימוד','Outline version':'גרסת המתווה','Show':'תצוגה','Only the outline':'המתווה בלבד','Outline':'מתווה',
  'The outline with the text beside it':'המתווה והטקסט זה לצד זה','Both':'שניהם','Only the Gemara, shiur or daf page':'הגמרא או צילום הדף בלבד','Text':'טקסט',
@@ -1093,13 +1096,12 @@ function renderDaf(d){
   if(prefs.foldOpen)view.setAll(true);
   applyOptions();
   secs=view.sections.map(s=>({...s,a:d.order[s.from],b:d.order[s.to],am:firstAmud(s)}));
-  $('outMode').hidden=!d.outline.map;drawArgMap();setOutMode(prefs.outMode==='map'?'map':'outline');
-  if(focusOn()){['charts','pictures','summary'].forEach(fwFill);requestAnimationFrame(fwMarks)}
+  applyTools();
+  if(focusOn()){['charts','pictures','diagrams','summary'].forEach(fwFill);requestAnimationFrame(fwMarks)}
  }else{
-  $('outMode').hidden=true;$('argmap').innerHTML='';setOutMode('outline');
   $('outHead').hidden=true;
   // Every daf will get an outline; until then the text side is the whole page.
-  view=null;railView=null;secs=[];$('rail').innerHTML='';$('outline').classList.remove('ado');
+  view=null;railView=null;secs=[];$('rail').innerHTML='';$('outline').classList.remove('ado');applyTools();
   const enOut=RTL&&(OUT_ALL[navAt.t+'|'+navAt.n]||[])[0];
   $('outline').innerHTML=RTL?`<div class="nooutline"><p class="t">לדף זה עדיין אין מתווה בעברית.</p>
    <p>הגמרא עם ביאור הרב שטיינזלץ וצילום הדף נמצאים כאן לקריאה${narrow.matches?': בחרו "גמרא" או "דף" למעלה':', לצד ההודעה הזו'}.</p>
@@ -1366,110 +1368,99 @@ function fwLayoutDocks(){const top=$('main').getBoundingClientRect().top;let L=0
  document.body.style.setProperty('--dockL',L+'px');document.body.style.setProperty('--dockR',R+'px');requestAnimationFrame(pgFitW)}
 function fwOpen(k){if(!focusOn())return;
  if(k==='glossary'){openGloss(null);return}if(k==='sages'){$('sagesBtn').click();return}if(k==='measures'){$('refBtn').click();return}
- const key=k==='map'?'outline':k,title={outline:'Outline',charts:'Charts',pictures:'Pictures',summary:'Daf summary'}[key];
- const w=fwMake(key,title);if(key==='outline'){if(k==='map')setOutMode('map')}else fwFill(key);
- w.hidden=false;w.style.zIndex=++fwZ;if(w._dock)fwDock(w,w._dock);w._save();fwMark()}
+ const title={outline:'Outline',charts:'Charts',pictures:'Illustrations',diagrams:'Diagrams',summary:'Daf summary'}[k];if(!title)return;
+ const w=fwMake(k,title);if(k!=='outline')fwFill(k);
+ w.hidden=false;w.style.zIndex=++fwZ;if(w._dock)fwDock(w,w._dock);w._save();fwMark();applyTools()}
 function fwClose(k){const w=FW[k];if(!w)return;if(w._dock){w._dock=null;w.classList.remove('docked')}   // a closed window forgets its dock
- w._save();w.hidden=true;fwLayoutDocks();fwMark()}
-function fwMark(){document.querySelectorAll('#frail [data-fw]').forEach(b=>{const k=b.dataset.fw,w=FW[k==='map'?'outline':k];
+ w._save();w.hidden=true;fwLayoutDocks();fwMark();applyTools()}
+function fwMark(){document.querySelectorAll('#frail [data-fw]').forEach(b=>{const w=FW[b.dataset.fw];
  b.setAttribute('aria-pressed',String(!!w&&!w.hidden))})}
-// charts / pictures / summary, gathered from the rendered outline
+// Charts, illustrations and diagrams windows: the visuals view of that one kind (each under its section);
+// the summary window: the daf summary
+const FW_KIND={charts:'charts',pictures:'ills',diagrams:'diagrams'},FWV={};
+const NONE_ON={charts:'No charts on this daf.',ills:'No illustrations on this daf.',diagrams:'No diagrams on this daf yet.'};
 function fwFill(k){const w=FW[k];if(!w)return;const body=w.querySelector('.fwb');body.classList.add('ado');   // the renderer's styles are scoped to .ado
+ delete FWV[k];
  if(!D||!D.outline){body.innerHTML=`<p>${esc(tr('No outline for this daf yet.'))}</p>`;return}
  if(k==='summary'){const sm=$('outline').querySelector('.ado-sumbody');body.innerHTML=sm?sm.innerHTML:`<p>${esc(tr('No summary for this daf yet.'))}</p>`;return}
- const sel=k==='charts'?'.ado-chartw':'.ado-ill',items=[...$('outline').querySelectorAll(sel)];
- body.innerHTML=items.length?'':`<p>${esc(tr(k==='charts'?'No charts on this daf.':'No pictures on this daf.'))}</p>`;
- items.forEach(el=>{const n=el.closest('.ado-node'),id=n&&n.dataset.id,sx=secs.find(x=>x.id===id);
-  const d=document.createElement('div');d.className='fwitem';d.dataset.id=id||'';
-  d.innerHTML=`<span class="fwsec">${sx?md(sx.title):''}</span>`;d.append(el.cloneNode(true));body.append(d)});
- body.onclick=e=>{const it=e.target.closest('.fwitem');if(it&&it.dataset.id)setCurrent(it.dataset.id,true)};
- fwMarkCur()}
-function fwMarkCur(){['charts','pictures'].forEach(k=>{const w=FW[k];if(!w||w.hidden)return;
- w.querySelectorAll('.fwitem').forEach(it=>it.classList.toggle('cur',it.dataset.id===current))})}
-// marks in the Gemara: at the first line of each section with a chart or picture
+ const kind=FW_KIND[k];
+ FWV[k]=AnyDafOutline.visuals(body,$('outline'),visOpts([kind],tr(NONE_ON[kind])));
+ if(current)FWV[k].mark(current,true,'auto')}
+function fwMarkCur(scroll){Object.entries(FWV).forEach(([k,v])=>{const w=FW[k];if(w&&!w.hidden)v.mark(current,scroll)})}
+// marks in the Gemara: at the first line of each section with a chart, illustration or diagram
 function fwMarks(){document.querySelectorAll('#text .fmk').forEach(x=>x.remove());if(!D||!D.outline||!secs.length)return;
  const at={};secs.forEach(s=>{if(s.a==null)return;const n=$('outline').querySelector(`.ado-node[data-id="${CSS.escape(s.id)}"]`);if(!n)return;
   const own=x=>[...n.querySelectorAll(x)].some(e=>e.closest('.ado-node')===n);
-  const kinds=[own('.ado-chartw')&&'charts',own('.ado-ill')&&'pictures'].filter(Boolean);if(!kinds.length)return;
+  const kinds=Object.keys(FW_KIND).filter(k=>own(AnyDafOutline.VIS[FW_KIND[k]]));if(!kinds.length)return;
   const i=itemOrd.findIndex(o=>o>=s.a);if(i<0)return;(at[i]=at[i]||[]).push(...kinds.map(k=>[k,s.id]))});
  Object.entries(at).forEach(([i,ks])=>{const m=document.createElement('span');m.className='fmk';
-  m.innerHTML=ks.map(([k,id])=>`<button type="button" data-k="${k}" data-id="${esc(id)}" title="${esc(tr(k==='charts'?'Open the chart':'Open the picture'))}">${k==='charts'?'▦':'◩'}</button>`).join('');
+  m.innerHTML=ks.map(([k,id])=>`<button type="button" data-k="${k}" data-id="${esc(id)}" title="${esc(tr(MARK_TITLE[k]))}">${VIS_ICON[FW_KIND[k]]}</button>`).join('');
   itemEls[+i].prepend(m)})}
-function fwShowItem(k,id){fwOpen(k);setCurrent(id,true);const w=FW[k],it=w&&w.querySelector(`.fwitem[data-id="${CSS.escape(id)}"]`);if(it)it.scrollIntoView({block:'start',behavior:'smooth'})}
+const MARK_TITLE={charts:'Open the chart',pictures:'Open the illustration',diagrams:'Open the diagram'};
+function fwShowItem(k,id){fwOpen(k);setCurrent(id,true);if(FWV[k])FWV[k].mark(id,true)}
+
+// ---------- the study tools: Outline, Charts, Illustrations, Diagrams ----------
+// Switches at the top of the outline side, in any combination, remembered (prefs.tools). With the outline off,
+// each visual shows under its section (visView); with "in their own panel" (prefs.visPanel) the visuals move to a
+// pane beside the outline that follows the section being read (vis2View), and the outline keeps a small mark
+// where each one belongs. In Daf at center each tool is a window instead (the strip's buttons).
+const TOOLS=['outline','charts','ills','diagrams'],VKINDS=['charts','ills','diagrams'],VIS_ICON={charts:'▦',ills:'◩',diagrams:'⤳'};
+const TOOL_LAB={outline:'Outline',charts:'Charts',ills:'Illustrations',diagrams:'Diagrams'};
+const NONE_TIP={charts:'No charts on this daf',ills:'No illustrations on this daf',diagrams:'No diagrams on this daf yet'};
+prefs.tools=prefs.tools||{};
+const toolOn=k=>prefs.tools[k]!==false;
+let visView=null,vis2View=null;
+function visOpts(kinds,empty){return{kinds,lang:D&&D.outline&&D.outline.lang,empty,onSection:id=>setCurrent(id,true),
+ onTerm:i=>openGloss(i),onSage:i=>openSage(i)}}
+const visCount=k=>D&&D.outline?$('outline').querySelectorAll(AnyDafOutline.VIS[k]).length:0;
+// the visuals have a pane of their own: wide screens, outline on, something to show beside it
+function visSplit(){return !!prefs.visPanel&&!narrow.matches&&!focusOn()&&curView()!=='text'&&innerWidth>=1200&&!!view&&toolOn('outline')&&VKINDS.some(toolOn)}
+function applyTools(){const has=!!(D&&D.outline&&view),focus=focusOn(),out=toolOn('outline'),kinds=VKINDS.filter(toolOn),split=has&&visSplit();
+ $('tools').hidden=!has||focus;
+ $('tools').querySelectorAll('[data-tool]').forEach(b=>{const k=b.dataset.tool,n=k==='outline'?1:visCount(k);
+  b.setAttribute('aria-pressed',String(toolOn(k)));b.classList.toggle('none',!n);b.title=n?'':tr(NONE_TIP[k])});
+ const o=$('outline'),showOut=!has||focus||out;
+ // the outline's own charts and pictures hide when switched off, or shown elsewhere (their panel or window)
+ const away=k=>focus?!!(FW[k==='ills'?'pictures':k]&&!FW[k==='ills'?'pictures':k].hidden):(!toolOn(k)||split);
+ VKINDS.forEach(k=>o.toggleAttribute('data-hide-'+k,has&&away(k)));
+ o.hidden=!showOut;$('terms').hidden=!prefs.terms||!showOut;
+ const fb=$('outHead').querySelector('.ado-foldbar');if(fb)fb.querySelectorAll('[data-foldall]').forEach(x=>x.hidden=!showOut);
+ // the outline off: the visuals under their sections, or a note when nothing is on
+ const solo=has&&!focus&&!out&&kinds.length>0;$('vis').hidden=!solo;visView=solo?AnyDafOutline.visuals($('vis'),o,visOpts(kinds,tr('Nothing to show with these tools on this daf.'))):null;
+ if(!solo)$('vis').innerHTML='';
+ const none=has&&!focus&&!out&&!kinds.length;$('toolsNone').hidden=!none;
+ if(none)$('toolsNone').innerHTML=`${esc(tr('Every study tool is off. Turn one on:'))}<div>${TOOLS.map(k=>`<button class="btn" type="button" data-tool="${k}">${esc(tr(TOOL_LAB[k]))}</button>`).join('')}</div>`;
+ // the visuals panel
+ $('main').classList.toggle('vispanel',split);$('visPane').hidden=$('gVis').hidden=!split;
+ vis2View=split?AnyDafOutline.visuals($('vis2'),o,visOpts(kinds,tr('Nothing to show with these tools on this daf.'))):null;if(!split)$('vis2').innerHTML='';
+ visMarks(has?VKINDS.filter(k=>away(k)&&(focus||toolOn(k))):[]);
+ setWidths();if(current){visView&&visView.mark(current,false);vis2View&&vis2View.mark(current,true,'auto')}}
+// small marks in the outline's headings where its visuals belong, when they're shown elsewhere
+function visMarks(kinds){$('outline').querySelectorAll('.ado-vmk').forEach(x=>x.remove());if(!kinds.length)return;
+ $('outline').querySelectorAll('.ado-node').forEach(n=>{const ks=kinds.filter(k=>[...n.querySelectorAll(AnyDafOutline.VIS[k])].some(e=>e.closest('.ado-node')===n));
+  if(!ks.length)return;const m=document.createElement('span');m.className='ado-vmk';
+  m.innerHTML=ks.map(k=>`<button type="button" data-vk="${k}" title="${esc(tr(TOOL_LAB[k]))}">${VIS_ICON[k]}</button>`).join('');
+  const h=n.querySelector(':scope>.ado-head .ado-t');if(h)h.after(m)})}
+function setTool(k,on){prefs.tools[k]=on;savePrefs();applyTools();
+ // the view that's left keeps the reader's place
+ if(current){const c=current;requestAnimationFrame(()=>{outHold=Date.now()+900;outScrollTo(c,'auto')})}}
+$('tools').onclick=$('toolsNone').onclick=e=>{const b=e.target.closest('[data-tool]');if(b)setTool(b.dataset.tool,!toolOn(b.dataset.tool))};
+// the outline side scrolls to a section: in the outline, or in the visuals when the outline is off
+function outScrollTo(id,behavior){if(visView)visView.mark(id,true,behavior);else view&&view.scrollToSection(id,behavior)}
+$('visPanelTog').checked=!!prefs.visPanel;
+$('visPanelTog').onchange=()=>{prefs.visPanel=$('visPanelTog').checked;savePrefs();applyTools()};
+addEventListener('resize',()=>{clearTimeout(applyTools._t);applyTools._t=setTimeout(()=>{if(!!vis2View!==(!!D&&!!view&&visSplit()))applyTools()},150)});
 // switching the layout on and off: the outline moves into its window and back
 function setFocus(on){const was=document.body.classList.contains('focus');document.body.classList.toggle('focus',on);$('frail').hidden=!on;
  if(on===was&&!(on&&!FW.outline))return;
  if(on){const w=fwMake('outline','Outline');w.querySelector('.fwb').append($('outPane'));
   const st=(prefs.fw||{});Object.keys(st).forEach(k=>{if(st[k].open&&k!=='outline')fwOpen(k)});if(!st.outline||st.outline.open!==false)fwOpen('outline');
   fwMarks()}
- else{$('outCol').prepend($('outPane'));Object.values(FW).forEach(w=>w.hidden=true);document.body.style.setProperty('--dockL','0px');document.body.style.setProperty('--dockR','0px')}
+ else{$('outRow').prepend($('outPane'));Object.values(FW).forEach(w=>w.hidden=true);document.body.style.setProperty('--dockL','0px');document.body.style.setProperty('--dockR','0px')}
  fwLayoutDocks();fwMark()}
-$('frail').onclick=e=>{const b=e.target.closest('[data-fw]');if(!b)return;const k=b.dataset.fw,w=FW[k==='map'?'outline':k];
- if(w&&!w.hidden&&b.getAttribute('aria-pressed')==='true')fwClose(k==='map'?'outline':k);else fwOpen(k)};
+$('frail').onclick=e=>{const b=e.target.closest('[data-fw]');if(!b)return;const k=b.dataset.fw,w=FW[k];
+ if(w&&!w.hidden&&b.getAttribute('aria-pressed')==='true')fwClose(k);else fwOpen(k)};
 addEventListener('resize',()=>{if(focusOn())fwLayoutDocks()});
-// ---------- the argument map (daf-processor/map_pass.py: outline.map = {section id: {box, move, links}}) ----------
-const MOVE_LAB={mishnah:'Mishnah',baraita:'Baraita',statement:'Statement',explanation:'Explanation',question:'Question',answer:'Answer',challenge:'Challenge',
- resolution:'Resolution',proof:'Proof',dispute:'Dispute',ruling:'Ruling',story:'Story',aside:'Aside'};
-const KIND_LAB={answers:'answers',challenges:'challenges',supports:'supports',qualifies:'qualifies',continues:'continues',returns_to:'returns to'};
-let mapOn=false;
-function drawArgMap(){const el=$('argmap'),o=D&&D.outline,m=o&&o.map;el.innerHTML='';if(!m)return;
- // Each top-level section is a sugya: a rule and its title as a heading, its parts as boxes under it. A line marks
- // where the next amud starts. A section's box is followed by its steps (answers, second answers, challenges made
- // inside its own text), each its own box; a step that a later challenge defeats is marked rejected.
- const rows=[];let num=0;(function walk(ns,d){for(const n of ns||[]){rows.push({n,d,num:++num});walk(n.children,d+1)}})(o.sections,0);
- const ord={};let k=0;const links=[];
- rows.forEach(({n})=>{const e=m[n.id]||{};ord[n.id]=k++;(e.steps||[]).forEach(st=>ord[st.id]=k++)});
- const addL=(id,ls)=>(ls||[]).forEach(l=>{if(ord[l.to]!=null)links.push({a:id,b:l.to,k:l.kind,lo:ord[l.to],hi:ord[id]})});
- rows.forEach(({n})=>{const e=m[n.id]||{};addL(n.id,e.links);(e.steps||[]).forEach(st=>addL(st.id,st.links))});
- const lab=mv=>mv?`<span class="mv">${esc(tr(MOVE_LAB[mv]||mv))}</span>`:'';
- const rej=x=>x.rejected?`<span class="rj">✗ ${esc(tr('rejected'))}</span>`:'';
- let lastAm='',html='';
- rows.forEach(({n,d,num})=>{const e=m[n.id]||{},am=firstAmud(n),ind=d*18;
-  if(am&&lastAm&&am!==lastAm)html+=`<div class="am-amud"><span>${esc(amudName(D,am))}</span></div>`;if(am)lastAm=am;
-  // a sugya: its title as a heading, then its own point as the first box
-  if(d===0)html+=`<div class="am-sugya" data-sec="${esc(n.id)}" role="button" tabindex="0" aria-expanded="false">${md(n.title)}</div>`;
-  html+=`<button type="button" class="am-box ${e.move?'mv-'+e.move:''}${e.rejected?' rej':''}" data-id="${esc(n.id)}" data-sec="${esc(n.id)}" style="margin-inline-start:${ind}px" aria-expanded="false">
-    <span class="n">${num}</span><span class="t">${md(e.box||n.title)}${rej(e)}</span>${lab(e.move)}</button>`;
-  (e.steps||[]).forEach(st=>{html+=`<button type="button" class="am-box am-step ${st.move?'mv-'+st.move:''}${st.rejected?' rej':''}" data-id="${esc(st.id)}" data-sec="${esc(n.id)}" style="margin-inline-start:${ind+18}px">
-    <span class="n">↳</span><span class="t">${md(st.box)}${rej(st)}</span>${lab(st.move)}</button>`});
-  html+=`<div class="am-open ado" data-for="${esc(n.id)}" style="margin-inline-start:${ind+18}px" hidden></div>`});
- el.innerHTML=`<div class="am-list">${html}</div>
-  <svg aria-hidden="true"></svg>
-  <div class="am-key">${links.length?[...new Set(links.map(l=>l.k))].map(k=>`<span class="k-${k}"><i></i>${esc(tr(KIND_LAB[k]))}</span>`).join(''):''}
-   <span class="note">${esc(tr('Each box is a part of the sugya, nested under what it answers or develops; an arrow shows a box responding to something further up. Click a box to open that part of the outline.'))}</span></div>`;
- // a click opens that section's own text, bullets, charts and pictures under it (and closes it again);
- // the map stays the map, and the text side follows as usual
- const toggle=b=>{const id=b.dataset.sec,pn=el.querySelector(`.am-open[data-for="${CSS.escape(id)}"]`);if(!pn)return;
-  const open=pn.hidden;if(open&&!pn.innerHTML){const nd=$('outline').querySelector(`.ado-node[data-id="${CSS.escape(id)}"]`),body=nd&&nd.querySelector(':scope>.ado-body');
-   if(body)pn.innerHTML=body.innerHTML;
-   else if(nd)pn.innerHTML=[...nd.children].filter(x=>!x.matches('.ado-head,.ado-node,.ado-divider')).map(x=>x.outerHTML).join('');
-   pn.dataset.level=$('outline').dataset.level||'2';if(!pn.innerHTML.trim())pn.innerHTML=`<p class="am-none">${esc(tr('The parts below carry this one.'))}</p>`}
-  pn.hidden=!open;el.querySelectorAll(`[data-sec="${CSS.escape(id)}"]`).forEach(x=>x.setAttribute('aria-expanded',String(open)));
-  if(open)setCurrent(id,true);requestAnimationFrame(()=>el._draw&&el._draw())};
- el.onclick=e=>{const b=e.target.closest('.am-box,.am-sugya');if(b)toggle(b)};
- el.onkeydown=e=>{const b=e.target.closest('.am-sugya');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toggle(b)}};
- el.onmouseover=e=>{const b=e.target.closest('[data-id]'),id=b&&b.dataset.id;el.querySelectorAll('path').forEach(p=>p.classList.toggle('hot',!!id&&(p.dataset.a===id||p.dataset.b===id)));
-  el.querySelectorAll('[data-id]').forEach(x=>x.classList.toggle('hot',!!id&&x!==b&&[...el.querySelectorAll('path[data-a]')].some(p=>(p.dataset.a===id&&p.dataset.b===x.dataset.id)||(p.dataset.b===id&&p.dataset.a===x.dataset.id))))};
- // arrows: lanes beside the boxes, shortest spans nearest
- links.sort((x,y)=>(x.hi-x.lo)-(y.hi-y.lo));const lanes=[];
- links.forEach(L=>{let i=0;while((lanes[i]||[]).some(o=>!(L.hi<o.lo||L.lo>o.hi)))i++;(lanes[i]=lanes[i]||[]).push(L);L.lane=i});
- el.style.setProperty('--am-lanes',lanes.length);
- const draw=()=>{if(el.hidden)return;const svg=el.querySelector('svg'),R=el.getBoundingClientRect(),rtl=getComputedStyle(el).direction==='rtl',z=el.offsetWidth?R.width/el.offsetWidth:1;
-  const box=id=>el.querySelector(`[data-id="${CSS.escape(id)}"]`).getBoundingClientRect();
-  svg.innerHTML='<defs>'+Object.keys(KIND_LAB).map(k=>`<marker id="am-${k}" class="k-${k}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" style="fill:var(--k);stroke:none;opacity:1"/></marker>`).join('')+'</defs>'
-   +links.map(L=>{const A=box(L.a),B=box(L.b),ex=x=>(x-R.left)/z,ey=y=>(y-R.top)/z;
-    const ea=ex(rtl?A.left:A.right),eb=ex(rtl?B.left:B.right),lx=rtl?Math.min(ea,eb)-8-L.lane*11:Math.max(ea,eb)+8+L.lane*11;
-    const ya=ey(A.top+Math.min(14,A.height/2)),yb=ey(B.top+Math.min(14,B.height/2));
-    return `<path class="k-${L.k}" data-a="${esc(L.a)}" data-b="${esc(L.b)}" d="M${ea},${ya} H${lx} V${yb} H${eb+(rtl?-2:2)}" marker-end="url(#am-${L.k})"/>`}).join('')};
- requestAnimationFrame(draw);el._draw=draw;
- if(current)mapMark(current)}
-function mapMark(id){const el=$('argmap');el.querySelectorAll('.am-box,.am-sugya').forEach(b=>b.classList.toggle('cur',b.dataset.id===id));
- if(mapOn){const b=el.querySelector(`[data-id="${CSS.escape(id)}"]`);if(b&&Date.now()>outHold)b.scrollIntoView({block:'nearest'})}}
-function setOutMode(m){mapOn=m==='map'&&!!(D&&D.outline&&D.outline.map);document.body.classList.toggle('mapmode',mapOn);$('argmap').hidden=!mapOn;
- $('outMode').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.om===(mapOn?'map':'outline'))));
- prefs.outMode=mapOn?'map':'outline';savePrefs();if(typeof fwMark==='function')fwMark();if(mapOn&&$('argmap')._draw)requestAnimationFrame($('argmap')._draw)}
-$('outMode').onclick=e=>{const b=e.target.closest('[data-om]');if(b)setOutMode(b.dataset.om)};
-addEventListener('resize',()=>{const d=$('argmap')._draw;if(mapOn&&d)d()});
 // ---------- colour by speaker / role (daf-processor/voice_rules.py: voices/<Tractate>_<amud>.json) ----------
 // Each line's Hebrew is cut into spans [from_word, to_word, role]; words are counted by whitespace.
 const VOICE={},VLAB={mishnah:'Mishnah',source:'Baraita / tannaitic source',challenge:'Challenge',question:'Question',
@@ -1830,7 +1821,8 @@ $('layTog').checked=true;   // the page is always highlighted, and a tap shows n
 // ---------- sync ----------
 function setCurrent(id,fromClick){
  const s=secs.find(x=>x.id===id);if(!s||(current===id&&!fromClick))return;
- current=id;view.markCurrent(id);railView&&railView.mark(id);mapMark(id);if(focusOn())fwMarkCur();
+ current=id;view.markCurrent(id);railView&&railView.mark(id);if(focusOn())fwMarkCur(true);
+ vis2View&&vis2View.mark(id,true);visView&&visView.mark(id,false);
  // a jump to a section (a click on it, a line, a pill) opens it in a collapsible outline
  if(fromClick&&!audioDriven&&view.open)view.open(id);
  const ranged=s.a!=null&&s.b!=null;
@@ -1839,7 +1831,7 @@ function setCurrent(id,fromClick){
  quoteEls.forEach(q=>q.classList.toggle('in',ranged&&+q.dataset.o>=s.a&&+q.dataset.o<=s.b));
  $('now').innerHTML=tr('Reading <b>{0}</b> · {1}',md(s.title),esc(s.amud||''))
   +(ranged?'':`<span class="approx">${tr('This outline predates line links, so the text follows by amud only.')}</span>`);
- if(fromClick){outHold=Date.now()+900;view.scrollToSection(id)}
+ if(fromClick){outHold=Date.now()+900;outScrollTo(id)}
  if(!$('syncTog').checked||Date.now()<textHold||textHidden()||(audioDriven&&follow.text))return;   // a hidden side catches up when shown; the audio moves the text itself
  textMoved=false;
  for(const m of visibleModes())paneToSection(m,s,ranged)}
@@ -1873,6 +1865,8 @@ function sectionForOrder(o){let best=null;for(const s of secs)if(s.a!=null&&o>=s
 // section just scrolled past. (Taking the parent sent the text back to its first line, often the
 // Mishnah, between every two subsections: Bava Metzia 2, 2026-09-29.)
 function sectionAtLine(){const line=outPane.getBoundingClientRect().top+110;let best=null,passed=null;
+ // the outline off: the last shown section scrolled past
+ if(visView){let id=null;for(const el of visView.els)if(el.getBoundingClientRect().top<=line)id=el.dataset.id;return secs.find(x=>x.id===(id||visView.ids[0]))||secs[0]}
  for(const s of secs){const r=s.el.getBoundingClientRect();if(r.top<=line){passed=s;if(r.bottom>line)best=s}}
  if(best&&passed&&passed!==best&&best.el.contains(passed.el))return passed;
  return best||passed||secs[0]}
@@ -2133,7 +2127,7 @@ function applyFlags(){const on=!!prefs.flags;$('flagTog').checked=on;document.bo
 $('flagTog').onchange=()=>{prefs.flags=$('flagTog').checked;savePrefs();applyFlags()};applyFlags();
 // the key-terms list at the top of the outline is off unless the reader turns it on (the terms in
 // the outline still link to the glossary)
-function applyTerms(){const on=!!prefs.terms;$('optTerms').checked=on;$('terms').hidden=!on}
+function applyTerms(){const on=!!prefs.terms;$('optTerms').checked=on;$('terms').hidden=!on||(!!view&&!focusOn()&&!toolOn('outline'))}
 $('optTerms').onchange=()=>{prefs.terms=$('optTerms').checked;savePrefs();applyTerms()};applyTerms();
 function markTermSeg(){$('termSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.tm==='all')===!!prefs.allTerms)))}
 $('termSeg').onclick=e=>{const b=e.target.closest('[data-tm]');if(!b)return;prefs.allTerms=b.dataset.tm==='all';savePrefs();markTermSeg();if(D)renderDaf(D)};markTermSeg();
@@ -2203,7 +2197,7 @@ function applyView(){document.body.classList.toggle('textonly',!narrow.matches&&
  if(typeof setFocus==='function')setFocus(focusOn());   // no outline on screen: no section highlight on the daf page
  const v=curView();$('main').dataset.view=v;
  document.body.classList.toggle('oneside',v!=='both');document.body.classList.toggle('outonly',v==='outline'&&!narrow.matches);
- layoutPanes();markPaneSeg();if(typeof placeAbar==='function')placeAbar()}
+ layoutPanes();markPaneSeg();if(typeof placeAbar==='function')placeAbar();if(D)applyTools()}
 // v: 'outline' | 'text' | 'both'. On a phone it flips the side shown; elsewhere it sets the layout.
 // With "Follow the outline" on, a side coming into view opens where the other left off.
 function setView(v){const was=curView();
@@ -2215,7 +2209,7 @@ function setView(v){const was=curView();
  if(typeof A!=='undefined'&&A&&S&&A.id===S.id&&!aud.paused){requestAnimationFrame(()=>{lastLine=null;tick()});return}
  if(!sync)return;
  if(was==='outline'){if(current){const c=current;current=null;textHold=0;requestAnimationFrame(()=>setCurrent(c))}}
- else if(s){outHold=Date.now()+900;if(s.id!==current)setCurrent(s.id);requestAnimationFrame(()=>view.scrollToSection(s.id,'auto'))}}
+ else if(s){outHold=Date.now()+900;if(s.id!==current)setCurrent(s.id);requestAnimationFrame(()=>outScrollTo(s.id,'auto'))}}
 document.querySelectorAll('#paneSeg button').forEach(b=>b.onclick=()=>{const p=b.dataset.p;
  if(p==='outline'){setView('outline');return}
  if(p!==mode)setPane(p);if(narrow.matches)setView('text')});
@@ -2919,7 +2913,8 @@ applyView();
 
 // ---------- adjustable dividers ----------
 const main=$('main');
-function setWidths(){const main=$('main'),g=main.classList.contains('split')?(prefs.gemsw||30):prefs.gemw;if(g)main.style.setProperty('--gemw',g+'%');else main.style.removeProperty('--gemw');
+function setWidths(){const main=$('main'),vp=main.classList.contains('vispanel'),g=main.classList.contains('split')?(prefs.gemsw||30):vp?(prefs.gemvw||30):prefs.gemw;
+ main.style.setProperty('--visw',(prefs.visw||45)+'%');if(g)main.style.setProperty('--gemw',g+'%');else main.style.removeProperty('--gemw');
  if(prefs.railw)main.style.setProperty('--railw',prefs.railw+'px');else main.style.removeProperty('--railw')}
 function dragger(el,apply){
  el.addEventListener('pointerdown',e=>{e.preventDefault();el.setPointerCapture(e.pointerId);el.classList.add('drag');document.body.classList.add('dragging')});
@@ -2934,6 +2929,8 @@ const gemDrag=(x,r)=>{const left=textOnLeft(),sp=main.classList.contains('split'
  const rail=!sp&&main.classList.contains('rail')&&innerWidth>=1100?(prefs.railw||230):0;
  const px=left?x-r.left:r.right-x;
  if(sp){prefs.gemsw=+clamp(100*px/2/r.width,18,40).toFixed(1);return}   // two panes share the drag
+ // the visuals in their own panel: the text side keeps a width of its own, leaving the two panels ~600px
+ if(main.classList.contains('vispanel')){prefs.gemvw=+clamp(100*px/r.width,18,Math.min(55,100*(r.width-rail-600)/r.width)).toFixed(1);return}
  prefs.gemw=+clamp(100*px/r.width,22,Math.min(70,100*(r.width-rail-320)/r.width)).toFixed(1)};
 dragger($('gGem'),gemDrag);
 // Contents column: 160–420px.
@@ -2944,7 +2941,11 @@ dragger($('gRail'),(x,r)=>{const left=textOnLeft();
  prefs.railw=Math.round(clamp(left?x-edge:edge-x,160,420))});
 // the text side's handle on the Gemara's own edge (Hebrew, with the contents column open)
 dragger($('gGem2'),gemDrag);
-$('gGem2').ondblclick=$('gGem').ondblclick=()=>{delete prefs.gemw;delete prefs.gemsw;savePrefs();setWidths()};
+$('gGem2').ondblclick=$('gGem').ondblclick=()=>{delete prefs.gemw;delete prefs.gemsw;delete prefs.gemvw;savePrefs();setWidths()};
+// the visuals panel: 25–65% of the outline side
+dragger($('gVis'),x=>{const r=$('outRow').getBoundingClientRect(),left=textOnLeft();
+ prefs.visw=Math.round(clamp(100*(left?x-r.left:r.right-x)/r.width,25,65))});
+$('gVis').ondblclick=()=>{delete prefs.visw;savePrefs();setWidths()};
 $('gRail').ondblclick=()=>{delete prefs.railw;savePrefs();setWidths()};
 setWidths();
 // Start at the daf in the link, else where this reader left off, else the first outline.
@@ -3115,7 +3116,10 @@ async function ring(el,label){if(typeof el==='string')el=document.querySelector(
 function needText(){if(typeof curView==='function'&&curView()==='outline')setView('both')}
 function needOutline(){if(typeof curView==='function'&&curView()==='text')setView('both')}
 function openTo(el){const ids=[];let n=el.closest('.ado-node');while(n){ids.unshift(n.dataset.id);n=n.parentElement.closest('.ado-node')}ids.forEach(i=>view&&view.open(i));return el}
-async function inOutline(sel){needOutline();const el=await until(()=>document.querySelector('#outline '+sel));if(!el)return null;openTo(el);await sleep(250);
+// the first one the reader can see: in the visuals (outline off, or their own panel), else in the outline unless that tool hides it
+const shownIn=sel=>[...document.querySelectorAll(`#vis ${sel},#vis2 ${sel}`)].find(vis)
+ ||[...document.querySelectorAll('#outline:not([hidden]) '+sel)].find(e=>!e.closest('#outline[data-hide-charts] .ado-chartw,#outline[data-hide-ills] .ado-ill,#outline[data-hide-diagrams] .ado-diagram'));
+async function inOutline(sel){needOutline();const el=await until(()=>shownIn(sel));if(!el)return null;openTo(el);await sleep(250);
  el.scrollIntoView({block:'center',behavior:'smooth'});await sleep(500);return el}
 async function onDaf(t,n){if(!(navAt&&navAt.t===t&&+navAt.n===n)){goDaf(t,n);await until(()=>navAt&&navAt.t===t&&+navAt.n===n&&secs.length);await sleep(1200)}}
 async function firstRef(){needText();if(mode!=='text')setPane('text');return until(()=>[...document.querySelectorAll('#text .xchips,#text .xmg,#text .xtick')].find(vis))}
@@ -3138,6 +3142,8 @@ const HELP_SHOW={
  shiur:()=>{needText();setPane('shiur');ring('#gem')},
  pills:()=>{needText();ring('#gPills','Section pills')},
  twopanes:()=>{setMore(true);setSTab('layout');ring('#splitOpt')},
+ tools:()=>{needOutline();ring('#tools','Turn each tool on or off')},
+ vispanel:()=>{setMore(true);setSTab('layout');ring('#visPanelOpt')},
  listen:async()=>{needText();const b=$('aListen');if(b&&!b.hidden){b.click();await sleep(500);ring('#abar')}else ring('#gem','This daf has no recorded shiur')},
  words:async()=>{await onDaf('Hullin',88);needText();setPane('page');if(typeof showAmud==='function')showAmud('88a');await sleep(1500);
   const r=await until(()=>document.querySelector('#pageLay rect.g[data-l="88a.10"]'));ring(r||'#gem','Right-click (or press and hold) this line')},
@@ -3163,9 +3169,9 @@ function firstHebWord(){const he=[...document.querySelectorAll('#text .item .he'
 const shown=sel=>until(()=>[...document.querySelectorAll(sel)].find(vis),3000);
 const TOUR=[
  {t:'Welcome',x:'This tour shows the parts of the page, one at a time. Use Next and Back (or the arrow keys); Esc ends it. You can take it again from the ? button.',el:()=>$('outPick')||document.querySelector('.bar')},
- {t:'The outline',x:'The daf’s argument, section by section, in the order the Gemara gives it. Click a heading’s arrow to open it.',el:async()=>{setOutMode('outline');return inOutline('.ado-node')}},
+ {t:'Study tools',x:'The outline, charts, illustrations and diagrams are separate tools. Turn on the ones you want; with the outline off, each chart and picture shows under its section. Settings can also give the charts and pictures a panel of their own.',el:()=>{needOutline();const t=$('tools');return t&&!t.hidden&&vis(t)?t:null}},
+ {t:'The outline',x:'The daf’s argument, section by section, in the order the Gemara gives it. Click a heading’s arrow to open it.',el:()=>inOutline('.ado-node')},
  {t:'Open, fold, summarize',x:'Open every section at once, fold them back, or jump to the summary of the whole daf.',el:()=>document.querySelector('#outHead .ado-foldbar')},
- {t:'The argument map',x:'The same sections as boxes, with arrows showing what answers, challenges or returns to what. Click a box to go there.',el:()=>{const m=$('outMode');return m&&!m.hidden?m:null}},
  {t:'Charts',x:'Where the Gemara lays out several cases or opinions, a chart puts them side by side. The icons show each outcome.',el:()=>inOutline('.ado-chartw')},
  {t:'Illustrations',x:'Pictures of the cases the Gemara discusses.',el:()=>inOutline('.ado-ill')},
  {t:'Key terms',x:'Underlined terms open their definition. Settings can show every term on the daf, not only the key ones.',el:()=>inOutline('.ado-term')},
@@ -3195,7 +3201,7 @@ const TOUR=[
  {t:'Resources',x:'Articles, teshuvot and shiurim on this daf from the YCT Torah Library.',el:async()=>{if($('rwin').hidden)$('resBtn').click();return shown('#rwin')},
   leave:()=>{if(!$('rwin').hidden)$('resBtn').click()}},
  {t:'The Sages of the Talmud',x:'All the sages, by generation and place, and how they are connected.',el:()=>$('sagesBtn')},
- {t:'Settings',x:'Layout (including “Daf at center”), detail level, colors by speaker, all terms, margin sources and more.',el:()=>$('moreBtn')},
+ {t:'Settings',x:'Layout (including “Daf at center” and a panel of its own for the charts and pictures), detail level, colors by speaker, all terms, margin sources and more.',el:()=>$('moreBtn')},
  {t:'Help',x:'The full guide, with a “Show me” for each part. That’s the tour!',el:()=>$('helpBtn')},
 ];
 let tourAt=-1,tourEl=null,tourCard=null,tourRingEl=null,tourTok=0;

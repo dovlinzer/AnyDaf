@@ -652,5 +652,81 @@
     };
   }
 
-  global.AnyDafOutline = { render, glance, glossary, md, esc, fixTerms, cellTone, RULING };
+  /* The study tools without the outline: each section that owns a chart, illustration or diagram,
+     under its heading, the path of sections above it and its summary line, with the visuals the
+     reader chose. Built from an outline render() has drawn (copies of its own charts and pictures,
+     same numbers), so it serves the outline-off view, a visuals panel beside the outline and a
+     window. Sections with nothing to show are skipped. A click on a section calls onSection(id).
+     kinds: any of "charts", "ills", "diagrams". Diagrams are drawn by render() as .ado-diagram. */
+  const VIS = { charts: ".ado-chartw", ills: ".ado-ill", diagrams: ".ado-diagram" };
+  function visuals(container, outlineEl, { kinds = ["charts", "ills", "diagrams"], onSection, onTerm, onSage, lang, empty } = {}) {
+    container.classList.add("ado", "ado-vis");
+    setDir(container, lang);
+    container.dataset.level = outlineEl.dataset.level || "2";
+    const sel = kinds.map((k) => VIS[k]).filter(Boolean).join(",");
+    const nodes = [...outlineEl.querySelectorAll(".ado-node")];
+    const order = nodes.map((n) => n.dataset.id);
+    const own = (n) => sel ? [...n.querySelectorAll(sel)].filter((x) => x.closest(".ado-node") === n) : [];
+    const html = [];
+    for (const n of nodes) {
+      const items = own(n);
+      if (!items.length) continue;
+      const path = [];
+      for (let p = n.parentElement.closest(".ado-node"); p; p = p.parentElement.closest(".ado-node")) {
+        const t = p.querySelector(":scope > .ado-head .ado-t");
+        if (t) path.unshift(t.innerHTML);
+      }
+      const head = n.querySelector(":scope > .ado-head"), body = n.querySelector(":scope > .ado-body") || n;
+      const t = head.querySelector(".ado-t"), am = head.querySelector(".ado-amud");
+      const gist = [...body.children].find((x) => x.matches(".ado-gist"));
+      html.push(`<section class="ado-vsec" data-id="${esc(n.dataset.id)}">
+        ${path.length ? `<p class="ado-vpath">${path.join(" › ")}</p>` : ""}
+        <div class="ado-head ado-vhead"><h3 class="ado-t">${t ? t.innerHTML : ""}</h3>${am ? am.outerHTML : ""}</div>
+        ${gist ? gist.outerHTML : ""}
+        ${items.map((x) => x.outerHTML).join("")}
+      </section>`);
+    }
+    container.innerHTML = html.join("") || `<p class="ado-none">${empty || ""}</p>`;
+    const secs = [...container.querySelectorAll(".ado-vsec")];
+    if (container._adoClick) container.removeEventListener("click", container._adoClick);
+    container._adoClick = (e) => {
+      const t = e.target.closest(".ado-term");
+      if (t) { onTerm && onTerm(+t.dataset.term, t); return; }
+      const sg = e.target.closest(".ado-sage");
+      if (sg) { onSage && onSage(+sg.dataset.sage, sg); return; }
+      const s = e.target.closest(".ado-vsec");
+      if (s && onSection) onSection(s.dataset.id);
+    };
+    container.addEventListener("click", container._adoClick);
+    // the shown section for an outline section: its own, else its nearest ancestor's, else (only to
+    // scroll there) the last shown section before it
+    function find(id) {
+      const byId = (x) => secs.find((s) => s.dataset.id === x);
+      if (byId(id)) return { el: byId(id), own: true };
+      const node = outlineEl.querySelector(`.ado-node[data-id="${CSS.escape(id)}"]`);
+      for (let p = node && node.parentElement.closest(".ado-node"); p; p = p.parentElement.closest(".ado-node"))
+        if (byId(p.dataset.id)) return { el: byId(p.dataset.id), own: true };
+      const k = order.indexOf(id);
+      let prev = null;
+      for (const s of secs) if (order.indexOf(s.dataset.id) <= k) prev = s;
+      // before the first one: the first (the panel goes back to its top)
+      return prev || secs[0] ? { el: prev || secs[0], own: false } : null;
+    }
+    return {
+      count: secs.length,
+      ids: secs.map((s) => s.dataset.id),
+      els: secs,
+      // highlight the visuals of the section being read; scroll: bring them into view
+      mark(id, scroll, behavior = "smooth") {
+        secs.forEach((s) => s.classList.remove("ado-current"));
+        const f = find(id);
+        if (!f) return null;
+        if (f.own) f.el.classList.add("ado-current");
+        if (scroll) f.el.scrollIntoView({ behavior, block: "start" });
+        return f.el;
+      },
+    };
+  }
+
+  global.AnyDafOutline = { render, glance, glossary, visuals, VIS, md, esc, fixTerms, cellTone, RULING };
 })(typeof window !== "undefined" ? window : globalThis);
