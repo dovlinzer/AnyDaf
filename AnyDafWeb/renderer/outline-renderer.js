@@ -888,5 +888,8 @@
     };
   }
 
-  global.AnyDafOutline = { render, glance, glossary, visuals, VIS, md, esc, fixTerms, cellTone, RULING, diagram: diagramHTML };
+  // sageLinker(sages, lang): the outline's sage matcher for other text (the Gemara's English, the shiur):
+  // returns mark(html, seen) that turns each sage's first mention (per `seen` set) into an .ado-sage button
+  const sageLinker = (sages, lang) => (lang === "he" ? hebSageMatcher(sages) : sageMatcher(sages));
+  global.AnyDafOutline = { render, glance, glossary, visuals, VIS, md, esc, fixTerms, cellTone, RULING, diagram: diagramHTML, sageLinker };
 })(typeof window !== "undefined" ? window : globalThis);

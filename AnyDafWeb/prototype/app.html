@@ -442,6 +442,9 @@ body.dragging{cursor:col-resize;user-select:none}
 .tlg .row2{border-top:1px dashed var(--line)}
 .tlg button{font:500 11px/1.25 var(--sans);text-align:start;border:0;border-radius:4px;padding:1px 5px;background:var(--term);color:var(--ink);cursor:pointer;max-width:100%}
 .tlg button.moved{background:var(--amber-soft)}
+#text .ado-sage,#shiur .ado-sage{font:inherit;color:var(--teal);background:none;border:0;border-bottom:1px dotted var(--teal);padding:0;cursor:pointer}
+#text .ado-sage:hover,#shiur .ado-sage:hover{border-bottom-style:solid}
+.tlg button.moved.on{background:var(--blue);color:var(--panel)}   /* the selected sage stays blue even if he moved (white on amber was unreadable) */
 .tlg button:hover{outline:1px solid var(--blue)}
 .sage{padding:12px 4px 14px;border-top:1px solid var(--line);scroll-margin-top:6px;border-radius:4px}
 .sage:first-child{border-top:0}
@@ -592,7 +595,7 @@ html[lang="he"] .outhead h1,html[lang="he"] .outhead p{font-family:var(--hebrew)
 .more .sh{margin:-4px 0 0;font:12px/1.45 var(--sans);color:var(--muted)}
 .more label.tog{color:var(--blue);font-weight:600}   /* the setting's name, apart from its explanation below */
 .more .gl.sub{margin-top:6px}
-.more .gl{font:600 11px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.more .gl{font:700 11px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--teal)}   /* section headers teal, setting names blue, explanations grey */
 /* What to show: the outline, the text side, or both. On a phone only one at a time. */
 #showSeg .w{display:inline-block}
 @media (min-width:861px){
@@ -757,7 +760,7 @@ __SPRITE__
   <div class="stabs" id="stabs" role="tablist" aria-label="Settings sections"><button role="tab" data-st="layout">Layout</button><button role="tab" data-st="outline">Study tools</button><button role="tab" data-st="text">Text</button><button role="tab" data-st="ref">Reference</button><button role="tab" data-st="fb">Feedback</button></div>
   <div class="stab" data-st="layout" role="tabpanel">
    <div class="grp layout"><span class="gl">What the page shows</span>
-    <div class="seg" id="showSeg" role="group" aria-label="Show"><button data-s="outline" title="Only the outline">Outline</button><button data-s="both" title="The outline with the text beside it">Both</button><button data-s="text" title="The daf, Gemara or shiur in the middle; the study tools open as windows from the strip at the right">Text</button></div>
+    <div class="seg" id="showSeg" role="group" aria-label="Show"><button data-s="both" title="The outline with the text beside it">Both</button><button data-s="text" title="The daf, Gemara or shiur in the middle; the study tools open as windows from the strip at the right">Text</button><button data-s="outline" title="Only the outline">Outline</button></div>
     <p class="sh"><b>Text</b>: the daf, Gemara or shiur fills the page, and the study tools open as windows from the strip at the right, to move, resize or dock to a side.</p>
    </div>
    <div class="grp"><span class="gl">Arrangement</span>
@@ -794,6 +797,8 @@ __SPRITE__
    <div class="grp"><span class="gl">Reading</span>
     <label class="tog"><input type="checkbox" id="syncTog" checked> Follow the outline</label>
     <p class="sh">The text moves to each section as you read the outline.</p>
+    <label class="tog"><input type="checkbox" id="textLinksTog"> Links in the text</label>
+    <p class="sh">Sages’ names and weights and measures in the Gemara’s English and in the shiur are underlined, as in the outline; tap one for the sage’s card or the conversion.</p>
     <label class="tog" hidden><input type="checkbox" id="vcTog"> Color the Gemara by speaker</label>
     <p class="sh" hidden>Mishnah, baraita, questions, challenges, answers and verses in their own colors, in the text and on the daf. On a few dafim so far.</p>
    </div>
@@ -957,7 +962,11 @@ const {md,esc}=AnyDafOutline;
 // Measures link from the outline (author, 2026-10-28: the tools live with the outline, and the
 // Gemara is long and dense). Set MEASURES_IN_TEXT to true to mark them in the Gemara too.
 const MEASURES_IN_TEXT=false;
-const mu=(html,he)=>RTL||!MEASURES_IN_TEXT?html:AnyDafMeasures.tag(html,he);   // the Reference is English only so far
+const mu=(html,he)=>RTL||!(MEASURES_IN_TEXT||prefs.textLinks)?html:AnyDafMeasures.tag(html,he);
+// Settings → Text → "Links in the text" (prefs.textLinks): sages' names (once a line) and measures in the Gemara's
+// English and the shiur, underlined as in the outline. TL is this daf's sage matcher, or null.
+let TL=null;
+const sl=html=>TL?TL(html,new Set()):html;   // the Reference is English only so far
 const muOut=(html,seen)=>RTL?html:AnyDafMeasures.tag(html,'',seen);
 const prefs=(()=>{try{return JSON.parse(localStorage.getItem('adw')||'{}')}catch(e){return {}}})();
 function savePrefs(){try{localStorage.setItem('adw',JSON.stringify(prefs))}catch(e){}}
@@ -1057,9 +1066,10 @@ const firstAmud=s=>(s.from&&String(s.from).split('.')[0])||(String(s.amud||'').m
 // A daf with a Hebrew outline is the Israeli version: the Gemara with Steinsaltz's Hebrew
 // explanation in place of the English, and no English shiur (text or audio).
 let HE=false;
-const hxOf=it=>HE&&it.hx?`<p class="en hx" lang="he" dir="rtl">${md(it.hx)}</p>`:`<p class="en">${mu(md(it.en),it.he)}</p>`;
+const hxOf=it=>HE&&it.hx?`<p class="en hx" lang="he" dir="rtl">${md(it.hx)}</p>`:`<p class="en">${sl(mu(md(it.en),it.he))}</p>`;
 function renderDaf(d){
  D=d;current=null;
+ TL=prefs.textLinks&&!RTL&&(d.sages||[]).length?AnyDafOutline.sageLinker(d.sages,'en'):null;
  HE=RTL||!!(d.outline&&d.outline.lang==='he');document.body.classList.toggle('hemode',HE);
  const LS=HE?[['he','א','הגמרא בלבד'],['both','א+ביאור','הגמרא והביאור'],['en','ביאור','הביאור בלבד']]:[['he','א','Hebrew only'],['both','אA','Hebrew and English'],['en','A','English only']];
  LS.forEach(([l,t,a])=>document.querySelectorAll(`.seg.lang [data-l="${l}"]`).forEach(b=>{b.textContent=t;b.setAttribute('aria-label',a)}));
@@ -1079,8 +1089,8 @@ function renderDaf(d){
  $('shiur').innerHTML=d.shiur.length?d.shiur.map(b=>{
   if(b.t==='amud')return `<div class="amudbreak">${esc(amudName(d,b.x))}</div>`;
   if(b.t==='h2')return `<h2>${md(b.x)}</h2>`;if(b.t==='h3')return `<h3>${md(b.x)}</h3>`;if(b.t==='hr')return '<hr>';
-  if(b.t==='q')return b.pairs.map(q=>`<div class="quote" data-o="${q.o??-1}"><span class="q-lab">${esc(q.l||'')}</span><p class="q-he" lang="he">${esc(q.he)}</p><p class="q-en">${mu(md(q.en),q.he)}</p></div>`).join('');
-  return `<p>${md(b.x)}</p>`}).join(''):'<p>There is no written shiur for this daf yet.</p>';
+  if(b.t==='q')return b.pairs.map(q=>`<div class="quote" data-o="${q.o??-1}"><span class="q-lab">${esc(q.l||'')}</span><p class="q-he" lang="he">${esc(q.he)}</p><p class="q-en">${sl(mu(md(q.en),q.he))}</p></div>`).join('');
+  return `<p>${sl(mu(md(b.x)))}</p>`}).join(''):'<p>There is no written shiur for this daf yet.</p>';
  quoteEls=[...document.querySelectorAll('#shiur .quote')].filter(q=>+q.dataset.o>=0);
  decorateXrefs(d);
  // Outline
@@ -1522,6 +1532,10 @@ async function paintPageVoices(a){const svg=$('pageLay');svg.querySelectorAll('.
   const role=[];let hw=0;it.he.split(/\s+/).forEach((tok,ti)=>{const c=(tok.match(HWRE)||[]).length;const r=(sp.find(([x,y])=>ti>=x&&ti<y)||[])[2];for(let j=0;j<c;j++)role[hw++]=r});
   for(const w of rows)for(let k=2;k<w.length;k+=3){const r=role[w[k+2]];if(r)out+=`<rect class="vc-${r}" x="${w[k]/1e4}" y="${w[0]/1e4}" width="${w[k+1]/1e4}" height="${w[1]/1e4}"/>`}}
  if(out)svg.insertAdjacentHTML('afterbegin',`<g class="vcl">${out}</g>`)}
+$('textLinksTog').checked=!!prefs.textLinks;$('textLinksTog').onchange=()=>{prefs.textLinks=$('textLinksTog').checked;savePrefs();if(D)renderDaf(D)};
+// a sage's name in the text opens the sages panel, without moving the outline or the audio
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#text .ado-sage,#shiur .ado-sage');if(!b)return;
+ e.stopPropagation();e.preventDefault();openSage(+b.dataset.sage)},true);
 prefs.voices=false;   // turned off for now (author, 2026-12-01); the setting is hidden
 $('vcTog').checked=!!prefs.voices;$('vcTog').onchange=()=>{prefs.voices=$('vcTog').checked;savePrefs();paintVoices()};
 function textWord(e){const he=e.target.closest('#text .item .he,#shiur .quote .q-he');if(!he)return false;
