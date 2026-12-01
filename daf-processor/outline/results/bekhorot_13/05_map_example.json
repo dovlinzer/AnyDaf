@@ -1,18 +1,18 @@
 {
  "s1": {
-  "box": "What may an animal bought with *shevi'it* produce do?",
+  "box": "What a *shevi'it*-bought animal can be used for",
   "answer": null,
-  "move": "question",
+  "move": "statement",
   "links": []
  },
  "s2": {
-  "box": "Can *shevi'it* lamb redeem a doubtful *peter chamor*?",
-  "answer": "Rav Chisda: yes, since owner keeps and eats it",
+  "box": "Can a *shevi'it* lamb redeem a doubtful *peter chamor*?",
+  "answer": "For doubtful ones, yes — owner still eats it",
   "move": "question",
   "links": []
  },
  "s3": {
-  "box": "*Shevi'it* animal's firstborn exempt, but owes *matnot kehunah*",
+  "box": "A *shevi'it* animal's firstborn exempt from *bekhorah*, owes *matnot kehunah*",
   "answer": null,
   "move": "statement",
   "links": []
@@ -20,11 +20,11 @@
  "s4": {
   "box": "Why does *shevi'it* dough still owe *challah*?",
   "answer": "*Challah* has its own verse, \"throughout your generations\"",
-  "move": "question",
+  "move": "challenge",
   "links": []
  },
  "s5": {
-  "box": "Every kohen is suspect of using unredeemed *peter chamor*",
+  "box": "Every kohen is suspect of using an unredeemed *peter chamor*",
   "answer": null,
   "move": "statement",
   "links": []
@@ -36,25 +36,25 @@
   "links": []
  },
  "s7": {
-  "box": "Mishnah: lamb dies vs. donkey dies, R. Eliezer vs. Rabbis",
+  "box": "Mishnah: lamb dies or donkey dies before redemption",
   "answer": null,
   "move": "mishnah",
   "links": []
  },
  "s8": {
   "box": "How far does R. Eliezer compare donkey to firstborn son?",
-  "answer": "Verse compares them only regarding redemption, not benefit",
-  "move": "question",
+  "answer": null,
+  "move": "explanation",
   "links": []
  },
  "s9": {
-  "box": "When does the obligation to redeem begin?",
+  "box": "When does the duty to redeem a *peter chamor* begin?",
   "answer": null,
   "move": "question",
   "links": []
  },
  "s10": {
-  "box": "Rav Nachman: \"immediately\" valid after the fact, proper time 30 days",
+  "box": "Rav Nachman: \"immediately\" means valid after the fact",
   "answer": null,
   "move": "answer",
   "links": []
@@ -66,7 +66,7 @@
   "links": []
  },
  "s12": {
-  "box": "Rava: baraitot follow R. Eliezer vs. the Rabbis",
+  "box": "Rava: the two baraitot follow R. Eliezer and the Rabbis",
   "answer": null,
   "move": "resolution",
   "links": [
@@ -77,20 +77,20 @@
   ]
  },
  "s13": {
-  "box": "Mishnah: redemption precedes *arifah*; three more precedence pairs",
+  "box": "Mishnah: redemption precedes *arifah*; similar precedence rules",
   "answer": null,
   "move": "mishnah",
   "links": []
  },
  "s14": {
-  "box": "Gentile's share exempts firstborn; kohanim/levi'im still obligated",
+  "box": "Mishnah: gentile's share exempts firstborn; kohanim/Levi'im still obligated",
   "answer": null,
   "move": "mishnah",
   "links": []
  },
  "s15": {
-  "box": "Why open with the donkey, not the holier cow?",
-  "answer": "Donkey's laws are dear, or they are few",
+  "box": "Why does the tractate open with the donkey, not the cow?",
+  "answer": "Its laws are dear, or few",
   "move": "question",
   "links": []
  },
@@ -101,9 +101,9 @@
   "links": []
  },
  "s17": {
-  "box": "R. Oshaya: *kesef* acquires between Jew and gentile either way",
+  "box": "R. Oshaya: *kesef* alone acquires Jew-gentile in either direction",
   "answer": null,
-  "move": "statement",
+  "move": "baraita",
   "links": []
  },
  "s18": {
@@ -113,21 +113,21 @@
   "links": []
  },
  "s19": {
-  "box": "Rejected: inference from purchase of a gentile slave",
-  "answer": "Proves too much; a Jew's own case disproves it",
+  "box": "Can we learn this from buying a gentile slave?",
+  "answer": "No — that would wrongly allow document or *chazakah* too",
   "move": "challenge",
   "links": []
  },
  "s20": {
   "box": "Abaye derives *kesef* from \"your counterpart's hand\"",
   "answer": null,
-  "move": "answer",
+  "move": "explanation",
   "links": []
  },
  "s21": {
   "box": "How does a gentile acquire a Jew's animal?",
-  "answer": "Same verse: *kesef* is the gentile's mode too",
-  "move": "question",
+  "answer": null,
+  "move": "explanation",
   "links": []
  },
  "s22": {
@@ -137,19 +137,19 @@
   "links": []
  },
  "s23": {
-  "box": "Does Ameimar fit R. Yochanan or Reish Lakish?",
-  "answer": "Fits R. Yochanan; unclear what verse teaches for Reish Lakish",
+  "box": "Does Ameimar's view fit R. Yochanan or Reish Lakish?",
+  "answer": null,
   "move": "question",
   "links": []
  },
  "s24": {
   "box": "\"Your counterpart\" excludes *ona'ah* toward gentile and *hekdesh*",
   "answer": null,
-  "move": "answer",
+  "move": "explanation",
   "links": []
  },
  "s25": {
-  "box": "If robbing a gentile permitted, Ameimar must follow R. Yochanan",
+  "box": "If robbing a gentile is permitted, Ameimar must follow R. Yochanan",
   "answer": null,
   "move": "resolution",
   "links": [

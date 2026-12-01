@@ -34,7 +34,7 @@ SITE_DATA = HERE.parent / "AnyDafWeb" / "site" / "data"
 POLL_INTERVAL = 60
 SUFFIX_TAG = {"M": "opus55_medium", "H": "opus55_high", "V2": "opus55_medium_v2", "Example": "example"}
 
-MOVES = ["mishnah", "baraita", "statement", "question", "answer", "challenge", "resolution", "proof",
+MOVES = ["mishnah", "baraita", "statement", "explanation", "question", "answer", "challenge", "resolution", "proof",
          "dispute", "ruling", "story", "aside"]
 KINDS = ["answers", "challenges", "supports", "qualifies", "continues", "returns_to"]
 
@@ -43,8 +43,8 @@ SYSTEM_PROMPT = f"""You are drawing the argument map for an existing study outli
 For every section return:
 
 - `box`: the section's point in at most seven words, for a small box. A statement or a question, not a topic ("Even Sumkhos requires the oath", "Why does R. Yosi rule differently?", not "Sumkhos and the oath"). Keep the outline's terms and its transliteration, italicized with *...*. It may be the section's own title when the title is already that short.
-- `answer`: only when the section asks a question (or raises a challenge) and its answer is given inside this same section rather than in a subsection of its own: that answer in at most eight words ("Each can say: I didn't rely on you"). Otherwise null. When the answers are the section's subsections, leave it null: the subsections are the answer.
-- `move`: what the section does, one of: {", ".join(MOVES)}. `mishnah` and `baraita` are the sources themselves; `statement` is an amora's teaching; `resolution` closes a question or a dispute; `ruling` gives the halakha; `aside` is a tangent.
+- `answer`: only when the section asks a question (or raises a challenge) and its answer is given inside this same section rather than in a subsection of its own: that answer in at most eight words ("Each can say: I didn't rely on you"). The map shows it as its own ANSWER box under the question, so then `box` is the question alone and `move` is "question" or "challenge". Otherwise null. When the answers are the section's subsections, leave it null: the subsections are the answer.
+- `move`: what the section does, one of: {", ".join(MOVES)}. `mishnah` and `baraita` are the sources themselves; `statement` is an amora's teaching; `explanation` clarifies a source, a term or a case (what the Mishnah means, how a verse is read, what the case is) without answering a question just asked; `answer` responds to a question or challenge; `resolution` closes a question or a dispute; `ruling` gives the halakha; `aside` is a tangent.
 - `links`: arrows, and very few of them. Give an arrow ONLY where the nesting and the order of the boxes cannot show the connection: the Gemara comes back to an earlier point after discussing something else ("returns_to"), or a challenge or proof aims at a section that is not its parent and not the box just before it ("challenges", "supports"). Never draw an arrow from a subsection to its parent or to a sibling just above it, and never to say a section continues or answers what precedes it: the layout already says that. Most dafim need no arrows at all; a long sugya might need one to three. Each arrow is {{"to": "<earlier section id>", "kind": one of {", ".join(KINDS)}}}. Where the outline already gives `returns_to`, keep it.
 
 Return only JSON, no prose: {{"sections": {{"<id>": {{"box": "...", "answer": null or "...", "move": "...", "links": [...]}}, ...}}}} with every section id you were given."""

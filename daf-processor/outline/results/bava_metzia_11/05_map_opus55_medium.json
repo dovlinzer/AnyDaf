@@ -1,112 +1,107 @@
 {
  "s1": {
-  "box": "Why does *chatzer* escape *ein shaliach le'dvar aveirah*?",
-  "answer": "Chatzer has no obligation and no choice",
-  "move": "question",
+  "box": "Two reasons *chatzer* escapes *ein shaliach le'dvar aveirah*",
+  "answer": null,
+  "move": "explanation",
   "links": []
  },
  "s2": {
-  "box": "What does a *get* in *chatzer* teach about the dispute?",
+  "box": "Recast dispute: *get* vs. found items, girl vs. boy",
   "answer": null,
   "move": "question",
   "links": []
  },
  "s3": {
-  "box": "For *get*, all agree *chatzer* acts as her hand",
-  "answer": "Dispute is really about found items",
-  "move": "resolution",
+  "box": "Does anyone deny *chatzer* acts as a hand?",
+  "answer": "For *get* all agree; dispute is found items",
+  "move": "challenge",
   "links": []
  },
  "s4": {
-  "box": "Or: dispute is girl vs. boy, or no dispute",
+  "box": "Alternatively: girl vs. boy, or no real dispute",
   "answer": null,
-  "move": "resolution",
+  "move": "explanation",
   "links": []
  },
  "s5": {
-  "box": "Mishnah: field acquires a found animal that cannot flee",
+  "box": "Field acquires only a found animal that cannot flee",
   "answer": null,
   "move": "mishnah",
   "links": []
  },
  "s6": {
-  "box": "Must the owner stand beside his field?",
-  "answer": null,
-  "move": "question",
-  "links": []
- },
- "s7": {
-  "box": "Unsecured *chatzer* acquires only if owner stands beside it",
+  "box": "*Omed be'tzad sadehu*: condition, source, and a challenge",
   "answer": null,
   "move": "statement",
   "links": []
  },
+ "s7": {
+  "box": "Why must owner stand beside field if *chatzer* acquires unaware?",
+  "answer": "Applies only to an unsecured *chatzer*",
+  "move": "challenge",
+  "links": []
+ },
  "s8": {
-  "box": "Is there a textual source for this condition?",
+  "box": "Source for Shmuel's condition in laws of *shikhchah*",
   "answer": null,
   "move": "question",
   "links": []
  },
  "s9": {
-  "box": "Sheaf remembered then forgotten: field vs. town",
-  "answer": "Standing beside it makes field like *chatzer*",
-  "move": "resolution",
+  "box": "*Baraita* on forgotten sheaf seems self-contradictory",
+  "answer": "Remembered-then-forgotten sheaf needs standing in field",
+  "move": "challenge",
   "links": []
  },
  "s10": {
   "box": "Maybe field/town differ by Torah edict, not *chatzer*",
-  "answer": "\"It shall be\" shows they don't differ",
+  "answer": "\"It shall be\" shows difference stems from *chatzer*",
   "move": "challenge",
   "links": []
  },
  "s11": {
-  "box": "Ulla and Rabba bar bar Chana agree with Shmuel",
+  "box": "Ulla and Rabba bar bar Chana affirm Shmuel's condition",
   "answer": null,
   "move": "statement",
   "links": []
  },
  "s12": {
-  "box": "Rabban Gamliel's shipboard tithes: how did they transfer?",
+  "box": "Rabban Gamliel's shipboard tithes challenge Shmuel's condition",
   "answer": null,
   "move": "question",
   "links": []
  },
  "s13": {
-  "box": "Recipients weren't beside the field; Ulla dismisses the question",
+  "box": "Were recipients standing beside the field on the ship?",
   "answer": null,
   "move": "challenge",
   "links": []
  },
  "s14": {
-  "box": "Answer: tithes passed via *kinyan agav* with rented land",
+  "box": "Tithes passed via *kinyan agav* with rented land",
   "answer": null,
   "move": "answer",
   "links": []
  },
  "s15": {
-  "box": "Rava: *tovat hana'ah* can't pass by *agav*, so *chatzer*",
+  "box": "Why not transfer by *chalifin*? *Tovat hana'ah* isn't property",
   "answer": null,
   "move": "challenge",
-  "links": [
-   {
-    "to": "s14",
-    "kind": "challenges"
-   }
-  ]
+  "links": []
  },
  "s16": {
-  "box": "Tithes must be given, not bartered; *agav* answer stands",
+  "box": "Tithes must be *given*, not sold via *chalifin*",
   "answer": null,
   "move": "resolution",
   "links": [
    {
     "to": "s14",
-    "kind": "supports"
+    "kind": "returns_to"
    }
   ]
  },
  "s17": {
-  "box": "Even via *chatzer*, giver's intent needs no standing beside it",
+  "box": "Giver's intent lets unsecured *chatzer* suffice without presence",
   "answer": null,
   "move": "answer",
   "links": []

@@ -538,7 +538,12 @@ body.mapmode #outline,body.mapmode #terms{display:none}
 .am-box.d0{font-weight:650;font-size:.98rem;background:var(--grey-soft)}.am-box.d0.cur{background:var(--range)}
 .am-box .n{flex:none;min-width:1.5em;height:1.5em;border-radius:99px;display:grid;place-items:center;font-size:.72rem;font-weight:600;color:var(--muted);background:var(--ground)}
 .am-box .t{flex:1}.am-box .t em{font-style:italic}
-.am-box .an{display:block;margin-top:3px;font-weight:500;font-size:.86rem;color:var(--vc-answer)}
+.am-box.am-ans{font-weight:500;background:color-mix(in srgb,var(--vc-answer) 7%,var(--panel))}
+.am-box.am-ans .n{background:none;color:var(--vc-answer);font-size:.9rem}
+.am-box[aria-expanded="true"]{border-color:var(--mv,var(--blue));border-bottom-left-radius:0;border-bottom-right-radius:0}
+.am-open{margin-top:-6px;padding:10px 14px 6px;border:1px solid var(--line);border-top:0;border-radius:0 0 8px 8px;background:var(--panel);font-size:.95rem;max-width:100%;box-sizing:border-box}
+.am-open .am-none{color:var(--muted);font-style:italic;margin:0 0 4px}
+.mv-explanation{--mv:var(--teal)}
 .am-box .mv{flex:none;font-size:.68rem;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:var(--mv,var(--muted));margin-top:2px}
 .argmap svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .argmap path{fill:none;stroke:var(--k);stroke-width:1.6;opacity:.75}.argmap path.hot{stroke-width:2.6;opacity:1}
@@ -779,7 +784,6 @@ __SPRITE__
 <p class="dedline" id="dedLine" hidden></p>
 <nav class="frail" id="frail" aria-label="Study tools" hidden>
  <button type="button" data-fw="outline"><span>☰</span>Outline</button>
- <button type="button" data-fw="map"><span>⧉</span>Map</button>
  <button type="button" data-fw="charts"><span>▦</span>Charts</button>
  <button type="button" data-fw="pictures"><span>◩</span>Pictures</button>
  <button type="button" data-fw="summary"><span>≡</span>Summary</button>
@@ -916,7 +920,7 @@ function savePrefs(){try{localStorage.setItem('adw',JSON.stringify(prefs))}catch
 // the code goes through tr(), keyed by the English.
 const UI=(()=>{const q=new URLSearchParams(location.search).get('lang');if(q==='he'||q==='en'){prefs.ui=q;savePrefs()}return prefs.ui==='he'?'he':'en'})();
 const RTL=UI==='he';
-const HEW={'Daf at center':'הדף במרכז','Charts':'טבלאות','Pictures':'איורים','Daf summary':'סיכום הדף','Terms':'מושגים','Measures':'מידות','Dock on the left':'הצמדה לשמאל','Dock on the right':'הצמדה לימין','Open the chart':'פתיחת הטבלה','Open the picture':'פתיחת האיור','No charts on this daf.':'אין טבלאות בדף זה.','No pictures on this daf.':'אין איורים בדף זה.','No summary for this daf yet.':'אין עדיין סיכום לדף זה.','No outline for this daf yet.':'אין עדיין מתווה לדף זה.','Dots beside the line':'נקודות לצד השורה','Close':'סגירה','Key terms':'מושגי מפתח','All terms on the daf':'כל המושגים בדף','Outline':'מתווה','Map':'מפה','Statement':'מימרא','Resolution':'הכרעה','Proof':'ראיה','Dispute':'מחלוקת','Ruling':'הלכה','Aside':'אגב','answers':'עונה על','challenges':'מקשה על','supports':'מסייע ל','qualifies':'מסייג את','continues':'ממשיך את','returns to':'חוזר אל','Each box is a section of the outline, nested under the one it answers or develops. Click a box to open it in the outline.':'כל תיבה היא פרק במתווה, משובצת תחת הפרק שהיא עונה עליו או מפתחת. לחיצה על תיבה פותחת אותה במתווה.','Color the Gemara by speaker':'צביעת הגמרא לפי דובר','Mishnah':'משנה','Baraita / tannaitic source':'ברייתא / מקור תנאי','Verse':'פסוק','Question':'שאלה','Challenge':'קושיה','Answer':'תשובה','An amora’s statement':'מימרא של אמורא','Story':'מעשה','Conclusion':'מסקנה','Uncolored: the Gemara’s own voice (stam). Marked automatically, so some lines may be off.':'ללא צבע: לשון הגמרא עצמה (סתמא). הסימון נעשה אוטומטית, ולכן ייתכנו טעויות.','Hebrew':'עברית','Common Aramaic word':'מילה ארמית נפוצה','In English':'באנגלית','or':'או','Jastrow refers to':'יאסטרוב מפנה אל','See':'ראו','Steinsaltz':'שטיינזלץ','Looking up':'מחפש את','No dictionary entry found for':'לא נמצא ערך במילון עבור','Entries for the form':'ערכים לצורה','Other possible forms:':'צורות אפשריות נוספות:','More':'עוד','from':'מתוך','Sefaria has no English translation of this passage.':'אין בספריא תרגום לאנגלית לקטע זה.','Sources':'מקורות','Rambam references':'הפניות לרמב"ם','Show the sources':'הצגת המקורות','Hide the sources':'הסתרת המקורות','Off':'כבוי','Margin sources':'מראי מקומות','Under the line':'מתחת לשורה','In the margin':'בשוליים','Halakha':'הלכה','Shas':'ש"ס','Verse':'פסוק','Go to this daf':'לדף זה','Open on Sefaria':'פתיחה בספריא','Show the passage':'הצגת הקטע','Hide the passage':'הסתרת הקטע','Loading…':'טוען…','Sefaria has no text for this reference.':'אין בספריא טקסט למקור זה.','Couldn’t load this passage. Use “Open on Sefaria” below.':'לא ניתן לטעון את הקטע. אפשר לפתוח אותו בספריא.','Ein Mishpat':'עין משפט','Mesoret HaShas':'מסורת הש"ס','Verses':'פסוקים','Daf summary':'סיכום הדף','Relationships':'קשרים','All sages':'כל החכמים','Sages':'חכמים','Sages chart: show every sage':'לוח החכמים: כל החכמים','The chart as a page ↗':'הלוח בעמוד נפרד ↗','Sages of the Talmud':'חכמי התלמוד',
+const HEW={'Explanation':'ביאור','The subsections below carry this part.':'הפרקים שלהלן מפרטים חלק זה.','Daf at center':'הדף במרכז','Charts':'טבלאות','Pictures':'איורים','Daf summary':'סיכום הדף','Terms':'מושגים','Measures':'מידות','Dock on the left':'הצמדה לשמאל','Dock on the right':'הצמדה לימין','Open the chart':'פתיחת הטבלה','Open the picture':'פתיחת האיור','No charts on this daf.':'אין טבלאות בדף זה.','No pictures on this daf.':'אין איורים בדף זה.','No summary for this daf yet.':'אין עדיין סיכום לדף זה.','No outline for this daf yet.':'אין עדיין מתווה לדף זה.','Dots beside the line':'נקודות לצד השורה','Close':'סגירה','Key terms':'מושגי מפתח','All terms on the daf':'כל המושגים בדף','Outline':'מתווה','Map':'מפה','Statement':'מימרא','Resolution':'הכרעה','Proof':'ראיה','Dispute':'מחלוקת','Ruling':'הלכה','Aside':'אגב','answers':'עונה על','challenges':'מקשה על','supports':'מסייע ל','qualifies':'מסייג את','continues':'ממשיך את','returns to':'חוזר אל','Each box is a section of the outline, nested under the one it answers or develops. Click a box to open it in the outline.':'כל תיבה היא פרק במתווה, משובצת תחת הפרק שהיא עונה עליו או מפתחת. לחיצה על תיבה פותחת אותה במתווה.','Color the Gemara by speaker':'צביעת הגמרא לפי דובר','Mishnah':'משנה','Baraita / tannaitic source':'ברייתא / מקור תנאי','Verse':'פסוק','Question':'שאלה','Challenge':'קושיה','Answer':'תשובה','An amora’s statement':'מימרא של אמורא','Story':'מעשה','Conclusion':'מסקנה','Uncolored: the Gemara’s own voice (stam). Marked automatically, so some lines may be off.':'ללא צבע: לשון הגמרא עצמה (סתמא). הסימון נעשה אוטומטית, ולכן ייתכנו טעויות.','Hebrew':'עברית','Common Aramaic word':'מילה ארמית נפוצה','In English':'באנגלית','or':'או','Jastrow refers to':'יאסטרוב מפנה אל','See':'ראו','Steinsaltz':'שטיינזלץ','Looking up':'מחפש את','No dictionary entry found for':'לא נמצא ערך במילון עבור','Entries for the form':'ערכים לצורה','Other possible forms:':'צורות אפשריות נוספות:','More':'עוד','from':'מתוך','Sefaria has no English translation of this passage.':'אין בספריא תרגום לאנגלית לקטע זה.','Sources':'מקורות','Rambam references':'הפניות לרמב"ם','Show the sources':'הצגת המקורות','Hide the sources':'הסתרת המקורות','Off':'כבוי','Margin sources':'מראי מקומות','Under the line':'מתחת לשורה','In the margin':'בשוליים','Halakha':'הלכה','Shas':'ש"ס','Verse':'פסוק','Go to this daf':'לדף זה','Open on Sefaria':'פתיחה בספריא','Show the passage':'הצגת הקטע','Hide the passage':'הסתרת הקטע','Loading…':'טוען…','Sefaria has no text for this reference.':'אין בספריא טקסט למקור זה.','Couldn’t load this passage. Use “Open on Sefaria” below.':'לא ניתן לטעון את הקטע. אפשר לפתוח אותו בספריא.','Ein Mishpat':'עין משפט','Mesoret HaShas':'מסורת הש"ס','Verses':'פסוקים','Daf summary':'סיכום הדף','Relationships':'קשרים','All sages':'כל החכמים','Sages':'חכמים','Sages chart: show every sage':'לוח החכמים: כל החכמים','The chart as a page ↗':'הלוח בעמוד נפרד ↗','Sages of the Talmud':'חכמי התלמוד',
  'Choose a daf':'בחירת דף','Continue Learning':'להמשך הלימוד',"Today's Learning":'הלימוד היום',"This Week's Learning":'הלימוד השבוע',"This Month's Learning":'הלימוד החודש','Illustrated Talmud':'התלמוד המאויר','Yeshivat Chovevei Torah':'ישיבת חובבי תורה','Previous daf':'הדף הקודם','Previous daf (←)':'הדף הקודם (→)','Masechet':'מסכת','Daf':'דף','Next daf':'הדף הבא','Next daf (→)':'הדף הבא (←)',
  "Go to today's daf yomi":'לדף היומי של היום','Daf Yomi':'הדף היומי','Origin':'מקור','verse':'פסוק','Listen':'האזנה','Key terms list':'רשימת המושגים','Collapsible outline':'מתווה מתקפל','Icons in charts':'סמלים בטבלאות','Start with sections open':'הסעיפים פתוחים בפתיחת הדף','{0} tagged to this daf, more nearby and across the tractate':'{0} מתויגים לדף זה, ועוד בדפים הסמוכים ובמסכת','Flags on headings':'כפתורי הערה ליד הכותרות','Choose a daf…':'בחירת דף…','Two text panes':'שתי חלוניות טקסט','Show a second text beside the first':'טקסט שני לצד הראשון','Close the audio player':'סגירת נגן השמע','Settings':'הגדרות','Close settings':'סגירת ההגדרות','Quizzes & Games':'חידונים ומשחקים','Quizzes and games on this daf':'חידונים ומשחקים על הדף','Study tools':'כלי לימוד','Outline version':'גרסת המתווה','Show':'תצוגה','Only the outline':'המתווה בלבד','Outline':'מתווה',
  'The outline with the text beside it':'המתווה והטקסט זה לצד זה','Both':'שניהם','Only the Gemara, shiur or daf page':'הגמרא או צילום הדף בלבד','Text':'טקסט',
@@ -1320,12 +1324,12 @@ function fwLayoutDocks(){const top=$('main').getBoundingClientRect().top;let L=0
 function fwOpen(k){if(!focusOn())return;
  if(k==='glossary'){openGloss(null);return}if(k==='sages'){$('sagesBtn').click();return}if(k==='measures'){$('refBtn').click();return}
  const key=k==='map'?'outline':k,title={outline:'Outline',charts:'Charts',pictures:'Pictures',summary:'Daf summary'}[key];
- const w=fwMake(key,title);if(key==='outline'){setOutMode(k==='map'?'map':'outline')}else fwFill(key);
+ const w=fwMake(key,title);if(key==='outline'){if(k==='map')setOutMode('map')}else fwFill(key);
  w.hidden=false;w.style.zIndex=++fwZ;if(w._dock)fwDock(w,w._dock);w._save();fwMark()}
 function fwClose(k){const w=FW[k];if(!w)return;if(w._dock){w._dock=null;w.classList.remove('docked')}   // a closed window forgets its dock
  w._save();w.hidden=true;fwLayoutDocks();fwMark()}
 function fwMark(){document.querySelectorAll('#frail [data-fw]').forEach(b=>{const k=b.dataset.fw,w=FW[k==='map'?'outline':k];
- b.setAttribute('aria-pressed',String(!!w&&!w.hidden&&(k!=='map'&&k!=='outline'||(k==='map')===mapOn)))})}
+ b.setAttribute('aria-pressed',String(!!w&&!w.hidden))})}
 // charts / pictures / summary, gathered from the rendered outline
 function fwFill(k){const w=FW[k];if(!w)return;const body=w.querySelector('.fwb');body.classList.add('ado');   // the renderer's styles are scoped to .ado
  if(!D||!D.outline){body.innerHTML=`<p>${esc(tr('No outline for this daf yet.'))}</p>`;return}
@@ -1361,7 +1365,7 @@ $('frail').onclick=e=>{const b=e.target.closest('[data-fw]');if(!b)return;const 
  if(w&&!w.hidden&&b.getAttribute('aria-pressed')==='true')fwClose(k==='map'?'outline':k);else fwOpen(k)};
 addEventListener('resize',()=>{if(focusOn())fwLayoutDocks()});
 // ---------- the argument map (daf-processor/map_pass.py: outline.map = {section id: {box, move, links}}) ----------
-const MOVE_LAB={mishnah:'Mishnah',baraita:'Baraita',statement:'Statement',question:'Question',answer:'Answer',challenge:'Challenge',
+const MOVE_LAB={mishnah:'Mishnah',baraita:'Baraita',statement:'Statement',explanation:'Explanation',question:'Question',answer:'Answer',challenge:'Challenge',
  resolution:'Resolution',proof:'Proof',dispute:'Dispute',ruling:'Ruling',story:'Story',aside:'Aside'};
 const KIND_LAB={answers:'answers',challenges:'challenges',supports:'supports',qualifies:'qualifies',continues:'continues',returns_to:'returns to'};
 let mapOn=false;
@@ -1370,14 +1374,23 @@ function drawArgMap(){const el=$('argmap'),o=D&&D.outline,m=o&&o.map;el.innerHTM
  const no={};rows.forEach(r=>no[r.n.id]=r.num);
  const links=[];rows.forEach(({n})=>((m[n.id]||{}).links||[]).forEach(l=>{if(no[l.to])links.push({a:n.id,b:l.to,k:l.kind,lo:no[l.to],hi:no[n.id]})}));
  el.innerHTML=`<div class="am-list">${rows.map(({n,d,num})=>{const e=m[n.id]||{},mv=e.answer&&/answer|resolution/.test(e.move||'')?'question':(e.move||'');
-   return `<button type="button" class="am-box d${Math.min(d,1)} ${mv?'mv-'+mv:''}${d===0?' am-top':''}" data-id="${esc(n.id)}" style="margin-inline-start:${d*18}px">
-    <span class="n">${num}</span><span class="t">${md(e.box||n.title)}${e.answer?`<span class="an">→ ${md(e.answer)}</span>`:''}</span>${mv?`<span class="mv">${esc(tr(MOVE_LAB[mv]||mv))}</span>`:''}</button>`}).join('')}</div>
+   const ind=d*18;
+   return `<button type="button" class="am-box d${Math.min(d,1)} ${mv?'mv-'+mv:''}${d===0?' am-top':''}" data-id="${esc(n.id)}" style="margin-inline-start:${ind}px" aria-expanded="false">
+    <span class="n">${num}</span><span class="t">${md(e.box||n.title)}</span>${mv?`<span class="mv">${esc(tr(MOVE_LAB[mv]||mv))}</span>`:''}</button>`
+    +(e.answer?`<button type="button" class="am-box am-ans mv-answer" data-id="${esc(n.id)}" style="margin-inline-start:${ind+18}px"><span class="n">↳</span><span class="t">${md(e.answer)}</span><span class="mv">${esc(tr('Answer'))}</span></button>`:'')
+    +`<div class="am-open ado" data-for="${esc(n.id)}" style="margin-inline-start:${ind+18}px" hidden></div>`}).join('')}</div>
   <svg aria-hidden="true"></svg>
   <div class="am-key">${links.length?[...new Set(links.map(l=>l.k))].map(k=>`<span class="k-${k}"><i></i>${esc(tr(KIND_LAB[k]))}</span>`).join(''):''}
    <span class="note">${esc(tr('Each box is a section of the outline, nested under the one it answers or develops. Click a box to open it in the outline.'))}</span></div>`;
- el.onclick=e=>{const b=e.target.closest('.am-box');if(!b)return;const id=b.dataset.id;
-  setOutMode('outline');if(view&&view.open)view.open(id);setCurrent(id,true);
-  requestAnimationFrame(()=>{outHold=0;view&&view.scrollToSection(id)})};
+ // a click opens that section's own text, bullets, charts and pictures under its box (and closes it again);
+ // the map stays the map, and the text side follows as usual
+ el.onclick=e=>{const b=e.target.closest('.am-box');if(!b)return;const id=b.dataset.id,pn=el.querySelector(`.am-open[data-for="${CSS.escape(id)}"]`);
+  const open=pn.hidden;if(open&&!pn.innerHTML){const nd=$('outline').querySelector(`.ado-node[data-id="${CSS.escape(id)}"]`),body=nd&&nd.querySelector(':scope>.ado-body');
+   if(body)pn.innerHTML=body.innerHTML;
+   else if(nd)pn.innerHTML=[...nd.children].filter(x=>!x.matches('.ado-head,.ado-node,.ado-divider')).map(x=>x.outerHTML).join('');
+   pn.dataset.level=$('outline').dataset.level||'2';if(!pn.innerHTML.trim())pn.innerHTML=`<p class="am-none">${esc(tr('The subsections below carry this part.'))}</p>`}
+  pn.hidden=!open;el.querySelectorAll(`.am-box[data-id="${CSS.escape(id)}"]`).forEach(x=>x.setAttribute('aria-expanded',String(open)));
+  if(open)setCurrent(id,true);requestAnimationFrame(()=>el._draw&&el._draw())};
  el.onmouseover=e=>{const b=e.target.closest('.am-box'),id=b&&b.dataset.id;el.querySelectorAll('path').forEach(p=>p.classList.toggle('hot',!!id&&(p.dataset.a===id||p.dataset.b===id)));
   el.querySelectorAll('.am-box').forEach(x=>x.classList.toggle('hot',!!id&&[...el.querySelectorAll(`path[data-a="${CSS.escape(id)}"],path[data-b="${CSS.escape(id)}"]`)].some(p=>p.dataset.a===x.dataset.id||p.dataset.b===x.dataset.id)&&x!==b))};
  // arrows: lanes beside the boxes, shortest spans nearest

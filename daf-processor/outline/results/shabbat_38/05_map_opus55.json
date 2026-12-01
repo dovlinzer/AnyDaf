@@ -1,100 +1,90 @@
 {
  "s1": {
-  "box": "May food on an unattended stove be eaten?",
+  "box": "Can food left on the stove cooking be eaten?",
   "answer": null,
   "move": "question",
   "links": []
  },
  "s2": {
-  "box": "*\"And the halakha is no different\"* — two readings",
+  "box": "R. Chiyya bar Abba's ruling read two ways",
   "answer": null,
-  "move": "statement",
+  "move": "dispute",
   "links": []
  },
  "s3": {
-  "box": "Baraita challenges the lenient reading",
+  "box": "Baraita fits strict reading, not lenient one",
   "answer": null,
   "move": "challenge",
   "links": []
  },
  "s4": {
-  "box": "Baraita: fully cooked food differs by tanna",
+  "box": "Baraita: fully cooked vs. unfinished food rules",
   "answer": null,
   "move": "baraita",
   "links": []
  },
  "s5": {
   "box": "Does the baraita predate the decree?",
-  "answer": "Fits Rav Nachman; still hard for Rabba/Rav Yosef",
-  "move": "resolution",
+  "answer": "Rav Nachman fits; Rabba/Rav Yosef remain difficult both ways",
+  "move": "question",
   "links": []
  },
  "s6": {
-  "box": "Why the *kenas* applies even to forgetting",
-  "answer": null,
-  "move": "statement",
-  "links": [
-   {
-    "to": "s2",
-    "kind": "returns_to"
-   }
-  ]
+  "box": "Why the decree penalizes even true forgetting",
+  "answer": "People falsely claimed forgetting, so Sages fined all",
+  "move": "explanation",
+  "links": []
  },
  "s7": {
-  "box": "R. Meir and R. Yehuda contradict their own opening rulings",
+  "box": "R. Meir and R. Yehuda contradict earlier rulings",
   "answer": null,
   "move": "challenge",
-  "links": [
-   {
-    "to": "s4",
-    "kind": "returns_to"
-   }
-  ]
+  "links": []
  },
  "s8": {
-  "box": "Is one who left a pot on purpose penalized?",
-  "answer": "R. Yosei's Tzippori rulings concern the next Shabbat only",
+  "box": "Is one who left pot deliberately penalized?",
+  "answer": "R. Yosei's ruling meant for next Shabbat, not that day",
   "move": "question",
   "links": []
  },
  "s9": {
-  "box": "Do shriveled eggs *mitztamek ve'yafeh lo*?",
-  "answer": "Yes, confirmed by Rav Chama's meal with Rebbi",
+  "box": "Do shriveled eggs actually improve with cooking?",
+  "answer": "Yes, Rav Chama bar Chanina ate shriveled eggs with Rebbi",
   "move": "proof",
   "links": []
  },
  "s10": {
-  "box": "When may a removed pot be returned (*chazarah*)?",
+  "box": "When may a pot be returned to the stove?",
   "answer": null,
   "move": "question",
   "links": []
  },
  "s11": {
-  "box": "*Chazarah* is permitted even on Shabbat itself",
+  "box": "*Chazarah* permitted even on Shabbat itself",
   "answer": null,
   "move": "statement",
   "links": []
  },
  "s12": {
-  "box": "Does setting the pot down end *chazarah*?",
+  "box": "Does setting pot down forbid its return?",
   "answer": null,
   "move": "dispute",
   "links": []
  },
  "s13": {
-  "box": "Does original intent to return it matter?",
+  "box": "Does original intent to return matter?",
   "answer": null,
   "move": "dispute",
   "links": []
  },
  "s14": {
-  "box": "Stick, bed, or second urn: unresolved cases",
-  "answer": "*Teiku* — left unresolved",
+  "box": "Stick, bed, or transferred urn—unresolved",
+  "answer": null,
   "move": "question",
   "links": []
  },
  "s15": {
-  "box": "*Tanur* and *kupach*: rules differ by fuel",
+  "box": "*Tanur* and *kupach* rules for placing pots",
   "answer": null,
   "move": "mishnah",
   "links": []
@@ -102,49 +92,49 @@
  "s16": {
   "box": "*Tanur* always forbidden; *kupach* follows its fuel",
   "answer": null,
-  "move": "mishnah",
+  "move": "explanation",
   "links": []
  },
  "s17": {
-  "box": "May a pot lean against a *tanur*?",
+  "box": "Does Mishnah permit leaning a pot against *tanur*?",
   "answer": null,
   "move": "dispute",
   "links": []
  },
  "s18": {
-  "box": "Why does a *kupach* follow its fuel?",
-  "answer": "Its heat is between a stove's and an oven's",
-  "move": "answer",
+  "box": "Why is *kupach* status intermediate, not fixed?",
+  "answer": "Its heat lies between a stove's and an oven's",
+  "move": "question",
   "links": []
  },
  "s19": {
-  "box": "How many pots fit a *kupach* vs. stove?",
-  "answer": "*Kupach* holds one, stove (double *kupach*) holds two",
-  "move": "statement",
+  "box": "Does a *kupach* hold one pot or two?",
+  "answer": "One pot; stove is like a double *kupach*",
+  "move": "question",
   "links": []
  },
  "s20": {
-  "box": "Heating food without fire; the Tiberias pipe",
+  "box": "Mishnah: indirect heating of egg and water",
   "answer": null,
   "move": "mishnah",
   "links": []
  },
  "s21": {
-  "box": "Roasting an egg by indirect heat is forbidden",
+  "box": "Egg may not be roasted by indirect heat",
   "answer": null,
-  "move": "mishnah",
+  "move": "explanation",
   "links": []
  },
  "s22": {
-  "box": "Status of water heated through a hot-spring pipe",
+  "box": "Tiberias pipe water heated through hot spring",
   "answer": null,
   "move": "ruling",
   "links": []
  },
  "s23": {
-  "box": "Is one liable for roasting the egg?",
-  "answer": "Rav Yosef: liable to a *chatat*",
-  "move": "ruling",
+  "box": "Is one liable who roasted the egg?",
+  "answer": "Yes, liable to a *chatat* for cooking",
+  "move": "question",
   "links": []
  }
 }
