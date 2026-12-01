@@ -112,7 +112,7 @@ body.voices .vc-conclusion{font-weight:700}
 .vkey[hidden],body:not(.voices) .vkey,body:not(.voices) .vcl{display:none}
 #gem[data-mode="shiur"] .vkey{display:none}
 .vkey .vnote{cursor:help}
-#pageLay .plk rect{fill:var(--teal)}
+#pageLay .plk rect{fill:#D97706}   /* amber, apart from the section's blue border on the scan */
 #pageLay .vcl{mix-blend-mode:lighten}#pageLay .vcl rect{fill:var(--vc)}
 .vkey span{display:inline-flex;align-items:center;gap:.3rem}.vkey i{width:.7rem;height:.7rem;border-radius:2px;background:var(--vc);display:inline-block}
 
@@ -1917,7 +1917,7 @@ function helpAt(x,y){const h=hitAt(x,y,true);if(!h)return false;
  $('pageLay').querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));$('pageLay').querySelectorAll(hitSel(h)).forEach(x=>x.classList.add('sel'));pageHelp(h,wordAt(x,y,h));return true}
 $('pageImg').addEventListener('contextmenu',e=>{if(e.target.closest('#pageMg,.pgtog,.pgdot'))return;
  if(Date.now()-longAt<1500){e.preventDefault();return}
- if(hitAt(e.clientX,e.clientY)){e.preventDefault();helpAt(e.clientX,e.clientY)}});
+ if(hitAt(e.clientX,e.clientY,true)){e.preventDefault();helpAt(e.clientX,e.clientY)}});   // the lookup includes Rashi and Tosafot
 function closePop(){$('pagePop').hidden=true;$('pageLay').querySelectorAll('.sel').forEach(e=>e.classList.remove('sel'))}
 $('layTog').onchange=()=>{$('pageLay').classList.toggle('off',!$('layTog').checked);prefs.lay=$('layTog').checked;savePrefs();if(!$('layTog').checked)closePop()};
 $('popTog').checked=false;$('popTog').onchange=()=>{prefs.pop=$('popTog').checked;savePrefs();if(!prefs.pop)$('pagePop').hidden=true};
