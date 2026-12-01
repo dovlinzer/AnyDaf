@@ -1,77 +1,75 @@
 {
  "s1": {
-  "box": "What a *shevi'it*-bought animal can be used for",
-  "move": "statement",
+  "box": "What may an animal bought with *shevi'it* produce do?",
+  "answer": null,
+  "move": "question",
   "links": []
  },
  "s2": {
-  "box": "Can a *shevi'it* lamb redeem a doubtful *peter chamor*?",
+  "box": "Can *shevi'it* lamb redeem a doubtful *peter chamor*?",
+  "answer": "Rav Chisda: yes, since owner keeps and eats it",
   "move": "question",
   "links": []
  },
  "s3": {
-  "box": "*Shevi'it* animal's firstborn exempt, but owes gifts",
+  "box": "*Shevi'it* animal's firstborn exempt, but owes *matnot kehunah*",
+  "answer": null,
   "move": "statement",
   "links": []
  },
  "s4": {
-  "box": "Why *shevi'it* dough still owes *challah*",
-  "move": "challenge",
-  "links": [
-   {
-    "to": "s3",
-    "kind": "challenges"
-   }
-  ]
+  "box": "Why does *shevi'it* dough still owe *challah*?",
+  "answer": "*Challah* has its own verse, \"throughout your generations\"",
+  "move": "question",
+  "links": []
  },
  "s5": {
-  "box": "Every kohen is suspect of an unredeemed *peter chamor*",
+  "box": "Every kohen is suspect of using unredeemed *peter chamor*",
+  "answer": null,
   "move": "statement",
   "links": []
  },
  "s6": {
-  "box": "When does redemption of *peter chamor* take effect?",
+  "box": "When does redemption of a *peter chamor* take effect?",
+  "answer": null,
   "move": "dispute",
   "links": []
  },
  "s7": {
-  "box": "Mishnah: lamb dies, or donkey dies",
+  "box": "Mishnah: lamb dies vs. donkey dies, R. Eliezer vs. Rabbis",
+  "answer": null,
   "move": "mishnah",
   "links": []
  },
  "s8": {
-  "box": "How far R. Eliezer likens donkey to firstborn son",
+  "box": "How far does R. Eliezer compare donkey to firstborn son?",
+  "answer": "Verse compares them only regarding redemption, not benefit",
   "move": "question",
   "links": []
  },
  "s9": {
-  "box": "When does the duty to redeem a *peter chamor* begin?",
+  "box": "When does the obligation to redeem begin?",
+  "answer": null,
   "move": "question",
   "links": []
  },
  "s10": {
-  "box": "Rav Nachman: \"immediately\" means valid after the fact",
+  "box": "Rav Nachman: \"immediately\" valid after the fact, proper time 30 days",
+  "answer": null,
   "move": "answer",
   "links": []
  },
  "s11": {
-  "box": "Rav Sheshet: mitzvah from birth, sin after 30 days",
+  "box": "Rav Sheshet: mitzvah from birth, transgression only after 30 days",
+  "answer": null,
   "move": "answer",
-  "links": [
-   {
-    "to": "s10",
-    "kind": "challenges"
-   }
-  ]
+  "links": []
  },
  "s12": {
-  "box": "Rava: the two baraitot follow Eliezer vs. Rabbis",
+  "box": "Rava: baraitot follow R. Eliezer vs. the Rabbis",
+  "answer": null,
   "move": "resolution",
   "links": [
-   {
-    "to": "s10",
-    "kind": "answers"
-   },
    {
     "to": "s8",
     "kind": "returns_to"
@@ -79,103 +77,82 @@
   ]
  },
  "s13": {
-  "box": "Mishnah: redemption precedes *arifah*, and three parallels",
+  "box": "Mishnah: redemption precedes *arifah*; three more precedence pairs",
+  "answer": null,
   "move": "mishnah",
   "links": []
  },
  "s14": {
-  "box": "Gentile's share exempts firstborn; kohanim still obligated",
+  "box": "Gentile's share exempts firstborn; kohanim/levi'im still obligated",
+  "answer": null,
   "move": "mishnah",
   "links": []
  },
  "s15": {
-  "box": "Why the tractate opens with the donkey, not the cow",
+  "box": "Why open with the donkey, not the holier cow?",
+  "answer": "Donkey's laws are dear, or they are few",
   "move": "question",
   "links": []
  },
  "s16": {
-  "box": "Acquiring a gentile's animal: *kesef* or *meshikhah*?",
+  "box": "Does *kesef* or *meshikhah* acquire from a gentile?",
+  "answer": null,
   "move": "dispute",
   "links": []
  },
  "s17": {
-  "box": "R. Oshaya: *kesef* alone acquires with a gentile",
+  "box": "R. Oshaya: *kesef* acquires between Jew and gentile either way",
+  "answer": null,
   "move": "statement",
   "links": []
  },
  "s18": {
-  "box": "What makes *kesef* work with a gentile?",
+  "box": "How does a Jew acquire a gentile's animal?",
+  "answer": null,
   "move": "question",
   "links": []
  },
  "s19": {
-  "box": "Rejecting the slave-purchase inference",
+  "box": "Rejected: inference from purchase of a gentile slave",
+  "answer": "Proves too much; a Jew's own case disproves it",
   "move": "challenge",
-  "links": [
-   {
-    "to": "s17",
-    "kind": "challenges"
-   }
-  ]
+  "links": []
  },
  "s20": {
   "box": "Abaye derives *kesef* from \"your counterpart's hand\"",
+  "answer": null,
   "move": "answer",
-  "links": [
-   {
-    "to": "s18",
-    "kind": "answers"
-   }
-  ]
+  "links": []
  },
  "s21": {
-  "box": "Gentile buying from a Jew: same logic reversed",
-  "move": "answer",
-  "links": [
-   {
-    "to": "s20",
-    "kind": "supports"
-   }
-  ]
+  "box": "How does a gentile acquire a Jew's animal?",
+  "answer": "Same verse: *kesef* is the gentile's mode too",
+  "move": "question",
+  "links": []
  },
  "s22": {
   "box": "Ameimar: *meshikhah* acquires from a gentile",
+  "answer": null,
   "move": "statement",
-  "links": [
-   {
-    "to": "s17",
-    "kind": "challenges"
-   }
-  ]
+  "links": []
  },
  "s23": {
-  "box": "Ameimar fits R. Yochanan, not Reish Lakish",
+  "box": "Does Ameimar fit R. Yochanan or Reish Lakish?",
+  "answer": "Fits R. Yochanan; unclear what verse teaches for Reish Lakish",
   "move": "question",
-  "links": [
-   {
-    "to": "s22",
-    "kind": "continues"
-   }
-  ]
+  "links": []
  },
  "s24": {
-  "box": "\"Your counterpart\" excludes gentile from *ona'ah*",
+  "box": "\"Your counterpart\" excludes *ona'ah* toward gentile and *hekdesh*",
+  "answer": null,
   "move": "answer",
-  "links": [
-   {
-    "to": "s23",
-    "kind": "answers"
-   }
-  ]
+  "links": []
  },
  "s25": {
-  "box": "Ameimar must follow R. Yochanan after all",
+  "box": "If robbing a gentile permitted, Ameimar must follow R. Yochanan",
+  "answer": null,
   "move": "resolution",
   "links": [
-   {
-    "to": "s24",
-    "kind": "qualifies"
-   },
    {
     "to": "s23",
     "kind": "returns_to"

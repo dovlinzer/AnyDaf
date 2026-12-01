@@ -1,51 +1,49 @@
 {
  "s1": {
-  "box": "Mishnah: three ways in, two out",
+  "box": "Mishnah: three ways in, two ways out, and the *yevamah*",
+  "answer": null,
   "move": "mishnah",
   "links": []
  },
  "s2": {
-  "box": "*Kesef*, *shtar*, *bi'ah* are *kiddushin* acts",
-  "move": "mishnah",
+  "box": "Each mode of *kiddushin* defined; distinct from *nisu'in*",
+  "answer": null,
+  "move": "statement",
   "links": []
  },
  "s3": {
   "box": "Beit Shammai: *dinar*; Beit Hillel: *perutah*",
+  "answer": null,
   "move": "dispute",
   "links": []
  },
  "s4": {
-  "box": "Leaving by *get*/death; *yevamah* by *bi'ah*/*chalitzah*",
+  "box": "Leaving: *get*/death; *yevamah*: *bi'ah* in, *chalitzah*/death out",
+  "answer": null,
   "move": "mishnah",
   "links": []
  },
  "s5": {
   "box": "Why does the Mishnah say *nikneit*?",
+  "answer": null,
   "move": "question",
   "links": []
  },
  "s6": {
-  "box": "*Kesef* learned from Efron's field by *gezerah shavah*",
+  "box": "*Kesef* learned by *gezerah shavah* from Efron's field",
+  "answer": "Mishnah teaches *kesef*, hence \"acquired\"",
   "move": "answer",
-  "links": [
-   {
-    "to": "s5",
-    "kind": "answers"
-   }
-  ]
+  "links": []
  },
  "s7": {
-  "box": "*Kiddushin* forbids her to all, like *hekdesh*",
+  "box": "Mishnah shifts from Torah's language to Sages' *kiddushin*",
+  "answer": "He forbids her to all, like *hekdesh*",
   "move": "answer",
-  "links": [
-   {
-    "to": "s6",
-    "kind": "continues"
-   }
-  ]
+  "links": []
  },
  "s8": {
-  "box": "Why not '*ha'ish koneh*' instead?",
+  "box": "Why is the woman, not the man, the subject?",
+  "answer": null,
   "move": "question",
   "links": [
    {
@@ -55,58 +53,39 @@
   ]
  },
  "s9": {
-  "box": "Matches '*ve'konah et atzmah*'; death frees her from Heaven",
+  "box": "Matches \"she acquires herself\"; death freed by Heaven",
+  "answer": "Second clause is about her, not him",
   "move": "answer",
-  "links": [
-   {
-    "to": "s8",
-    "kind": "answers"
-   }
-  ]
+  "links": []
  },
  "s10": {
-  "box": "*Nikneit* teaches *kiddushin* requires *mida'atah*",
+  "box": "\"*Nikneit*\" teaches *kiddushin* needs her consent",
+  "answer": "Requires *mida'atah*, not against her will",
   "move": "answer",
-  "links": [
-   {
-    "to": "s8",
-    "kind": "answers"
-   }
-  ]
+  "links": []
  },
  "s11": {
-  "box": "Why *shalosh* and not *sheloshah*?",
+  "box": "Why feminine *shalosh*, not masculine *sheloshah*?",
+  "answer": null,
   "move": "question",
   "links": []
  },
  "s12": {
-  "box": "Because *derekh* is feminine, per Shemot 18:20",
+  "box": "*Derekh* is feminine per Shemot 18:20",
+  "answer": "Mishnah means *derekh*, a feminine word",
   "move": "answer",
-  "links": [
-   {
-    "to": "s11",
-    "kind": "answers"
-   }
-  ]
+  "links": []
  },
  "s13": {
-  "box": "But *derekh* appears masculine for war and the *zav*",
+  "box": "*Zav* Mishnah and a verse treat *derekh* as masculine",
+  "answer": "Gender follows subject: Torah/woman vs. war/*zav*",
   "move": "challenge",
-  "links": [
-   {
-    "to": "s12",
-    "kind": "challenges"
-   }
-  ]
+  "links": []
  },
  "s14": {
-  "box": "Why not '*devarim*'? To include *bi'ah* as *derekh*",
+  "box": "Why not say \"matters\" (*devarim*) instead?",
+  "answer": "Includes *bi'ah*, itself called a *derekh*",
   "move": "question",
-  "links": [
-   {
-    "to": "s13",
-    "kind": "continues"
-   }
-  ]
+  "links": []
  }
 }

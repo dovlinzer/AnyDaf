@@ -38,15 +38,16 @@ MOVES = ["mishnah", "baraita", "statement", "question", "answer", "challenge", "
          "dispute", "ruling", "story", "aside"]
 KINDS = ["answers", "challenges", "supports", "qualifies", "continues", "returns_to"]
 
-SYSTEM_PROMPT = f"""You are drawing the argument map for an existing study outline of one daf of Talmud. The outline is already written; you add, for each of its sections, the box the map shows for it and the arrows that connect it to earlier sections. Readers use the map to see the shape of the sugya at a glance: what is asked, what answers it, what challenges what, where the Gemara comes back to an earlier point.
+SYSTEM_PROMPT = f"""You are drawing the argument map for an existing study outline of one daf of Talmud. The outline is already written; the map shows its sections as boxes, nested as the outline nests them, so a reader sees the shape of the sugya at a glance: what is asked and what answers it. Keep it plain: the nesting already shows that a subsection answers or develops its parent, so most of the work is a short, clear phrase in each box.
 
 For every section return:
 
-- `box`: the section's point in at most seven words, for a small box. A statement or a question, not a topic ("Even Sumkhos requires the oath", "Does *yehei munach* cost the swindler?", not "Sumkhos and the oath"). Keep the outline's terms and its transliteration, italicized with *...*. It may be the section's own title when the title is already that short.
+- `box`: the section's point in at most seven words, for a small box. A statement or a question, not a topic ("Even Sumkhos requires the oath", "Why does R. Yosi rule differently?", not "Sumkhos and the oath"). Keep the outline's terms and its transliteration, italicized with *...*. It may be the section's own title when the title is already that short.
+- `answer`: only when the section asks a question (or raises a challenge) and its answer is given inside this same section rather than in a subsection of its own: that answer in at most eight words ("Each can say: I didn't rely on you"). Otherwise null. When the answers are the section's subsections, leave it null: the subsections are the answer.
 - `move`: what the section does, one of: {", ".join(MOVES)}. `mishnah` and `baraita` are the sources themselves; `statement` is an amora's teaching; `resolution` closes a question or a dispute; `ruling` gives the halakha; `aside` is a tangent.
-- `links`: 0 to 2 arrows from this section to EARLIER sections (lower in document order), each {{"to": "<section id>", "kind": one of {", ".join(KINDS)}}}. "answers" a question, "challenges" a statement or answer, "supports" with a proof, "qualifies" by limiting or distinguishing, "continues" when it carries the same line of argument forward across a section break, "returns_to" when the Gemara comes back to an earlier point after something else. Do not link a subsection to its own parent just for being inside it: the map draws nesting. Do link across siblings and across top-level sections; those are the arrows that teach. Give an arrow only where the relation is real and a reader would want to see it; many sections have none. Where the outline already gives `returns_to`, keep it.
+- `links`: arrows, and very few of them. Give an arrow ONLY where the nesting and the order of the boxes cannot show the connection: the Gemara comes back to an earlier point after discussing something else ("returns_to"), or a challenge or proof aims at a section that is not its parent and not the box just before it ("challenges", "supports"). Never draw an arrow from a subsection to its parent or to a sibling just above it, and never to say a section continues or answers what precedes it: the layout already says that. Most dafim need no arrows at all; a long sugya might need one to three. Each arrow is {{"to": "<earlier section id>", "kind": one of {", ".join(KINDS)}}}. Where the outline already gives `returns_to`, keep it.
 
-Return only JSON, no prose: {{"sections": {{"<id>": {{"box": "...", "move": "...", "links": [...]}}, ...}}}} with every section id you were given."""
+Return only JSON, no prose: {{"sections": {{"<id>": {{"box": "...", "answer": null or "...", "move": "...", "links": [...]}}, ...}}}} with every section id you were given."""
 
 
 def site_files():
@@ -119,7 +120,7 @@ def check(key, tag, outline, data):
                 links.append({"to": l["to"], "kind": l["kind"]})
             else:
                 probs.append(f"{sid}: dropped link {l}")
-        out[sid] = {"box": e["box"].strip(), "move": mv, "links": links[:2]}
+        out[sid] = {"box": e["box"].strip(), "answer": (e.get("answer") or "").strip() or None, "move": mv, "links": links[:2]}
     return out, probs
 
 

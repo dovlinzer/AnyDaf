@@ -1,208 +1,138 @@
 {
  "s1": {
-  "box": "Oath is rabbinic *takanah*, not truth-finding",
+  "box": "*Takanat chakhamim* stops people grabbing garments",
+  "answer": "Rabbinic enactment, not Torah oath for truth",
   "move": "answer",
   "links": []
  },
  "s2": {
-  "box": "Why divide garment but *yehei munach* money?",
+  "box": "Why divide garment but *yehei munach* for deposit?",
+  "answer": null,
   "move": "question",
   "links": []
  },
  "s3": {
-  "box": "R. Yosi: *yehei munach* so swindler loses",
+  "box": "R. Yosi: what did the swindler lose?",
+  "answer": "Hold back all 300 to pressure the liar",
   "move": "dispute",
   "links": []
  },
  "s4": {
-  "box": "Rabbis divide only where split may be true",
+  "box": "Rabbis divide only where the split may be true",
+  "answer": "Garment split could be true; the 100 can't",
   "move": "answer",
-  "links": [
-   {
-    "to": "s3",
-    "kind": "qualifies"
-   }
-  ]
+  "links": []
  },
  "s5": {
   "box": "Shouldn't R. Yosi also withhold the garment?",
+  "answer": null,
   "move": "question",
-  "links": [
-   {
-    "to": "s3",
-    "kind": "challenges"
-   }
-  ]
+  "links": []
  },
  "s6": {
-  "box": "No certain liar, so no *yehei munach*",
+  "box": "No certain liar in the garment case",
+  "answer": "Both may have lifted it simultaneously",
   "move": "answer",
-  "links": [
-   {
-    "to": "s5",
-    "kind": "answers"
-   }
-  ]
+  "links": []
  },
  "s7": {
-  "box": "Does withholding cost the liar anything?",
+  "box": "Does withholding cost the liar anything here?",
+  "answer": "Rejected; reverts to \"no certain liar\" answer",
   "move": "answer",
-  "links": [
-   {
-    "to": "s5",
-    "kind": "answers"
-   },
-   {
-    "to": "s6",
-    "kind": "returns_to"
-   }
-  ]
+  "links": []
  },
  "s8": {
-  "box": "Why do storekeeper and laborer both collect?",
-  "move": "question",
-  "links": [
-   {
-    "to": "s2",
-    "kind": "continues"
-   }
-  ]
+  "box": "Why do storekeeper and laborer both swear and collect?",
+  "answer": "Each says: my dealings are with you alone",
+  "move": "answer",
+  "links": []
  },
  "s9": {
-  "box": "Witnesses to part of a debt require oath",
+  "box": "Witnesses to part of a debt force an oath",
+  "answer": null,
   "move": "statement",
   "links": []
  },
  "s10": {
   "box": "Witnesses prove 50 of a denied 100",
+  "answer": "He pays 50, swears on the rest",
   "move": "baraita",
   "links": []
  },
  "s11": {
-  "box": "Garment Mishnah parallels witnesses to part",
+  "box": "Garment Mishnah fits this witness-to-part model",
+  "answer": null,
   "move": "proof",
-  "links": [
-   {
-    "to": "s10",
-    "kind": "supports"
-   }
-  ]
+  "links": []
  },
  "s12": {
-  "box": "*Ein adam meiz panav* explains the oath",
+  "box": "Why would admission alone need a *kal va'chomer*?",
+  "answer": "*Ein adam meiz panav*; denial buys time only",
   "move": "answer",
-  "links": [
-   {
-    "to": "s10",
-    "kind": "challenges"
-   }
-  ]
+  "links": []
  },
  "s13": {
-  "box": "Deriving R. Chiyya's oath: admission plus witness",
+  "box": "What source grounds R. Chiyya's witness-oath?",
+  "answer": null,
   "move": "question",
-  "links": [
-   {
-    "to": "s9",
-    "kind": "continues"
-   }
-  ]
+  "links": []
  },
  "s14": {
-  "box": "Admission can't impose a *kenas*, witnesses can",
-  "move": "answer",
-  "links": [
-   {
-    "to": "s13",
-    "kind": "answers"
-   }
-  ]
+  "box": "Admission (no money) still obligates oath; witnesses more so",
+  "answer": "Objection answered: the money meant is a *kenas*",
+  "move": "statement",
+  "links": []
  },
  "s15": {
-  "box": "R. Meir: witnesses can obligate a *korban*",
-  "move": "answer",
-  "links": [
-   {
-    "to": "s14",
-    "kind": "continues"
-   }
-  ]
+  "box": "Does admission uniquely obligate a *korban*?",
+  "answer": "R. Chiyya follows R. Meir: witnesses obligate too",
+  "move": "challenge",
+  "links": []
  },
  "s16": {
-  "box": "*Asham* and added fifth follow R. Meir too",
-  "move": "answer",
-  "links": [
-   {
-    "to": "s15",
-    "kind": "continues"
-   }
-  ]
+  "box": "Same objection for *asham* and added fifth",
+  "answer": "Both follow R. Meir's view as well",
+  "move": "challenge",
+  "links": []
  },
  "s17": {
-  "box": "Admission can't be contradicted; try one witness",
+  "box": "Admission can't be contradicted; try one witness instead",
+  "answer": "Rejected: one witness's oath covers only his own testimony",
   "move": "challenge",
-  "links": [
-   {
-    "to": "s16",
-    "kind": "challenges"
-   }
-  ]
+  "links": []
  },
  "s18": {
-  "box": "Rav Pappa: oath via *gilgul shevuah*",
-  "move": "answer",
-  "links": [
-   {
-    "to": "s17",
-    "kind": "answers"
-   }
-  ]
+  "box": "Rav Pappa: derive from *gilgul shevuah*",
+  "answer": "Rejected: oath-to-oath differs from liability-to-liability",
+  "move": "statement",
+  "links": []
  },
  "s19": {
-  "box": "*Mah ha'tzad* from admission and one witness",
-  "move": "answer",
-  "links": [
-   {
-    "to": "s17",
-    "kind": "answers"
-   },
-   {
-    "to": "s18",
-    "kind": "continues"
-   }
-  ]
+  "box": "*Mah ha'tzad* combines admission and one witness",
+  "answer": null,
+  "move": "proof",
+  "links": []
  },
  "s20": {
-  "box": "Is a witness-contradicted debtor a *kafran*?",
+  "box": "Is a contradicted debtor disqualified as *kafran*?",
+  "answer": "Rav Chisda: denial may just be stalling",
   "move": "challenge",
-  "links": [
-   {
-    "to": "s19",
-    "kind": "challenges"
-   }
-  ]
+  "links": []
  },
  "s21": {
-  "box": "Does *hazamah* set two witnesses apart?",
+  "box": "Does *hazamah* distinguish two witnesses from the sources?",
+  "answer": "No: one witness too is voided by *hazamah*",
   "move": "challenge",
-  "links": [
-   {
-    "to": "s19",
-    "kind": "challenges"
-   }
-  ]
+  "links": []
  },
  "s22": {
-  "box": "Garment parallels *heilakh*, not witnesses",
+  "box": "Garment parallels *heilakh*, not R. Chiyya's witnesses",
+  "answer": "Attach to: one saying *heilakh* still swears",
   "move": "resolution",
   "links": [
    {
     "to": "s11",
     "kind": "returns_to"
-   },
-   {
-    "to": "s13",
-    "kind": "qualifies"
    }
   ]
  }

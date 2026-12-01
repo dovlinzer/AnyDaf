@@ -102,10 +102,9 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-o
 .item .lab,.quote .q-lab{display:none}
 .item .he{font:400 1.12rem/1.75 var(--hebrew);direction:rtl;text-align:right;margin:0}
 /* colour by speaker / role (voice_rules.py); the spans stay when it is off and just lose their colour */
-:root{--vc-mishnah:#6B3FA0;--vc-source:#0F766E;--vc-verse:#2E7D32;--vc-question:#1D4ED8;--vc-challenge:#B42318;--vc-answer:#9A5B00;--vc-statement:#34507A;--vc-story:#8A5A3C;--vc-conclusion:#A21CAF}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--vc-mishnah:#C4A6F0;--vc-source:#5EC8BC;--vc-verse:#86CF8A;--vc-question:#8DB2FF;--vc-challenge:#F59A90;--vc-answer:#E5B45E;--vc-statement:#A9BEDF;--vc-story:#D7A985;--vc-conclusion:#E79AF2}}
-:root[data-theme="dark"]{--vc-mishnah:#C4A6F0;--vc-source:#5EC8BC;--vc-verse:#86CF8A;--vc-question:#8DB2FF;--vc-challenge:#F59A90;--vc-answer:#E5B45E;--vc-statement:#A9BEDF;--vc-story:#D7A985;--vc-conclusion:#E79AF2}
-body.voices #text .item .he{color:var(--muted)}
+:root{--vc-mishnah:#6B2FA0;--vc-source:#9A6BC9;--vc-verse:#1F5FC4;--vc-question:#D9636E;--vc-challenge:#D01F1F;--vc-answer:#2E8B3A;--vc-statement:#B7791F;--vc-story:#5F7C8A;--vc-conclusion:#1E6B2A}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--vc-mishnah:#C9A2F5;--vc-source:#E0C8FA;--vc-verse:#8DB7FF;--vc-question:#FFA3A8;--vc-challenge:#FF6B6B;--vc-answer:#7FD08A;--vc-statement:#F0B85A;--vc-story:#A9C1CC;--vc-conclusion:#5FBF6E}}
+:root[data-theme="dark"]{--vc-mishnah:#C9A2F5;--vc-source:#E0C8FA;--vc-verse:#8DB7FF;--vc-question:#FFA3A8;--vc-challenge:#FF6B6B;--vc-answer:#7FD08A;--vc-statement:#F0B85A;--vc-story:#A9C1CC;--vc-conclusion:#5FBF6E}
 body.voices .vc{color:var(--vc)}
 body.voices .vc-conclusion{font-weight:700}
 .vc-mishnah{--vc:var(--vc-mishnah)}.vc-source{--vc:var(--vc-source)}.vc-verse{--vc:var(--vc-verse)}.vc-question{--vc:var(--vc-question)}.vc-challenge{--vc:var(--vc-challenge)}.vc-answer{--vc:var(--vc-answer)}.vc-statement{--vc:var(--vc-statement)}.vc-story{--vc:var(--vc-story)}.vc-conclusion{--vc:var(--vc-conclusion)}
@@ -279,7 +278,7 @@ body.hemode #langSeg{direction:rtl}
 .amudbreak{font:600 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:18px 8px 6px;display:flex;gap:10px;align-items:center}
 .amudbreak::after{content:"";flex:1;height:1px;background:var(--line)}
 .page{padding:12px 14px 12px;display:flex;flex-direction:column;gap:10px;height:100%;box-sizing:border-box}
-#pagePane{overflow:hidden}
+#pagePane{overflow:hidden;flex:1 1 auto}
 .pagebar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
 .pagebar .folio{font:500 1.05rem var(--serif)}
 html[lang="he"] .pagebar .folio{font-family:var(--hebrew)}
@@ -506,8 +505,9 @@ body.dragging{cursor:col-resize;user-select:none}
 .frail button span{font-size:17px;line-height:1.1;color:var(--blue)}
 .frail button:hover{background:var(--grey-soft);color:var(--ink)}
 .frail button[aria-pressed="true"]{background:var(--range);color:var(--blue)}
+body.focus .main[data-view="text"] .pagewrap{width:calc(var(--fitw,100%) * var(--pz,1));margin:0 auto}
 body.focus #main{padding-left:var(--dockL,0px);padding-right:calc(var(--dockR,0px) + 74px);box-sizing:border-box}
-.fwin{position:fixed;z-index:45;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);overflow:hidden;resize:both;min-width:260px;min-height:180px}
+.fwin{position:fixed;z-index:45;box-sizing:border-box;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);overflow:hidden;resize:both;min-width:260px;min-height:180px}
 .fwin[hidden]{display:none}
 .fwin.docked{border-radius:0;resize:none;box-shadow:none}
 .fwin .fwh{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid var(--line);cursor:move;user-select:none;background:var(--grey-soft)}
@@ -538,6 +538,7 @@ body.mapmode #outline,body.mapmode #terms{display:none}
 .am-box.d0{font-weight:650;font-size:.98rem;background:var(--grey-soft)}.am-box.d0.cur{background:var(--range)}
 .am-box .n{flex:none;min-width:1.5em;height:1.5em;border-radius:99px;display:grid;place-items:center;font-size:.72rem;font-weight:600;color:var(--muted);background:var(--ground)}
 .am-box .t{flex:1}.am-box .t em{font-style:italic}
+.am-box .an{display:block;margin-top:3px;font-weight:500;font-size:.86rem;color:var(--vc-answer)}
 .am-box .mv{flex:none;font-size:.68rem;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:var(--mv,var(--muted));margin-top:2px}
 .argmap svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .argmap path{fill:none;stroke:var(--k);stroke-width:1.6;opacity:.75}.argmap path.hot{stroke-width:2.6;opacity:1}
@@ -915,7 +916,7 @@ function savePrefs(){try{localStorage.setItem('adw',JSON.stringify(prefs))}catch
 // the code goes through tr(), keyed by the English.
 const UI=(()=>{const q=new URLSearchParams(location.search).get('lang');if(q==='he'||q==='en'){prefs.ui=q;savePrefs()}return prefs.ui==='he'?'he':'en'})();
 const RTL=UI==='he';
-const HEW={'Daf at center':'הדף במרכז','Charts':'טבלאות','Pictures':'איורים','Daf summary':'סיכום הדף','Terms':'מושגים','Measures':'מידות','Dock on the left':'הצמדה לשמאל','Dock on the right':'הצמדה לימין','Open the chart':'פתיחת הטבלה','Open the picture':'פתיחת האיור','No charts on this daf.':'אין טבלאות בדף זה.','No pictures on this daf.':'אין איורים בדף זה.','No summary for this daf yet.':'אין עדיין סיכום לדף זה.','No outline for this daf yet.':'אין עדיין מתווה לדף זה.','Dots beside the line':'נקודות לצד השורה','Close':'סגירה','Key terms':'מושגי מפתח','All terms on the daf':'כל המושגים בדף','Outline':'מתווה','Map':'מפה','Statement':'מימרא','Resolution':'הכרעה','Proof':'ראיה','Dispute':'מחלוקת','Ruling':'הלכה','Aside':'אגב','answers':'עונה על','challenges':'מקשה על','supports':'מסייע ל','qualifies':'מסייג את','continues':'ממשיך את','returns to':'חוזר אל','Each box is a section of the outline; an arrow runs from a section to the earlier one it answers, challenges or returns to. Click a box to go there in the text.':'כל תיבה היא פרק במתווה; חץ יוצא מפרק אל הפרק הקודם שהוא עונה עליו, מקשה עליו או חוזר אליו. לחיצה על תיבה מובילה למקומה בטקסט.','Color the Gemara by speaker':'צביעת הגמרא לפי דובר','Mishnah':'משנה','Baraita / tannaitic source':'ברייתא / מקור תנאי','Verse':'פסוק','Question':'שאלה','Challenge':'קושיה','Answer':'תשובה','An amora’s statement':'מימרא של אמורא','Story':'מעשה','Conclusion':'מסקנה','Grey: the Gemara’s own connecting words. Marked by rules, so some lines will be off.':'אפור: לשון הגמרא עצמה. הסימון נעשה לפי כללים, ולכן חלק מהשורות אינן מדויקות.','Hebrew':'עברית','Common Aramaic word':'מילה ארמית נפוצה','In English':'באנגלית','or':'או','Jastrow refers to':'יאסטרוב מפנה אל','See':'ראו','Steinsaltz':'שטיינזלץ','Looking up':'מחפש את','No dictionary entry found for':'לא נמצא ערך במילון עבור','Entries for the form':'ערכים לצורה','Other possible forms:':'צורות אפשריות נוספות:','More':'עוד','from':'מתוך','Sefaria has no English translation of this passage.':'אין בספריא תרגום לאנגלית לקטע זה.','Sources':'מקורות','Rambam references':'הפניות לרמב"ם','Show the sources':'הצגת המקורות','Hide the sources':'הסתרת המקורות','Off':'כבוי','Margin sources':'מראי מקומות','Under the line':'מתחת לשורה','In the margin':'בשוליים','Halakha':'הלכה','Shas':'ש"ס','Verse':'פסוק','Go to this daf':'לדף זה','Open on Sefaria':'פתיחה בספריא','Show the passage':'הצגת הקטע','Hide the passage':'הסתרת הקטע','Loading…':'טוען…','Sefaria has no text for this reference.':'אין בספריא טקסט למקור זה.','Couldn’t load this passage. Use “Open on Sefaria” below.':'לא ניתן לטעון את הקטע. אפשר לפתוח אותו בספריא.','Ein Mishpat':'עין משפט','Mesoret HaShas':'מסורת הש"ס','Verses':'פסוקים','Daf summary':'סיכום הדף','Relationships':'קשרים','All sages':'כל החכמים','Sages':'חכמים','Sages chart: show every sage':'לוח החכמים: כל החכמים','The chart as a page ↗':'הלוח בעמוד נפרד ↗','Sages of the Talmud':'חכמי התלמוד',
+const HEW={'Daf at center':'הדף במרכז','Charts':'טבלאות','Pictures':'איורים','Daf summary':'סיכום הדף','Terms':'מושגים','Measures':'מידות','Dock on the left':'הצמדה לשמאל','Dock on the right':'הצמדה לימין','Open the chart':'פתיחת הטבלה','Open the picture':'פתיחת האיור','No charts on this daf.':'אין טבלאות בדף זה.','No pictures on this daf.':'אין איורים בדף זה.','No summary for this daf yet.':'אין עדיין סיכום לדף זה.','No outline for this daf yet.':'אין עדיין מתווה לדף זה.','Dots beside the line':'נקודות לצד השורה','Close':'סגירה','Key terms':'מושגי מפתח','All terms on the daf':'כל המושגים בדף','Outline':'מתווה','Map':'מפה','Statement':'מימרא','Resolution':'הכרעה','Proof':'ראיה','Dispute':'מחלוקת','Ruling':'הלכה','Aside':'אגב','answers':'עונה על','challenges':'מקשה על','supports':'מסייע ל','qualifies':'מסייג את','continues':'ממשיך את','returns to':'חוזר אל','Each box is a section of the outline, nested under the one it answers or develops. Click a box to open it in the outline.':'כל תיבה היא פרק במתווה, משובצת תחת הפרק שהיא עונה עליו או מפתחת. לחיצה על תיבה פותחת אותה במתווה.','Color the Gemara by speaker':'צביעת הגמרא לפי דובר','Mishnah':'משנה','Baraita / tannaitic source':'ברייתא / מקור תנאי','Verse':'פסוק','Question':'שאלה','Challenge':'קושיה','Answer':'תשובה','An amora’s statement':'מימרא של אמורא','Story':'מעשה','Conclusion':'מסקנה','Uncolored: the Gemara’s own voice (stam). Marked automatically, so some lines may be off.':'ללא צבע: לשון הגמרא עצמה (סתמא). הסימון נעשה אוטומטית, ולכן ייתכנו טעויות.','Hebrew':'עברית','Common Aramaic word':'מילה ארמית נפוצה','In English':'באנגלית','or':'או','Jastrow refers to':'יאסטרוב מפנה אל','See':'ראו','Steinsaltz':'שטיינזלץ','Looking up':'מחפש את','No dictionary entry found for':'לא נמצא ערך במילון עבור','Entries for the form':'ערכים לצורה','Other possible forms:':'צורות אפשריות נוספות:','More':'עוד','from':'מתוך','Sefaria has no English translation of this passage.':'אין בספריא תרגום לאנגלית לקטע זה.','Sources':'מקורות','Rambam references':'הפניות לרמב"ם','Show the sources':'הצגת המקורות','Hide the sources':'הסתרת המקורות','Off':'כבוי','Margin sources':'מראי מקומות','Under the line':'מתחת לשורה','In the margin':'בשוליים','Halakha':'הלכה','Shas':'ש"ס','Verse':'פסוק','Go to this daf':'לדף זה','Open on Sefaria':'פתיחה בספריא','Show the passage':'הצגת הקטע','Hide the passage':'הסתרת הקטע','Loading…':'טוען…','Sefaria has no text for this reference.':'אין בספריא טקסט למקור זה.','Couldn’t load this passage. Use “Open on Sefaria” below.':'לא ניתן לטעון את הקטע. אפשר לפתוח אותו בספריא.','Ein Mishpat':'עין משפט','Mesoret HaShas':'מסורת הש"ס','Verses':'פסוקים','Daf summary':'סיכום הדף','Relationships':'קשרים','All sages':'כל החכמים','Sages':'חכמים','Sages chart: show every sage':'לוח החכמים: כל החכמים','The chart as a page ↗':'הלוח בעמוד נפרד ↗','Sages of the Talmud':'חכמי התלמוד',
  'Choose a daf':'בחירת דף','Continue Learning':'להמשך הלימוד',"Today's Learning":'הלימוד היום',"This Week's Learning":'הלימוד השבוע',"This Month's Learning":'הלימוד החודש','Illustrated Talmud':'התלמוד המאויר','Yeshivat Chovevei Torah':'ישיבת חובבי תורה','Previous daf':'הדף הקודם','Previous daf (←)':'הדף הקודם (→)','Masechet':'מסכת','Daf':'דף','Next daf':'הדף הבא','Next daf (→)':'הדף הבא (←)',
  "Go to today's daf yomi":'לדף היומי של היום','Daf Yomi':'הדף היומי','Origin':'מקור','verse':'פסוק','Listen':'האזנה','Key terms list':'רשימת המושגים','Collapsible outline':'מתווה מתקפל','Icons in charts':'סמלים בטבלאות','Start with sections open':'הסעיפים פתוחים בפתיחת הדף','{0} tagged to this daf, more nearby and across the tractate':'{0} מתויגים לדף זה, ועוד בדפים הסמוכים ובמסכת','Flags on headings':'כפתורי הערה ליד הכותרות','Choose a daf…':'בחירת דף…','Two text panes':'שתי חלוניות טקסט','Show a second text beside the first':'טקסט שני לצד הראשון','Close the audio player':'סגירת נגן השמע','Settings':'הגדרות','Close settings':'סגירת ההגדרות','Quizzes & Games':'חידונים ומשחקים','Quizzes and games on this daf':'חידונים ומשחקים על הדף','Study tools':'כלי לימוד','Outline version':'גרסת המתווה','Show':'תצוגה','Only the outline':'המתווה בלבד','Outline':'מתווה',
  'The outline with the text beside it':'המתווה והטקסט זה לצד זה','Both':'שניהם','Only the Gemara, shiur or daf page':'הגמרא או צילום הדף בלבד','Text':'טקסט',
@@ -1286,7 +1287,7 @@ const FW={};
 function fwMake(k,title){if(FW[k])return FW[k];const w=document.createElement('section');w.className='fwin fw-'+k;w.hidden=true;
  w.innerHTML=`<div class="fwh"><b>${esc(tr(title))}</b><button type="button" data-d="left" title="${esc(tr('Dock on the left'))}">⇤</button><button type="button" data-d="right" title="${esc(tr('Dock on the right'))}">⇥</button><button type="button" data-d="x" aria-label="${esc(tr('Close'))}">×</button></div><div class="fwb"></div>`;
  document.body.append(w);FW[k]=w;
- const st=(prefs.fw||{})[k]||{};w._dock=st.dock||null;
+ const st=(prefs.fw||{})[k]||{};w._dock=st.dock||null;if(w._dock){w.classList.add('docked');w._dw=Math.round(Math.max(300,Math.min(480,innerWidth*.25)))}
  Object.assign(w.style,{left:(st.x??(innerWidth-560-90))+'px',top:(st.y??120)+'px',width:(st.w??520)+'px',height:(st.h??Math.min(620,innerHeight-160))+'px'});
  const save=()=>{const r=w.getBoundingClientRect();prefs.fw=prefs.fw||{};prefs.fw[k]={x:Math.round(r.left),y:Math.round(r.top),w:Math.round(r.width),h:Math.round(r.height),dock:w._dock,open:!w.hidden};savePrefs()};
  w._save=save;
@@ -1299,25 +1300,30 @@ function fwMake(k,title){if(FW[k])return FW[k];const w=document.createElement('s
   addEventListener('pointermove',mv);addEventListener('pointerup',up)});
  w.querySelector('.fwh').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;
   if(b.dataset.d==='x')fwClose(k);else fwDock(w,w._dock===b.dataset.d?null:b.dataset.d);save()});
- new ResizeObserver(()=>{if(!w.hidden&&w._dock)fwLayoutDocks();if(!w.hidden)clearTimeout(w._rt),w._rt=setTimeout(save,300)}).observe(w);
+ new ResizeObserver(()=>{if(!w.hidden)clearTimeout(w._rt),w._rt=setTimeout(save,300)}).observe(w);
  w.addEventListener('pointerdown',()=>{w.style.zIndex=++fwZ},true);
  return w}
 let fwZ=45;
-function fwDock(w,side){w._dock=side;w.classList.toggle('docked',!!side);if(!side){w.style.height=Math.min(620,innerHeight-160)+'px'}fwLayoutDocks()}
+// docking snaps at once to a quarter of the width (300-480px); undocking returns the window to a floating size
+function fwDock(w,side){w._dock=side;w.classList.toggle('docked',!!side);
+ if(side)w._dw=Math.round(Math.max(300,Math.min(480,innerWidth*.25)));
+ else Object.assign(w.style,{height:Math.min(620,innerHeight-160)+'px',width:'520px'});
+ fwLayoutDocks()}
 // docked windows stand beside the page from below the bar to the bottom, and the page makes room for them
 function fwLayoutDocks(){const top=$('main').getBoundingClientRect().top;let L=0,R=0;
  // docked windows together leave the page at least 40% of the width
  const dk=Object.values(FW).filter(w=>!w.hidden&&w._dock),cap=Math.max(280,(innerWidth-74)*.6/Math.max(1,dk.length));
- dk.forEach(w=>{const wd=Math.max(280,Math.min(cap,w.offsetWidth||420));
+ dk.forEach(w=>{const wd=Math.round(Math.min(cap,w._dw||360));
   Object.assign(w.style,{top:top+'px',height:(innerHeight-top)+'px',width:wd+'px',left:w._dock==='left'?L+'px':(innerWidth-74-R-wd)+'px'});
   if(w._dock==='left')L+=wd;else R+=wd});
- document.body.style.setProperty('--dockL',L+'px');document.body.style.setProperty('--dockR',R+'px')}
+ document.body.style.setProperty('--dockL',L+'px');document.body.style.setProperty('--dockR',R+'px');requestAnimationFrame(pgFitW)}
 function fwOpen(k){if(!focusOn())return;
  if(k==='glossary'){openGloss(null);return}if(k==='sages'){$('sagesBtn').click();return}if(k==='measures'){$('refBtn').click();return}
  const key=k==='map'?'outline':k,title={outline:'Outline',charts:'Charts',pictures:'Pictures',summary:'Daf summary'}[key];
  const w=fwMake(key,title);if(key==='outline'){setOutMode(k==='map'?'map':'outline')}else fwFill(key);
  w.hidden=false;w.style.zIndex=++fwZ;if(w._dock)fwDock(w,w._dock);w._save();fwMark()}
-function fwClose(k){const w=FW[k];if(!w)return;w.hidden=true;w._save();fwLayoutDocks();fwMark()}
+function fwClose(k){const w=FW[k];if(!w)return;if(w._dock){w._dock=null;w.classList.remove('docked')}   // a closed window forgets its dock
+ w._save();w.hidden=true;fwLayoutDocks();fwMark()}
 function fwMark(){document.querySelectorAll('#frail [data-fw]').forEach(b=>{const k=b.dataset.fw,w=FW[k==='map'?'outline':k];
  b.setAttribute('aria-pressed',String(!!w&&!w.hidden&&(k!=='map'&&k!=='outline'||(k==='map')===mapOn)))})}
 // charts / pictures / summary, gathered from the rendered outline
@@ -1362,17 +1368,19 @@ let mapOn=false;
 function drawArgMap(){const el=$('argmap'),o=D&&D.outline,m=o&&o.map;el.innerHTML='';if(!m)return;
  const rows=[];let num=0;(function walk(ns,d){for(const n of ns||[]){num++;rows.push({n,d,num});walk(n.children,d+1)}})(o.sections,0);
  const no={};rows.forEach(r=>no[r.n.id]=r.num);
- el.innerHTML=`<div class="am-list">${rows.map(({n,d,num})=>{const e=m[n.id]||{},mv=e.move||'';
+ const links=[];rows.forEach(({n})=>((m[n.id]||{}).links||[]).forEach(l=>{if(no[l.to])links.push({a:n.id,b:l.to,k:l.kind,lo:no[l.to],hi:no[n.id]})}));
+ el.innerHTML=`<div class="am-list">${rows.map(({n,d,num})=>{const e=m[n.id]||{},mv=e.answer&&/answer|resolution/.test(e.move||'')?'question':(e.move||'');
    return `<button type="button" class="am-box d${Math.min(d,1)} ${mv?'mv-'+mv:''}${d===0?' am-top':''}" data-id="${esc(n.id)}" style="margin-inline-start:${d*18}px">
-    <span class="n">${num}</span><span class="t">${md(e.box||n.title)}</span>${mv?`<span class="mv">${esc(tr(MOVE_LAB[mv]||mv))}</span>`:''}</button>`}).join('')}</div>
+    <span class="n">${num}</span><span class="t">${md(e.box||n.title)}${e.answer?`<span class="an">→ ${md(e.answer)}</span>`:''}</span>${mv?`<span class="mv">${esc(tr(MOVE_LAB[mv]||mv))}</span>`:''}</button>`}).join('')}</div>
   <svg aria-hidden="true"></svg>
-  <div class="am-key">${Object.entries(KIND_LAB).map(([k,l])=>`<span class="k-${k}"><i></i>${esc(tr(l))}</span>`).join('')}
-   <span class="note">${esc(tr('Each box is a section of the outline; an arrow runs from a section to the earlier one it answers, challenges or returns to. Click a box to go there in the text.'))}</span></div>`;
- el.onclick=e=>{const b=e.target.closest('.am-box');if(b)setCurrent(b.dataset.id,true)};
+  <div class="am-key">${links.length?[...new Set(links.map(l=>l.k))].map(k=>`<span class="k-${k}"><i></i>${esc(tr(KIND_LAB[k]))}</span>`).join(''):''}
+   <span class="note">${esc(tr('Each box is a section of the outline, nested under the one it answers or develops. Click a box to open it in the outline.'))}</span></div>`;
+ el.onclick=e=>{const b=e.target.closest('.am-box');if(!b)return;const id=b.dataset.id;
+  setOutMode('outline');if(view&&view.open)view.open(id);setCurrent(id,true);
+  requestAnimationFrame(()=>{outHold=0;view&&view.scrollToSection(id)})};
  el.onmouseover=e=>{const b=e.target.closest('.am-box'),id=b&&b.dataset.id;el.querySelectorAll('path').forEach(p=>p.classList.toggle('hot',!!id&&(p.dataset.a===id||p.dataset.b===id)));
   el.querySelectorAll('.am-box').forEach(x=>x.classList.toggle('hot',!!id&&[...el.querySelectorAll(`path[data-a="${CSS.escape(id)}"],path[data-b="${CSS.escape(id)}"]`)].some(p=>p.dataset.a===x.dataset.id||p.dataset.b===x.dataset.id)&&x!==b))};
  // arrows: lanes beside the boxes, shortest spans nearest
- const links=[];rows.forEach(({n})=>((m[n.id]||{}).links||[]).forEach(l=>{if(no[l.to])links.push({a:n.id,b:l.to,k:l.kind,lo:no[l.to],hi:no[n.id]})}));
  links.sort((x,y)=>(x.hi-x.lo)-(y.hi-y.lo));const lanes=[];
  links.forEach(L=>{let i=0;while((lanes[i]||[]).some(o=>!(L.hi<o.lo||L.lo>o.hi)))i++;(lanes[i]=lanes[i]||[]).push(L);L.lane=i});
  el.style.setProperty('--am-lanes',lanes.length);
@@ -1394,14 +1402,14 @@ $('outMode').onclick=e=>{const b=e.target.closest('[data-om]');if(b)setOutMode(b
 addEventListener('resize',()=>{const d=$('argmap')._draw;if(mapOn&&d)d()});
 // ---------- colour by speaker / role (daf-processor/voice_rules.py: voices/<Tractate>_<amud>.json) ----------
 // Each line's Hebrew is cut into spans [from_word, to_word, role]; words are counted by whitespace.
-const VOICE={},VLAB={mishnah:'Mishnah',source:'Baraita / tannaitic source',verse:'Verse',question:'Question',challenge:'Challenge',
- answer:'Answer',statement:'An amora’s statement',story:'Story',conclusion:'Conclusion'};
+const VOICE={},VLAB={mishnah:'Mishnah',source:'Baraita / tannaitic source',challenge:'Challenge',question:'Question',
+ answer:'Answer',conclusion:'Conclusion',statement:'An amora’s statement',verse:'Verse',story:'Story'};
 const voiceFile=(book,am)=>{const k=book.replace(/ /g,'_')+'_'+am;return VOICE[k]||(VOICE[k]=fetch('voices/'+encodeURIComponent(k)+'.json').then(r=>r.ok?r.json():null).catch(()=>null))};
 // The key is a strip in the text side's header, so it stays in view; it shows only where this daf has colors.
 function paintVoices(){const on=!!prefs.voices;document.body.classList.toggle('voices',on);const T=TR[navAt.t];
  const vk=$('vkey');vk.hidden=true;if(!on||!D||!T){paintPageVoices(amudShown);return}
  if(!vk.innerHTML)vk.innerHTML=Object.entries(VLAB).map(([r,l])=>`<span class="vc-${r}"><i></i>${esc(tr(l))}</span>`).join('')
-  +`<span class="vnote" title="${esc(tr('Grey: the Gemara’s own connecting words. Marked by rules, so some lines will be off.'))}">ⓘ</span>`;
+  +`<span class="vnote" title="${esc(tr('Uncolored: the Gemara’s own voice (stam). Marked automatically, so some lines may be off.'))}">ⓘ</span>`;
  const book=T.text||T.name,d=D;
  [...new Set((D.items||[]).map(it=>it.l.split('.')[0]))].forEach(am=>voiceFile(book,am).then(v=>{if(!v||D!==d)return;vk.hidden=false;
   itemEls.forEach((el,i)=>{const it=D.items[i];if(!it||it.l.split('.')[0]!==am)return;const sp=v[it.l.split('.')[1]],p=el.querySelector('.he');
@@ -1994,6 +2002,12 @@ function slider(foot,{label,steps,names,value,onInput}){
 function applyOut(l){[$('outZoom'),$('rail')].forEach(el=>el.style.setProperty('--fz',fontScale(l)))}
 function applyText(l){[$('text'),$('shiur')].forEach(el=>el.style.setProperty('--fz',fontScale(l)))}
 // Zoom around the middle of what's in view, so the part you were reading stays put.
+// Daf at center: "Fit" shows the whole page, its height fitted to the frame (the text side is wide here, so fitting
+// the width would show only a third of it)
+function pgFitW(){const b=$('pageImg');if(!b)return;if(!focusOn()){b.style.removeProperty('--fitw');return}
+ const img=$('pageEl'),a=img&&img.naturalWidth?img.naturalWidth/img.naturalHeight:.64,xr=parseFloat(getComputedStyle($('pageWrap')).paddingRight)||0;
+ b.style.setProperty('--fitw',Math.min(b.clientWidth-4,(b.clientHeight-4)*a+xr)+'px')}
+addEventListener('resize',pgFitW);$('pageEl').addEventListener('load',pgFitW);
 function applyPage(z){const b=$('pageImg'),old=parseFloat(b.style.getPropertyValue('--pz'))||1;
  const cx=(b.scrollLeft+b.clientWidth/2)/old,cy=(b.scrollTop+b.clientHeight/2)/old;
  b.style.setProperty('--pz',z);b.classList.toggle('pan',z>1);
@@ -2062,7 +2076,7 @@ let mode2=null;
 const PANE_EL={text:textPane,shiur:shiurPane,page:$('pagePane')};
 const splitOn=()=>!!mode2&&!narrow.matches&&curView()!=='outline';
 const visibleModes=()=>textHidden()?[]:splitOn()?[mode,mode2]:[mode];
-function layoutPanes(){$('gem').dataset.mode=mode;const sp=splitOn();
+function layoutPanes(){$('gem').dataset.mode=mode;requestAnimationFrame(()=>typeof pgFitW==='function'&&pgFitW());const sp=splitOn();
  for(const [m,el] of Object.entries(PANE_EL)){const box=sp&&m===mode2?$('gem2'):$('gem'),foot=sp&&m===mode2?$('gemFoot2'):$('gemFoot');
   if(el.parentElement!==box)box.insertBefore(el,foot);el.hidden=!(m===mode||(sp&&m===mode2))}
  $('gem2').hidden=!sp;$('main').classList.toggle('split',sp);
