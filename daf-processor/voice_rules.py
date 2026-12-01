@@ -237,9 +237,34 @@ def amud_roles(lines, st):
             in_story = False
         sents = sentences(he)
         cues = en_cues(en, sents, len(ws))
+        pair = None                  # the role an "אילימא ..." sentence passes to its "אלא ..." half
         for si, (a, b, raw, end) in enumerate(sents):
             toks = tokens(raw)
             role = classify(toks, end, raw)
+            t0 = toks[0] if toks else ""
+            # fixed forms the Gemara uses, decided before anything else:
+            # "ואיבעית אימא" gives a second answer; "?!" is rhetorical, a challenge (with the "והא ..." after it);
+            # "אילימא ... / אלא ..." tests both readings of one case, so its two halves share one role
+            forced = None
+            if t0 in ("איבעית", "ואיבעית", "אבעית", "ואבעית"):
+                forced = "answer"
+            elif raw.rstrip().rstrip("״\"'").endswith("?!"):
+                forced = "challenge"
+            elif t0 in ("אילימא", "אי") and si + 1 < len(sents) and tokens(sents[si + 1][2])[:1] == ["אלא"]:
+                forced = pair = "answer" if (answer_here or (spans and spans[-1][2] in ("question", "challenge"))) else "question"
+            elif t0 == "אלא" and pair:
+                forced, pair = pair, None
+            if forced:
+                in_source = in_story = False
+                spans.append([a, b, forced])
+                if forced == "challenge":
+                    answer_left, answer_here = 2, False
+                else:
+                    answer_here = forced == "answer" or answer_here
+                continue
+            # a short plain question ("היכי דמי?", "מאי טעמא?") stays a question whatever Davidson calls the move
+            if role == "question" and len(toks) <= 4 and cues.get(si) == "challenge":
+                cues.pop(si)
             if not role and any(SOURCE_IN.match(t) for t in toks[1:6]):
                 role = "source"
             cue = cues.get(si)
