@@ -1,109 +1,294 @@
 {
  "s1": {
-  "box": "Two reasons *chatzer* escapes *ein shaliach le'dvar aveirah*",
-  "answer": null,
-  "move": "explanation",
-  "links": []
+  "box": "What distinguishes Ravina's reason from Rav Samma's?",
+  "move": "question",
+  "rejected": false,
+  "links": [],
+  "steps": [
+   {
+    "id": "s1.1",
+    "box": "Priest/Israelite betrothing a divorcée",
+    "move": "answer",
+    "rejected": false,
+    "links": []
+   },
+   {
+    "id": "s1.2",
+    "box": "Or: man tells woman to round boy's hair",
+    "move": "answer",
+    "rejected": false,
+    "links": []
+   }
+  ]
  },
  "s2": {
-  "box": "Recast dispute: *get* vs. found items, girl vs. boy",
-  "answer": null,
+  "box": "How far does chatzer-as-yad extend beyond a *get*?",
   "move": "question",
-  "links": []
+  "rejected": false,
+  "links": [],
+  "steps": []
  },
  "s3": {
-  "box": "Does anyone deny *chatzer* acts as a hand?",
-  "answer": "For *get* all agree; dispute is found items",
+  "box": "Does anyone really deny chatzer acts as her hand?",
   "move": "challenge",
-  "links": []
+  "rejected": false,
+  "links": [],
+  "steps": [
+   {
+    "id": "s3.1",
+    "box": "*Baraita*: *get* valid on roof, courtyard, enclosure",
+    "move": "explanation",
+    "rejected": false,
+    "links": []
+   },
+   {
+    "id": "s3.2",
+    "box": "All agree for *get*; dispute is found items",
+    "move": "answer",
+    "rejected": false,
+    "links": []
+   }
+  ]
  },
  "s4": {
-  "box": "Alternatively: girl vs. boy, or no real dispute",
-  "answer": null,
-  "move": "explanation",
-  "links": []
+  "box": "Or: dispute is girl vs. boy, or no dispute at all",
+  "move": "answer",
+  "rejected": false,
+  "links": [
+   {
+    "to": "s3",
+    "kind": "qualifies"
+   }
+  ],
+  "steps": [
+   {
+    "id": "s4.1",
+    "box": "All agree for girl; dispute is minor boy",
+    "move": "answer",
+    "rejected": false,
+    "links": []
+   },
+   {
+    "id": "s4.2",
+    "box": "Or: no dispute, two unrelated statements",
+    "move": "answer",
+    "rejected": false,
+    "links": []
+   }
+  ]
  },
  "s5": {
-  "box": "Field acquires only a found animal that cannot flee",
-  "answer": null,
+  "box": "Field acquires only an animal that cannot escape",
   "move": "mishnah",
-  "links": []
+  "rejected": false,
+  "links": [],
+  "steps": []
  },
  "s6": {
-  "box": "*Omed be'tzad sadehu*: condition, source, and a challenge",
-  "answer": null,
-  "move": "statement",
-  "links": []
+  "box": "Must the owner stand beside his field to acquire?",
+  "move": "question",
+  "rejected": false,
+  "links": [],
+  "steps": []
  },
  "s7": {
-  "box": "Why must owner stand beside field if *chatzer* acquires unaware?",
-  "answer": "Applies only to an unsecured *chatzer*",
-  "move": "challenge",
-  "links": []
+  "box": "Owner must stand beside an unsecured field to acquire",
+  "move": "statement",
+  "rejected": false,
+  "links": [],
+  "steps": [
+   {
+    "id": "s7.1",
+    "box": "R. Yosei bar Chanina: chatzer acquires unknowingly",
+    "move": "challenge",
+    "rejected": false,
+    "links": []
+   },
+   {
+    "id": "s7.2",
+    "box": "That's secured chatzer; unsecured needs presence",
+    "move": "answer",
+    "rejected": false,
+    "links": []
+   }
+  ]
  },
  "s8": {
-  "box": "Source for Shmuel's condition in laws of *shikhchah*",
-  "answer": null,
+  "box": "Is this rule rooted in chatzer, or a Torah edict?",
   "move": "question",
-  "links": []
+  "rejected": false,
+  "links": [],
+  "steps": []
  },
  "s9": {
-  "box": "*Baraita* on forgotten sheaf seems self-contradictory",
-  "answer": "Remembered-then-forgotten sheaf needs standing in field",
-  "move": "challenge",
-  "links": []
+  "box": "*Baraita*: sheaf remembered, then forgotten, in town vs field",
+  "move": "baraita",
+  "rejected": false,
+  "links": [],
+  "steps": [
+   {
+    "id": "s9.1",
+    "box": "Baraita's two clauses seem self-contradictory",
+    "move": "challenge",
+    "rejected": false,
+    "links": []
+   },
+   {
+    "id": "s9.2",
+    "box": "Field: remembered-then-forgotten isn't *shikhchah*; town: it is",
+    "move": "answer",
+    "rejected": false,
+    "links": []
+   }
+  ]
  },
  "s10": {
-  "box": "Maybe field/town differ by Torah edict, not *chatzer*",
-  "answer": "\"It shall be\" shows difference stems from *chatzer*",
+  "box": "Maybe field/town differ by Torah edict, not chatzer",
   "move": "challenge",
-  "links": []
+  "rejected": false,
+  "links": [
+   {
+    "to": "s9",
+    "kind": "challenges"
+   }
+  ],
+  "steps": [
+   {
+    "id": "s10.1",
+    "box": "*'You shall not go back'* includes town-forgotten sheaf",
+    "move": "answer",
+    "rejected": true,
+    "links": []
+   },
+   {
+    "id": "s10.2",
+    "box": "Phrase needed for the prohibition itself",
+    "move": "challenge",
+    "rejected": false,
+    "links": [
+     {
+      "to": "s10.1",
+      "kind": "challenges"
+     }
+    ]
+   },
+   {
+    "id": "s10.3",
+    "box": "*'You shall not take it'* suffices; *'go back'* extra",
+    "move": "answer",
+    "rejected": true,
+    "links": [
+     {
+      "to": "s10.2",
+      "kind": "answers"
+     }
+    ]
+   },
+   {
+    "id": "s10.4",
+    "box": "*'Go back'* needed for sheaf before/behind reaper",
+    "move": "challenge",
+    "rejected": false,
+    "links": [
+     {
+      "to": "s10.3",
+      "kind": "challenges"
+     }
+    ]
+   },
+   {
+    "id": "s10.5",
+    "box": "Rav Ashi: *'it shall be'* includes the town instead",
+    "move": "answer",
+    "rejected": false,
+    "links": [
+     {
+      "to": "s10.1",
+      "kind": "answers"
+     }
+    ]
+   }
+  ]
  },
  "s11": {
-  "box": "Ulla and Rabba bar bar Chana affirm Shmuel's condition",
-  "answer": null,
+  "box": "Ulla and Rabba bar bar Chana state the same condition",
   "move": "statement",
-  "links": []
+  "rejected": false,
+  "links": [],
+  "steps": []
  },
  "s12": {
-  "box": "Rabban Gamliel's shipboard tithes challenge Shmuel's condition",
-  "answer": null,
+  "box": "Does Rabban Gamliel's ship incident refute Ulla?",
   "move": "question",
-  "links": []
+  "rejected": false,
+  "links": [],
+  "steps": []
  },
  "s13": {
-  "box": "Were recipients standing beside the field on the ship?",
-  "answer": null,
+  "box": "Were Yehoshua and Akiva beside the field on the ship?",
   "move": "challenge",
-  "links": []
+  "rejected": false,
+  "links": [],
+  "steps": [
+   {
+    "id": "s13.1",
+    "box": "Ulla: questioner hasn't studied *halakha*",
+    "move": "answer",
+    "rejected": false,
+    "links": []
+   }
+  ]
  },
  "s14": {
   "box": "Tithes passed via *kinyan agav* with rented land",
-  "answer": null,
   "move": "answer",
-  "links": []
+  "rejected": false,
+  "links": [
+   {
+    "to": "s13",
+    "kind": "answers"
+   }
+  ],
+  "steps": []
  },
  "s15": {
-  "box": "Why not transfer by *chalifin*? *Tovat hana'ah* isn't property",
-  "answer": null,
+  "box": "Rava: why not use a cloth? Must be chatzer instead",
   "move": "challenge",
-  "links": []
+  "rejected": true,
+  "links": [
+   {
+    "to": "s14",
+    "kind": "challenges"
+   }
+  ],
+  "steps": []
  },
  "s16": {
-  "box": "Tithes must be *given*, not sold via *chalifin*",
-  "answer": null,
-  "move": "resolution",
+  "box": "Tithes must be *given*; land-transfer is powerful giving",
+  "move": "answer",
+  "rejected": false,
   "links": [
    {
     "to": "s14",
     "kind": "returns_to"
+   },
+   {
+    "to": "s15",
+    "kind": "challenges"
    }
-  ]
+  ],
+  "steps": []
  },
  "s17": {
-  "box": "Giver's intent lets unsecured *chatzer* suffice without presence",
-  "answer": null,
+  "box": "Even via chatzer, a giver's transfer needs no presence",
   "move": "answer",
-  "links": []
+  "rejected": false,
+  "links": [
+   {
+    "to": "s13",
+    "kind": "answers"
+   }
+  ],
+  "steps": []
  }
 }

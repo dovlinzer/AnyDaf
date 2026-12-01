@@ -38,16 +38,17 @@ MOVES = ["mishnah", "baraita", "statement", "explanation", "question", "answer",
          "dispute", "ruling", "story", "aside"]
 KINDS = ["answers", "challenges", "supports", "qualifies", "continues", "returns_to"]
 
-SYSTEM_PROMPT = f"""You are drawing the argument map for an existing study outline of one daf of Talmud. The outline is already written; the map shows its sections as boxes, nested as the outline nests them, so a reader sees the shape of the sugya at a glance: what is asked and what answers it. Keep it plain: the nesting already shows that a subsection answers or develops its parent, so most of the work is a short, clear phrase in each box.
+SYSTEM_PROMPT = f"""You are drawing the argument map for an existing study outline of one daf of Talmud. The map shows the sugya as boxes, nested as the outline nests its sections, so a reader sees at a glance what is asked, what answers it, what challenges what, and what is rejected. Each top-level section is a sugya and appears as a heading; everything under it is boxes.
 
 For every section return:
 
-- `box`: the section's point in at most seven words, for a small box. A statement or a question, not a topic ("Even Sumkhos requires the oath", "Why does R. Yosi rule differently?", not "Sumkhos and the oath"). Keep the outline's terms and its transliteration, italicized with *...*. It may be the section's own title when the title is already that short.
-- `answer`: only when the section asks a question (or raises a challenge) and its answer is given inside this same section rather than in a subsection of its own: that answer in at most eight words ("Each can say: I didn't rely on you"). The map shows it as its own ANSWER box under the question, so then `box` is the question alone and `move` is "question" or "challenge". Otherwise null. When the answers are the section's subsections, leave it null: the subsections are the answer.
-- `move`: what the section does, one of: {", ".join(MOVES)}. `mishnah` and `baraita` are the sources themselves; `statement` is an amora's teaching; `explanation` clarifies a source, a term or a case (what the Mishnah means, how a verse is read, what the case is) without answering a question just asked; `answer` responds to a question or challenge; `resolution` closes a question or a dispute; `ruling` gives the halakha; `aside` is a tangent.
-- `links`: arrows, and very few of them. Give an arrow ONLY where the nesting and the order of the boxes cannot show the connection: the Gemara comes back to an earlier point after discussing something else ("returns_to"), or a challenge or proof aims at a section that is not its parent and not the box just before it ("challenges", "supports"). Never draw an arrow from a subsection to its parent or to a sibling just above it, and never to say a section continues or answers what precedes it: the layout already says that. Most dafim need no arrows at all; a long sugya might need one to three. Each arrow is {{"to": "<earlier section id>", "kind": one of {", ".join(KINDS)}}}. Where the outline already gives `returns_to`, keep it.
+- `box`: the section's own point in at most seven words, for its box: a statement or a question, not a topic ("Why does R. Yosi rule differently?", "No one is surely lying about the garment", not "R. Yosi and the garment"). Keep the outline's terms and transliteration, italicized with *...*.
+- `move`: what the section does: {", ".join(MOVES)}. `mishnah`/`baraita` are the sources themselves; `statement` an amora's teaching; `explanation` clarifies a source, term or case without answering a question just asked; `answer` responds to a question or challenge; `resolution` closes a question or dispute; `ruling` gives the halakha; `aside` a tangent.
+- `steps`: the further moves made inside this section's own text (not in its subsections), each as its own box under the section's box, in order: the answer to the section's question, a second answer ("or: R. Yosi penalizes only where it forces an admission"), a challenge and its reply. Each step is {{"id": "<section id>.<n>", "move": ..., "box": "<at most eight words>", "rejected": true when a later challenge defeats it and the Gemara does not answer that challenge}}. A section whose answers are its subsections needs no answer step. Most sections have 0-2 steps; don't break one move into several.
+- `rejected` on a section: true when a later challenge defeats this section's answer and the Gemara leaves it unanswered.
+- `links` on sections and on steps: arrows, each {{"to": "<earlier section or step id>", "kind": one of {", ".join(KINDS)}}}. Draw an arrow whenever the box responds to something OTHER than the box directly above it in the map (its own parent box or the step just before it): an answer that answers the grandparent's question, an answer that answers two questions (link to the one further up), a challenge aimed at an earlier answer or step, the Gemara coming back to an earlier point ("returns_to"). Don't draw an arrow to the box directly above: the layout already shows that. Where the outline already gives `returns_to`, keep it.
 
-Return only JSON, no prose: {{"sections": {{"<id>": {{"box": "...", "answer": null or "...", "move": "...", "links": [...]}}, ...}}}} with every section id you were given."""
+Return only JSON, no prose: {{"sections": {{"<id>": {{"box": "...", "move": "...", "steps": [...], "links": [...], "rejected": false}}, ...}}}} with every section id you were given."""
 
 
 def site_files():
@@ -84,6 +85,36 @@ def sections(outline):
     return out
 
 
+TEXT_DIR = HERE / "daf_text"
+
+
+def gemara(key, outline):
+    """The daf's lines that the outline covers, Davidson's English with its line labels, so the model can see the
+    individual moves (a second answer, the challenge that rejects it) the outline folds into one section."""
+    labs = []
+    for n, _, _ in sections(outline):
+        t = n.get("text") or {}
+        labs += [t.get("from"), t.get("to")]
+    labs = [l for l in labs if l and re.match(r"\d+[ab]\.\d+$", l)]
+    if not labs:
+        return ""
+    m = re.match(r"(.+?)_(\d+)b?$", key)
+    book = " ".join(w.capitalize() for w in m.group(1).split("_"))
+    f = TEXT_DIR / f"{book}.json"
+    if not f.exists():
+        return ""
+    am = json.loads(f.read_text(encoding="utf-8"))["amudim"]
+    key2 = lambda l: (int(l.split(".")[0][:-1]), l.split(".")[0][-1], int(l.split(".")[1]))
+    lo, hi = min(labs, key=key2), max(labs, key=key2)
+    out = []
+    for a in sorted({l.split(".")[0] for l in labs}, key=lambda a: (int(a[:-1]), a[-1])):
+        for sg in (am.get(a) or {}).get("segments", []):
+            lab = f"{a}.{sg['n']}"
+            if key2(lo) <= key2(lab) <= key2(hi):
+                out.append(f"[{lab}] {sg['en']}")
+    return "\n".join(out)
+
+
 def user_prompt(key, outline):
     parts = [f"Daf: {key}\n"]
     for n, depth, parent in sections(outline):
@@ -91,36 +122,53 @@ def user_prompt(key, outline):
         for b in (n.get("bullets") or [])[:4]:
             bullets.append(b.get("text") if isinstance(b, dict) else str(b))
         parts.append(json.dumps({"id": n["id"], "depth": depth, "parent": parent, "title": n.get("title"),
-                                 "summary": n.get("gist"), "bullets": bullets,
+                                 "summary": n.get("gist"), "bullets": bullets, "lines": n.get("text"),
                                  "returns_to": [r.get("id") for r in n.get("returns_to") or []] or None},
                                 ensure_ascii=False))
+    g = gemara(key, outline)
+    if g:
+        parts.append("\n## The Gemara these sections cover (William Davidson English; bold = the Talmud's own words). "
+                     "Use it to find the moves inside each section: a second answer, a challenge, what is rejected.\n" + g)
     return "\n".join(parts)
 
 
 def build_request(key, tag, outline, model, effort):
     return {"custom_id": f"{key}__{tag}",
-            "params": {"model": model, "max_tokens": 16000, "thinking": {"type": "adaptive"},
+            "params": {"model": model, "max_tokens": 48000, "thinking": {"type": "adaptive"},
                        "output_config": {"effort": effort},
                        "system": [{"type": "text", "text": SYSTEM_PROMPT, "cache_control": {"type": "ephemeral"}}],
                        "messages": [{"role": "user", "content": user_prompt(key, outline)}]}}
 
 
 def check(key, tag, outline, data):
-    """Keep only well-formed entries; links must point to an earlier section."""
+    """Keep only well-formed entries; links must point to an earlier section or step."""
     order = {n["id"]: i for i, (n, _, _) in enumerate(sections(outline))}
     got, out, probs = data.get("sections") or {}, {}, []
+    seen = {}                                  # box id -> position in map order (sections and their steps)
+    pos = 0
+    def link_ok(l, me):
+        return isinstance(l, dict) and l.get("to") in seen and seen[l["to"]] < seen[me] and l.get("kind") in KINDS
     for sid, i in order.items():
         e = got.get(sid)
         if not isinstance(e, dict) or not e.get("box"):
             probs.append(f"{sid}: missing"); continue
-        mv = e.get("move") if e.get("move") in MOVES else None
-        links = []
-        for l in e.get("links") or []:
-            if isinstance(l, dict) and l.get("to") in order and order[l["to"]] < i and l.get("kind") in KINDS:
-                links.append({"to": l["to"], "kind": l["kind"]})
-            else:
-                probs.append(f"{sid}: dropped link {l}")
-        out[sid] = {"box": e["box"].strip(), "answer": (e.get("answer") or "").strip() or None, "move": mv, "links": links[:2]}
+        pos += 1; seen[sid] = pos
+        steps = []
+        for st in e.get("steps") or []:
+            if not isinstance(st, dict) or not st.get("box"):
+                continue
+            sid2 = st.get("id") or f"{sid}.{len(steps) + 1}"
+            pos += 1; seen[sid2] = pos
+            steps.append({"id": sid2, "box": st["box"].strip(), "move": st.get("move") if st.get("move") in MOVES else None,
+                          "rejected": bool(st.get("rejected")), "links": st.get("links") or []})
+        out[sid] = {"box": e["box"].strip(), "move": e.get("move") if e.get("move") in MOVES else None,
+                    "rejected": bool(e.get("rejected")), "links": e.get("links") or [], "steps": steps}
+    for sid, v in out.items():                 # links checked once every id is known
+        for b in [v] + v["steps"]:
+            me = b.get("id", sid)
+            keep = [l for l in b["links"] if link_ok(l, me)]
+            probs += [f"{me}: dropped link {l}" for l in b["links"] if l not in keep]
+            b["links"] = [{"to": l["to"], "kind": l["kind"]} for l in keep][:3]
     return out, probs
 
 
@@ -209,8 +257,9 @@ def main():
         data = parse(raw.read_text(encoding="utf-8"))
         m, probs = check(k, t, load(k, t), data)
         map_path(k, t).write_text(json.dumps(m, ensure_ascii=False, indent=1), encoding="utf-8")
-        nl = sum(len(v["links"]) for v in m.values())
-        print(f"  {k:16s} {t:18s} {len(m)} boxes, {nl} arrows" + "".join(f"\n      ! {p}" for p in probs))
+        nl = sum(len(v["links"]) + sum(len(x["links"]) for x in v["steps"]) for v in m.values())
+        ns = sum(len(v["steps"]) for v in m.values())
+        print(f"  {k:16s} {t:18s} {len(m)} boxes + {ns} steps, {nl} arrows" + "".join(f"\n      ! {p}" for p in probs))
 
 
 if __name__ == "__main__":

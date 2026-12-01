@@ -1,161 +1,556 @@
 {
  "s1": {
-  "box": "What a *shevi'it*-bought animal can be used for",
-  "answer": null,
-  "move": "statement",
-  "links": []
+  "box": "What can a *shevi'it*-animal redeem or owe?",
+  "move": "question",
+  "rejected": false,
+  "links": [],
+  "steps": []
  },
  "s2": {
-  "box": "Can a *shevi'it* lamb redeem a doubtful *peter chamor*?",
-  "answer": "For doubtful ones, yes — owner still eats it",
+  "box": "May *shevi'it* lamb redeem doubtful *peter chamor*?",
   "move": "question",
-  "links": []
+  "rejected": false,
+  "links": [],
+  "steps": [
+   {
+    "id": "s2.1",
+    "box": "Lamb stays owner's, still counts as eating",
+    "move": "explanation",
+    "rejected": false,
+    "links": []
+   },
+   {
+    "id": "s2.2",
+    "box": "Or: freeing donkey via lamb is trade",
+    "move": "explanation",
+    "rejected": false,
+    "links": []
+   },
+   {
+    "id": "s2.3",
+    "box": "Rav Chisda: doubtful *peter chamor* may be redeemed",
+    "move": "answer",
+    "rejected": false,
+    "links": []
+   }
+  ]
  },
  "s3": {
-  "box": "A *shevi'it* animal's firstborn exempt from *bekhorah*, owes *matnot kehunah*",
-  "answer": null,
+  "box": "*Shevi'it* animal exempt from *bekhorah*, owes gifts",
   "move": "statement",
-  "links": []
+  "rejected": false,
+  "links": [],
+  "steps": []
  },
  "s4": {
   "box": "Why does *shevi'it* dough still owe *challah*?",
-  "answer": "*Challah* has its own verse, \"throughout your generations\"",
   "move": "challenge",
-  "links": []
+  "rejected": false,
+  "links": [
+   {
+    "to": "s3",
+    "kind": "challenges"
+   }
+  ],
+  "steps": [
+   {
+    "id": "s4.1",
+    "box": "'Throughout your generations' extends *challah* to *shevi'it*",
+    "move": "answer",
+    "rejected": false,
+    "links": []
+   },
+   {
+    "id": "s4.2",
+    "box": "Why not exempt *bekhor* like *challah* too?",
+    "move": "challenge",
+    "rejected": false,
+    "links": []
+   },
+   {
+    "id": "s4.3",
+    "box": "Dough's primary use is eating; *bekhor*'s is burning",
+    "move": "answer",
+    "rejected": false,
+    "links": []
+   }
+  ]
  },
  "s5": {
-  "box": "Every kohen is suspect of using an unredeemed *peter chamor*",
-  "answer": null,
+  "box": "Every kohen is suspect of unredeemed donkeys",
   "move": "statement",
-  "links": []
+  "rejected": false,
+  "links": [],
+  "steps": [
+   {
+    "id": "s5.1",
+    "box": "Isn't this obvious from the *baraita*?",
+    "move": "challenge",
+    "rejected": false,
+    "links": []
+   },
+   {
+    "id": "s5.2",
+    "box": "Applies to every kohen, not just known offenders",
+    "move": "answer",
+    "rejected": false,
+    "links": []
+   }
+  ]
  },
  "s6": {
-  "box": "When does redemption of a *peter chamor* take effect?",
-  "answer": null,
+  "box": "When does redemption of *peter chamor* begin?",
   "move": "dispute",
-  "links": []
+  "rejected": false,
+  "links": [],
+  "steps": []
  },
  "s7": {
-  "box": "Mishnah: lamb dies or donkey dies before redemption",
-  "answer": null,
+  "box": "Who bears the loss when either dies?",
   "move": "mishnah",
-  "links": []
+  "rejected": false,
+  "links": [],
+  "steps": [
+   {
+    "id": "s7.1",
+    "box": "R. Yehoshua, R. Tzadok testify for the Rabbis",
+    "move": "proof",
+    "rejected": false,
+    "links": []
+   }
+  ]
  },
  "s8": {
-  "box": "How far does R. Eliezer compare donkey to firstborn son?",
-  "answer": null,
+  "box": "Rav Yosef: verse likens donkey to son",
   "move": "explanation",
-  "links": []
+  "rejected": false,
+  "links": [],
+  "steps": [
+   {
+    "id": "s8.1",
+    "box": "Then unredeemed donkey should permit benefit too",
+    "move": "challenge",
+    "rejected": false,
+    "links": []
+   },
+   {
+    "id": "s8.2",
+    "box": "Buried like a firstborn son is buried",
+    "move": "answer",
+    "rejected": true,
+    "links": []
+   },
+   {
+    "id": "s8.3",
+    "box": "But every person requires burial regardless",
+    "move": "challenge",
+    "rejected": false,
+    "links": []
+   },
+   {
+    "id": "s8.4",
+    "box": "*Baraita*: designation only lifts the benefit ban",
+    "move": "proof",
+    "rejected": false,
+    "links": [
+     {
+      "to": "s8.1",
+      "kind": "supports"
+     }
+    ]
+   },
+   {
+    "id": "s8.5",
+    "box": "Rava: verse compares redemption only, not benefit",
+    "move": "answer",
+    "rejected": false,
+    "links": [
+     {
+      "to": "s8.1",
+      "kind": "answers"
+     }
+    ]
+   }
+  ]
  },
  "s9": {
-  "box": "When does the duty to redeem a *peter chamor* begin?",
-  "answer": null,
+  "box": "When must one redeem a *peter chamor*?",
   "move": "question",
-  "links": []
+  "rejected": false,
+  "links": [],
+  "steps": []
  },
  "s10": {
-  "box": "Rav Nachman: \"immediately\" means valid after the fact",
-  "answer": null,
-  "move": "answer",
-  "links": []
+  "box": "Do the two *baraitot* on timing conflict?",
+  "move": "question",
+  "rejected": false,
+  "links": [],
+  "steps": [
+   {
+    "id": "s10.1",
+    "box": "Rav Nachman: immediate redemption valid after the fact",
+    "move": "answer",
+    "rejected": false,
+    "links": []
+   },
+   {
+    "id": "s10.2",
+    "box": "Then early redemption of a son should fail too",
+    "move": "challenge",
+    "rejected": false,
+    "links": []
+   },
+   {
+    "id": "s10.3",
+    "box": "Rava: money now, effective only at 30 days",
+    "move": "answer",
+    "rejected": false,
+    "links": []
+   }
+  ]
  },
  "s11": {
-  "box": "Rav Sheshet: mitzvah from birth, transgression only after 30 days",
-  "answer": null,
-  "move": "answer",
-  "links": []
+  "box": "Mitzvah starts at birth, transgression begins later",
+  "move": "statement",
+  "rejected": true,
+  "links": [],
+  "steps": [
+   {
+    "id": "s11.1",
+    "box": "*Baraita* implies a mitzvah to wait 30 days",
+    "move": "challenge",
+    "rejected": false,
+    "links": []
+   },
+   {
+    "id": "s11.2",
+    "box": "Mitzvah to redeem within 30 days, not wait",
+    "move": "answer",
+    "rejected": true,
+    "links": []
+   },
+   {
+    "id": "s11.3",
+    "box": "Phrasing fits waiting, not merely transgressing",
+    "move": "challenge",
+    "rejected": false,
+    "links": []
+   }
+  ]
  },
  "s12": {
-  "box": "Rava: the two baraitot follow R. Eliezer and the Rabbis",
-  "answer": null,
+  "box": "Each *baraita* follows a different *tanna*'s view",
   "move": "resolution",
+  "rejected": false,
   "links": [
    {
     "to": "s8",
     "kind": "returns_to"
    }
+  ],
+  "steps": [
+   {
+    "id": "s12.1",
+    "box": "Rambam rules like the Rabbis: from birth",
+    "move": "ruling",
+    "rejected": false,
+    "links": []
+   },
+   {
+    "id": "s12.2",
+    "box": "Acharonim debate fit with Rav Sheshet's wording",
+    "move": "aside",
+    "rejected": false,
+    "links": []
+   }
   ]
  },
  "s13": {
-  "box": "Mishnah: redemption precedes *arifah*; similar precedence rules",
-  "answer": null,
+  "box": "Redemption and other mitzvot take precedence",
   "move": "mishnah",
-  "links": []
+  "rejected": false,
+  "links": [],
+  "steps": [
+   {
+    "id": "s13.1",
+    "box": "Rambam vs Ra'avad: is *arifah* itself a mitzvah?",
+    "move": "aside",
+    "rejected": false,
+    "links": []
+   }
+  ]
  },
  "s14": {
-  "box": "Mishnah: gentile's share exempts firstborn; kohanim/Levi'im still obligated",
-  "answer": null,
+  "box": "Gentile share exempts; kohanim/Levi'im stay obligated",
   "move": "mishnah",
-  "links": []
+  "rejected": false,
+  "links": [],
+  "steps": [
+   {
+    "id": "s14.1",
+    "box": "Sanctity falls 'in Israel' only, not gentiles",
+    "move": "explanation",
+    "rejected": false,
+    "links": []
+   },
+   {
+    "id": "s14.2",
+    "box": "Kohanim/Levi'im exempt only from redemption, not *bekhorah*",
+    "move": "explanation",
+    "rejected": false,
+    "links": []
+   }
+  ]
  },
  "s15": {
-  "box": "Why does the tractate open with the donkey, not the cow?",
-  "answer": "Its laws are dear, or few",
+  "box": "Why open with donkey rather than cow?",
   "move": "question",
-  "links": []
+  "rejected": false,
+  "links": [],
+  "steps": [
+   {
+    "id": "s15.1",
+    "box": "Donkey's laws are dear, aided the Exodus",
+    "move": "answer",
+    "rejected": false,
+    "links": []
+   },
+   {
+    "id": "s15.2",
+    "box": "Or: donkey's few laws are finished first",
+    "move": "answer",
+    "rejected": false,
+    "links": []
+   }
+  ]
  },
  "s16": {
-  "box": "Does *kesef* or *meshikhah* acquire from a gentile?",
-  "answer": null,
+  "box": "How does *kesef*/*meshikhah* acquire across Jew-gentile sales?",
   "move": "dispute",
-  "links": []
+  "rejected": false,
+  "links": [],
+  "steps": []
  },
  "s17": {
-  "box": "R. Oshaya: *kesef* alone acquires Jew-gentile in either direction",
-  "answer": null,
-  "move": "baraita",
-  "links": []
+  "box": "*Kesef* alone transfers animals both directions",
+  "move": "statement",
+  "rejected": false,
+  "links": [],
+  "steps": [
+   {
+    "id": "s17.1",
+    "box": "Matters for *heter mekhirah*, *chametz*, partial sales",
+    "move": "aside",
+    "rejected": false,
+    "links": []
+   }
+  ]
  },
  "s18": {
-  "box": "How does a Jew acquire a gentile's animal?",
-  "answer": null,
+  "box": "What does 'according to their laws' mean?",
   "move": "question",
-  "links": []
+  "rejected": false,
+  "links": [],
+  "steps": []
  },
  "s19": {
-  "box": "Can we learn this from buying a gentile slave?",
-  "answer": "No — that would wrongly allow document or *chazakah* too",
-  "move": "challenge",
-  "links": []
+  "box": "Infer *kesef*-acquisition from buying a gentile slave?",
+  "move": "explanation",
+  "rejected": true,
+  "links": [],
+  "steps": [
+   {
+    "id": "s19.1",
+    "box": "Then document or *chazakah* would also acquire",
+    "move": "challenge",
+    "rejected": false,
+    "links": []
+   },
+   {
+    "id": "s19.2",
+    "box": "Jewish slave bought by money; goods need pulling",
+    "move": "challenge",
+    "rejected": false,
+    "links": []
+   }
+  ]
  },
  "s20": {
-  "box": "Abaye derives *kesef* from \"your counterpart's hand\"",
-  "answer": null,
-  "move": "explanation",
-  "links": []
+  "box": "Abaye: 'counterpart's hand' yields *kesef* for gentiles",
+  "move": "answer",
+  "rejected": false,
+  "links": [
+   {
+    "to": "s18",
+    "kind": "answers"
+   }
+  ],
+  "steps": [
+   {
+    "id": "s20.1",
+    "box": "Tosafot: sale's two acts split by buyer type",
+    "move": "aside",
+    "rejected": false,
+    "links": []
+   },
+   {
+    "id": "s20.2",
+    "box": "Maybe nothing can be bought from a gentile?",
+    "move": "challenge",
+    "rejected": false,
+    "links": []
+   },
+   {
+    "id": "s20.3",
+    "box": "A fortiori: his person bought, so can goods",
+    "move": "answer",
+    "rejected": false,
+    "links": []
+   },
+   {
+    "id": "s20.4",
+    "box": "Maybe two acts are needed for a gentile?",
+    "move": "challenge",
+    "rejected": false,
+    "links": []
+   },
+   {
+    "id": "s20.5",
+    "box": "One act for person implies one for goods",
+    "move": "answer",
+    "rejected": false,
+    "links": []
+   }
+  ]
  },
  "s21": {
-  "box": "How does a gentile acquire a Jew's animal?",
-  "answer": null,
-  "move": "explanation",
-  "links": []
+  "box": "How does a gentile acquire Jewish animals?",
+  "move": "question",
+  "rejected": false,
+  "links": [],
+  "steps": [
+   {
+    "id": "s21.1",
+    "box": "Proposal: infer *kesef* from buying a Hebrew slave",
+    "move": "explanation",
+    "rejected": true,
+    "links": []
+   },
+   {
+    "id": "s21.2",
+    "box": "Abaye: 'to your counterpart' gives *kesef* for gentiles",
+    "move": "answer",
+    "rejected": false,
+    "links": []
+   },
+   {
+    "id": "s21.3",
+    "box": "Same three alternatives ruled out as before",
+    "move": "aside",
+    "rejected": false,
+    "links": [
+     {
+      "to": "s20",
+      "kind": "continues"
+     }
+    ]
+   }
+  ]
  },
  "s22": {
-  "box": "Ameimar: *meshikhah* acquires from a gentile",
-  "answer": null,
+  "box": "Does *meshikhah* acquire from a gentile?",
   "move": "statement",
-  "links": []
+  "rejected": false,
+  "links": [],
+  "steps": []
  },
  "s23": {
-  "box": "Does Ameimar's view fit R. Yochanan or Reish Lakish?",
-  "answer": null,
-  "move": "question",
-  "links": []
+  "box": "Does Ameimar fit Yochanan or Lakish?",
+  "move": "explanation",
+  "rejected": false,
+  "links": [],
+  "steps": [
+   {
+    "id": "s23.1",
+    "box": "Fits R. Yochanan: Jews *kesef*, gentiles *meshikhah*",
+    "move": "explanation",
+    "rejected": false,
+    "links": []
+   },
+   {
+    "id": "s23.2",
+    "box": "By Reish Lakish both already acquire by *meshikhah*",
+    "move": "challenge",
+    "rejected": false,
+    "links": []
+   }
+  ]
  },
  "s24": {
-  "box": "\"Your counterpart\" excludes *ona'ah* toward gentile and *hekdesh*",
-  "answer": null,
-  "move": "explanation",
-  "links": []
+  "box": "Does phrase exclude gentiles from *ona'ah* instead?",
+  "move": "answer",
+  "rejected": false,
+  "links": [
+   {
+    "to": "s23",
+    "kind": "answers"
+   }
+  ],
+  "steps": [
+   {
+    "id": "s24.1",
+    "box": "'His brother' already excludes gentile—phrase still extra",
+    "move": "challenge",
+    "rejected": false,
+    "links": []
+   },
+   {
+    "id": "s24.2",
+    "box": "Two exclusions needed: gentile and *hekdesh* separately",
+    "move": "answer",
+    "rejected": false,
+    "links": []
+   },
+   {
+    "id": "s24.3",
+    "box": "Rishonim: distinctions don't permit robbing gentiles",
+    "move": "aside",
+    "rejected": false,
+    "links": []
+   }
+  ]
  },
  "s25": {
-  "box": "If robbing a gentile is permitted, Ameimar must follow R. Yochanan",
-  "answer": null,
+  "box": "Permitted robbery forces Ameimar toward R. Yochanan",
   "move": "resolution",
+  "rejected": false,
   "links": [
    {
     "to": "s23",
     "kind": "returns_to"
+   }
+  ],
+  "steps": [
+   {
+    "id": "s25.1",
+    "box": "If robbery permitted, verse teaches nothing",
+    "move": "challenge",
+    "rejected": false,
+    "links": []
+   },
+   {
+    "id": "s25.2",
+    "box": "Then Ameimar must follow R. Yochanan instead",
+    "move": "answer",
+    "rejected": false,
+    "links": []
+   },
+   {
+    "id": "s25.3",
+    "box": "*Poskim* follow Ameimar; advise doing both *kinyanim*",
+    "move": "aside",
+    "rejected": false,
+    "links": []
    }
   ]
  }

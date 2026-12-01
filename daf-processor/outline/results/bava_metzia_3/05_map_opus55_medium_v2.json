@@ -1,138 +1,273 @@
 {
  "s1": {
-  "box": "Why does Sumkhos require the garment oath?",
-  "answer": "It's a rabbinic *takanah* against grabbing garments",
-  "move": "question",
-  "links": []
+  "box": "The oath is a rabbinic *takanah* against seizure",
+  "move": "answer",
+  "rejected": false,
+  "links": [],
+  "steps": []
  },
  "s2": {
-  "box": "Why divide the garment but not the deposit?",
-  "answer": null,
+  "box": "Why does the Mishnah divide, not *yehei munach*?",
   "move": "question",
-  "links": []
+  "rejected": false,
+  "links": [],
+  "steps": []
  },
  "s3": {
-  "box": "R. Yosi: *yehei munach* on all 300",
-  "answer": null,
+  "box": "R. Yosi: *yehei munach* must cost the swindler",
   "move": "dispute",
-  "links": []
+  "rejected": false,
+  "links": [],
+  "steps": []
  },
  "s4": {
-  "box": "Can Mishnah follow the Rabbis, who hold deposit back?",
-  "answer": "Deposit split is surely wrong; garment split may be true",
+  "box": "Can the Mishnah follow the Rabbis' ruling?",
   "move": "question",
-  "links": []
+  "rejected": false,
+  "links": [],
+  "steps": [
+   {
+    "id": "s4.1",
+    "box": "Divide only where the split could be true",
+    "move": "answer",
+    "rejected": false,
+    "links": []
+   }
+  ]
  },
  "s5": {
-  "box": "Shouldn't R. Yosi hold back the garment too?",
-  "answer": null,
+  "box": "Shouldn't R. Yosi also hold back the garment?",
   "move": "question",
-  "links": []
+  "rejected": false,
+  "links": [],
+  "steps": []
  },
  "s6": {
-  "box": "No certain liar exists over the garment",
-  "answer": null,
+  "box": "No one is surely lying about the garment",
   "move": "answer",
-  "links": []
+  "rejected": false,
+  "links": [],
+  "steps": []
  },
  "s7": {
-  "box": "Does withholding cost the garment-liar anything?",
-  "answer": "Rejected: buyers who paid would lose money too",
-  "move": "challenge",
-  "links": []
+  "box": "*Yehei munach* works only if it costs the liar",
+  "move": "answer",
+  "rejected": true,
+  "links": [
+   {
+    "to": "s6",
+    "kind": "returns_to"
+   }
+  ],
+  "steps": [
+   {
+    "id": "s7.1",
+    "box": "Paying buyers also lose from a hold",
+    "move": "challenge",
+    "rejected": false,
+    "links": []
+   }
+  ]
  },
  "s8": {
-  "box": "Why do storekeeper and laborer both swear and collect?",
-  "answer": "Each deals only with employer, who trusted without witnesses",
+  "box": "Why do both storekeeper and laborer collect fully?",
   "move": "question",
-  "links": []
+  "rejected": false,
+  "links": [],
+  "steps": [
+   {
+    "id": "s8.1",
+    "box": "Each dealt only with the employer, who trusted them",
+    "move": "answer",
+    "rejected": false,
+    "links": []
+   }
+  ]
  },
  "s9": {
-  "box": "*R. Chiyya*: witnesses to part obligate an oath",
-  "answer": null,
+  "box": "Does witness-proof of part of a debt obligate an oath?",
   "move": "statement",
-  "links": []
+  "rejected": false,
+  "links": [],
+  "steps": []
  },
  "s10": {
-  "box": "Witnesses prove 50 of a denied 100",
-  "answer": "He pays 50, swears on the rest",
+  "box": "Witnesses to half a denied debt obligate an oath on rest",
   "move": "baraita",
-  "links": []
+  "rejected": false,
+  "links": [],
+  "steps": []
  },
  "s11": {
-  "box": "Garment Mishnah mirrors witnesses to part of a claim",
-  "answer": null,
+  "box": "Each claimant's grip is like witnesses to his part",
   "move": "explanation",
-  "links": []
+  "rejected": true,
+  "links": [],
+  "steps": []
  },
  "s12": {
-  "box": "Why does *modeh be'miktzat* bring an oath?",
-  "answer": "*Ein adam meiz panav*: he stalls, doesn't fully lie",
-  "move": "explanation",
-  "links": []
+  "box": "Why does R. Chiyya need a *kal va'chomer*?",
+  "move": "question",
+  "rejected": false,
+  "links": [],
+  "steps": [
+   {
+    "id": "s12.1",
+    "box": "A debtor denies only to buy time, not to lie",
+    "move": "answer",
+    "rejected": false,
+    "links": []
+   }
+  ]
  },
  "s13": {
-  "box": "Deriving R. Chiyya's oath via *kal va'chomer*",
-  "answer": null,
-  "move": "explanation",
-  "links": []
+  "box": "What derivation grounds R. Chiyya's oath?",
+  "move": "question",
+  "rejected": false,
+  "links": [],
+  "steps": []
  },
  "s14": {
-  "box": "Admission obligates oath though not money; so should witnesses",
-  "answer": "The 'money' meant is a *kenas*, which witnesses can impose",
-  "move": "question",
-  "links": []
+  "box": "Witnesses should obligate an oath like admission does",
+  "move": "explanation",
+  "rejected": false,
+  "links": [],
+  "steps": [
+   {
+    "id": "s14.1",
+    "box": "Admission does obligate money, so inference fails",
+    "move": "challenge",
+    "rejected": false,
+    "links": []
+   },
+   {
+    "id": "s14.2",
+    "box": "The money meant is a *kenas*, exempt by admission",
+    "move": "answer",
+    "rejected": false,
+    "links": []
+   }
+  ]
  },
  "s15": {
-  "box": "Admission obligates a *korban*, witnesses don't",
-  "answer": "Follows R. Meir, who obligates witnesses too",
+  "box": "Does admission uniquely obligate a sin-offering?",
   "move": "challenge",
-  "links": []
+  "rejected": false,
+  "links": [],
+  "steps": [
+   {
+    "id": "s15.1",
+    "box": "R. Chiyya follows R. Meir: witnesses obligate it too",
+    "move": "answer",
+    "rejected": false,
+    "links": []
+   }
+  ]
  },
  "s16": {
-  "box": "Admission also outweighs witnesses for *asham*, added fifth",
-  "answer": "Both follow R. Meir's view",
+  "box": "Do the *asham* and added fifth also distinguish admission?",
   "move": "challenge",
-  "links": []
+  "rejected": false,
+  "links": [
+   {
+    "to": "s15",
+    "kind": "continues"
+   }
+  ],
+  "steps": [
+   {
+    "id": "s16.1",
+    "box": "Both follow R. Meir's view on witnesses",
+    "move": "answer",
+    "rejected": false,
+    "links": []
+   }
+  ]
  },
  "s17": {
-  "box": "Admission can't be contradicted, unlike witnesses",
-  "answer": "Base oath on one witness instead; also rejected",
-  "move": "challenge",
-  "links": []
+  "box": "Try deriving the oath from one witness instead",
+  "move": "answer",
+  "rejected": true,
+  "links": [],
+  "steps": [
+   {
+    "id": "s17.1",
+    "box": "One witness's oath binds only his own testimony",
+    "move": "challenge",
+    "rejected": false,
+    "links": []
+   }
+  ]
  },
  "s18": {
-  "box": "Rav Pappa: derive oath from *gilgul shevuah*",
-  "answer": "Rejected: liability for part doesn't spread like oaths do",
+  "box": "Rav Pappa: derive from *gilgul shevuah* of one witness",
   "move": "answer",
-  "links": []
+  "rejected": true,
+  "links": [],
+  "steps": [
+   {
+    "id": "s18.1",
+    "box": "An oath extends to oaths, not to partial liability",
+    "move": "challenge",
+    "rejected": false,
+    "links": []
+   }
+  ]
  },
  "s19": {
-  "box": "*Mah ha'tzad* combines admission and one witness",
-  "answer": null,
-  "move": "proof",
-  "links": []
+  "box": "Combine admission and one witness via *mah ha'tzad*",
+  "move": "answer",
+  "rejected": false,
+  "links": [],
+  "steps": []
  },
  "s20": {
-  "box": "Is a witness-contradicted debtor a disqualified *kafran*?",
-  "answer": "No, he may just be stalling, per Rav Chisda",
+  "box": "Is a witness-contradicted debtor a disqualified liar?",
   "move": "challenge",
-  "links": []
+  "rejected": false,
+  "links": [],
+  "steps": [
+   {
+    "id": "s20.1",
+    "box": "He may deny only to stall, not truly lie",
+    "move": "answer",
+    "rejected": false,
+    "links": []
+   }
+  ]
  },
  "s21": {
   "box": "Does *hazamah* set two witnesses apart from the sources?",
-  "answer": "No, *hazamah* applies to one witness too",
   "move": "challenge",
-  "links": []
+  "rejected": false,
+  "links": [],
+  "steps": [
+   {
+    "id": "s21.1",
+    "box": "One witness is also subject to *hazamah*",
+    "move": "answer",
+    "rejected": false,
+    "links": []
+   }
+  ]
  },
  "s22": {
-  "box": "How can garment parallel witnesses, when proof is one-sided?",
-  "answer": "It matches R. Chiyya's *heilakh* teaching instead",
-  "move": "question",
+  "box": "Mishnah matches R. Chiyya's *heilakh*, not his witnesses",
+  "move": "resolution",
+  "rejected": false,
   "links": [
    {
     "to": "s11",
     "kind": "returns_to"
+   }
+  ],
+  "steps": [
+   {
+    "id": "s22.1",
+    "box": "Handing over part is still partial admission",
+    "move": "explanation",
+    "rejected": false,
+    "links": []
    }
   ]
  }
