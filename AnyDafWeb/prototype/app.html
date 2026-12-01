@@ -1153,23 +1153,25 @@ function renderDaf(d){
   applyOptions();
   secs=view.sections.map(s=>({...s,a:d.order[s.from],b:d.order[s.to],am:firstAmud(s)}));
   applyTools();
+  if(d.outline.visOnly)$('outHead').hidden=true;
   if(focusOn()){['visuals','summary'].forEach(fwFill);requestAnimationFrame(fwMarks)}
  }else{
   $('outHead').hidden=true;
   // Every daf will get an outline; until then the text side is the whole page.
   view=null;railView=null;secs=[];$('rail').innerHTML='';$('outline').classList.remove('ado');applyTools();
+  if(focusOn())['visuals','summary'].forEach(fwFill);   // the windows say there's nothing, not the last daf's
   const enOut=RTL&&(OUT_ALL[navAt.t+'|'+navAt.n]||[])[0];
   $('outline').innerHTML=RTL?`<div class="nooutline"><p class="t">לדף זה עדיין אין מתווה בעברית.</p>
    <p>הגמרא עם ביאור הרב שטיינזלץ וצילום הדף נמצאים כאן לקריאה${narrow.matches?': בחרו "גמרא" או "דף" למעלה':', לצד ההודעה הזו'}.</p>
    ${narrow.matches?'<button class="btn" type="button" id="toText">לקריאת הגמרא</button> ':''}${enOut?'<button class="btn" type="button" id="toEn">הצגת המתווה באנגלית</button>':''}</div>`
-   :`<div class="nooutline"><p class="t">No outline for this daf yet.</p>
+   :`<div class="nooutline"><p class="t">No study tools for this daf yet: no outline, charts, illustrations or diagrams.</p>
    <p>The Gemara, the written shiur and the daf page are all here to read${narrow.matches?': choose Gemara, Shiur or Daf above':' beside this'}.</p>
    ${narrow.matches?'<button class="btn" type="button" id="toText">Read the Gemara</button>':''}</div>`;
   const tt=$('toText');if(tt)tt.onclick=()=>{if(mode==='page')setPane('text');setView('text')};
   if($('toEn'))$('toEn').onclick=()=>goDaf(navAt.t,navAt.n,verLabel(enOut));
   $('now').innerHTML=`<b>${esc(dispTitle(d))}</b>${d.shiur.length||RTL?'':' · no written shiur for this daf yet'}`;
  }
- $('notesBtn').hidden=!d.outline;
+ $('notesBtn').hidden=!d.outline||!!d.outline.visOnly;
  refreshFlags();
  const titles=Object.fromEntries(secs.map(s=>[s.id,s.title]));
  // A Hebrew outline reads right to left, its key-terms strip and glossary with it.
@@ -1193,7 +1195,7 @@ function renderDaf(d){
   return d.quiz.map(x=>{const p=at(x.line);let best=null;
    if(p!=null)view.sections.forEach(s=>{const a=at(s.from),b=at(s.to);if(a!=null&&b!=null&&a<=p&&p<=b&&(!best||b-a<=best.b-best.a))best={id:s.id,a,b,t:s.title}});
    return {...x,id:best&&best.id,crumb:best&&String(best.t||'').replace(/\*+/g,'')}})}
- if(d.outline){games=AnyDafGames.mount($('pgames'),{outline:d.outline,keyTerms:terms.filter(t=>!t.from&&!t.more),sages:d.sages,title:dispTitle(d),quiz:quizFor(d)},{lang:he?'he':'en',onReview:id=>{if(narrow.matches){setPractice(false);setView('outline')}setCurrent(id,true)},onDaf:quizToDaf});
+ if(d.outline&&!d.outline.visOnly){games=AnyDafGames.mount($('pgames'),{outline:d.outline,keyTerms:terms.filter(t=>!t.from&&!t.more),sages:d.sages,title:dispTitle(d),quiz:quizFor(d)},{lang:he?'he':'en',onReview:id=>{if(narrow.matches){setPractice(false);setView('outline')}setCurrent(id,true)},onDaf:quizToDaf});
   $('pwinTitle').textContent=he?'חידונים ומשחקים':'Quizzes & Games'}
  $('practiceBtn').hidden=!(games&&games.hasGames);if($('practiceBtn').hidden){$('pwin').hidden=true}
  countResources();if(!$('rwin').hidden)showResources();
@@ -1466,7 +1468,7 @@ prefs.fwKinds=prefs.fwKinds||{};
 const fwKindOn=k=>prefs.fwKinds[k]!==false;
 function fwFill(k){const w=FW[k];if(!w)return;const body=w.querySelector('.fwb');body.classList.add('ado');   // the renderer's styles are scoped to .ado
  delete FWV[k];
- if(!D||!D.outline){body.innerHTML=`<p>${esc(tr('No outline for this daf yet.'))}</p>`;return}
+ if(!D||!D.outline){body.innerHTML=`<p>${esc(tr(k==='summary'?'No summary for this daf yet.':'No charts, illustrations or diagrams for this daf yet.'))}</p>`;return}
  if(k==='summary'){const sm=$('outline').querySelector('.ado-sumbody');body.innerHTML=sm?sm.innerHTML:`<p>${esc(tr('No summary for this daf yet.'))}</p>`;return}
  if(k!=='visuals')return;
  const kinds=VKINDS.filter(fwKindOn);
@@ -1504,18 +1506,20 @@ function visOpts(kinds,empty){return{kinds,lang:D&&D.outline&&D.outline.lang,emp
  onTerm:i=>openGloss(i),onSage:i=>openSage(i)}}
 const visCount=k=>D&&D.outline?$('outline').querySelectorAll(AnyDafOutline.VIS[k]).length:0;
 // the visuals have a pane of their own: wide screens, outline on, something to show beside it
-function visSplit(){return !!prefs.visPanel&&!narrow.matches&&!focusOn()&&curView()!=='text'&&innerWidth>=1200&&!!view&&toolOn('outline')&&VKINDS.some(toolOn)}
+function visSplit(){return !!prefs.visPanel&&!(D&&D.outline&&D.outline.visOnly)&&!narrow.matches&&!focusOn()&&curView()!=='text'&&innerWidth>=1200&&!!view&&toolOn('outline')&&VKINDS.some(toolOn)}
 function applyTools(){const has=!!(D&&D.outline&&view),focus=focusOn(),split=has&&visSplit();
  // Text: the outline is in the Study tools window (switches as usual) or the Outline window (the outline alone);
  // the kinds switched on in an open Visuals window show there instead of in the outline
  const host=focus?fwHost():null,alone=focus&&host==='outline';
  const winKinds=focus&&FW.visuals&&!FW.visuals.hidden?VKINDS.filter(fwKindOn):[];
- const out=alone||toolOn('outline'),kinds=VKINDS.filter(k=>toolOn(k)&&!winKinds.includes(k));
+ const visOnly=!!(D&&D.outline&&D.outline.visOnly);
+ const out=!visOnly&&(alone||toolOn('outline')),kinds=VKINDS.filter(k=>toolOn(k)&&!winKinds.includes(k));
  $('tools').hidden=!has||split||(focus&&host!=='study');$('tools2').hidden=!split;
  $('tools2').querySelectorAll('[data-tool]').forEach(b=>{const k=b.dataset.tool,n=visCount(k);
   b.setAttribute('aria-pressed',String(toolOn(k)));b.classList.toggle('none',!n);b.title=n?'':tr(NONE_TIP[k])});
  $('tools').querySelectorAll('[data-tool]').forEach(b=>{const k=b.dataset.tool,n=k==='outline'?1:visCount(k);
   b.setAttribute('aria-pressed',String(toolOn(k)));b.classList.toggle('none',!n);b.title=n?'':tr(NONE_TIP[k])});
+ if(visOnly){const ob=$('tools').querySelector('[data-tool="outline"]');ob.classList.add('none');ob.title=tr('No outline for this daf yet')}
  const o=$('outline'),showOut=!has||out;
  // the outline's own charts and pictures hide when switched off, or shown elsewhere (their panel or window)
  const away=k=>alone||!toolOn(k)||split||winKinds.includes(k);
@@ -1523,10 +1527,11 @@ function applyTools(){const has=!!(D&&D.outline&&view),focus=focusOn(),split=has
  o.hidden=!showOut;$('terms').hidden=!prefs.terms||!showOut;
  const fb=$('outHead').querySelector('.ado-foldbar');if(fb)fb.querySelectorAll('[data-foldall]').forEach(x=>x.hidden=!showOut);
  // the outline off: the visuals under their sections, or a note when nothing is on
- const solo=has&&!out&&kinds.length>0;$('vis').hidden=!solo;visView=solo?AnyDafOutline.visuals($('vis'),o,visOpts(kinds,tr('Nothing to show with these tools on this daf.'))):null;
+ const solo=has&&!out&&!(visOnly&&alone)&&kinds.length>0;$('vis').hidden=!solo;visView=solo?AnyDafOutline.visuals($('vis'),o,visOpts(kinds,tr('Nothing to show with these tools on this daf.'))):null;
  if(!solo)$('vis').innerHTML='';
- const none=has&&!out&&!kinds.length;$('toolsNone').hidden=!none;
- if(none)$('toolsNone').innerHTML=`${esc(tr('Every study tool is off. Turn one on:'))}<div>${TOOLS.map(k=>`<button class="btn" type="button" data-tool="${k}">${esc(tr(TOOL_LAB[k]))}</button>`).join('')}</div>`;
+ const none=has&&!out&&(!kinds.length||visOnly&&alone);$('toolsNone').hidden=!none;
+ if(none&&(visOnly||alone))$('toolsNone').innerHTML=esc(tr(alone?'No outline for this daf yet.':'Nothing to show with these tools on this daf.'));
+ else if(none)$('toolsNone').innerHTML=`${esc(tr('Every study tool is off. Turn one on:'))}<div>${TOOLS.map(k=>`<button class="btn" type="button" data-tool="${k}">${esc(tr(TOOL_LAB[k]))}</button>`).join('')}</div>`;
  // the visuals panel
  $('main').classList.toggle('vispanel',split);$('visPane').hidden=$('gVis').hidden=!split;
  vis2View=split?AnyDafOutline.visuals($('vis2'),o,visOpts(kinds,tr('Nothing to show with these tools on this daf.'))):null;if(!split)$('vis2').innerHTML='';
@@ -2952,9 +2957,19 @@ async function runtimeDaf(t,n){const T=TR[t];
  const finals=[...new Map(sh.map(r=>[r.daf,r.final])).values()].filter(Boolean);
  const ids=pages[t]||{},images={};
  A.forEach(a=>{const fid=ids[String((parseInt(a,10)-1)*2+(a.endsWith('b')?1:0))];if(fid)images[a]=`api/dafImage?id=${encodeURIComponent(fid)}`});   // our proxy (api/dafImage.js)
+ // diagrams made for a daf with no outline yet (build_prototype.py write_runtime_diagrams): shown as visuals on their own
+ const dg=RTL?null:await fetch(`diagrams/${encodeURIComponent(t.replace(/ /g,'_')+'_'+n)}.json`).then(r=>r.ok?r.json():null).catch(()=>null);
  return {key:`${t}|${n}`,base:`${t}|${n}`,title:`${t} ${n}`,tractate:t,tractateHe:T.he,amudim:A,
-  amudHe:Object.fromEntries(A.map(a=>[a,amudHe(a)])),images,layouts:Object.fromEntries(A.map((a,i)=>[a,lays[i]]).filter(([,l])=>l)),outline:null,keyTerms:[],sages:[],
+  amudHe:Object.fromEntries(A.map(a=>[a,amudHe(a)])),images,layouts:Object.fromEntries(A.map((a,i)=>[a,lays[i]]).filter(([,l])=>l)),outline:dg&&dg.length?visOutline(dg,items,order):null,keyTerms:[],sages:[],
   items,order,shiur:parseShiur(finals.join('\n\n---\n\n'),order,hebToLabel)}}
+// A daf with visuals but no outline: one section per diagram, over the lines it covers on this daf (a sugya may run
+// on from the daf before or into the next), headed by its amudim. visOnly: the Outline tool has nothing to show, the
+// visuals show on their own, and nothing calls this an outline.
+function visOutline(ds,items,order){const lo=order[items[0].l],hi=order[items[items.length-1].l];
+ const clamp=(l,end)=>{const o=order[l];return o!=null&&o>=lo&&o<=hi?l:end?items[items.length-1].l:items[0].l};
+ const am=l=>String(l||'').split('.')[0];
+ return {visOnly:true,lang:'en',sections:ds.map((d,i)=>{const f=(d.lines||{}).from,to=(d.lines||{}).to,a=am(f),b=am(to);
+  return {id:'v'+(i+1),title:tr('Sugya'),amud:a===b?a:`${a}–${b}`,text:{from:clamp(f,false),to:clamp(to,true)},diagrams:[d]}})}}
 // names for this interface: "Bava Metzia 11" / "בבא מציעא יא", amudim "11a" / "יא."
 function dafName(t,n){return RTL?`${(TR[t]||{}).he||t} ${hebNum(n)}`:`${t} ${n}`}
 function amudName(d,a){return RTL?`${d.tractateHe||(TR[d.tractate]||{}).he||d.tractate} ${amudHe(a)}`:`${d.tractate} ${a}`}

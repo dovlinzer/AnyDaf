@@ -449,6 +449,33 @@ def attach_diagrams(key, tag, outline, order):
     return put
 
 
+def write_runtime_diagrams(out, index):
+    """Diagrams of dafim with no outline: diagrams/<Tractate>_<daf>.json, one file per daf a diagram's lines cover,
+    which the page loads when it builds such a daf in the browser (runtimeDaf) and shows as visuals on their own."""
+    d = out / "diagrams"
+    shutil.rmtree(d, ignore_errors=True)
+    if not WITH_DIAGRAMS:
+        return
+    have = {x["key"][: -len(x["mark"]) - 1] if x.get("mark") else x["key"] for x in index}
+    per = {}
+    for f in sorted((DIAGRAMS / "results" / WITH_DIAGRAMS).glob("*__*.json")):
+        key = f.name.split("__")[0]
+        if key in have:
+            continue
+        tr_, _ = parse_dir_name(key)
+        j = json.loads(f.read_text(encoding="utf-8"))
+        for dg in j.get("diagrams") or []:
+            ln = dg.get("lines") or {}
+            a, b = (int(re.match(r"\d+", ln.get(k) or "0").group()) for k in ("from", "to"))
+            for n in range(a, b + 1) if a and b else []:
+                per.setdefault(f"{tr_.replace(' ', '_')}_{n}", []).append({k: v for k, v in dg.items() if k not in ("daf", "proposed", "section")})
+    if per:
+        d.mkdir(parents=True, exist_ok=True)
+        for k, ds in per.items():
+            (d / f"{k}.json").write_text(json.dumps(ds, ensure_ascii=False), encoding="utf-8")
+        print(f"diagrams without an outline: {', '.join(sorted(per))}")
+
+
 def parse_spec(spec):
     """'kiddushin_3' -> the default outline; 'kiddushin_3@opus55_medium=M' -> that result tag,
     shown as 'Kiddushin 3 (M)' with its own data file (kiddushin_3_M)."""
@@ -679,6 +706,7 @@ def main():
                 .replace("__FEEDBACK__", json.dumps({"url": SUPABASE_URL, "key": anon_key()}) if args.feedback else "null"))
     if args.feedback and not args.page_only:
         write_sync(out, anon_key())
+    write_runtime_diagrams(out, index)
     (out / "brand").mkdir(exist_ok=True)          # the YCT logo in the bar (color, and white for dark mode)
     for f in (HERE / "brand").glob("*.png"):
         (out / "brand" / f.name).write_bytes(f.read_bytes())
