@@ -1633,7 +1633,13 @@ const VPRE=['אית','את','מית','מת','אי','נ','ת','י','א','מ'];
 // Hitpael / itpe'el of a root starting with a sibilant: the ת follows the first letter, and becomes ט after צ and
 // ד after ז (מִשְׁתְּבַע from שבע, אִצְטְרִיךְ from צרך, אִזְדַּבַּן from זבן).
 const META=/^(אי|א|מי|מ|נ|ת|י|לי|ל)?(שת|סת|צט|זד)(.{2,})$/;
-function wordForms(w){w=w.replace(/[֑-ׇ"'׳״]/g,'');const out=[],add=x=>{x=fin(x);if(x.length>=2&&!out.includes(x))out.push(x)};
+// A causative verb of a hollow or doubled root looks like a noun once its prefixes are off: להעיז / מֵעִיז give עיז
+// (a goat), where the word is הֵעִיז of עזז ("to dare"). Shape: ה after an optional ו/ד/ל, or מ with a tsere,
+// then X י Y. Returns the roots to try first (XוY, XYY).
+function hifRoots(raw){const w=raw.replace(/^[וד]/,''),p=w.replace(/[֑-ׇ"'׳״]/g,'');
+ const m=p.match(/^ל?ה(.)י(.)$/)||(/^מ\u05B5/.test(w)?p.match(/^מ(.)י(.)$/):null);return m?[m[1]+'ו'+m[2],fin(m[1]+unfin(m[2])+m[2])]:[]}
+function wordForms(w){const hr=hifRoots(w);w=w.replace(/[֑-ׇ"'׳״]/g,'');const out=[],add=x=>{x=fin(x);if(x.length>=2&&!out.includes(x))out.push(x)};
+ hr.forEach(add);
  const meta=x=>{const m=unfin(x).match(META);if(m)add(m[2][0]+m[3])};
  add(w);if(w.length>=4&&w.endsWith('ת'))add(w.slice(0,-1)+'ה');const pre=[w];for(let k=1;k<=2&&k<w.length-2;k++){if([...w.slice(0,k)].every(c=>'ודהבלמשכ'.includes(c)))pre.push(w.slice(k))}
  pre.slice(1).forEach(add);pre.forEach(meta);for(const p of pre)if(p.length>=4)add(p.slice(0,1)+p.slice(1,-1).replace(/[יו]/g,'')+p.slice(-1));
@@ -1655,7 +1661,7 @@ const quotes=(e,keys)=>{const t=heNorm(JSON.stringify(e.content||{}));return Mat
 // ("**מותיב** [מקשה] היה..."). For a clicked word: its bold run and what follows, up to the next bold run, and the
 // bracketed translation's word for it (same position when the bracket has about as many words as the run).
 let curHx='',curHeb=false,curLine=null;
-// A Mishnah line (or Rashi, Tosafot) is mostly Hebrew: Klein leads there. The Gemara is Aramaic: Jastrow leads.
+// A Mishnah line (or Rashi, Tosafot) is mostly Hebrew (curHeb: no common-Aramaic list). Jastrow leads everywhere.
 // Davidson's English opens a Mishnah with "MISHNA:" and the Gemara with "GEMARA:", except a chapter's first Mishnah.
 function isMishnah(l){const its=D.items||[],i=its.findIndex(x=>x.l===l),mk=x=>((x&&x.en)||'').replace(/[*\s]/g,'').slice(0,6);
  for(let j=i;j>=0;j--){if(mk(its[j])==='MISHNA')return true;if(mk(its[j])==='GEMARA')return false}
@@ -1718,7 +1724,8 @@ async function lookupWord(word,G){const forms=wordForms(word),hits=[];
  const w=fin(word.replace(/[֑-ׇ"'׳״]/g,'')),pfx=f=>[w,w.endsWith('ת')?w.slice(0,-1)+'ה':''].some(v=>v&&v.endsWith(f)&&/^[ודהבלמשכ]{0,2}$/.test(v.slice(0,v.length-f.length))),whole=g=>pfx(g.f)&&exactOf(g.es,g.f).length;
  const keys=quoteKeys(word),q=g=>Math.max(0,...g.es.map(e=>quotes(e,keys)));
  const gd=g=>Math.max(0,...g.es.map(e=>guided(e,G)));
- const rank=g=>-gd(g)*1000+(whole(g)?-100:0)-q(g)*10+(g.f.length<3?1:0);
+ const hr=hifRoots(word);
+ const rank=g=>-gd(g)*1000+(hr.includes(g.f)?-150:whole(g)?-100:0)-q(g)*10+(g.f.length<3?1:0);
  return hits.map((g,i)=>[g,i]).sort((a,b)=>rank(a[0])-rank(b[0])||a[1]-b[1]).map(x=>x[0]).slice(0,3)}
 // Jastrow's "v. X" links become buttons that open X; other markup is reduced to plain emphasis.
 function dictClean(html){const doc=new DOMParser().parseFromString(`<div>${html||''}</div>`,'text/html'),root=doc.body.firstChild;
@@ -1775,9 +1782,9 @@ async function showWordLive(sp){const d=xrDlg.querySelector('.xsrc-dict'),word=s
  const hitsP=lookupWord(word,G);
  // Hebrew words in the opening lines of Jastrow's entries for the Gemara word
  const hintOf=hs=>new Set(hs.flatMap(h=>h.es.filter(e=>/Jastrow/.test(e.parent_lexicon)).flatMap(e=>heNorm(senseHtml((e.content||{}).senses).replace(/<[^>]+>/g,' ')).split(' ').slice(0,40))).filter(x=>x.length>=3));
- if(S.word)hitsP.then(hs=>kleinGloss(S.word,hintOf(hs))).then(ks=>{if(!ks.length||!sp.classList.contains('on'))return;
+ if(S.word)hitsP.then(hs=>kleinGloss(S.word,hintOf(hs))).then(ks=>{if(!ks.length||!(sp.isConnected&&sp.classList.contains('on')))return;
   en=`${esc(tr('In English'))} (Klein, <span lang="he">${esc(S.word)}</span>): `+ks.map(k=>`<b lang="he">${esc(k.headword)}</b> ${dictClean(firstDef((k.content||{}).senses)).replace(/<[^>]+>/g,'').replace(/^[\s,;:]+/,'')}`).join(` <span class="dlx">${esc(tr('or'))}</span> `);showEn()});
- const hits=await hitsP;if(!sp.classList.contains('on'))return;
+ const hits=await hitsP;if(!(sp.isConnected&&sp.classList.contains('on')))return;
  for(const h of hits){h.es=await Promise.all(h.es.map(e=>/Jastrow/.test(e.parent_lexicon)?followXref(e):e));
   // a cross-reference followed to an entry the form also found by itself (תקין finds תְּקֵין -> תְּקֵן and תְּקֵן) is shown once
   const seen=new Set();h.es=h.es.filter(e=>{const k=e.parent_lexicon+'|'+e.headword;if(seen.has(k))return false;seen.add(k);return true})}
@@ -1787,13 +1794,13 @@ async function showWordLive(sp){const d=xrDlg.querySelector('.xsrc-dict'),word=s
   const t=senseHtml((e.content||{}).senses).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').slice(0,110),m=t.match(/\b(as|v\.|=|same as|s\.)\s*(preced|next\s*w)/),b=!m&&t.match(/\((preced|next\s*w)[.)]/);
   const hw=(m||b)&&(/preced/.test((m||b)[0])?e.prev_hw:e.next_hw);if(!hw)continue;
   if(m){const n=await jastrowEntry(hw);if(n)e.near=n}else e.nearBtn=hw}
- if(!sp.classList.contains('on'))return;
+ if(!(sp.isConnected&&sp.classList.contains('on')))return;
  if(!hits.length){d.innerHTML=st+`<p class="dnote">${esc(tr('No dictionary entry found for'))} <span lang="he">${esc(word)}</span>.</p>`;showEn();return}
  const plain=w=>w.replace(/[\u0591-\u05C7"'׳״]/g,'');
  const wp=fin(plain(word));
  const draw=r=>{const isW=[wp,wp.endsWith('ת')?wp.slice(0,-1)+'ה':''].some(v=>v&&v.endsWith(r.f)&&/^[ודהבלמשכ]{0,2}$/.test(v.slice(0,v.length-r.f.length))),keys=quoteKeys(word),
    key=e=>{const ex=isW&&hwPlain(e.headword)===r.f,k=/Klein/.test(e.parent_lexicon),pbh=k&&/PBH/.test(e.language_code||'');
-    return [-guided(e,G),ex?0:1,ex&&(curHeb?k:pbh)?0:1,(curHeb?k:!k)?0:1,-quotes(e,keys)]},
+    return [-guided(e,G),ex?0:1,ex&&pbh?0:1,!k?0:1,-quotes(e,keys)]},   // Jastrow first, for Gemara, Mishnah, Rashi and Tosafot alike (author, 2026-12-01)
    cmp=(a,b)=>{for(let i=0;i<a.length;i++)if(a[i]!==b[i])return a[i]-b[i];return 0},
    es=r.es.map((e,i)=>[e,i]).sort((a,b)=>cmp(key(a[0]),key(b[0]))||a[1]-b[1]).map(x=>x[0]).slice(0,3),alts=hits.filter(x=>x!==r);
   d.innerHTML=st+(fin(plain(word))!==r.f?`<p class="dnote">${esc(tr('Entries for the form'))} <span lang="he">${esc(r.f)}</span></p>`:'')
@@ -1856,7 +1863,7 @@ async function showWord(sp){
  // Strong's numbers, so the headword with its superscript and the number "s" name the entry; "bq" starts the sense)
  if(x.b)(async()=>{const es=await fetch('https://www.sefaria.org/api/words/'+encodeURIComponent(x.bw||hwPlain(x.b))+'?never_split=1&lookup_ref='+encodeURIComponent(x.v)).then(r=>r.ok?r.json():[]).catch(()=>[]);
   const b=(Array.isArray(es)?es:[]).find(y=>y.parent_lexicon==='BDB Dictionary'&&y.headword===x.b&&(!x.s||(y.strong_numbers||[]).includes(x.s))),slot=d.querySelector('.dbdbslot');
-  if(!slot||!sp.classList.contains('on'))return;if(!b){slot.remove();return}
+  if(!slot||!(sp.isConnected&&sp.classList.contains('on')))return;if(!b){slot.remove();return}
   slot.outerHTML=`<div class="de dbdb"><p class="dh"><span class="dhw" lang="he">${esc(b.headword)}</span><span class="dlx">BDB</span><span class="dlx">${esc(tr('verse'))}: ${esc(x.v)}</span></p><div class="dbody dsaved">${entryHtml(b)}</div></div>`;
   const box=d.querySelector('.dbdb .dsaved'),hs=[...box.querySelectorAll('.vref')].filter(v=>v.dataset.ref===x.v);hs.forEach(v=>v.classList.add('vhit'));
   // most entries never cite the verse: then the sense that fits the gloss (bq), marked as in Jastrow and Klein
@@ -1865,14 +1872,14 @@ async function showWord(sp){
   const last=hs[hs.length-1];if(last){const top=el=>el.getBoundingClientRect().top-box.getBoundingClientRect().top,par=last.closest('p,li');
    box.scrollTop+=par&&box.contains(par)&&top(last)-top(par)<box.clientHeight*0.6?top(par)-6:top(last)-box.clientHeight/3}else markSense(box,x.bq)})();
  if(!x.e)return;
- let e=await savedEntry(x.e);if(!sp.classList.contains('on'))return;
+ let e=await savedEntry(x.e);if(!(sp.isConnected&&sp.classList.contains('on')))return;
  if(!e){d.querySelector('.dwait')?.remove();return}
  // a word of a verse: BDB, then Klein (for its origin) in place of Jastrow; Jastrow only if Klein has no entry
- if(x.b&&/Jastrow/.test(e.parent_lexicon)){const k=await kleinFor([x.b,e.headword],x.g);if(!sp.classList.contains('on'))return;if(k)e=k}
+ if(x.b&&/Jastrow/.test(e.parent_lexicon)){const k=await kleinFor([x.b,e.headword],x.g);if(!(sp.isConnected&&sp.classList.contains('on')))return;if(k)e=k}
  if(/Jastrow/.test(e.parent_lexicon)){e=await followXref(e);
   const t=senseHtml((e.content||{}).senses).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').slice(0,110),m=t.match(/\b(as|v\.|=|same as|s\.)\s*(preced|next\s*w)/)||(t.trim()===''||/^\s*ch\.\s*same/.test(t))&&['preced'];
   const hw=m&&(/preced/.test(m[0]||m)?e.prev_hw:e.next_hw);if(hw){const n=await jastrowEntry(hw);if(n)e.near=n}}
- if(!sp.classList.contains('on'))return;
+ if(!(sp.isConnected&&sp.classList.contains('on')))return;
  const body=entryHtml(e),lx=(e.parent_lexicon||'').replace(/ Dictionary$/,'');
  d.querySelector('.dwait').outerHTML=`<div class="de dmain"><p class="dh"><span class="dhw" lang="he">${esc(e.headword)}</span><span class="dlx">${esc(lx)}</span>${e.via?`<span class="dlx">(${esc(tr('from'))} <span lang="he">${esc(e.via)}</span>)</span>`:''}</p><div class="dbody dsaved">${e.near?`<div class="dnear"><p class="dh"><span class="dlx">${esc(tr('Jastrow refers to'))}</span><span class="dhw" lang="he">${esc(e.near.headword)}</span></p>${senseHtml((e.near.content||{}).senses)}</div>`:''}${body}</div></div>`;
  const bx=d.querySelector('.dmain .dsaved');
@@ -1886,7 +1893,7 @@ async function showWord(sp){
  // only when Klein's definition shares a word with the gloss: a Hebrew term in an Aramaic sentence (נבילה "carcass")
  // is in Klein, an Aramaic word is not, and a Hebrew word spelled like it means something else
  if(!x.b&&/Jastrow/.test(e.parent_lexicon)){const k=await kleinFor([e.headword],x.g,x.l!=='he');
-  if(!k||!sp.classList.contains('on'))return;
+  if(!k||!(sp.isConnected&&sp.classList.contains('on')))return;
   d.querySelector('.dmain').insertAdjacentHTML('afterend',`<div class="de dklein"><p class="dh"><span class="dhw" lang="he">${esc(k.headword)}</span><span class="dlx">Klein</span></p><div class="dbody">${entryHtml(k)}</div></div>`);
   d.querySelectorAll('.dklein .dref').forEach(b=>b.onclick=async()=>{const t=await refEntry(b.dataset.hw);if(!t)return;const kb=d.querySelector('.dklein');
    kb.querySelector('.dh').innerHTML=`<span class="dhw" lang="he">${esc(t.headword)}</span><span class="dlx">Klein</span>`;kb.querySelector('.dbody').innerHTML=entryHtml(t)})}}

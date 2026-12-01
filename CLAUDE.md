@@ -2153,9 +2153,8 @@ near the same position, or is a one-word bracket after the run's last word) is l
 (`kleinGloss`; a Klein root that Jastrow's entries for the Gemara word name wins, so ושישנה under וליתני is שנה "to repeat" via
 Jastrow's "v. שָׁנָה", not שׂישׂ), and steers the entries (`guided`: headword is one of its forms, or the entry's opening names one, as
 Jastrow's אֲמָא II "v. אמר" for תימא [תאמר]). A hand-written list of ~90 common Aramaic words (`COMMON`, for the author's
-review) shows for Gemara words. Entry order: guide, an entry for the whole word, then Klein first for Mishnah / Rashi /
-Tosafot (`isMishnah` reads Davidson's "MISHNA:"/"GEMARA:") and Jastrow first for the Gemara (Klein only when it has
-the whole word as PBH), then the longest form (≥5 letters) the entry quotes;
+review) shows for Gemara words. Entry order: guide, an entry for the whole word, then Jastrow first everywhere (author, 2026-12-01; it was Klein first for Mishnah / Rashi / Tosafot) (Klein only when it has
+the whole word as PBH), then the longest form (≥5 letters) the entry quotes; a causative verb of a hollow or doubled root (להעיז, הֵעִיז, מֵעִיז) tries its roots first (עוז, עזז: `hifRoots`), so it isn't read as the look-alike noun (עיז, a goat); a lookup's answer is shown only while its word is still in the open window (`sp.isConnected`), so a slow live lookup can't overwrite the next one;
 hitpael/itpe'el of sibilant roots handled (מִשְׁתְּבַע → שבע, `META`); a Jastrow entry that says "as preced." / "v. next w." shows that neighbouring entry
 (`prev_hw`/`next_hw`) at its top, and a bare "(preced.)" gets a button to it; `wordForms` tries the word, then prefixes, suffixes and verb prefixes off, a final ה/א
 restored, matres dropped; up to 3 forms with entries, the rest offered as "Other possible forms"; a Jastrow entry that
