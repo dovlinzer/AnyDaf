@@ -1799,8 +1799,10 @@ async function showWordLive(sp){const d=xrDlg.querySelector('.xsrc-dict'),word=s
  const plain=w=>w.replace(/[\u0591-\u05C7"'׳״]/g,'');
  const wp=fin(plain(word));
  const draw=r=>{const isW=[wp,wp.endsWith('ת')?wp.slice(0,-1)+'ה':''].some(v=>v&&v.endsWith(r.f)&&/^[ודהבלמשכ]{0,2}$/.test(v.slice(0,v.length-r.f.length))),keys=quoteKeys(word),
-   key=e=>{const ex=isW&&hwPlain(e.headword)===r.f,k=/Klein/.test(e.parent_lexicon),pbh=k&&/PBH/.test(e.language_code||'');
-    return [-guided(e,G),ex?0:1,ex&&pbh?0:1,!k?0:1,-quotes(e,keys)]},   // Jastrow first, for Gemara, Mishnah, Rashi and Tosafot alike (author, 2026-12-01)
+   // the Gemara is vocalised: an entry spelled with the word's own vowels (כֵּיוָן, not כִּיּוּן) comes first
+   vo=t=>t.normalize('NFD').replace(/[\u0591-\u05AF\u05BD\u05BF\u05C0\u05C3-\u05C7]|\s+[IVX]+$|[¹²³⁴ᴵⱽ]+$/g,'').trim(),wv=vo(word),voc=e=>/[\u05B0-\u05BB]/.test(wv)&&wv.endsWith(vo(e.headword)),
+   key=e=>{const ex=isW&&hwPlain(e.headword)===r.f,k=/Klein/.test(e.parent_lexicon);
+    return [-guided(e,G),ex?0:1,ex&&voc(e)?0:1,!k?0:1,-quotes(e,keys)]},   // Jastrow first, for Gemara, Mishnah, Rashi and Tosafot alike (author, 2026-12-01)
    cmp=(a,b)=>{for(let i=0;i<a.length;i++)if(a[i]!==b[i])return a[i]-b[i];return 0},
    es=r.es.map((e,i)=>[e,i]).sort((a,b)=>cmp(key(a[0]),key(b[0]))||a[1]-b[1]).map(x=>x[0]).slice(0,3),alts=hits.filter(x=>x!==r);
   d.innerHTML=st+(fin(plain(word))!==r.f?`<p class="dnote">${esc(tr('Entries for the form'))} <span lang="he">${esc(r.f)}</span></p>`:'')
@@ -2101,6 +2103,15 @@ function xrBuild(){xrDlg=document.createElement('dialog');xrDlg.className='xsrc'
  xrDlg.querySelector('.xsrc-close').onclick=()=>xrDlg.close();
  xrDlg.querySelector('.xsrc-pass').onclick=()=>xrPassShut(!xrDlg.classList.contains('shut'));
  xrDlg.addEventListener('click',e=>{if(e.target===xrDlg)xrDlg.close()});
+ // With the window open, the page behind it is blocked: a right-click (or a long press) on the dimmed page closes
+ // the window and looks up the word underneath, on the daf page or in the Gemara or shiur, as if the window were shut.
+ const through=(x,y)=>{const r=xrDlg.getBoundingClientRect();if(x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom)return false;
+  xrDlg.close();const el=document.elementFromPoint(x,y);if(!el)return true;
+  if(el.closest('#pageImg')&&!el.closest('#pageMg,.pgtog,.pgdot'))helpAt(x,y);else textWord({target:el,clientX:x,clientY:y});return true};
+ xrDlg.addEventListener('contextmenu',e=>{if(e.target===xrDlg&&through(e.clientX,e.clientY))e.preventDefault()});
+ let bp=null;xrDlg.addEventListener('pointerdown',e=>{if(e.target!==xrDlg||e.pointerType==='mouse')return;const x=e.clientX,y=e.clientY;
+  bp=setTimeout(()=>{bp=null;through(x,y)},500)});
+ ['pointerup','pointermove','pointercancel'].forEach(t=>xrDlg.addEventListener(t,e=>{if(bp&&(t!=='pointermove'||Math.hypot(e.movementX,e.movementY)>4)){clearTimeout(bp);bp=null}}));
  const setM=m=>{prefs.xrLang=m;savePrefs();xrDlg.dataset.mode=m;xrDlg.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m))};
  xrDlg.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>setM(b.dataset.m));setM(prefs.xrLang||'both');
  xrDlg.querySelector('.xsrc-go').onclick=()=>{const b=xrBavli(xrCur);xrDlg.close();if(!b)return;xrLand={label:b.label};
