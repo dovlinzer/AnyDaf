@@ -126,6 +126,20 @@
                 "Mirrors the first clause; nothing is implied",
                 "Left to die"
               ]
+            ],
+            "tags": [
+              [
+                null,
+                null,
+                null,
+                null
+              ],
+              [
+                null,
+                null,
+                null,
+                null
+              ]
             ]
           },
           "illustration": {
@@ -497,20 +511,20 @@
               [
                 null,
                 "exempt",
-                null,
-                null
+                "applies",
+                "applies"
               ],
               [
                 null,
                 "exempt",
-                "exempt",
-                null
+                "not-applies",
+                "applies"
               ],
               [
                 null,
                 "exempt",
-                "exempt",
-                "exempt"
+                "not-applies",
+                "not-applies"
               ]
             ]
           },
@@ -911,21 +925,6 @@
       "section": "s3",
       "cell": "row2 col4 (Fate of the offspring)",
       "note": "'Left to die' is an outcome but no tag in the closed list captures this fate."
-    },
-    {
-      "section": "s13",
-      "cell": "row1 col3 (Their offspring)",
-      "note": "'Obligated' is the outcome but the closed list has no tag for being obligated (only 'exempt')."
-    },
-    {
-      "section": "s13",
-      "cell": "row1 col4 (Later generations)",
-      "note": "'Obligated' is the outcome but the closed list has no tag for being obligated."
-    },
-    {
-      "section": "s13",
-      "cell": "row2 col4 (Later generations)",
-      "note": "'Obligated from the next generation' is an outcome but no tag fits an obligation status."
     }
   ]
 }

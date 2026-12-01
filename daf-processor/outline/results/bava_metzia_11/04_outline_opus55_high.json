@@ -97,14 +97,14 @@
           [
             null,
             null,
-            "exempt",
-            "exempt"
+            "not-applies",
+            "not-applies"
           ],
           [
             null,
             null,
-            null,
-            null
+            "applies",
+            "applies"
           ]
         ],
         "title": null
@@ -995,11 +995,5 @@
       }
     ]
   },
-  "tag_questions": [
-    {
-      "section": "s1",
-      "cell": "row2 col3/col4 ('Sender liable...')",
-      "note": "Sender is liable for the transgression (not a monetary payment) because the agent himself wasn't bound by the prohibition. No tag in the list captures non-monetary liability for a sin; 'pays' doesn't fit since nothing is paid."
-    }
-  ]
+  "tag_questions": []
 }

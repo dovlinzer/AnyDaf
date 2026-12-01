@@ -346,19 +346,19 @@
         "tags": [
           [
             null,
-            null,
+            "applies",
             "permitted",
             "permitted",
-            "exempt",
+            "not-applies",
             "not-effective",
             null
           ],
           [
             null,
-            "exempt",
+            "not-applies",
             "forbidden",
             "forbidden",
-            null,
+            "applies",
             "effective",
             null
           ]
@@ -1045,18 +1045,8 @@
   "tag_questions": [
     {
       "section": "s10",
-      "cell": "row1, col1 (Firstborn and priestly gifts after redemption: 'Obligated')",
-      "note": "Describes an ongoing obligation to give priestly gifts, not a financial or acquisition outcome; no tag in the list fits 'obligated.'"
-    },
-    {
-      "section": "s10",
       "cell": "row1, col6 (Died before redemption: 'Redeemed and fed to dogs')",
       "note": "Compound outcome (posthumous redemption plus disposal); no single tag captures 'fed to dogs' or posthumous redemption."
-    },
-    {
-      "section": "s10",
-      "cell": "row2, col5 (Slaughter outside the courtyard: 'Liable to karet')",
-      "note": "A punishment-liability outcome; no tag like 'liable' exists for karet exposure (only 'exempt' exists for its opposite)."
     },
     {
       "section": "s10",

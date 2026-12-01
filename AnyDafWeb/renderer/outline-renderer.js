@@ -259,10 +259,12 @@
     permitted: ["Permitted", "מותר", "ok", "permitted"], forbidden: ["Forbidden", "אסור", "no", "forbidden"],
     valid: ["Valid", "כשר", "ok", "permitted"], invalid: ["Invalid", "פסול", "no", "forbidden"],
     effective: ["Takes effect", "חל", "ok", "permitted"], "not-effective": ["No effect", "לא חל", "no", "forbidden"],
+    // two sides of a ruling that is neither good nor bad (liable / not, obligated / not, impure / pure); no icon yet
+    applies: ["Applies", "הדין חל", null, null], "not-applies": ["Does not apply", "הדין אינו חל", null, null],
   };
   // outcomes that are neither good nor bad take a contrasting pair with no verdict, as in the pictures:
   // blue for one side, amber for its opposite (the ruling words in a cell; see cellHTML)
-  const PAIR = { pays: "a", exempt: "b", oath: "a", "no-oath": "b", divides: "a", keeps: "b", takes: "a", holds: "b" };
+  const PAIR = { pays: "a", exempt: "b", oath: "a", "no-oath": "b", divides: "a", keeps: "b", takes: "a", holds: "b", applies: "a", "not-applies": "b" };
   // shares show full size ("3/4"): the single fraction characters read too small (author, 2026-10-18)
   const FRAC = {};
   function tagInfo(tag, he) {
@@ -326,6 +328,163 @@
 
   function illHTML(il, num, W) {
     return `<figure class="ado-ill"><div class="ado-ibox"><div class="ado-ihead"><span class="ado-num">${W.picture} ${num}</span>${il.title ? md(il.title) : ""}</div><div class="ado-art">${il.svg}</div></div><figcaption>${md(il.caption)}</figcaption></figure>`;
+  }
+
+
+  /* Argument diagrams (outline section .diagrams[]): the shape of one sugya, drawn from a fixed set
+     of shapes the diagram pass picks and fills (daf-processor/diagram_pass.py holds the format):
+       search         a question, attempts at answering it, each standing or knocked out
+       answers        a question and several answers that stand side by side
+       dispute        one source (verse, Mishnah, term) read two to four ways, with what each means for cases
+       sources        several sources that teach one rule, and why all are needed
+       contradiction  two sources that clash, and the attempts to resolve them
+       other          a shape we don't have yet, filled as a tree of boxes (`tree`)
+     Boxes take the site's speaker colors (--vc-*, set by the page). Wide: alternatives side by side;
+     narrow (a container query, so a phone or a narrow panel): stacked, each branch with a rule beside it. */
+  const DG_WORDS = {
+    en: { diagram: "Diagram", context: "Context", mishnah: "Mishnah", baraita: "Baraita", verse: "Verse", statement: "Statement",
+          question: "Question", challenge: "Challenge", answer: "Answer", defense: "Defense", rule: "The rule", note: "Note",
+          proof: "Proof", position: "Position", clash: "Contradiction", dead: "Refuted", open: "Left open", key: "Key point",
+          rejected: "Rejected", why: "Why all are needed", proposed: "New shape", refuted: "Position refuted", deflection: "Deflection", stands: "Stands" },
+    he: { diagram: "תרשים", context: "רקע", mishnah: "משנה", baraita: "ברייתא", verse: "פסוק", statement: "מימרא",
+          question: "שאלה", challenge: "קושיה", answer: "תשובה", defense: "יישוב", rule: "הדין", note: "הערה",
+          proof: "ראיה", position: "שיטה", clash: "סתירה", dead: "נדחה", open: "תיקו", key: "הנקודה", rejected: "נדחה",
+          why: "למה צריך את כולם", proposed: "צורה חדשה", refuted: "השיטה נדחתה", deflection: "דחייה", stands: "עומדת" },
+  };
+  const DG_KINDS = ["context", "mishnah", "baraita", "verse", "statement", "question", "challenge", "answer", "defense", "rule", "note", "proof", "position", "clash", "refuted", "deflection"];
+  // "21b.6" -> a number that sorts in text order
+  const dgLineKey = (l) => { const m = /^(\d+)([ab])\.(\d+)/.exec(l || ""); return m ? (+m[1] * 2 + (m[2] === "b")) * 1000 + +m[3] : null; };
+  // When the picture groups a diagram's main steps out of the Gemara's order (e.g. proofs sorted into
+  // one column per position), number them in the order the Gemara brings them. Main steps: each
+  // attempt's opening box; in a sources diagram, the sources; in a proposed shape, every box below the
+  // top level except replies (answers, defenses, rules, notes) and positions.
+  function dgOrder(d) {
+    const kindOf = (b) => (DG_KINDS.includes(b && b.kind) ? b.kind : "statement");
+    const leads = [];
+    switch (d.shape) {
+      case "search": case "answers": case "contradiction":
+        (d.tries || d.answers || []).forEach((t) => t.answer && leads.push(t.answer)); break;
+      case "sources": (d.sources || []).forEach((b) => leads.push(b)); break;
+      case "dispute": break;
+      case "contest": (d.positions || []).forEach((p) => (p.steps || []).forEach((b) => ["challenge", "proof"].includes(kindOf(b)) && leads.push(b))); break;
+      default: {
+        const skip = ["answer", "defense", "deflection", "rule", "note", "context", "position", "refuted"];
+        const walk = (nodes, depth) => (nodes || []).forEach((n) => {
+          const b = n.box || n;
+          if (depth && !skip.includes(kindOf(b))) leads.push(b);
+          walk(n.then, depth + 1);
+        });
+        walk(d.tree, 0);
+      }
+    }
+    const keyed = leads.map((b, i) => ({ b, i, k: dgLineKey(b.line) }));
+    if (keyed.length < 3 || keyed.some((x) => x.k === null)) return new Map();
+    if (keyed.every((x, i) => !i || x.k >= keyed[i - 1].k)) return new Map();   // already in order
+    const ranked = [...keyed].sort((a, b) => a.k - b.k || a.i - b.i);
+    return new Map(ranked.map((x, r) => [x.b, r + 1]));
+  }
+  function diagramHTML(d, num, lang) {
+    const D = DG_WORDS[lang] || DG_WORDS.en;
+    const kindOf = (b) => (DG_KINDS.includes(b && b.kind) ? b.kind : "statement");
+    const order = dgOrder(d);
+    const box = (b, { mark, rej, label, cls = "" } = {}) => {
+      if (!b) return "";
+      const k = kindOf(b);
+      const ord = order.get(b);
+      const src = (k === "proof" || k === "challenge") && ["mishnah", "baraita", "verse", "statement"].includes(b.source)
+        ? `<span class="ado-dsrc ado-dsrc-${b.source}">${D[b.source]}</span>` : "";
+      const kick = (ord ? `<span class="ado-dord" title="${lang === "he" ? "סדר בגמרא" : "Order in the Gemara"}: ${ord}">${ord}</span>` : "") + [b.who ? `<span class="ado-dwho">${md(b.who)}</span>` : "", label === undefined ? D[k] : label, src, b.ref ? `<span class="ado-dref">${md(b.ref)}</span>` : ""]
+        .filter(Boolean).join(" · ");
+      const he = b.he ? `<span class="ado-dhe" lang="he" dir="rtl">${esc(b.he)}</span>` : "";
+      const mk = mark ? `<span class="ado-dmark ado-dmark-${mark}" aria-label="${mark === "ok" ? "stands" : D.rejected}">${mark === "ok" ? "✓" : "✗"}</span>` : "";
+      const assign = Array.isArray(b.assign) && b.assign.length
+        ? `<ul class="ado-dassign">${b.assign.map((x) => `<li>${md(x)}</li>`).join("")}</ul>` : "";
+      // a position takes the colour of who holds it (tanna'im purple, amora'im amber); a proof or a challenge from
+      // a source names it in the label, in that source's colour ("Challenge · Mishnah"), and keeps its own colour
+      const era = k === "position" && (b.era === "tanna" || b.era === "amora") ? ` ado-dera-${b.era}` : "";
+      return `<div class="ado-dbox ado-dk-${k}${era}${rej ? " ado-drej" : ""} ${cls}"${b.line ? ` data-line="${esc(b.line)}"` : ""}>${mk}<span class="ado-dkick">${kick}</span>${he}<span class="ado-dtext">${md(b.text)}</span>${assign}</div>`;
+    };
+    const lineKind = (b) => { const k = kindOf(b); return (k === "challenge" || k === "refuted" || k === "deflection") ? " ado-dred" : (k === "answer" || k === "defense" || k === "proof") ? " ado-dgreen" : k === "deflection" ? " ado-dred" : k === "rule" ? " ado-druling" : ""; };
+    const stub = (next) => `<div class="ado-dstub${next ? lineKind(next) : ""}"></div>`;
+    const chain = (bs, opts = []) => bs.map((b, i) => (i ? stub(b) : "") + box(b, opts[i] || {})).join("");
+    const cols = (items, cls) => items.length === 1 ? `<div class="ado-dcol">${items[0]}</div>`
+      : `<div class="ado-dcols ${cls}" style="--n:${items.length}">${items.map((x) => `<div class="ado-dcol">${x}</div>`).join("")}</div>`;
+    // one attempt: its answer, then the challenges and defenses on it, and how it ends
+    const tryCol = (t) => {
+      const bs = [t.answer, ...(t.steps || [])].filter(Boolean);
+      const out = t.outcome || "stands";
+      const opts = bs.map((_, i) => (i === bs.length - 1 && out === "stands") ? { mark: "ok" } : {});
+      if (out === "rejected") opts[0] = { ...opts[0], rej: true, mark: "no", label: D.rejected };
+      const end = out === "rejected" ? `${stub({ kind: "challenge" })}<span class="ado-dend ado-dend-no">${D.dead}</span>`
+        : out === "open" ? `${stub()}<span class="ado-dend">${D.open}</span>` : "";
+      return chain(bs, opts) + end;
+    };
+    // a proposed shape's tree: one child continues the chain, two or three sit side by side, more stack as a list
+    const tree = (nodes) => {
+      const items = (nodes || []).map((n) => box(n.box || n) + ((n.then || []).length ? stub((n.then[0] || {}).box || n.then[0]) + tree(n.then) : ""));
+      return items.length > 3 ? `<div class="ado-dlist">${items.map((x) => `<div class="ado-dcol">${x}</div>`).join("")}</div>` : cols(items, "ado-dsplit");
+    };
+    let body = "";
+    switch (d.shape) {
+      case "search":
+      case "answers":
+        body = box(d.question) + stub() + cols((d.tries || d.answers || []).map(tryCol), "ado-dsplit");
+        break;
+      case "contradiction":
+        body = cols((d.sides || []).map((b) => box(b)), "ado-djoin") + stub({ kind: "challenge" })
+          + box({ kind: "clash", text: d.clash, line: d.clash_line }) + stub() + cols((d.tries || []).map(tryCol), "ado-dsplit");
+        break;
+      case "dispute": {
+        const pos = d.positions || [];
+        const cases = d.cases || [];
+        // every outcome is a ruling, tied to its position by a dotted line. Its tag (the charts' outcome list)
+        // colours the ruling words as in a chart cell: green/red for a good/bad outcome, blue/amber for a pair
+        const outChip = (o) => {
+          const t = tagsOf(o.tag, lang === "he"), h = md(o.text);
+          const lead = t.find((x) => x.tone === "ok" || x.tone === "no") || t.find((x) => x.pair);
+          const rc = !lead ? "" : lead.tone === "ok" || lead.tone === "no" ? lead.tone : `p${lead.pair}`;
+          const marked = /<b>/.test(h);
+          const body = rc && marked ? h.replace(/<b>/g, `<b class="ado-rul ado-rul-${rc}">`) : rc ? `<span class="ado-rul-${rc}">${h}</span>` : h;
+          return `<div class="ado-dtie"></div><div class="ado-dout">${body}</div>`;
+        };
+        const fill = cases.length ? `<div class="ado-dtie ado-dfill"></div>` : "";
+        // narrow screens: each position's outcomes sit under it; wide: in rows across, aligned to the positions
+        body = box(d.source) + stub() + cols(pos.map((p, i) => box({ kind: "position", ...p }, p.kind ? {} : { label: "" }) + fill
+            + cases.map((c) => (c.outcomes || [])[i] ? `<div class="ado-dnarrow"><span class="ado-dcase">${md(c.label)}</span>${outChip(c.outcomes[i])}</div>` : "").join("")), "ado-dsplit")
+          + cases.map((c) => `<div class="ado-dwide"><div class="ado-dcase">${md(c.label)}</div><div class="ado-dcols" style="--n:${pos.length}">${(c.outcomes || []).map((o) => `<div class="ado-dcol">${outChip(o)}</div>`).join("")}</div></div>`).join("");
+        break;
+      }
+      // positions tested by sources: under each position, in order, what is brought against it (challenge,
+      // answered by a defense) or for it (proof, turned aside by a deflection); green is for the column's
+      // position and red against, and each column ends in how the position fared
+      case "contest": {
+        const col = (p) => {
+          const steps = p.steps || [];
+          const out = p.outcome || "stands";
+          const hasRef = steps.length && kindOf(steps[steps.length - 1]) === "refuted";
+          const end = out === "refuted" && !hasRef ? `${stub({ kind: "challenge" })}<span class="ado-dend ado-dend-no">${D.dead}</span>`
+            : out === "stands" ? `${stub({ kind: "answer" })}<span class="ado-dend ado-dend-ok">${D.stands}</span>`
+            : out === "open" ? `${stub()}<span class="ado-dend">${D.open}</span>` : "";
+          return box({ kind: "position", ...p.position }) + (steps.length ? stub(steps[0]) + chain(steps) : "") + end;
+        };
+        body = (d.source ? box(d.source) + stub() : "") + cols((d.positions || []).map(col), "ado-dsplit");
+        break;
+      }
+      case "sources":
+        body = cols((d.sources || []).map((b) => box(b)), "ado-djoin") + stub(d.rule) + box(d.rule || { kind: "rule", text: "" })
+          + (d.why_all ? `<div class="ado-dnote"><span class="ado-dkick">${D.why}</span>${md(d.why_all)}</div>` : "");
+        break;
+      default:
+        body = tree(d.tree || []);
+    }
+    const ctx = d.context ? box(d.context) + stub() : "";
+    // the ruling a sugya ends in, drawn apart from the argument (no line), unless the shape already joins it in
+    if (d.rule && d.shape !== "sources") body += `<div class="ado-druleap"></div>` + box({ kind: "rule", ...d.rule });
+    return `<figure class="ado-diagram" data-shape="${esc(d.shape || "other")}"${d.id ? ` data-diagram="${esc(d.id)}"` : ""}>
+      <div class="ado-dhead"><span class="ado-num">${D.diagram}${num ? " " + num : ""}</span>${md(d.title || "")}</div>
+      <div class="ado-dbody">${ctx}${body}</div>
+      ${d.key_point ? `<p class="ado-dkey"><b>${D.key}</b>${md(d.key_point)}</p>` : ""}
+    </figure>`;
   }
 
   // The amud a section starts on ("6b" from "6b.3"), and how a divider names it: "Daf 6b",
@@ -445,7 +604,7 @@
     // (Detailed bullets, shiur insights) gets a link without using up that first mention, so the
     // first one always stays visible.
     const termsSeen = new Set(), sagesSeen = new Set();
-    let chartN = 0, picN = 0, lastAmud = null;
+    let chartN = 0, picN = 0, dgN = 0, lastAmud = null;
     function nodeHTML(n, depth) {
       // A dotted line where the outline moves to a new amud, before the first section that starts
       // on it, mirroring the page. Sections are visited in reading order, parents before children.
@@ -473,7 +632,7 @@
           }).join("")}</ul>` : "";
       // Collapsible: every heading shows, at every depth; a section's own text, charts and pictures
       // (not its subsections) sit in .ado-body, shown when the section is open.
-      const own = !!(ret || gist || bullets || n.chart || n.illustration || n.continues);
+      const own = !!(ret || gist || bullets || n.chart || n.illustration || (n.diagrams || []).length || n.continues);
       const fold = collapsible && own
         ? `<button type="button" class="ado-fold" aria-expanded="false" aria-label="${W.fold}" title="${W.fold}"></button>` : "";
       return `${divider}<section class="ado-node ado-l${Math.min(depth, 5)}" data-id="${esc(n.id)}">
@@ -486,6 +645,7 @@
         ${bullets}
         ${n.chart ? chartHTML(n.chart, ++chartN, W, isHe(outline)) : ""}
         ${n.illustration ? illHTML(n.illustration, ++picN, W) : ""}
+        ${(n.diagrams || []).map((d) => diagramHTML(d, ++dgN, outline.lang)).join("")}
         ${n.continues ? `<p class="ado-cont">${md(n.continues)}</p>` : ""}
         ${collapsible ? `</div>` : ""}
         ${(n.children || []).map((k) => nodeHTML(k, depth + 1)).join("")}
@@ -728,5 +888,5 @@
     };
   }
 
-  global.AnyDafOutline = { render, glance, glossary, visuals, VIS, md, esc, fixTerms, cellTone, RULING };
+  global.AnyDafOutline = { render, glance, glossary, visuals, VIS, md, esc, fixTerms, cellTone, RULING, diagram: diagramHTML };
 })(typeof window !== "undefined" ? window : globalThis);

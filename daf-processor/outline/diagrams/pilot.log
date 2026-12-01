@@ -1,0 +1,33 @@
+  bava_metzia_3:example                       48,248 input tokens
+  bava_metzia_11:opus55_medium                45,175 input tokens
+  bekhorot_13:example                         45,794 input tokens
+  kiddushin_2:opus55_medium                   29,197 input tokens
+  shabbat_38:opus55                           49,464 input tokens
+  bava_metzia_21:span=21a.19-22b.10           39,386 input tokens
+6 requests, 257,264 input tokens (system 6,066 each), ~150,000 output: ~$2.52 with claude-opus-5-5 batch (effort medium); less if the system prompt is cache-read
+Submitted batch msgbatch_01RKDWYTXzWg9rVDKkch55BU
+  in_progress: succeeded=0 processing=6 errored=0
+  in_progress: succeeded=0 processing=6 errored=0
+  in_progress: succeeded=0 processing=6 errored=0
+  in_progress: succeeded=0 processing=6 errored=0
+  in_progress: succeeded=0 processing=6 errored=0
+  in_progress: succeeded=0 processing=6 errored=0
+  ended: succeeded=6 processing=0 errored=0
+  bava_metzia_21__span: out 4,726 stop end_turn
+  bava_metzia_3__example: out 5,895 stop end_turn
+  shabbat_38__opus55: out 9,428 stop end_turn
+  kiddushin_2__opus55_medium: out 4,977 stop end_turn
+  bekhorot_13__example: out 10,057 stop end_turn
+  bava_metzia_11__opus55_medium: out 6,406 stop end_turn
+usage: in 220,910 cache_write 6,059 cache_read 30,295 out 41,489  ~$1.10
+  bava_metzia_3:example                      3 diagrams (search, search, search), 3 without
+      ! #2 Why doesn't R. Yosi hold back the garmen context: long box (446 chars)
+      ! #5 From what source does R. Chiyya derive t: 17 boxes
+  bava_metzia_11:opus55_medium               4 diagrams (dispute, answers, search, answers), 3 without
+  bekhorot_13:example                        6 diagrams (contradiction, dispute, search, contradiction, search, answers), 5 without
+      ! #6 Is a firstborn donkey redeemed at once o: no context box
+      ! #10 What does "according to their laws" mean try 1: Gemara idiom or banned word: 'all the more'
+  kiddushin_2:opus55_medium                  3 diagrams (contradiction, answers, contradiction), 2 without
+  shabbat_38:opus55                          4 diagrams (search, contradiction, dispute, search), 6 without
+  bava_metzia_21:span=21a.19-22b.10          1 diagrams (other), 2 without
+      ! #1 Does despair the owner doesn't yet feel : 20 boxes

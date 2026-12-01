@@ -88,7 +88,21 @@
             "The woman could refuse: the man is not liable"
           ]
         ],
-        "title": null
+        "title": null,
+        "tags": [
+          [
+            null,
+            null,
+            "applies",
+            "applies"
+          ],
+          [
+            null,
+            null,
+            "not-applies",
+            "not-applies"
+          ]
+        ]
       },
       "illustration": {
         "caption": "The Gemara's two cases for the difference between Ravina and Rav Samma (10b), each with its sender, agent and the prohibition at stake.",
@@ -412,12 +426,12 @@
                 "tags": [
                   [
                     null,
-                    null,
+                    "applies",
                     "acquires"
                   ],
                   [
                     null,
-                    null,
+                    "applies",
                     "not-acquired"
                   ]
                 ],
@@ -531,7 +545,7 @@
               ],
               [
                 null,
-                null,
+                "not-acquired",
                 "effective"
               ],
               [
@@ -935,39 +949,14 @@
   },
   "tag_questions": [
     {
-      "section": "s1",
-      "cell": "Ravina/Priest sends an Israelite to betroth a divorcée",
-      "note": "'The priest is liable' refers to liability for the prohibition, not a monetary or ritual outcome in the tag list."
-    },
-    {
-      "section": "s1",
-      "cell": "Ravina/Man sends a woman to round a boy's head",
-      "note": "'The man is liable' is liability for a prohibition, not covered by existing tags."
-    },
-    {
-      "section": "s1",
-      "cell": "Rav Samma/Priest sends an Israelite to betroth a divorcée",
-      "note": "'The priest is not liable' is non-liability for a prohibition, no matching tag."
-    },
-    {
-      "section": "s1",
-      "cell": "Rav Samma/Man sends a woman to round a boy's head",
-      "note": "'The man is not liable' likewise has no matching tag."
-    },
-    {
-      "section": "s9",
-      "cell": "Owner standing in the field/Forgotten from the outset",
-      "note": "'Shikhchah' as a bare label (sheaf is forgotten produce for the poor) has no direct tag in the list."
-    },
-    {
-      "section": "s9",
-      "cell": "Owner in the town/Forgotten from the outset",
-      "note": "Same issue: 'Shikhchah' status with no corresponding tag."
+      "section": "s12",
+      "cell": "Chalifin (a cloth)/Rava",
+      "note": "'If he owned the tithes, a cloth would have done' is a conditional/hypothetical statement, not a clear outcome."
     },
     {
       "section": "s12",
-      "cell": "Kinyan agav/Rava",
-      "note": "'Impossible: tovat hana'ah is not property that can be acquired with land' asserts non-feasibility, not clearly an outcome tag like not-acquired."
+      "cell": "Chalifin (a cloth)/The Gemara's rejoinder",
+      "note": "'Barter is buying and selling, and tithes must be given' explains why chalifin doesn't apply, not a clear outcome tag."
     }
   ]
 }

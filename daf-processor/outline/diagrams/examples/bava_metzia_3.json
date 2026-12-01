@@ -1,0 +1,18 @@
+{
+ "daf": "bava_metzia_3", "id": "bm3-yosi", "section": null, "lines": {"from": "3a.3", "to": "3a.9"},
+ "shape": "search",
+ "title": "Why doesn't R. Yosi hold back the garment?",
+ "context": {"kind": "context", "text": "Two people hold a garment, each saying all of it is his; the Mishnah has them swear and split it. Elsewhere (37a), two people left 100 and 200 with one bailee, and each now says the 200 is his. The Rabbis give each 100 and hold back the other 100. R. Yosi holds back the whole 300 until the truth comes out, so the liar gains nothing."},
+ "question": {"kind": "question", "line": "3a.6", "text": "According to R. Yosi the entire 300 is held back, including each person's 100 that is definitely his. If so, the garment, which may be only one person's, should certainly be held back."},
+ "tries": [
+  {"outcome": "stands",
+   "answer": {"kind": "answer", "line": "3a.7", "text": "With the deposit, one of the two is certainly lying, and R. Yosi penalizes him. With the garment, neither may be lying: both may have picked it up at the same moment."},
+   "steps": []},
+  {"outcome": "rejected",
+   "answer": {"kind": "answer", "line": "3a.8", "text": "R. Yosi holds back the money to pressure the liar into admitting, since he loses his own 100 until he does. Holding back a found garment costs the liar nothing, so it would not pressure him."},
+   "steps": [
+    {"kind": "challenge", "line": "3a.9", "text": "The Mishnah also covers two people who each say he bought the garment and paid for it. Holding it back would cost the liar his money, so it would pressure him, yet the Mishnah still has them split it."}
+   ]}
+ ],
+ "key_point": "R. Yosi holds back property only to penalize someone who is certainly lying, and in the garment case there may be no liar."
+}

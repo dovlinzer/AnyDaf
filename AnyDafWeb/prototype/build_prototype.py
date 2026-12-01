@@ -402,6 +402,53 @@ def pages_index(pages: dict) -> dict:
     return out
 
 
+# Argument diagrams (daf-processor/diagram_pass.py), for now the reviewed pilot: one file per outline version
+# (results/pilot/<key>__<tag>.json), plus the hand-written worked examples for a daf's default outline.
+DIAGRAMS = DP / "outline" / "diagrams"
+WITH_DIAGRAMS = "pilot2"  # --diagrams RUN: the results folder whose diagrams go on the site ("none": leave them out)
+
+
+def attach_diagrams(key, tag, outline, order):
+    """Put each diagram on its section: the one it names, else the deepest section whose lines hold its first line."""
+    files = [DIAGRAMS / "results" / WITH_DIAGRAMS / f"{key}__{tag or 'opus55'}.json"]
+    if not tag:
+        files.append(DIAGRAMS / "examples" / f"{key}.json")
+    ds = []
+    for f in files:
+        if f.exists():
+            j = json.loads(f.read_text(encoding="utf-8"))
+            ds += j["diagrams"] if "diagrams" in j else [j]
+    if not ds:
+        return 0
+    nodes = []
+
+    def walk(ns, depth):
+        for n in ns or []:
+            nodes.append((depth, n))
+            walk(n.get("children"), depth + 1)
+    walk(outline.get("sections"), 0)
+    by_id = {n.get("id"): n for _, n in nodes}
+
+    def holder(line):
+        i, best = order.get(line), None
+        if i is None:
+            return None
+        for depth, n in nodes:
+            t = n.get("text") or {}
+            if t.get("from") in order and t.get("to") in order and order[t["from"]] <= i <= order[t["to"]]:
+                if best is None or depth >= best[0]:
+                    best = (depth, n)
+        return best and best[1]
+    put = 0
+    for d in ds:
+        n = by_id.get(d.get("section")) or holder((d.get("lines") or {}).get("from"))
+        if n is not None:
+            n.setdefault("diagrams", []).append({k: v for k, v in d.items() if k not in ("daf", "proposed")})
+            put += 1
+    print(f"    {key} {tag or ''}: {put}/{len(ds)} diagrams attached")
+    return put
+
+
 def parse_spec(spec):
     """'kiddushin_3' -> the default outline; 'kiddushin_3@opus55_medium=M' -> that result tag,
     shown as 'Kiddushin 3 (M)' with its own data file (kiddushin_3_M)."""
@@ -455,6 +502,8 @@ def build_daf(spec, src, pages, out):
     order = {l: i for i, (l, _, _) in enumerate(pool)}
 
     first = next((s["text"]["from"] for s in outline["sections"] if s.get("text")), None)
+    if WITH_DIAGRAMS:
+        attach_diagrams(key, tag, outline, order)
     items = []
     for a in span:
         for s in text.get(a, []):
@@ -576,10 +625,14 @@ def main():
     ap.add_argument("--feedback", action="store_true",
                     help="hosted build: Flag notes go to Supabase outline_feedback (public anon key, insert only); "
                          "also marks the site noindex and writes vercel.json")
+    ap.add_argument("--diagrams", metavar="RUN", help="the argument diagrams to attach: results/RUN, or none")
     ap.add_argument("--page-only", action="store_true",
                     help="rewrite only the page (index.html and its small files), reusing the dafim of the last full "
                          "build into the same --out; for changes to app.html or the renderer (seconds, not minutes)")
     args = ap.parse_args()
+    global WITH_DIAGRAMS
+    if args.diagrams:
+        WITH_DIAGRAMS = None if args.diagrams == "none" else args.diagrams
     global PROXY_IMAGES
     PROXY_IMAGES = args.feedback   # an artifact can't call the proxy, so it keeps image files
 
@@ -650,6 +703,8 @@ def main():
     (out / "sages").mkdir(exist_ok=True)          # the sages kit's data, loaded when the box opens
     for f in ("sages.json", "quoted.json"):
         (out / "sages" / f).write_bytes((SAGES_KIT / f).read_bytes())
+    shutil.rmtree(out / "sages" / "fig", ignore_errors=True)   # the clay pictures (Settings: Illustrated sages)
+    shutil.copytree(SAGES_KIT / "fig", out / "sages" / "fig", ignore=shutil.ignore_patterns("spare"))
     # Vilna margin references, one file per tractate (daf-processor/build_xrefs_site.py)
     (out / "xrefs").mkdir(exist_ok=True)
     for f in XREFS_SITE.glob("*.json"):
@@ -669,5 +724,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-    shutil.rmtree(out / "sages" / "fig", ignore_errors=True)   # the clay pictures (Settings: Illustrated sages)
-    shutil.copytree(SAGES_KIT / "fig", out / "sages" / "fig", ignore=shutil.ignore_patterns("spare"))

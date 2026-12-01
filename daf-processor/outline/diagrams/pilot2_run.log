@@ -1,0 +1,32 @@
+  bava_metzia_3:example                       49,581 input tokens
+  bava_metzia_11:opus55_medium                46,508 input tokens
+  bekhorot_13:example                         47,127 input tokens
+  kiddushin_2:opus55_medium                   30,530 input tokens
+  shabbat_38:opus55                           50,797 input tokens
+  bava_metzia_21:span=21a.19-22b.10           40,719 input tokens
+6 requests, 265,262 input tokens (system 7,399 each), ~150,000 output: ~$2.54 with claude-opus-5-5 batch (effort medium); less if the system prompt is cache-read
+Submitted batch msgbatch_01FipH9MRUasjHwcV8o6cSji
+  in_progress: succeeded=0 processing=6 errored=0
+  in_progress: succeeded=0 processing=6 errored=0
+  in_progress: succeeded=0 processing=6 errored=0
+  in_progress: succeeded=0 processing=6 errored=0
+  in_progress: succeeded=0 processing=6 errored=0
+  in_progress: succeeded=0 processing=6 errored=0
+  ended: succeeded=6 processing=0 errored=0
+  bekhorot_13__example: out 11,693 stop end_turn
+  bava_metzia_11__opus55_medium: out 6,128 stop end_turn
+  bava_metzia_21__span: out 4,496 stop end_turn
+  bava_metzia_3__example: out 5,815 stop end_turn
+  kiddushin_2__opus55_medium: out 4,098 stop end_turn
+  shabbat_38__opus55: out 8,213 stop end_turn
+usage: in 220,910 cache_write 7,392 cache_read 36,960 out 40,443  ~$1.09
+  bava_metzia_3:example                      3 diagrams (search, search, search), 3 without
+      ! #2 Why doesn't R. Yosi hold back the garmen context: long box (448 chars)
+      ! #5 Where does R. Chiyya's oath come from?: 17 boxes
+  bava_metzia_11:opus55_medium               4 diagrams (dispute, answers, search, answers), 3 without
+  bekhorot_13:example                        6 diagrams (contradiction, dispute, search, contradiction, search, answers), 5 without
+  kiddushin_2:opus55_medium                  2 diagrams (answers, contradiction), 3 without
+  shabbat_38:opus55                          4 diagrams (other, contradiction, dispute, other), 8 without
+  bava_metzia_21:span=21a.19-22b.10          1 diagrams (other), 1 without
+      ! #1 Does despair the owner has not yet felt  context: long box (453 chars)
+      ! #1 Does despair the owner has not yet felt : 22 boxes

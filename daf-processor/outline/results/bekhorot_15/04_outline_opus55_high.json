@@ -303,14 +303,14 @@
             "tags": [
               [
                 null,
-                "exempt",
-                "exempt",
+                "not-applies",
+                "not-applies",
                 null
               ],
               [
                 null,
-                "exempt",
-                "exempt",
+                "not-applies",
+                "not-applies",
                 null
               ],
               [
@@ -321,8 +321,8 @@
               ],
               [
                 null,
-                null,
-                null,
+                "not-applies",
+                "applies",
                 null
               ],
               [
@@ -1050,16 +1050,5 @@
       }
     ]
   },
-  "tag_questions": [
-    {
-      "section": "s8",
-      "cell": "row4 col2 (Gazelle and hart / Oto ve'et beno)",
-      "note": "'Does not apply' is an outcome but no tag in the list fits applicability of a law like oto ve'et beno."
-    },
-    {
-      "section": "s8",
-      "cell": "row4 col3 (Disqualified consecrated animal / Oto ve'et beno)",
-      "note": "'Applies' is an outcome but no tag in the list fits applicability of a law like oto ve'et beno."
-    }
-  ]
+  "tag_questions": []
 }

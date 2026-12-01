@@ -1,0 +1,77 @@
+{
+ "daf": "bava_kamma_27",
+ "id": "bk27-jug",
+ "section": null,
+ "lines": {
+  "from": "27b.2",
+  "to": "27b.6"
+ },
+ "shape": "answers",
+ "title": "Why is the one who tripped on the jug exempt?",
+ "context": {
+  "kind": "mishnah",
+  "line": "27b.2",
+  "text": "Someone left a jug in the street, and a passer-by tripped over it and broke it. The passer-by does not pay for the jug."
+ },
+ "question": {
+  "kind": "question",
+  "line": "27b.2",
+  "text": "Why not? Even in a public street, he should have watched where he was walking."
+ },
+ "tries": [
+  {
+   "outcome": "stands",
+   "answer": {
+    "kind": "answer",
+    "who": "Rav",
+    "line": "27b.3",
+    "text": "The jugs filled the whole street, so he had no way through without breaking them."
+   },
+   "steps": [
+    {
+     "kind": "challenge",
+     "who": "Rav Pappa",
+     "line": "27b.4",
+     "text": "Then he would be exempt even for breaking a jug on purpose. Why does the Mishnah speak of tripping?"
+    },
+    {
+     "kind": "defense",
+     "who": "Rav Zevid",
+     "line": "27b.5",
+     "text": "He is in fact exempt even on purpose. The Mishnah speaks of tripping because of its next clause: if he was hurt by the jug, its owner pays only if he tripped."
+    }
+   ]
+  },
+  {
+   "outcome": "stands",
+   "answer": {
+    "kind": "answer",
+    "who": "Shmuel",
+    "line": "27b.3",
+    "text": "It was dark, so he could not see the jug."
+   },
+   "steps": []
+  },
+  {
+   "outcome": "stands",
+   "answer": {
+    "kind": "answer",
+    "who": "R. Yochanan",
+    "line": "27b.3",
+    "text": "The jug was around a corner, so he came on it without warning."
+   },
+   "steps": []
+  },
+  {
+   "outcome": "stands",
+   "answer": {
+    "kind": "answer",
+    "who": "Ulla",
+    "line": "27b.6",
+    "text": "Even when the jug is in plain sight, people do not usually watch the road, so tripping is not negligent."
+   },
+   "steps": []
+  }
+ ],
+ "key_point": "Rav, Shmuel and R. Yochanan each find a reason he could not fairly be expected to avoid the jug; Ulla holds that not watching the road is simply normal."
+}

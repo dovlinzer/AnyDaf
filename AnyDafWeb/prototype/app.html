@@ -102,9 +102,9 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-o
 .item .lab,.quote .q-lab{display:none}
 .item .he{font:400 1.12rem/1.75 var(--hebrew);direction:rtl;text-align:right;margin:0}
 /* colour by speaker / role (voice_rules.py); the spans stay when it is off and just lose their colour */
-:root{--vc-mishnah:#6B2FA0;--vc-source:#9A6BC9;--vc-verse:#1F5FC4;--vc-question:#D9636E;--vc-challenge:#D01F1F;--vc-answer:#2E8B3A;--vc-statement:#B7791F;--vc-story:#5F7C8A;--vc-conclusion:#1E6B2A}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--vc-mishnah:#C9A2F5;--vc-source:#E0C8FA;--vc-verse:#8DB7FF;--vc-question:#FFA3A8;--vc-challenge:#FF6B6B;--vc-answer:#7FD08A;--vc-statement:#F0B85A;--vc-story:#A9C1CC;--vc-conclusion:#5FBF6E}}
-:root[data-theme="dark"]{--vc-mishnah:#C9A2F5;--vc-source:#E0C8FA;--vc-verse:#8DB7FF;--vc-question:#FFA3A8;--vc-challenge:#FF6B6B;--vc-answer:#7FD08A;--vc-statement:#F0B85A;--vc-story:#A9C1CC;--vc-conclusion:#5FBF6E}
+:root{--vc-mishnah:#6B2FA0;--vc-source:#9A6BC9;--vc-verse:#1F5FC4;--vc-question:#D9636E;--vc-challenge:#D01F1F;--vc-answer:#2E8B3A;--vc-statement:#B7791F;--vc-story:#5F7C8A;--vc-conclusion:#1E6B2A;--vc-ruling:#3A4352}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--vc-mishnah:#C9A2F5;--vc-source:#E0C8FA;--vc-verse:#8DB7FF;--vc-question:#FFA3A8;--vc-challenge:#FF6B6B;--vc-answer:#7FD08A;--vc-statement:#F0B85A;--vc-story:#A9C1CC;--vc-conclusion:#5FBF6E;--vc-ruling:#C3CAD6}}
+:root[data-theme="dark"]{--vc-mishnah:#C9A2F5;--vc-source:#E0C8FA;--vc-verse:#8DB7FF;--vc-question:#FFA3A8;--vc-challenge:#FF6B6B;--vc-answer:#7FD08A;--vc-statement:#F0B85A;--vc-story:#A9C1CC;--vc-conclusion:#5FBF6E;--vc-ruling:#C3CAD6}
 body.voices .vc{color:var(--vc)}
 body.voices .vc-conclusion{font-weight:700}
 .vc-mishnah{--vc:var(--vc-mishnah)}.vc-source{--vc:var(--vc-source)}.vc-verse{--vc:var(--vc-verse)}.vc-question{--vc:var(--vc-question)}.vc-challenge{--vc:var(--vc-challenge)}.vc-answer{--vc:var(--vc-answer)}.vc-statement{--vc:var(--vc-statement)}.vc-story{--vc:var(--vc-story)}.vc-conclusion{--vc:var(--vc-conclusion)}
@@ -490,6 +490,15 @@ body.dragging{cursor:col-resize;user-select:none}
 .quote.aud{border-inline-start-color:var(--teal);box-shadow:inset 3px 0 0 var(--teal)}
 .lay .g.aud{fill:rgba(44,106,110,.28)}
 .lay .audp{fill:none;stroke:#2C6A6E;stroke-width:1.5;stroke-linecap:square;vector-effect:non-scaling-stroke}
+/* a click on a box in an argument diagram marks the line it comes from, in that box's own colour (--dhl, set on the click) */
+:root{--dhl:#B7791F}
+.item.dhl,.quote.dhl{background:color-mix(in srgb,var(--dhl) 13%,transparent);box-shadow:inset 4px 0 0 var(--dhl)}
+html[lang="he"] .item.dhl,html[lang="he"] .quote.dhl{box-shadow:inset -4px 0 0 var(--dhl)}
+.lay .g.dhl{fill:color-mix(in srgb,var(--dhl) 30%,transparent)}
+.lay .dhlp{fill:none;stroke:var(--dhl);stroke-width:2;stroke-linecap:square;vector-effect:non-scaling-stroke}
+.ado-diagram .ado-dbox[data-line]{cursor:pointer}
+.ado-diagram .ado-dbox[data-line]:hover{box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 35%,transparent)}
+.ado-diagram .ado-dbox.dsel{box-shadow:0 0 0 2.5px var(--c)}
 .text,.shiur{touch-action:manipulation}   /* taps are quick (no double-tap zoom delay) */
 .pfh{font:600 11.5px var(--sans);border:1px solid var(--teal);color:var(--teal);background:var(--panel);border-radius:999px;padding:2px 10px;cursor:pointer;margin-top:6px}
 .pl{font:500 11px var(--sans);color:var(--teal);background:none;border:1px solid var(--teal-line);border-radius:999px;padding:1px 8px;cursor:pointer;margin-inline-start:6px;vertical-align:middle}
@@ -2567,6 +2576,25 @@ function markAudio(l,o){document.querySelectorAll('.aud').forEach(x=>x.classList
  $('pageLay').querySelectorAll('.audp').forEach(e=>e.remove());
  const rs=$('pageLay').querySelectorAll(`rect.g[data-l="${CSS.escape(l)}"]`);rs.forEach(r=>r.classList.add('aud'));
  const L=layOf(amudShown);if(rs.length&&L&&L.g[l])$('pageLay').appendChild(outlinePath(L.g[l],'audp'))}
+// A click on a box in an argument diagram: each text pane in view goes to the line the box comes from,
+// and the line is marked there (and on the daf page). The audio and the outline stay where they are.
+let dhlLine=null;
+function markDiagramLine(l,o){document.querySelectorAll('.dhl').forEach(x=>x.classList.remove('dhl'));$('pageLay').querySelectorAll('.dhlp').forEach(e=>e.remove());
+ dhlLine=l?{l,o}:null;if(!l)return;
+ const i=itemOrd.indexOf(o);if(i>=0)itemEls[i].classList.add('dhl');
+ const q=audQuote(o);if(q)q.classList.add('dhl');
+ const rs=$('pageLay').querySelectorAll(`rect.g[data-l="${CSS.escape(l)}"]`);rs.forEach(r=>r.classList.add('dhl'));
+ const L=layOf(amudShown);if(rs.length&&L&&L.g[l])$('pageLay').appendChild(outlinePath(L.g[l],'dhlp'))}
+document.addEventListener('click',e=>{const b=e.target.closest('.ado-diagram .ado-dbox[data-line]');if(!b||!D)return;
+ const l=b.dataset.line,o=D.order[l];if(o==null)return;
+ e.stopPropagation();e.preventDefault();
+ document.querySelectorAll('.ado-dbox.dsel').forEach(x=>x.classList.remove('dsel'));b.classList.add('dsel');
+ const c=getComputedStyle(b).getPropertyValue('--c').trim();if(c)document.documentElement.style.setProperty('--dhl',c);
+ const go=()=>{textHold=Date.now()+2500;outHold=Date.now()+2000;
+  visibleModes().forEach(m=>paneToLine(m,l,o,false));markDiagramLine(l,o);
+  if(visibleModes().includes('page'))$('pageEl').complete?setTimeout(()=>markDiagramLine(l,o),60):$('pageEl').addEventListener('load',()=>markDiagramLine(l,o),{once:true})};
+ // on a phone (or with the outline alone) the text side is hidden: bring it into view first
+ if(curView()==='outline'){textHold=Date.now()+2500;setView('text');requestAnimationFrame(()=>requestAnimationFrame(go))}else go()},true);
 // Bring the line into the reading band of the side in view (a third of the way down), and leave
 // it alone while it's already there, so the text doesn't twitch with every line.
 function showLine(l,o){visibleModes().forEach(m=>{if(!skim[skimKey(m)])paneToLine(m,l,o,true)})}

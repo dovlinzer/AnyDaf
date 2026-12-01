@@ -1,0 +1,61 @@
+{
+  "daf": "hullin_88",
+  "id": "h88-blood",
+  "section": null,
+  "lines": {
+    "from": "88a.4",
+    "to": "88a.6"
+  },
+  "shape": "dispute",
+  "title": "How much of the blood must be covered?",
+  "context": {
+    "kind": "context",
+    "text": "After slaughtering a bird or a wild animal, one must cover its blood with earth. The Mishnah requires covering even blood that spurted away from the rest or stayed on the knife."
+  },
+  "source": {
+    "kind": "verse",
+    "ref": "Leviticus 17:13",
+    "he": "וְשָׁפַךְ אֶת דָּמוֹ וְכִסָּהוּ בֶּעָפָר",
+    "text": "\"He shall pour out **its blood** and cover it with earth.\" The three positions read \"its blood\" differently."
+  },
+  "positions": [
+    {
+      "who": "The Rabbis",
+      "line": "88a.6",
+      "text": "\"Its blood\" means **all** of the blood, so every drop must be covered.",
+      "era": "tanna"
+    },
+    {
+      "who": "R. Yehuda",
+      "line": "88a.6",
+      "text": "\"Its blood\" includes **any part** of the blood, so covering some of it is enough.",
+      "era": "tanna"
+    },
+    {
+      "who": "Rabban Shimon b. Gamliel",
+      "line": "88a.6",
+      "text": "\"Its blood\" is the **life-blood**, the blood that flows as the animal dies.",
+      "era": "tanna"
+    }
+  ],
+  "cases": [
+    {
+      "label": "Blood that spurted away or stayed on the knife",
+      "outcomes": [
+        {
+          "text": "**Must be covered**",
+          "tag": "applies"
+        },
+        {
+          "text": "**Exempt** if other blood was covered",
+          "tag": "not-applies"
+        },
+        {
+          "text": "**Exempt** once the life-blood was covered",
+          "tag": "not-applies"
+        }
+      ]
+    }
+  ],
+  "key_point": "All three agree that the verse decides the case; they disagree on how much of the blood \"its blood\" means."
+}

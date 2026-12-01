@@ -1,0 +1,467 @@
+{
+ "daf": "bekhorot_13",
+ "spec": "bekhorot_13:example",
+ "diagrams": [
+  {
+   "lines": {
+    "from": "12b.7",
+    "to": "12b.13"
+   },
+   "section": "s1",
+   "title": "Why does *shevi'it* dough owe *challah* but not *bekhorah*?",
+   "shape": "contradiction",
+   "context": {
+    "kind": "context",
+    "text": "Produce of the Sabbatical Year (*shevi'it*) is given \"for eating\" (Leviticus 25:6). It may not be used for trade or burning, and an animal bought with it takes on the same status."
+   },
+   "sides": [
+    {
+     "kind": "statement",
+     "who": "Rav Chisda",
+     "line": "12b.8",
+     "text": "The firstborn of an animal bought with *shevi'it* produce is not a *bekhor* (a sacred firstborn), because a *bekhor*'s portions are burned on the altar and *shevi'it* is for eating, not burning. The animal still owes the kohen's gifts, because the kohen eats them."
+    },
+    {
+     "kind": "mishnah",
+     "line": "12b.9",
+     "text": "One who eats *shevi'it* dough before its *challah* (the kohen's portion of dough) is separated is liable to death at the hand of Heaven. So *shevi'it* dough owes *challah*."
+    }
+   ],
+   "clash": "*Challah* that becomes impure must be burned, so by Rav Chisda's reasoning *shevi'it* dough should be exempt from *challah*.",
+   "clash_line": "12b.10",
+   "tries": [
+    {
+     "outcome": "stands",
+     "answer": {
+      "kind": "answer",
+      "line": "12b.11",
+      "ref": "Numbers 15:21",
+      "he": "לְדֹרֹתֵיכֶם",
+      "text": "*Challah* is different, because its verse says \"throughout your generations\". That includes all dough, even dough of the Sabbatical Year. A baraita derives the same from this verse."
+     },
+     "steps": [
+      {
+       "kind": "challenge",
+       "line": "12b.13",
+       "text": "Then use *challah* as the model, and make the *shevi'it* animal's firstborn a *bekhor* despite the burning."
+      },
+      {
+       "kind": "defense",
+       "line": "12b.13",
+       "text": "*Challah* is mainly for eating and is burned only if it happens to become impure. A *bekhor*'s altar portions are meant to be burned from the start."
+      }
+     ]
+    }
+   ],
+   "key_point": "*Shevi'it* forbids a use whose main purpose is burning, not one where burning is only a possible side outcome.",
+   "id": "bekhorot_13-d1"
+  },
+  {
+   "lines": {
+    "from": "12b.16",
+    "to": "12b.17"
+   },
+   "section": "s7",
+   "title": "When is the firstborn donkey redeemed by the lamb?",
+   "shape": "dispute",
+   "context": {
+    "kind": "context",
+    "text": "A firstborn donkey (*peter chamor*) is redeemed with a lamb, which is given to a kohen. Here the owner has set aside a lamb, but one of the animals dies before the kohen receives the lamb."
+   },
+   "source": {
+    "kind": "mishnah",
+    "line": "12b.16",
+    "text": "A lamb has been designated to redeem a firstborn donkey but has not yet been handed to the kohen. Does the designation alone redeem the donkey?"
+   },
+   "positions": [
+    {
+     "who": "R. Eliezer",
+     "line": "12b.16",
+     "text": "No. The owner is responsible for the lamb until the kohen receives it, like the 5 *sela'im* for a firstborn son.",
+     "era": "tanna"
+    },
+    {
+     "who": "The Rabbis",
+     "line": "12b.16",
+     "text": "Yes. The designation redeems the donkey, like money set aside to redeem *ma'aser sheni* (second tithe). R. Yehoshua and R. Tzadok testified to this.",
+     "era": "tanna"
+    }
+   ],
+   "cases": [
+    {
+     "label": "The designated lamb dies",
+     "outcomes": [
+      {
+       "text": "The owner **must give the kohen another lamb**",
+       "tag": "pays"
+      },
+      {
+       "text": "**The kohen gets nothing**",
+       "tag": "exempt"
+      }
+     ]
+    },
+    {
+     "label": "The donkey dies",
+     "outcomes": [
+      {
+       "text": "The donkey is buried; **the owner keeps the lamb**",
+       "tag": "keeps"
+      },
+      {
+       "text": "No burial needed; **the lamb goes to the kohen**",
+       "tag": "takes"
+      }
+     ]
+    }
+   ],
+   "key_point": "R. Eliezer holds that redemption is complete only when the kohen receives the lamb; the Rabbis hold it is complete once the lamb is designated.",
+   "id": "bekhorot_13-d2"
+  },
+  {
+   "lines": {
+    "from": "12b.18",
+    "to": "12b.22"
+   },
+   "section": "s8",
+   "title": "How far does R. Eliezer compare the donkey to a son?",
+   "shape": "search",
+   "context": {
+    "kind": "context",
+    "text": "Rav Yosef bases R. Eliezer's view on Numbers 18:15, which puts the firstborn son and the firstborn donkey side by side. A father must replace lost redemption money, so the donkey's owner must replace a lamb that dies."
+   },
+   "question": {
+    "kind": "question",
+    "who": "Abaye",
+    "line": "12b.19",
+    "text": "An unredeemed firstborn son may be used and benefited from. The comparison should then permit benefit from an unredeemed donkey too. Yet R. Eliezer says a donkey that died must be buried, which shows that benefit from it is forbidden."
+   },
+   "tries": [
+    {
+     "outcome": "rejected",
+     "answer": {
+      "kind": "answer",
+      "who": "Rav Yosef",
+      "line": "12b.20",
+      "text": "The donkey is buried because a firstborn son is buried, not because benefit from it is forbidden."
+     },
+     "steps": [
+      {
+       "kind": "challenge",
+       "line": "12b.20",
+       "text": "Every person is buried, firstborn or not, so burial cannot come from the firstborn comparison."
+      },
+      {
+       "kind": "challenge",
+       "line": "12b.21",
+       "text": "A baraita: R. Eliezer agrees that for a doubtful firstborn donkey one designates a lamb and keeps it. That designation serves only to permit benefit from the donkey, so without it benefit is forbidden."
+      }
+     ]
+    },
+    {
+     "outcome": "stands",
+     "answer": {
+      "kind": "answer",
+      "who": "Rava",
+      "line": "12b.22",
+      "he": "אַךְ פָּדֹה תִפְדֶּה",
+      "text": "The doubled verb \"you shall surely redeem\" compares the donkey to the son only on redemption, such as responsibility for the payment, and not on other matters like benefit."
+     },
+     "steps": []
+    }
+   ],
+   "key_point": "The verse compares the firstborn donkey to the firstborn son only on the laws of redemption, so the donkey can stay forbidden for benefit.",
+   "id": "bekhorot_13-d3"
+  },
+  {
+   "lines": {
+    "from": "12b.23",
+    "to": "13a.3"
+   },
+   "section": "s9",
+   "title": "Is a firstborn donkey redeemed at once or after 30 days?",
+   "shape": "contradiction",
+   "context": null,
+   "sides": [
+    {
+     "kind": "baraita",
+     "line": "12b.23",
+     "text": "Valuations go by the time of the vow, a firstborn son is redeemed after 30 days, and a firstborn donkey is redeemed immediately."
+    },
+    {
+     "kind": "baraita",
+     "line": "12b.24",
+     "text": "Valuations, redeeming a son, naziriteship and a firstborn donkey do not apply under 30 days, but may extend beyond that without limit."
+    }
+   ],
+   "clash": "One baraita redeems the donkey right away; the other says the law of the firstborn donkey does not apply before 30 days.",
+   "clash_line": "12b.24",
+   "tries": [
+    {
+     "outcome": "stands",
+     "answer": {
+      "kind": "answer",
+      "who": "Rav Nachman",
+      "line": "12b.26",
+      "text": "The donkey should be redeemed after 30 days. \"Immediately\" means only that if it was redeemed earlier, the redemption is valid after the fact.",
+      "assign": [
+       "If redeemed early, the redemption is valid",
+       "The proper time, from 30 days on"
+      ]
+     },
+     "steps": [
+      {
+       "kind": "challenge",
+       "line": "12b.26",
+       "text": "That implies a son redeemed before 30 days is not redeemed. But Rav rules that a son redeemed within 30 days is redeemed."
+      },
+      {
+       "kind": "defense",
+       "who": "Rava",
+       "line": "12b.27",
+       "text": "All agree that a son redeemed early to take effect \"from now\" is not redeemed. Rav means only a redemption set to take effect at 30 days."
+      }
+     ]
+    },
+    {
+     "outcome": "rejected",
+     "answer": {
+      "kind": "answer",
+      "who": "Rav Sheshet",
+      "line": "13a.1",
+      "text": "The mitzvah applies from birth. The 30 days mark only when the owner begins to transgress by not having redeemed it.",
+      "assign": [
+       "When the mitzvah begins",
+       "When delay becomes a transgression"
+      ]
+     },
+     "steps": [
+      {
+       "kind": "challenge",
+       "who": "Rami bar Chama",
+       "line": "13a.2",
+       "text": "A baraita: \"Its mitzvah is all 30 days; from then on he either redeems it or breaks its neck.\" This suggests a mitzvah to wait the 30 days."
+      },
+      {
+       "kind": "defense",
+       "line": "13a.2",
+       "text": "It means there is a mitzvah to redeem it at any time during the 30 days."
+      },
+      {
+       "kind": "challenge",
+       "line": "13a.3",
+       "text": "Then the baraita should say that after 30 days he either redeems it or transgresses. It says instead that he redeems it or breaks its neck, a fresh choice."
+      }
+     ]
+    },
+    {
+     "outcome": "stands",
+     "answer": {
+      "kind": "answer",
+      "who": "Rava",
+      "line": "13a.3",
+      "text": "The two baraitot follow the Mishnah's dispute. R. Eliezer compares the donkey to a firstborn son, who is redeemed at 30 days. The Rabbis do not make that comparison, so the donkey is redeemed at once.",
+      "assign": [
+       "The Rabbis",
+       "R. Eliezer"
+      ]
+     },
+     "steps": []
+    }
+   ],
+   "key_point": "Whether the 30-day rule applies to the firstborn donkey depends on whether it is compared to a firstborn son.",
+   "id": "bekhorot_13-d4"
+  },
+  {
+   "lines": {
+    "from": "13a.13",
+    "to": "13b.1"
+   },
+   "section": "s16",
+   "title": "What does \"according to their laws\" mean?",
+   "shape": "search",
+   "context": {
+    "kind": "context",
+    "line": "13a.13",
+    "who": "R. Oshaya",
+    "text": "When a Jew pays a gentile for his animal \"according to their laws\", he acquires it even without pulling it (*meshikhah*), and its firstborn is a *bekhor*. When a gentile pays a Jew, the gentile acquires it, and the firstborn is exempt."
+   },
+   "question": {
+    "kind": "question",
+    "line": "13a.15",
+    "text": "Between Jews, movable goods are acquired only by pulling. What \"laws\" let money (*kesef*) alone acquire an animal between a Jew and a gentile?"
+   },
+   "tries": [
+    {
+     "outcome": "rejected",
+     "answer": {
+      "kind": "answer",
+      "line": "13a.15",
+      "text": "The laws of buying a person. A gentile slave is bought with money, since the Torah compares him to land, so his property should all the more be bought with money. Likewise a gentile buys a Hebrew slave with money."
+     },
+     "steps": [
+      {
+       "kind": "challenge",
+       "line": "13a.17",
+       "text": "Land is also acquired by a document or by taking possession, so by this reasoning those would acquire a gentile's property too, and they do not."
+      },
+      {
+       "kind": "challenge",
+       "line": "13a.17",
+       "text": "A Jew buys a Hebrew slave with money, yet a Jew's goods need pulling. So buying a person with money proves nothing about buying his property."
+      }
+     ]
+    },
+    {
+     "outcome": "stands",
+     "answer": {
+      "kind": "answer",
+      "who": "Abaye",
+      "line": "13a.18",
+      "ref": "Leviticus 25:14",
+      "he": "אוֹ קָנֹה מִיַּד עֲמִיתֶךָ",
+      "text": "The laws the Torah set for gentiles. \"Or buy from your counterpart's hand\": from a fellow Jew one acquires by pulling, so from a gentile one acquires by money. \"If you sell to your counterpart\" gives the same rule for selling to a gentile."
+     },
+     "steps": [
+      {
+       "kind": "challenge",
+       "line": "13a.19",
+       "text": "Perhaps the verse means one cannot acquire from a gentile at all, or that it takes both money and pulling."
+      },
+      {
+       "kind": "defense",
+       "line": "13a.20",
+       "text": "A gentile's very person can be bought, and with one act, so his property can surely be bought, and not with two acts."
+      },
+      {
+       "kind": "challenge",
+       "line": "13a.20",
+       "text": "Perhaps either money or pulling works with a gentile."
+      },
+      {
+       "kind": "defense",
+       "line": "13a.21",
+       "text": "The gentile is set opposite \"your counterpart\". With a Jew there is one mode, pulling, so with a gentile there is also one mode, money. The same steps apply when a gentile buys from a Jew."
+      }
+     ]
+    }
+   ],
+   "key_point": "Abaye reads \"your counterpart\" as setting pulling for Jews, which leaves money as the one mode of acquisition between a Jew and a gentile.",
+   "id": "bekhorot_13-d5"
+  },
+  {
+   "lines": {
+    "from": "13b.2",
+    "to": "13b.6"
+   },
+   "section": "s22",
+   "title": "How Ameimar's pulling-from-a-gentile fits the verse",
+   "shape": "answers",
+   "context": {
+    "kind": "context",
+    "text": "Ameimar holds that pulling (*meshikhah*), not money, acquires in dealings with a gentile. By Abaye's reading, \"your counterpart\" sets one mode for Jews and the other for gentiles. Between Jews, R. Yochanan holds that money acquires by Torah law (pulling is rabbinic), and Reish Lakish holds that pulling is the Torah's mode."
+   },
+   "question": {
+    "kind": "question",
+    "line": "13b.2",
+    "text": "If pulling acquires from a gentile, what does the word \"your counterpart\" teach, given each view of how Jews acquire by Torah law?"
+   },
+   "tries": [
+    {
+     "outcome": "stands",
+     "answer": {
+      "kind": "answer",
+      "who": "Following R. Yochanan",
+      "line": "13b.2",
+      "text": "Jews acquire by money under Torah law, so \"your counterpart\" teaches money for a Jew and pulling for a gentile, exactly as Ameimar says."
+     },
+     "steps": []
+    },
+    {
+     "outcome": "stands",
+     "answer": {
+      "kind": "answer",
+      "who": "Following Reish Lakish",
+      "line": "13b.4",
+      "text": "Both Jews and gentiles then acquire by pulling, so the verse sets no different mode. Instead \"your counterpart\" teaches that overcharging (*ona'ah*) is returned to a Jew but not to a gentile."
+     },
+     "steps": [
+      {
+       "kind": "challenge",
+       "line": "13b.4",
+       "text": "The same verse already says \"a man shall not exploit his brother\", which leaves out a gentile."
+      },
+      {
+       "kind": "defense",
+       "line": "13b.5",
+       "text": "One phrase leaves out a gentile and the other leaves out *hekdesh* (consecrated property). Both are needed, since from one alone we might have exempted only the gentile and not *hekdesh*."
+      },
+      {
+       "kind": "challenge",
+       "line": "13b.6",
+       "text": "A verse is needed to permit overcharging a gentile only if robbing a gentile is forbidden. If robbing him is permitted, overcharging him obviously is too."
+      },
+      {
+       "kind": "defense",
+       "line": "13b.6",
+       "text": "If Ameimar holds that robbing a gentile is permitted, he must follow R. Yochanan."
+      }
+     ]
+    }
+   ],
+   "key_point": "Ameimar's view fits R. Yochanan directly; it fits Reish Lakish only if \"your counterpart\" teaches about overcharging, which needs robbing a gentile to be forbidden.",
+   "id": "bekhorot_13-d6"
+  }
+ ],
+ "skipped": [
+  {
+   "title": "Can a *shevi'it* lamb redeem a doubtful firstborn donkey?",
+   "lines": {
+    "from": "12b.2",
+    "to": "12b.6"
+   },
+   "section": "s2",
+   "reason": "A short question that is narrowed down and then settled by a single ruling of Rav Chisda. A definite *peter chamor* may not be redeemed with it, but a doubtful one may. There is no back-and-forth to draw."
+  },
+  {
+   "title": "Every kohen is suspect with a firstborn donkey",
+   "lines": {
+    "from": "12b.14",
+    "to": "12b.15"
+   },
+   "section": "s5",
+   "reason": "A baraita and Rav Nachman's single inference from it, with one short clarification of why it is needed."
+  },
+  {
+   "title": "Mitzvot that take precedence over others",
+   "lines": {
+    "from": "13a.4",
+    "to": "13a.8"
+   },
+   "section": "s13",
+   "reason": "A Mishnah listing four rulings on which mitzvah comes first, each with its verse, with no discussion. The chapter ends here."
+  },
+  {
+   "title": "A gentile's share exempts the firstborn",
+   "lines": {
+    "from": "13a.9",
+    "to": "13a.10"
+   },
+   "section": "s14",
+   "reason": "A Mishnah stating rulings and their verse, with no argument."
+  },
+  {
+   "title": "Why the tractate opens with the donkey",
+   "lines": {
+    "from": "13a.11",
+    "to": "13a.12"
+   },
+   "section": "s15",
+   "reason": "A short question about the Mishnah's order with two brief answers from Eretz Yisrael; too small to need a picture."
+  }
+ ],
+ "problems": [
+  "#6 Is a firstborn donkey redeemed at once o: no context box",
+  "#10 What does \"according to their laws\" mean try 1: Gemara idiom or banned word: 'all the more'"
+ ]
+}

@@ -1,0 +1,171 @@
+```json
+{"sugyot": [
+ {
+  "lines": {"from": "2a.1", "to": "2a.2"},
+  "section": "s1",
+  "title": "How a woman and a yevamah enter and leave marriage",
+  "shape": "none",
+  "reason": "The Mishnah lists rulings: three ways in (with Beit Shammai and Beit Hillel on the minimum sum), two ways out, and the parallel rules for a yevamah. It has no argument to draw, and the Gemara's discussions that follow open on its wording."
+ },
+ {
+  "lines": {"from": "2a.3", "to": "2b.2"},
+  "section": "s5",
+  "title": "Why \"acquired\" here but \"betroths\" in the next chapter?",
+  "shape": "contradiction",
+  "context": {
+   "kind": "mishnah",
+   "line": "2a.1",
+   "text": "The Mishnah: a woman is acquired in three ways, through money (*kesef*), a document, or intercourse. Through money, Beit Shammai require a dinar and Beit Hillel a *perutah*, a small copper coin."
+  },
+  "sides": [
+   {
+    "kind": "mishnah",
+    "line": "2a.3",
+    "he": "הָאִשָּׁה נִקְנֵית",
+    "text": "This chapter opens \"A woman is acquired,\" in the language of *kinyan*, acquisition."
+   },
+   {
+    "kind": "mishnah",
+    "line": "2a.3",
+    "text": "The next chapter (42a) opens \"A man betroths\" (*mekadesh*), in the language of *kiddushin*, consecration."
+   }
+  ],
+  "clash": "The two Mishnayot describe the same act of betrothal in different terms.",
+  "clash_line": "2a.3",
+  "tries": [
+   {
+    "outcome": "stands",
+    "answer": {
+     "kind": "answer",
+     "line": "2a.4",
+     "text": "This Mishnah teaches betrothal through money, which is learned by *gezerah shavah* (verbal analogy) on the word \"take\" from Avraham's purchase of Efron's field. The Torah calls that purchase an acquisition (\"the field which Avraham acquired\"), so the Mishnah uses the language of acquisition.",
+     "ref": "Deuteronomy 24:1; Genesis 23:13; Genesis 25:10"
+    },
+    "assign": [
+     "The Torah's language: acquisition, as in Efron's field",
+     "The Sages' language: consecration"
+    ],
+    "steps": [
+     {
+      "kind": "challenge",
+      "line": "2b.2",
+      "text": "If acquisition is the right term for betrothal, the next chapter should also say \"A man acquires.\""
+     },
+     {
+      "kind": "defense",
+      "line": "2b.2",
+      "text": "The first Mishnah uses the Torah's language, and the later one uses the Sages' language. The Sages call it *kiddushin* because the husband makes her forbidden to everyone else, the way *hekdesh* (consecrated property) is forbidden to all."
+     }
+    ]
+   }
+  ],
+  "key_point": "\"Acquired\" is the Torah's term, tied to money learned from a field purchase. *Kiddushin* is the Sages' term, meaning she becomes forbidden to all others like consecrated property."
+ },
+ {
+  "lines": {"from": "2b.3", "to": "2b.5"},
+  "section": "s8",
+  "title": "Why is the woman the subject of the sentence?",
+  "shape": "answers",
+  "context": {
+   "kind": "context",
+   "text": "The Mishnah says \"A woman is acquired... and she acquires herself through a bill of divorce or the husband's death.\" The next chapter makes the man the subject: \"A man betroths.\""
+  },
+  "question": {
+   "kind": "question",
+   "line": "2b.3",
+   "text": "Here too the Mishnah could have made the man the subject and said \"A man acquires.\" Why does it speak of the woman being acquired?"
+  },
+  "tries": [
+   {
+    "outcome": "stands",
+    "answer": {
+     "kind": "answer",
+     "line": "2b.3",
+     "text": "The second clause, \"she acquires herself,\" is about her, so the first clause is also phrased about her."
+    },
+    "steps": [
+     {
+      "kind": "challenge",
+      "line": "2b.4",
+      "text": "The Mishnah could have kept the man as subject throughout: \"A man acquires her and transfers her freedom to her.\""
+     },
+     {
+      "kind": "defense",
+      "line": "2b.4",
+      "text": "That fails when the husband dies. He does not release her then; Heaven does. So the release cannot be described as his act."
+     }
+    ]
+   },
+   {
+    "outcome": "stands",
+    "answer": {
+     "kind": "answer",
+     "line": "2b.5",
+     "text": "\"A man acquires\" would suggest he can betroth her even against her will. \"A woman is acquired\" teaches that betrothal works only *mida'atah*, with her consent."
+    },
+    "steps": []
+   }
+  ],
+  "key_point": "Making the woman the subject either matches \"she acquires herself\" (a man cannot be said to release her at his death), or teaches that betrothal requires her consent."
+ },
+ {
+  "lines": {"from": "2b.6", "to": "2b.9"},
+  "section": "s11",
+  "title": "Is derekh, \"way,\" feminine or masculine?",
+  "shape": "contradiction",
+  "context": {
+   "kind": "context",
+   "line": "2b.6",
+   "text": "The Mishnah says *shalosh*, the feminine form of \"three\" ways, rather than the masculine *sheloshah*. The Gemara explains that *derekh* (way) is feminine, as in \"show them the way in which [*bah*, feminine] they must walk.\""
+  },
+  "sides": [
+   {
+    "kind": "verse",
+    "line": "2b.6",
+    "ref": "Exodus 18:20",
+    "he": "אֶת הַדֶּרֶךְ יֵלְכוּ בָהּ",
+    "text": "This verse treats *derekh* as feminine, and our Mishnah follows it with *shalosh derakhim*."
+   },
+   {
+    "kind": "verse",
+    "line": "2b.7",
+    "ref": "Deuteronomy 28:7",
+    "he": "בְּדֶרֶךְ אֶחָד יֵצְאוּ אֵלֶיךָ",
+    "text": "This verse treats *derekh* as masculine (\"one way,\" \"seven ways\"), and the Mishnah on a *zav* (a man with a genital discharge), \"in seven [*shiv'ah*] ways one examines a *zav*,\" follows it."
+   }
+  ],
+  "clash": "Both the verses and the two Mishnayot disagree with each other on the gender of *derekh*.",
+  "clash_line": "2b.7",
+  "tries": [
+   {
+    "outcome": "stands",
+    "answer": {
+     "kind": "answer",
+     "line": "2b.8",
+     "text": "The verses: Exodus speaks of the way of Torah, and Torah is feminine (\"the Torah of the Lord is perfect,\" *temimah*). Deuteronomy speaks of war, which is men's business and not women's, so it uses the masculine."
+    },
+    "assign": ["The way of Torah", "War"],
+    "steps": []
+   },
+   {
+    "outcome": "stands",
+    "answer": {
+     "kind": "answer",
+     "line": "2b.9",
+     "text": "The Mishnayot: ours speaks of a woman, so it uses the feminine. The *zav* Mishnah speaks of examining a man; women are not examined, since a woman becomes impure from a discharge even when it has an outside cause. So it uses the masculine."
+    },
+    "assign": ["A woman", "A man's examination"],
+    "steps": []
+   }
+  ],
+  "key_point": "The gender of *derekh* follows its subject: feminine for Torah and for a woman, masculine for war and for a man's examination."
+ },
+ {
+  "lines": {"from": "2b.10", "to": "2b.10"},
+  "section": "s14",
+  "title": "Why \"ways\" rather than the masculine \"matters\"?",
+  "shape": "none",
+  "reason": "A short question with a one-line answer: the Mishnah says \"ways\" because it includes intercourse, which Scripture calls a *derekh* (Proverbs 30:19-20)."
+ }
+]}
+```

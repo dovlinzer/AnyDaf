@@ -1,0 +1,90 @@
+```json
+{"sugyot": [
+ {
+  "lines": {"from": "21a.19", "to": "22b.7"},
+  "section": null,
+  "title": "Does despair the owner has not yet felt count?",
+  "shape": "other",
+  "proposed": {
+   "name": "Two-position proof chain",
+   "description": "Two positions stand side by side as columns, and under each runs the series of sources the Gemara raises against it, each followed by the answer that defends it. A column either survives every challenge or ends in a refutation, so the reader sees at a glance which position held and how many attacks each withstood. It suits long sugyot of the form 'come and hear' repeated many times for and against two amoraim."
+  },
+  "tree": [
+   {
+    "box": {"kind": "position", "era": "amora", "who": "Abaye", "line": "21b.4", "he": "לָא הָוֵי יֵאוּשׁ", "text": "Despair the owner has not yet felt is not despair. He does not know the item fell, so he has not given up on it, and the finder may not keep it."},
+    "then": [
+     {
+      "box": {"kind": "challenge", "source": "mishnah", "line": "21b.6", "text": "The Mishnah lets a finder keep scattered produce, though the owner presumably does not know it fell."},
+      "then": [
+       {"box": {"kind": "defense", "who": "Rav Ukva bar Chama", "line": "21b.6", "text": "This is grain left on the threshing floor when it was cleared. The owner left it knowingly because collecting it was not worth the effort, so this is a deliberate loss."}, "then": []}
+      ]
+     },
+     {
+      "box": {"kind": "challenge", "source": "mishnah", "line": "21b.7", "text": "The Mishnah also lets the finder keep scattered coins, round fig cakes, baker's loaves and strips of purple wool, and a baraita lets him keep coins found in a synagogue. In each case the owner may not know the item fell."},
+      "then": [
+       {"box": {"kind": "defense", "who": "R. Yitzchak", "line": "21b.10", "text": "The owner soon notices in each case. A person feels his money pouch constantly, heavy items are missed when they fall, and valuable strips are checked often. So his despair is conscious."}, "then": []}
+      ]
+     },
+     {
+      "box": {"kind": "challenge", "source": "mishnah", "line": "21b.12", "text": "Anyone may take the gleanings once the *nemushot* (the last, slowest gleaners) have passed. Yet poor people in other places do not know this and have not given up on them."},
+      "then": [
+       {"box": {"kind": "defense", "line": "21b.12", "text": "Since there are local poor people, the poor elsewhere give up on these gleanings from the start, knowing the local poor will gather them."}, "then": []}
+      ]
+     },
+     {
+      "box": {"kind": "challenge", "source": "baraita", "line": "22a.2", "text": "What a thief took from one person and gave to another stays with the receiver. The owner does not see a thief, so how did he despair?"},
+      "then": [
+       {"box": {"kind": "defense", "who": "Rav Pappa", "line": "22a.2", "text": "The \"thief\" is an armed bandit who takes openly, so the owner sees it and despairs. The baraita lists two kinds of robber."}, "then": []}
+      ]
+     },
+     {
+      "box": {"kind": "challenge", "source": "baraita", "line": "22a.7", "text": "One who separated *teruma* (the priest's portion) from another's produce without permission: if the owner says \"you should have taken better\" and better produce exists, the *teruma* counts from the start, though the owner did not know at the time."},
+      "then": [
+       {"box": {"kind": "defense", "who": "Rava", "line": "22a.9", "text": "Speaking for Abaye: the owner had appointed him as agent, as he must for *teruma* to work at all. He only chose better produce than the usual middle quality, and the owner's remark approves that choice."}, "then": []}
+      ]
+     }
+    ]
+   },
+   {
+    "box": {"kind": "position", "era": "amora", "who": "Rava", "line": "21b.4", "he": "הָוֵי יֵאוּשׁ", "text": "Despair the owner has not yet felt is despair. With no identifying mark he will surely give up once he learns of the loss, so he counts as having given up from the moment it fell."},
+    "then": [
+     {
+      "box": {"kind": "challenge", "source": "mishnah", "line": "21b.15", "text": "Figs found under a tree that leans over the road may be taken, but olives and carobs found there are forbidden, though their owner does not know they fell either."},
+      "then": [
+       {"box": {"kind": "defense", "who": "R. Abbahu", "line": "21b.16", "text": "An olive's look shows which tree it came from, and people know whose tree that is, so the owner does not give up. A fallen fig spoils, so its owner gives it up (Rav Pappa)."}, "then": []}
+      ]
+     },
+     {
+      "box": {"kind": "challenge", "source": "baraita", "line": "22a.3", "text": "Beams and stones a river swept into another's field are his \"because the owners despaired.\" This implies that without known despair they are not his."},
+      "then": [
+       {"box": {"kind": "defense", "line": "22a.4", "text": "The owners could rescue them, but only with difficulty. If they chase after the items they have not given up. If they do not chase, they have given up knowingly."}, "then": []}
+      ]
+     },
+     {
+      "box": {"kind": "challenge", "source": "baraita", "line": "22b.2", "text": "Produce on which dew fell becomes able to receive impurity only if the owner was glad while the dew was still on it. Being glad after it dried does not count back."},
+      "then": [
+       {"box": {"kind": "defense", "who": "Rav Pappa", "line": "22b.4", "text": "That is a special rule. The verse is written \"when one places\" (*ki yitten*), so the wetting must be with the owner's knowledge at the time. Lost items have no such verse."}, "then": []}
+      ]
+     },
+     {
+      "box": {"kind": "challenge", "source": "verse", "who": "R. Yochanan", "ref": "Deuteronomy 22:3", "he": "אֲשֶׁר תֹּאבַד מִמֶּנּוּ וּמְצָאתָהּ", "line": "22b.6", "text": "An item a river swept away may be kept, with or without a mark. The parallel forbidden case, an item lost only to its owner, must likewise be returned with or without a mark."},
+      "then": [
+       {"box": {"kind": "refuted", "line": "22b.6", "text": "An item without a mark must be returned until the owner gives up, so Rava is conclusively refuted."}, "then": []}
+      ]
+     }
+    ]
+   }
+  ],
+  "context": {"kind": "context", "text": "A finder may keep a lost item once the owner has given it up (*yeush*, despair of getting it back). Everyone agrees that an item with an identifying mark is not given up, and that an item swept away by the sea or a flooding river may be kept even with a mark. The dispute concerns an item with no mark found before the owner knows he lost it. The Gemara also tells of Mar Zutra, who would not eat fruit a sharecropper served without the owner's consent."},
+  "rule": {"kind": "rule", "line": "22b.7", "text": "The *halakha* follows Abaye: despair the owner has not felt is not despair. This is one of the six cases (*ya'al kegam*) where the law follows Abaye against Rava."},
+  "key_point": "Despair transfers a lost item only when the owner knows of the loss and gives up. Predicting that he will give up is not enough."
+ },
+ {
+  "lines": {"from": "22b.8", "to": "22b.10"},
+  "section": null,
+  "title": "May one eat dates blown down by the wind?",
+  "shape": "none",
+  "reason": "A short series of practical questions to Rav Ashi applying the ruling, each answered in one line. There is no argument structure to draw."
+ }
+]}
+```

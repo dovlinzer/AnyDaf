@@ -1,0 +1,346 @@
+{
+ "daf": "shabbat_38",
+ "spec": "shabbat_38:opus55",
+ "diagrams": [
+  {
+   "lines": {
+    "from": "37b.9",
+    "to": "38a.6"
+   },
+   "section": "s1",
+   "title": "Is a forgotten pot stricter or more lenient than cooking?",
+   "shape": "search",
+   "context": {
+    "kind": "context",
+    "line": "38a.1",
+    "text": "R. Chiyya bar Abba was asked about a pot forgotten on a stove that cooked on Shabbat: may the food be eaten? He was silent. The next day he taught that one who cooks on Shabbat unwittingly may eat the food, and one who cooks intentionally may not, \"and it is no different.\""
+   },
+   "question": {
+    "kind": "question",
+    "line": "38a.2",
+    "text": "What does \"it is no different\" say about the pot left on the stove? Is it treated more leniently than cooking itself, or more strictly?"
+   },
+   "tries": [
+    {
+     "outcome": "rejected",
+     "answer": {
+      "kind": "answer",
+      "who": "Rabba and Rav Yosef",
+      "line": "38a.2",
+      "text": "The lenient reading. Cooking is an action, so cooking on purpose forbids the food. Leaving a pot on the stove involves no action on Shabbat, so the food may be eaten even if the pot was left there on purpose."
+     },
+     "steps": [
+      {
+       "kind": "challenge",
+       "line": "38a.3",
+       "text": "A baraita rules on a pot left on the stove whose food was not yet fully cooked: if it was left unwittingly the food may be eaten, and if it was left intentionally it may not."
+      },
+      {
+       "kind": "challenge",
+       "line": "38a.5",
+       "text": "Dating the baraita does not help them. If it comes from before the decree, its ban on the intentional case clashes with their reading. If it comes from after the decree, even the unwitting case should be forbidden. The Gemara leaves this as a difficulty."
+      }
+     ]
+    },
+    {
+     "outcome": "stands",
+     "answer": {
+      "kind": "answer",
+      "who": "Rav Nachman bar Yitzchak",
+      "line": "38a.2",
+      "text": "The strict reading. Nobody cooks on purpose and then claims it was a mistake, so food cooked unwittingly is permitted. But a person may leave a pot on purpose and say he forgot it, so even a pot that was truly forgotten is forbidden."
+     },
+     "steps": [
+      {
+       "kind": "challenge",
+       "line": "38a.3",
+       "text": "The baraita permits a pot that was left on the stove unwittingly."
+      },
+      {
+       "kind": "defense",
+       "line": "38a.5",
+       "text": "The baraita was taught before the decree. His ruling reflects the law after it."
+      },
+      {
+       "kind": "statement",
+       "who": "Rav",
+       "line": "38a.6",
+       "text": "The decree: at first a forgotten pot was treated like cooking, permitted if unwitting. When many people left pots on purpose and said \"we forgot,\" the Sages penalized even one who really forgot."
+      }
+     ]
+    }
+   ],
+   "key_point": "Leaving a pot invites false claims of forgetting in a way cooking does not, so the Sages' penalty reaches even an honest forgetter. Rabba and Rav Yosef's lenient reading cannot be squared with the baraita.",
+   "id": "shabbat_38-d1"
+  },
+  {
+   "lines": {
+    "from": "38a.7",
+    "to": "38a.7"
+   },
+   "section": "s7",
+   "title": "Do R. Meir and R. Yehuda contradict themselves?",
+   "shape": "contradiction",
+   "context": {
+    "kind": "context",
+    "text": "Two baraitot report the views of R. Meir and R. Yehuda on food left on a stove for Shabbat: the one at the start of the chapter, and the one about the forgotten pot just cited."
+   },
+   "sides": [
+    {
+     "kind": "baraita",
+     "line": "38a.7",
+     "text": "Chapter-opening baraita: R. Meir says that even Beit Hillel forbid leaving cooked food on the stove. R. Yehuda says Beit Hillel permit it."
+    },
+    {
+     "kind": "baraita",
+     "line": "38a.3",
+     "text": "Forgotten-pot baraita: R. Meir permits eating fully cooked food even if it was left on the stove on purpose. R. Yehuda forbids fully cooked food that improves as it shrivels."
+    }
+   ],
+   "clash": "Each tanna is strict in one baraita and lenient in the other.",
+   "clash_line": "38a.7",
+   "tries": [
+    {
+     "outcome": "stands",
+     "answer": {
+      "kind": "answer",
+      "who": "R. Meir",
+      "line": "38a.7",
+      "text": "He forbids leaving the food before Shabbat, but once it was left, he permits eating it after the fact."
+     },
+     "assign": [
+      "Leaving food on the stove in the first place (*lechatchilah*)",
+      "Eating food that was already left there (after the fact)"
+     ],
+     "steps": []
+    },
+    {
+     "outcome": "stands",
+     "answer": {
+      "kind": "answer",
+      "who": "R. Yehuda",
+      "line": "38a.7",
+      "text": "He permits leaving food on a stove whose coals were swept out or banked with ashes, and forbids it on a stove that was not."
+     },
+     "assign": [
+      "A stove swept or banked with ashes",
+      "A stove not swept or banked"
+     ],
+     "steps": []
+    }
+   ],
+   "key_point": "R. Meir's two rulings differ between what is allowed in the first place and what is allowed after the fact; R. Yehuda's differ by whether the stove's heat was reduced.",
+   "id": "shabbat_38-d2"
+  },
+  {
+   "lines": {
+    "from": "38b.2",
+    "to": "38b.4"
+   },
+   "section": "s10",
+   "title": "When may a pot taken off the stove be returned?",
+   "shape": "dispute",
+   "context": {
+    "kind": "context",
+    "line": "38a.10",
+    "text": "Beit Hillel permit returning a pot to a stove that was swept or banked with ashes, and Rav Sheshet adds that this holds even on Shabbat itself. The question is what ends the pot's right to go back once it has been taken off."
+   },
+   "source": {
+    "kind": "mishnah",
+    "line": "38a.10",
+    "he": "בֵּית הִלֵּל אוֹמְרִים: אַף מַחְזִירִין",
+    "text": "\"Beit Hillel say: one may even return it.\" The amoraim differ on when this permission still applies."
+   },
+   "positions": [
+    {
+     "who": "R. Tadai",
+     "line": "38b.2",
+     "text": "Only while the pot is still in his hand. Once he sets it on the ground, he has given up on the stove, and returning it is forbidden. Rav Dimi or Rav Shmuel bar Yehuda reports this in R. Elazar's name.",
+     "era": "amora"
+    },
+    {
+     "who": "R. Yochanan (per R. Ami)",
+     "line": "38b.2",
+     "text": "Even after the pot was set on the ground, it may be returned. R. Ami says R. Tadai's ruling was his own view. The other of the two reports this in R. Elazar's name.",
+     "era": "amora"
+    },
+    {
+     "who": "Abaye (Chizkiya, first version)",
+     "line": "38b.3",
+     "text": "A pot in his hand may be returned only if he meant from the start to return it. A pot set on the ground is forbidden even with that intention.",
+     "era": "amora"
+    },
+    {
+     "who": "Abaye (Chizkiya, second version)",
+     "line": "38b.4",
+     "text": "A pot on the ground is forbidden only if he did not mean to return it. If he did mean to, it is permitted. A pot in his hand is permitted in any case.",
+     "era": "amora"
+    }
+   ],
+   "cases": [
+    {
+     "label": "Set on the ground, meaning to return it",
+     "outcomes": [
+      {
+       "text": "**Forbidden**",
+       "tag": "forbidden"
+      },
+      {
+       "text": "**Permitted**",
+       "tag": "permitted"
+      },
+      {
+       "text": "**Forbidden**",
+       "tag": "forbidden"
+      },
+      {
+       "text": "**Permitted**",
+       "tag": "permitted"
+      }
+     ]
+    },
+    {
+     "label": "Still in hand, not meaning to return it",
+     "outcomes": [
+      {
+       "text": "**Permitted**",
+       "tag": "permitted"
+      },
+      {
+       "text": "**Permitted**",
+       "tag": "permitted"
+      },
+      {
+       "text": "**Forbidden**",
+       "tag": "forbidden"
+      },
+      {
+       "text": "**Permitted**",
+       "tag": "permitted"
+      }
+     ]
+    }
+   ],
+   "key_point": "Holding the pot and intending to return it both show he has not finished with the stove. The views differ on which of these counts, and whether one is enough. A pot hung on a stick, set on a bed, or poured into another urn is left unresolved.",
+   "id": "shabbat_38-d3"
+  },
+  {
+   "lines": {
+    "from": "38b.5",
+    "to": "38b.7"
+   },
+   "section": "s15",
+   "title": "May a pot lean against a hot tanur?",
+   "shape": "search",
+   "context": {
+    "kind": "mishnah",
+    "line": "38b.5",
+    "text": "A *tanur* (oven) lit even with straw or rakings: no pot may be put inside it or on top of it. A *kupach* lit with straw or rakings is like a stove. Lit with pomace or wood, it is like a *tanur*."
+   },
+   "question": {
+    "kind": "question",
+    "line": "38b.6",
+    "text": "The Mishnah forbids putting a pot \"inside\" a *tanur* or \"on top\" of it. Does that leave room to lean a pot against its outside wall?"
+   },
+   "tries": [
+    {
+     "outcome": "rejected",
+     "answer": {
+      "kind": "answer",
+      "who": "Rav Yosef",
+      "line": "38b.6",
+      "text": "\"Inside\" and \"on top\" mean exactly that. Leaning a pot against the *tanur* is permitted."
+     },
+     "steps": [
+      {
+       "kind": "challenge",
+       "who": "Abaye",
+       "line": "38b.6",
+       "text": "The Mishnah says a *kupach* lit with wood is like a *tanur* and forbidden, implying that if it were like a stove it would be permitted. That cannot mean placing a pot on top, since even a stove that is not swept or banked forbids that. So it means leaning, and a *tanur* forbids leaning."
+      },
+      {
+       "kind": "defense",
+       "who": "Rav Adda bar Ahava",
+       "line": "38b.7",
+       "text": "The Mishnah speaks of a *kupach* and a *tanur* that are swept and banked. On such a stove a pot may go on top, but on such a *tanur* it may not. Leaning is not discussed."
+      },
+      {
+       "kind": "challenge",
+       "line": "38b.7",
+       "text": "A baraita states that one may not lean a pot against a *tanur* even when it is lit with straw. A *kupach* lit with straw allows leaning but not placing on top, and one lit with wood does not even allow leaning."
+      }
+     ]
+    },
+    {
+     "outcome": "stands",
+     "answer": {
+      "kind": "answer",
+      "who": "Abaye",
+      "line": "38b.7",
+      "text": "Even leaning a pot against a *tanur* is forbidden, and the baraita supports him."
+     },
+     "steps": []
+    }
+   ],
+   "key_point": "A *tanur* holds so much heat that even leaning a pot against it is forbidden, while a *kupach* lit with light fuel allows leaning but not placing a pot on top.",
+   "id": "shabbat_38-d4"
+  }
+ ],
+ "skipped": [
+  {
+   "title": "Is one who deliberately left a pot penalized?",
+   "lines": {
+    "from": "38a.8",
+    "to": "38a.9"
+   },
+   "section": "s8",
+   "reason": "A single proof from R. Yosei in Tzippori is deflected, followed by a short aside confirming that eggs improve with long cooking. This is too small for a diagram."
+  },
+  {
+   "title": "Returning a pot is permitted even on Shabbat",
+   "lines": {
+    "from": "38a.10",
+    "to": "38b.1"
+   },
+   "section": "s11",
+   "reason": "A single ruling by Rav Sheshet with a supporting story from Rav Oshaya."
+  },
+  {
+   "title": "Why the kupach follows its fuel",
+   "lines": {
+    "from": "38b.8",
+    "to": "38b.8"
+   },
+   "section": "s18",
+   "reason": "A single question with a one-line answer: its heat lies between a stove's and an oven's."
+  },
+  {
+   "title": "Kupach holds one pot, stove holds two",
+   "lines": {
+    "from": "38b.9",
+    "to": "38b.9"
+   },
+   "section": "s19",
+   "reason": "A definition with a supporting Mishnah about the ritual purity of broken stoves."
+  },
+  {
+   "title": "Mishnah: the egg by the urn and the Tiberias pipe",
+   "lines": {
+    "from": "38b.10",
+    "to": "38b.11"
+   },
+   "section": "s20",
+   "reason": "A Mishnah listing rulings and a story, with no argument."
+  },
+  {
+   "title": "One who roasted an egg by the urn is liable",
+   "lines": {
+    "from": "38b.12",
+    "to": "39a.1"
+   },
+   "section": "s23",
+   "reason": "A single ruling by Rav Yosef, supported from a Mishnah by Mar son of Ravina."
+  }
+ ],
+ "problems": []
+}

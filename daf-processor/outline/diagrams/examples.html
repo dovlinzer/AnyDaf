@@ -1,0 +1,1229 @@
+<title>Argument diagrams: worked examples</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Public+Sans:wght@400;500;600;700&family=Frank+Ruhl+Libre:wght@400;500&display=swap">
+<style>
+:root{--bg:#F4F5F9;--panel:#fff;--ink:#1A1F2E;--muted:#5B6478;--line:#D6DBE6;--blue:#1B3A8A;--vc-mishnah:#6B2FA0;--vc-source:#9A6BC9;--vc-verse:#1F5FC4;--vc-question:#D9636E;--vc-challenge:#D01F1F;--vc-answer:#2E8B3A;--vc-statement:#B7791F;--vc-story:#5F7C8A;--vc-conclusion:#1E6B2A;--vc-ruling:#3A4352}
+:root[data-theme=dark]{--bg:#10131B;--panel:#181C27;--ink:#E6E9F2;--muted:#9AA3B8;--line:#2E3446;--blue:#8FA8EC;--mat:#202533;--vc-mishnah:#C9A2F5;--vc-source:#E0C8FA;--vc-verse:#8DB7FF;--vc-question:#FFA3A8;--vc-challenge:#FF6B6B;--vc-answer:#7FD08A;--vc-statement:#F0B85A;--vc-story:#A9C1CC;--vc-conclusion:#5FBF6E;--vc-ruling:#C3CAD6;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#10131B;--panel:#181C27;--ink:#E6E9F2;--muted:#9AA3B8;--line:#2E3446;--blue:#8FA8EC;--vc-mishnah:#C9A2F5;--vc-source:#E0C8FA;--vc-verse:#8DB7FF;--vc-question:#FFA3A8;--vc-challenge:#FF6B6B;--vc-answer:#7FD08A;--vc-statement:#F0B85A;--vc-story:#A9C1CC;--vc-conclusion:#5FBF6E;--vc-ruling:#C3CAD6;color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Public Sans",system-ui,sans-serif}
+[hidden]{display:none!important}
+.wrap{max-width:1000px;margin:0 auto;padding-block:24px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font:600 1.8rem/1.2 Newsreader,Georgia,serif;color:var(--blue);margin:0 0 6px}
+.lede{color:var(--muted);max-width:70ch;margin:0 0 14px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 0 10px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.bar button,.bar select{font:500 13px inherit;font-family:inherit;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.bar button[aria-pressed=true]{background:var(--blue);color:var(--panel);border-color:var(--blue)}
+.bar .sp{flex:1}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 16px 12px;margin:0 0 22px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;font-size:12.5px;color:var(--muted)}
+.meta b{font:700 11px "Public Sans";letter-spacing:.07em;text-transform:uppercase;color:var(--ink)}
+.shape{font:600 11px "Public Sans";letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--blue) 12%,var(--panel));color:var(--blue)}
+.shape.other{background:color-mix(in srgb,#B7791F 18%,var(--panel));color:#8a5a12}
+.prop{margin:10px 0 0;padding:10px 12px;border:1.5px dashed #B7791F;border-radius:8px;font-size:14px}
+.prop b{display:block;font:700 11px "Public Sans";letter-spacing:.07em;text-transform:uppercase;color:#B7791F}
+.stage{margin:4px 0 0}
+.stage.phone{max-width:375px;margin-inline:auto;border:8px solid var(--line);border-radius:22px;padding:0 4px}
+details.gem{margin-top:10px;font-size:13.5px}
+details.gem summary{cursor:pointer;color:var(--muted);font-weight:600}
+details.gem p{margin:6px 0;max-width:80ch}details.gem code{color:var(--muted);font-size:12px;margin-inline-end:6px}
+.skip{color:var(--muted);font-style:italic}
+form.rv{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);display:grid;gap:8px}
+form.rv .opts{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px}
+form.rv textarea{width:100%;box-sizing:border-box;min-height:54px;font:14px/1.4 inherit;font-family:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+form.rv .row{display:flex;gap:10px;align-items:center}form.rv button{font:600 13px inherit;font-family:inherit;padding:6px 14px;border-radius:8px;border:0;background:var(--blue);color:var(--panel);cursor:pointer}
+form.rv .st{font-size:12.5px;color:var(--muted)}
+h2.grp{font:600 1.15rem Newsreader,Georgia,serif;margin:28px 0 10px;color:var(--muted)}
+/* AnyDaf study-outline renderer styles. Scoped under .ado; colors come from tokens the host
+ * page defines (web app, or the WebView wrapper in the phone apps), with fallbacks here. */
+.ado{
+  --ado-ink:var(--ink,#1A1F2E);--ado-muted:var(--muted,#5B6478);--ado-line:var(--line,#DCE0EA);
+  --ado-panel:var(--panel,#FFFFFF);--ado-mat:color-mix(in srgb,var(--ado-ink) 7%,var(--ado-panel));--ado-l2:var(--l2,#3A62A8);--ado-blue:var(--blue,#1B3A8A);--ado-teal:var(--teal,#2C6A6E);
+  --ado-teal-line:var(--teal-line,#B9D3D4);--ado-amber:var(--amber,#9A6212);--ado-amber-soft:var(--amber-soft,#FBF1DF);
+  --ado-grey-soft:var(--grey-soft,#EEF0F4);--ado-link:var(--link,#6B4FA0);--ado-term:var(--term,#E4EAF8);
+  --ado-current:var(--current,#1B3A8A);--ado-ok:var(--ok,#24592E);--ado-no:var(--no,#8C2F2F);
+  --ado-serif:var(--serif,"Newsreader",Georgia,"Times New Roman",serif);
+  --ado-sans:var(--sans,"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif);
+  --ado-hebrew:var(--hebrew,"Frank Ruhl Libre","Times New Roman",serif);
+  color:var(--ado-ink);font:15px/1.55 var(--ado-sans)
+}
+.ado .ado-node{display:flex;flex-direction:column;gap:6px;scroll-margin-top:12px;position:relative}
+.ado .ado-l1{margin-top:34px;padding-top:24px;border-top:1px solid var(--ado-line)}
+.ado .ado-l1:first-child,.ado .ado-foldbar+.ado-l1{margin-top:4px;padding-top:0;border-top:0}
+.ado .ado-l2{margin-top:16px;padding-inline-start:16px;border-inline-start:2px solid var(--ado-line)}
+.ado .ado-l3,.ado .ado-l4,.ado .ado-l5{margin-top:14px;padding-inline-start:14px;border-inline-start:2px solid var(--ado-teal-line)}
+.ado .ado-l4,.ado .ado-l5{border-inline-start-style:dotted}
+.ado .ado-current>.ado-head::before{content:"";position:absolute;inset-inline-start:-9px;top:.45em;width:5px;height:1.1em;border-radius:3px;background:var(--ado-current)}
+.ado .ado-l1.ado-current>.ado-head::before{inset-inline-start:-12px}
+.ado .ado-head{display:flex;gap:6px 10px;align-items:baseline;flex-wrap:wrap;cursor:pointer}
+.ado .ado-t{margin:0;text-wrap:balance}
+.ado .ado-l1>.ado-head .ado-t{font:600 1.35rem/1.25 var(--ado-serif);color:var(--ado-blue)}
+.ado .ado-l2>.ado-head .ado-t{font:italic 500 1.12rem/1.3 var(--ado-serif);color:var(--ado-l2)}
+/* a term set in italics inside an italic heading stands out upright */
+.ado .ado-l2>.ado-head .ado-t i,.ado .ado-cont i,.ado-gloss .ado-gsense i{font-style:normal}
+.ado .ado-l3>.ado-head .ado-t{font:600 12.5px/1.35 var(--ado-sans);letter-spacing:.06em;text-transform:uppercase;color:var(--ado-teal)}
+.ado .ado-l4>.ado-head .ado-t,.ado .ado-l5>.ado-head .ado-t{font:500 13.5px/1.35 var(--ado-sans);color:var(--ado-teal)}
+.ado .ado-amud{font:600 11px var(--ado-sans);letter-spacing:.06em;text-transform:uppercase;color:var(--ado-muted);border:1px solid var(--ado-line);border-radius:4px;padding:1px 6px;font-variant-numeric:tabular-nums}
+.ado .ado-flag{font:600 11px var(--ado-sans);color:var(--ado-muted);background:var(--ado-grey-soft);border-radius:4px;padding:2px 7px}
+.ado .ado-ret{align-self:flex-start;font:500 12.5px var(--ado-sans);color:var(--ado-link);background:none;border:0;padding:0;cursor:pointer;text-align:start}
+.ado .ado-ret:hover{text-decoration:underline}
+.ado .ado-gist{margin:0;max-width:65ch}
+.ado .ado-l2 .ado-gist,.ado .ado-l3 .ado-gist,.ado .ado-l4 .ado-gist,.ado .ado-l5 .ado-gist{color:var(--ado-muted)}
+.ado ul{margin:0;padding-inline-start:18px}
+.ado li{margin:3px 0;max-width:65ch}
+.ado li.ado-d3{color:var(--ado-muted);font-size:14px;list-style:circle;margin-inline-start:16px}
+.ado li.ado-shiur{background:var(--ado-amber-soft);list-style:none;margin-inline-start:-8px;margin-block:12px;padding-block:6px;padding-inline:10px 8px;border-radius:4px;border-inline-start:3px solid var(--ado-amber)}
+.ado li.ado-shiur::before{content:"Shiur  ";font:600 11px var(--ado-sans);letter-spacing:.05em;text-transform:uppercase;color:var(--ado-amber)}
+.ado .ado-cont{font-size:13px;color:var(--ado-muted);font-style:italic;margin:0}
+.ado .ado-term{font:inherit;color:inherit;background:var(--ado-term);border:0;border-bottom:1px dashed var(--ado-blue);border-radius:3px 3px 0 0;padding:0 2px;cursor:pointer}
+.ado .ado-term:hover{border-bottom-style:solid}
+.ado .ado-sage{font:inherit;color:var(--ado-teal);background:none;border:0;border-bottom:1px dotted var(--ado-teal);padding:0;cursor:pointer}
+.ado .ado-sage:hover{border-bottom-style:solid}
+.ado[data-no-sages] .ado-sage{color:inherit;border-bottom-color:transparent;pointer-events:none}
+/* charts and pictures sit on a light gray mat, their white boxes inside it */
+.ado .ado-chartw{margin:18px 0;margin-inline:12px 0;padding:12px;background:var(--ado-mat);border-radius:8px}
+.ado .ado-ill{max-width:min(90%,744px);box-sizing:border-box;margin:18px auto;padding:12px;background:var(--ado-mat);border-radius:8px}
+
+@media (max-width:600px){.ado .ado-chartw{margin-inline-start:6px}.ado .ado-ill{max-width:none;padding:8px}.ado .ado-chartw{padding:8px}}
+.ado .ado-chart{overflow-x:auto;background:var(--ado-panel);border:1px solid var(--ado-line);border-radius:6px}
+.ado .ado-chartw>.ado-key{margin-top:6px;width:fit-content;max-width:100%;box-sizing:border-box;padding:8px 12px;border:1px solid var(--ado-line);border-radius:6px;background:var(--ado-panel)}
+.ado .ado-chart caption{caption-side:top;text-align:start;font:600 14px/1.35 var(--ado-sans);color:var(--ado-ink,inherit);padding:10px 12px 2px}
+.ado .ado-num{display:block;font:600 11px var(--ado-sans);letter-spacing:.06em;text-transform:uppercase;color:var(--ado-muted);margin-bottom:2px}
+.ado .ado-ihead{font:600 14px/1.35 var(--ado-sans);padding:10px 12px 8px}
+.ado .ado-cnote{font-size:13px;color:var(--ado-muted);margin:0;padding:0 12px 10px}
+.ado .ado-badge{display:inline-flex;align-items:center;gap:4px;margin:0 0 3px;font:600 13px var(--ado-sans);color:#5B4630;white-space:nowrap;vertical-align:middle}
+.ado .ado-badge svg{width:26px;height:26px;flex:none}
+.ado .ado-badge-w{padding:1px 8px;border-radius:999px;background:color-mix(in srgb,var(--ado-panel) 70%,#F6EEDC);border:1px solid color-mix(in srgb,#8A6A44 35%,transparent);font-size:11.5px}
+.ado .ado-chart td .ado-badge{display:flex;width:fit-content}
+.ado .ado-kitem{display:inline-flex;align-items:center;gap:4px}
+.ado .ado-kitem svg{width:20px;height:20px;flex:none}
+.ado .ado-key{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:6px 12px 10px;font-size:12px;color:var(--ado-muted)}
+.ado .ado-keyl{font:600 11px var(--ado-sans);text-transform:uppercase;letter-spacing:.05em}
+.ado .ado-chart td.ado-cell-hold{color:var(--ado-hold,#3E5A9A)}
+.ado table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:480px}
+.ado th,.ado td{padding:8px 12px;text-align:start;vertical-align:top;border-top:1px solid var(--ado-line)}
+.ado thead th{font-weight:600;color:var(--ado-muted);font-size:12px;border-top:0}
+.ado tbody th{font-weight:600}
+.ado .ado-ibox{background:var(--ado-panel);border:1px solid var(--ado-line);border-radius:6px;overflow:hidden}
+.ado .ado-art{overflow-x:auto;border-top:1px solid var(--ado-line)}
+.ado .ado-ill svg{display:block;width:100%;min-width:392px;height:auto}
+.ado .ado-ill figcaption{font-size:13px;color:var(--ado-muted);margin-top:6px}
+.ado[data-level="1"] ul{display:none}
+.ado[data-level="2"] li.ado-d3{display:none}
+.ado[data-no-shiur] li.ado-shiur{display:none}
+.ado[data-no-charts] .ado-chartw{display:none}
+.ado .ado-chart .ado-ok{color:var(--ado-ok);font-weight:600}
+.ado .ado-chart .ado-no{color:var(--ado-no);font-weight:600}
+.ado .ado-chart td.ado-cell-ok{color:var(--ado-ok)}
+.ado .ado-chart td.ado-cell-no{color:var(--ado-no)}
+.ado .ado-chart td.ado-cell-pa{color:var(--ado-pa,#1B3A8A)}.ado .ado-chart td.ado-cell-pb{color:var(--ado-pb,#9A6212)}
+.ado .ado-chart td .ado-badges{display:flex;gap:4px;width:fit-content}
+.ado .ado-chart td .ado-badges .ado-badge{display:inline-flex}
+.ado .ado-rul{font-size:1.08em;font-weight:700}
+.ado .ado-rul-ok{color:var(--ado-ok)}.ado .ado-rul-no{color:var(--ado-no)}
+.ado .ado-rul-pa{color:var(--ado-pa,#1B3A8A)}.ado .ado-rul-pb{color:var(--ado-pb,#9A6212)}
+.ado[data-no-pictures] .ado-ill{display:none}
+.ado button:focus-visible{outline:2px solid var(--ado-blue);outline-offset:2px}
+
+/* at a glance: the top two levels, so nested major discussions stay visible */
+/* only as wide as it needs: the label when closed, its longest entry when open */
+.ado .ado-glance{width:fit-content;max-width:100%;box-sizing:border-box;margin:0 0 6px;padding:10px 14px 12px;background:var(--ado-panel);border:1px solid var(--ado-line);border-radius:8px}
+.ado .ado-glance summary{font:600 11px var(--ado-sans);letter-spacing:.06em;text-transform:uppercase;color:var(--ado-muted);cursor:pointer}
+.ado .ado-glance ol{list-style:none;margin:0;padding:0}
+.ado .ado-glance>details>ol,.ado .ado-glance>ol{margin-top:8px;display:grid;gap:7px}
+.ado .ado-glh{margin:0;font:600 11px var(--ado-sans);letter-spacing:.06em;text-transform:uppercase;color:var(--ado-muted)}
+.ado .ado-glance li ol{margin:3px 0 0;margin-inline-start:14px;display:grid;gap:1px}
+.ado .ado-glance li{max-width:none;margin:0}
+.ado .ado-gl{font:600 14.5px/1.35 var(--ado-serif);color:var(--ado-blue);background:none;border:0;padding:1px 4px;margin-inline-start:-4px;border-radius:4px;text-align:start;cursor:pointer}
+.ado .ado-gl2{font:400 13.5px/1.4 var(--ado-sans);color:var(--ado-ink)}
+.ado .ado-gl3{font-size:12.5px;color:var(--ado-muted)}
+.ado .ado-gldepth{display:flex;align-items:center;gap:2px;margin-top:6px;font:600 10.5px var(--ado-sans);letter-spacing:.05em;text-transform:uppercase;color:var(--ado-muted)}
+.ado .ado-gldepth span{margin-inline-end:4px}
+.ado .ado-gldepth button{font:600 11.5px var(--ado-sans);min-width:22px;height:22px;border:1px solid var(--ado-line);background:var(--ado-panel);color:var(--ado-muted);border-radius:5px;cursor:pointer;padding:0}
+.ado .ado-gldepth button[aria-pressed="true"]{background:var(--ado-blue);border-color:var(--ado-blue);color:var(--ado-panel)}
+.ado .ado-gldepth button:disabled{opacity:.35;cursor:default}
+.ado .ado-glhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px}
+.ado .ado-glhead .ado-gldepth{margin-top:0}
+.ado .ado-gl:hover{text-decoration:underline}
+.ado .ado-gl.ado-on{background:var(--ado-term)}
+.ado-glance-panel .ado-glance{border:0;background:none;padding:0;margin:0;width:auto}
+.ado-glance-panel .ado-glance summary{padding-bottom:2px}
+.ado-glance-panel .ado-glance>ol{margin-top:16px;padding-top:12px;border-top:1px solid var(--ado-line)}
+.ado .ado-glam{font:600 10.5px var(--ado-sans);letter-spacing:.05em;text-transform:uppercase;color:var(--ado-muted);margin-inline-start:6px;font-variant-numeric:tabular-nums}
+
+/* glossary */
+.ado-gloss{display:flex;flex-direction:column;gap:2px}
+.ado-gloss .ado-gterm{padding:12px 4px 14px;border-top:1px solid var(--ado-line);outline:0;border-radius:4px}
+.ado-gloss .ado-gterm:first-child{border-top:0}
+.ado-gloss .ado-gterm.ado-hit{background:var(--ado-term);padding-inline:10px}
+.ado-gloss h3{margin:0;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.ado-gloss .ado-gname{font:600 1.05rem/1.3 var(--ado-serif);color:var(--ado-blue)}
+.ado-gloss .ado-heb{font:500 1.05rem var(--ado-hebrew);color:var(--ado-ink)}
+.ado-gloss p{margin:4px 0 0;font-size:14px;max-width:60ch}
+.ado-gloss .ado-gmore{margin-inline-start:8px;font:600 10.5px/1 var(--ado-sans,system-ui);letter-spacing:.03em;text-transform:uppercase;color:var(--ado-muted);border:1px solid var(--ado-line,#ddd);border-radius:99px;padding:3px 7px;vertical-align:middle}
+.ado-gloss .ado-gsense{font-size:12.5px;color:var(--ado-muted);font-style:italic;margin-top:0}
+.ado-gloss .ado-gdaf span{display:block;font:600 11px var(--ado-sans);letter-spacing:.05em;text-transform:uppercase;color:var(--ado-muted)}
+.ado-gloss .ado-gsecs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ado-gloss .ado-gsecs button{font:500 12px var(--ado-sans);color:var(--ado-link);background:var(--ado-grey-soft);border:0;border-radius:999px;padding:3px 9px;cursor:pointer;text-align:start}
+.ado-gloss .ado-none{color:var(--ado-muted)}
+
+/* Hebrew outlines (outline.lang "he"): the container is dir="rtl", so the logical properties above
+   mirror the layout; tables start from the right. Hebrew type: no italics, no letter-spacing. */
+.ado[dir="rtl"]{--ado-serif:var(--hebrew-serif,"Frank Ruhl Libre","Times New Roman",serif);
+  --ado-sans:var(--hebrew-sans,"Assistant","Arial Hebrew",Arial,sans-serif);font-size:16px}
+.ado[dir="rtl"] *{letter-spacing:0!important}
+.ado[dir="rtl"] .ado-l2>.ado-head .ado-t{font-style:normal;font-weight:600}
+.ado[dir="rtl"] .ado-l3>.ado-head .ado-t{font-size:14px}
+.ado[dir="rtl"] li.ado-shiur::before{content:"מהשיעור  "}
+.ado[dir="rtl"] .ado-cont,.ado[dir="rtl"] .ado-gsense{font-style:normal}
+.ado[dir="rtl"] .ado-gist,.ado[dir="rtl"] li{max-width:72ch}
+.ado[dir="rtl"] table{font-size:15px}
+.ado[dir="rtl"] thead th{font-size:13px}
+.ado[dir="rtl"] .ado-chart caption{font-size:13.5px}
+
+/* collapsible outline (opt-in, collapsible:true): every heading shows; a section's own text,
+   charts and pictures open under it with the arrow beside its heading */
+.ado.ado-collapsible .ado-node:not(.ado-open)>.ado-body{display:none}
+.ado.ado-collapsible .ado-head{position:relative;padding-inline-start:24px}
+.ado .ado-fold{position:absolute;inset-inline-start:0;top:3px;width:22px;height:22px;margin:0;padding:0;border:0;border-radius:6px;background:none;color:var(--ado-muted);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.ado .ado-l2>.ado-head>.ado-fold{top:1px}.ado .ado-l3>.ado-head>.ado-fold,.ado .ado-l4>.ado-head>.ado-fold,.ado .ado-l5>.ado-head>.ado-fold{top:-2px}
+.ado .ado-fold::before{content:"";width:0;height:0;border-block:5px solid transparent;border-inline-start:7px solid currentColor;transition:transform .15s}
+.ado .ado-fold[aria-expanded="true"]::before{transform:rotate(90deg)}
+.ado[dir="rtl"] .ado-fold[aria-expanded="true"]::before{transform:rotate(-90deg)}
+.ado .ado-fold:hover{color:var(--ado-blue);background:var(--ado-line)}
+.ado.ado-collapsible .ado-node:not(.ado-l1){margin-top:.35em}
+.ado.ado-collapsible .ado-l1{margin-top:22px;padding-top:16px}
+.ado .ado-foldbar{display:flex;gap:6px;margin:0 0 10px}
+.ado .ado-foldbar button{font:500 12px var(--ado-sans);border:1px solid var(--ado-line);background:var(--ado-panel);color:var(--ado-ink);padding:4px 11px;border-radius:999px;cursor:pointer}
+.ado .ado-foldbar button:hover{border-color:var(--ado-blue);color:var(--ado-blue)}
+.ado.ado-collapsible .ado-foldbar+.ado-l1{margin-top:4px;padding-top:0}
+
+.ado[data-no-badges] .ado-badge,.ado[data-no-badges] .ado-key{display:none!important}
+
+/* daf summary: a closed panel after the last section */
+.ado .ado-sum{margin:36px 0 12px;padding:14px 18px 16px;background:var(--ado-mat);border-radius:8px}
+.ado .ado-sumtog{font:600 1.05rem/1.3 var(--ado-serif);color:var(--ado-blue);background:none;border:0;padding:0;cursor:pointer;display:flex;align-items:center;gap:8px}
+.ado .ado-sumtog::before{content:"";width:0;height:0;border-inline-start:6px solid currentColor;border-block:5px solid transparent;transition:transform .15s}
+.ado .ado-sumtog[aria-expanded="true"]::before{transform:rotate(90deg)}
+.ado:where([dir="rtl"]) .ado-sumtog[aria-expanded="true"]::before{transform:rotate(-90deg)}
+.ado .ado-sumbody{margin-top:10px;display:flex;flex-direction:column;gap:10px}
+.ado .ado-sumbody[hidden]{display:none}
+.ado .ado-sumsec{background:var(--ado-panel);border:1px solid var(--ado-line);border-radius:6px;padding:12px 18px 12px}
+.ado .ado-sumbody h3{font:700 13px/1.3 var(--ado-sans);text-transform:uppercase;letter-spacing:.07em;color:var(--ado-blue);margin:0 0 8px}
+.ado .ado-tk{margin:0;padding-inline-start:20px}.ado .ado-tk li{margin:6px 0}
+.ado .ado-see{display:block;font-size:12.5px;color:var(--ado-muted);margin-top:2px}
+.ado .ado-sgo{font:inherit;color:var(--ado-l2);background:none;border:0;padding:0;cursor:pointer;text-align:start}
+.ado .ado-sgo:hover{text-decoration:underline}
+.ado .ado-deb{padding:6px 0 8px}
+.ado .ado-sides{margin:2px 0 0;padding-inline-start:28px}.ado .ado-sides li{margin:3px 0}
+.ado .ado-debq{font-weight:600;margin:0 0 4px}
+.ado .ado-sumterms{display:grid;grid-template-columns:max-content 1fr;gap:3px 12px;margin:0}
+.ado .ado-sumterms dt{font-weight:600}
+.ado .ado-sumterms dd{margin:0}
+.ado .ado-debo{margin:6px 0 0}
+.ado .ado-sumterm{font:inherit;font-weight:600;background:none;border:0;padding:0;cursor:pointer;color:inherit;border-bottom:1px dotted currentColor}
+.ado .ado-sumterms .ado-heb{font:600 1.08em var(--ado-hebrew);color:var(--ado-ink)}
+@media (max-width:600px){.ado .ado-sumterms{grid-template-columns:1fr}.ado .ado-sumterms dd{margin-bottom:6px}}
+
+/* Amud divider: a dotted rule with the new amud's name, where the outline crosses onto it. */
+.ado .ado-amudline{display:flex;align-items:center;gap:12px;margin:24px 0 16px;color:var(--ado-blue);font:700 12px var(--ado-sans);letter-spacing:.09em;text-transform:uppercase}
+.ado .ado-amudline::before,.ado .ado-amudline::after{content:"";flex:1;border-top:2px dotted currentColor;opacity:.45}
+.ado .ado-amudline span{white-space:nowrap}
+/* the study tools without the outline (visuals()): each visual under its section's path, heading and summary line */
+.ado.ado-vis .ado-vsec{position:relative;margin:0 0 26px;padding:12px 14px 4px;border:1px solid var(--ado-line);border-radius:10px;cursor:pointer}
+.ado.ado-vis .ado-vsec:hover{border-color:color-mix(in srgb,var(--ado-blue) 40%,var(--ado-line))}
+.ado.ado-vis .ado-vsec.ado-current{border-color:var(--ado-current);box-shadow:0 0 0 2px color-mix(in srgb,var(--ado-current) 25%,transparent)}
+.ado.ado-vis .ado-vpath{margin:0 0 2px;font:500 11.5px/1.35 var(--ado-sans);color:var(--ado-muted)}
+.ado.ado-vis .ado-vhead .ado-t{font:600 1.12rem/1.3 var(--ado-serif);color:var(--ado-blue)}
+.ado.ado-vis .ado-gist{margin:4px 0 2px;color:var(--ado-muted)}
+.ado.ado-vis .ado-none{color:var(--ado-muted);font-style:italic}
+/* the outline with its visuals elsewhere: a small mark where each one belongs */
+.ado .ado-vmk{display:inline-flex;gap:3px;margin-inline-start:4px}
+.ado .ado-vmk button{font:13px/1 var(--ado-sans);padding:2px 5px;border:1px solid var(--ado-line);border-radius:5px;background:none;color:var(--ado-blue);cursor:pointer}
+.ado .ado-vmk button:hover{border-color:var(--ado-blue)}
+
+/* Argument diagrams: boxes in the speaker colors (the page's --vc-*), joined by short lines. A red
+   line leads to a challenge, a green one to an answer. Side-by-side branches stack when the diagram
+   is narrow (a container query, so it also works in a narrow panel). */
+.ado .ado-diagram{margin:18px 0;margin-inline:12px 0;padding:12px;background:var(--ado-mat);border-radius:8px;container-type:inline-size;
+  --dg-tint:7%;--dg-ctx:var(--ado-muted);--dg-mishnah:var(--vc-mishnah,#6B2FA0);--dg-source:var(--vc-source,#9A6BC9);--dg-verse:var(--vc-verse,#1F5FC4);
+  --dg-question:var(--vc-question,#D9636E);--dg-challenge:var(--vc-challenge,#D01F1F);--dg-answer:var(--vc-answer,#2E8B3A);
+  --dg-amora:var(--vc-statement,#B7791F);--dg-rule:var(--vc-ruling,#3A4352)}
+.ado .ado-dhead{font:600 14px/1.35 var(--ado-sans);padding:0 2px 10px}
+.ado .ado-dbody{background:var(--ado-panel);border:1px solid var(--ado-line);border-radius:6px;padding:14px}
+.ado .ado-dbody>.ado-dbox,.ado .ado-dbody>.ado-dnote,.ado .ado-dbody>.ado-dcol{max-width:600px;margin-inline:auto}
+.ado .ado-dbox{--c:var(--dg-amora);position:relative;border:1.5px solid var(--c);border-radius:9px;padding:8px 11px 9px;
+  background:color-mix(in srgb,var(--c) var(--dg-tint),var(--ado-panel));font-size:14px;line-height:1.45;min-width:0}
+.ado .ado-dkick{display:block;font:700 10.5px/1.4 var(--ado-sans);letter-spacing:.06em;text-transform:uppercase;color:var(--c);margin-bottom:2px}
+.ado .ado-dkick:empty{display:none}
+.ado .ado-dwho{color:var(--ado-ink);letter-spacing:.03em}
+.ado .ado-dref{color:var(--ado-muted);font-weight:600;text-transform:none;letter-spacing:0}
+.ado .ado-dord{display:inline-block;min-width:1.5em;height:1.5em;line-height:1.5em;margin-inline-end:6px;border-radius:999px;text-align:center;letter-spacing:0;font-size:10px;color:var(--ado-muted);border:1px solid color-mix(in srgb,var(--ado-muted) 45%,transparent);vertical-align:1px}
+.ado .ado-dhe{display:block;font:500 16px/1.5 var(--ado-hebrew);text-align:right;margin-bottom:2px}
+.ado .ado-dtext{display:block}
+.ado .ado-dk-context{--c:var(--dg-ctx);border-color:transparent;background:color-mix(in srgb,var(--dg-ctx) 9%,var(--ado-panel))}
+.ado .ado-dk-mishnah{--c:var(--dg-mishnah)}.ado .ado-dk-baraita,.ado .ado-dk-position{--c:var(--dg-source)}.ado .ado-dk-proof{--c:var(--dg-answer)}
+.ado .ado-dk-verse{--c:var(--dg-verse)}.ado .ado-dk-statement{--c:var(--dg-amora)}.ado .ado-dk-question{--c:var(--dg-question)}
+.ado .ado-dk-challenge,.ado .ado-dk-clash{--c:var(--dg-challenge)}.ado .ado-dk-answer,.ado .ado-dk-defense{--c:var(--dg-answer)}
+.ado .ado-dk-rule{--c:var(--dg-rule);border-width:2.5px;border-radius:28px;padding:9px 22px 10px}.ado .ado-dk-rule>.ado-dmark{inset-inline-end:22px}.ado .ado-dk-note{--c:var(--ado-muted);border-style:dashed;background:var(--ado-panel)}
+.ado .ado-drej{border-style:dashed;background:var(--ado-panel);color:var(--ado-muted)}
+.ado .ado-drej>.ado-dkick{color:var(--dg-challenge)}
+.ado .ado-dmark{position:absolute;top:-9px;inset-inline-end:10px;width:19px;height:19px;border-radius:50%;display:grid;place-items:center;
+  font:700 11.5px var(--ado-sans);color:var(--ado-panel)}
+.ado .ado-dmark-ok{background:var(--dg-answer)}.ado .ado-dmark-no{background:var(--dg-challenge)}
+.ado .ado-dassign{margin:6px 0 0;padding-inline-start:16px;font-size:13px}
+.ado .ado-dnote{border:1.5px dashed var(--ado-line);border-radius:9px;padding:7px 11px;color:var(--ado-muted);font-size:13.5px;margin-top:12px}
+.ado .ado-dnote .ado-dkick{color:var(--ado-muted)}
+.ado .ado-dstub{width:2px;height:16px;background:var(--ado-line);margin:0 auto;flex:none}
+.ado .ado-dred{background:var(--dg-challenge)}.ado .ado-dgreen{background:var(--dg-answer)}
+.ado .ado-dcols{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:14px;position:relative}
+.ado .ado-dcol{display:flex;flex-direction:column;min-width:0}
+/* a split fans one box into columns; a join gathers columns into one box */
+.ado .ado-dsplit{padding-top:16px}
+.ado .ado-dsplit::before,.ado .ado-djoin::after{content:"";position:absolute;left:calc(50% / var(--n));right:calc(50% / var(--n));height:2px;background:var(--ado-line)}
+.ado .ado-dsplit::before{top:0}.ado .ado-djoin::after{bottom:0}
+.ado .ado-dsplit>.ado-dcol::before,.ado .ado-djoin>.ado-dcol::after{content:"";display:block;width:2px;height:16px;background:var(--ado-line);margin:-16px auto 0;flex:none}
+.ado .ado-djoin{padding-bottom:16px}.ado .ado-djoin>.ado-dcol::after{margin:0 auto -16px}
+.ado .ado-dend{align-self:center;font:700 10.5px var(--ado-sans);letter-spacing:.06em;text-transform:uppercase;color:var(--ado-muted);
+  padding:3px 9px;border:1.5px solid var(--ado-line);border-radius:999px}
+.ado .ado-dend-no{color:var(--dg-challenge);border-color:var(--dg-challenge)}
+.ado .ado-dcase{font:600 11px/1.35 var(--ado-sans);letter-spacing:.06em;text-transform:uppercase;color:var(--ado-muted);text-align:center;margin:2px 0 0}
+.ado .ado-dout{--c:var(--dg-rule);border-radius:999px;padding:5px 12px;text-align:center;font-weight:600;font-size:13px;border:1.5px solid var(--c);
+  color:var(--c);background:color-mix(in srgb,var(--c) var(--dg-tint),var(--ado-panel))}
+.ado .ado-dtie{width:0;height:10px;border-inline-start:2px dotted color-mix(in srgb,var(--dg-rule) 55%,transparent);margin:0 auto;flex:none}
+.ado .ado-dfill{flex:1 1 auto;min-height:8px}
+.ado .ado-dk-refuted{--c:var(--dg-challenge);border-width:2.5px;background:color-mix(in srgb,var(--dg-challenge) 12%,var(--ado-panel))}
+.ado .ado-dk-refuted>.ado-dkick{color:var(--dg-challenge)}
+.ado .ado-druling{background:var(--dg-rule)}
+/* proof / deflection: the same pair as answer / challenge (green supports, red pushes away) */
+.ado .ado-dk-deflection{--c:var(--dg-challenge)}
+.ado .ado-dera-tanna{--c:var(--dg-source)}.ado .ado-dera-amora{--c:var(--dg-amora)}
+.ado .ado-dsrc-mishnah{color:var(--dg-mishnah)}.ado .ado-dsrc-baraita{color:var(--dg-source)}.ado .ado-dsrc-verse{color:var(--dg-verse)}.ado .ado-dsrc-statement{color:var(--dg-amora)}
+.ado .ado-druleap{height:18px}
+.ado .ado-druleap+.ado-dk-rule{max-width:600px;margin-inline:auto}
+.ado .ado-dnarrow{display:none}
+.ado .ado-dlist{display:flex;flex-direction:column;gap:12px}
+.ado .ado-dlist>.ado-dcol{border-inline-start:2px solid var(--ado-line);padding-inline-start:10px}
+.ado .ado-dkey{margin:10px 2px 0;font:500 15px/1.5 var(--ado-serif)}
+.ado .ado-dkey b{font:600 10.5px var(--ado-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ado-muted);margin-inline-end:8px}
+@container (max-width:540px){
+  .ado .ado-dcols{grid-template-columns:minmax(0,1fr);gap:12px}
+  .ado .ado-dsplit,.ado .ado-djoin{padding:0}
+  .ado .ado-dsplit::before,.ado .ado-djoin::after,.ado .ado-dsplit>.ado-dcol::before,.ado .ado-djoin>.ado-dcol::after{display:none}
+  .ado .ado-dsplit>.ado-dcol,.ado .ado-djoin>.ado-dcol{border-inline-start:2px solid var(--ado-line);padding-inline-start:10px}
+  .ado .ado-dwide{display:none}.ado .ado-dnarrow{display:block}.ado .ado-dnarrow .ado-dcase{text-align:start;margin:8px 0 4px}
+}
+@media (max-width:600px){.ado .ado-diagram{margin-inline-start:6px;padding:8px}.ado .ado-dbody{padding:10px}}
+
+</style>
+<div class="wrap">
+<h1>Argument diagrams: worked examples</h1>
+<p class="lede">The four shapes drawn by the site&#x27;s shared renderer from the diagram format. Switch light/dark and desktop/phone above.</p>
+<div class="bar">
+ <span>Theme</span><button data-theme="light" aria-pressed="true">Light</button><button data-theme="dark" aria-pressed="false">Dark</button>
+ <span>Width</span><button data-w="wide" aria-pressed="true">Desktop</button><button data-w="phone" aria-pressed="false">Phone</button>
+ <span class="sp"></span><select id="jump"></select>
+</div>
+<div id="list"></div>
+</div>
+<script>/* AnyDaf study-outline renderer — shared by the web app and the iOS/Android WebViews.
+ *
+ * Framework-free on purpose: the web app wraps it in a React component, and the phone apps
+ * load it into WKWebView / Android WebView as-is. Everything it draws is scoped under `.ado`
+ * (outline-renderer.css). Input is the per-daf JSON from daf-processor's outline pass
+ * (04_outline_*.json) plus, optionally, its key terms (05_key_terms_*.json).
+ *
+ *   const view = AnyDafOutline.render(el, { outline, keyTerms, onTerm, onSection, sages, onSage });
+ *   view.setLevel(1|2|3); view.setOption("shiur"|"charts"|"pictures"|"sages", bool);
+ *   // Key terms and sages link at their first mention on the daf.
+ *   // sages: [{aliases: [English spellings]}] -> each sage's first mention on the daf becomes a
+ *   // button (.ado-sage, data-sage = index); onSage(i) opens the host's sages panel
+ *   view.setGlanceDepth(1..5) // levels shown in the inline "At a glance" list (default 2)
+ *   // the inline list starts folded (glanceOpen: false); onGlanceOpen(bool) reports the reader's choice
+ *   view.sections            // [{id, title, from, to, depth, el, head}] in document order
+ *   view.scrollToSection(id)
+ *   view.markCurrent(id)
+ *
+ * The outline opens with an "At a glance" list of its section titles (turn off with glance:false),
+ * so a major discussion nested a level down still shows up in the bird's-eye view. The list has
+ * its own depth control (1–5; glanceDepth / onGlanceDepth). A host with room can show the same
+ * list in its own panel instead, where it stays in view:
+ *
+ *   const g = AnyDafOutline.glance(el, outline, { onSection, depth, onDepth });  g.mark(id); g.setDepth(n)
+ *
+ *   AnyDafOutline.glossary(el, keyTerms, { titles, onSection, order })  -> { focus(i), setOrder('daf'|'alpha'), filter(q) }
+ *
+ * Model-written SVG must be sanitized before it reaches here (build step: clean_svg +
+ * uniquify_ids in daf-processor/build_outline_review.py). The renderer inserts it as markup.
+ */
+(function (global) {
+  "use strict";
+
+  const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  // שוטה is "a person with psychosis", never Davidson's "imbecile"; "fool" where the Gemara uses it
+  // as an insult. Same rules as daf-processor/term_fixes.py (keep the two in step).
+  const art = (a) => ({ an: "a", An: "A" })[a] || a;
+  const S = String.raw`(\s+\**|\**\s+|\s+)`, NOUNS = "(man|woman|partner|priest|wife|husband|person|son|daughter|girl|boy|slave)";
+  const STARS = (sep) => (sep.includes("*") ? "**" : "");
+  const DEVELOP = { became: "developed", become: "develop", becomes: "develops" };
+  const ANIMAL = "a *shoteh* (disoriented)";   // an animal that is a shoteh (Bava Kamma 52-54)
+  const TERM_RULES = [
+    [/\b(ox|animal)([\s*]+that[\s*]+(?:is|was)(?:[\s*]+impaired by being)?[\s*]+(?:deaf,[\s*]+)?)an imbecile\b/g, `$1$2${ANIMAL}`],
+    [/\b([Aa])n imbecile among animals\b/g, "$1 *shoteh* (a disoriented one) among animals"],
+    [/\(imbecile\)(?=,? or \*katan\* \(minor\) ox)/g, "(disoriented)"],
+    [/(:\s*\**)Imbeciles\b/g, "$1Fools"],
+    [/(:\s*\**)Imbecile\b(?=\**\s*[,!])/g, "$1Fool"],
+    [/\b([Gg])reatest imbecile\b/g, "$1reatest fool"],
+    [/\bcertain imbecile named\b/g, "certain fool named"],
+    [/\b(merely|essentially) an imbecile\b/g, "$1 a fool"],
+    [/\b(became|become)( \**| )imbecilic\b/g, (m, v, s) => DEVELOP[v] + s + "psychosis"],
+    [/\b(became|become|becomes)( \**| )an( \**| )imbecile\b/g, (m, v, s) => DEVELOP[v] + s + "psychosis"],
+    [/\btimes imbecilic\b/g, "times in a state of psychosis"],
+    [new RegExp(String.raw`\b(an|An|the|The|this|This|that|That|a|A)${S}imbecil(?:ic|e)${S}${NOUNS}\b`, "g"),
+      (m, a, s1, s2, n) => art(a) + s1 + n + " with psychosis" + STARS(s2)],
+    [new RegExp(String.raw`\bimbecilic${S}${NOUNS}\b`, "g"), (m, s1, n) => n + " with psychosis" + STARS(s1)],
+    [/\(imbecile\)/g, "(a person with psychosis)"],
+    [/\bImbeciles\b/g, "People with psychosis"],
+    [/\bimbeciles\b/g, "people with psychosis"],
+    [/\b(an|An)(\s+\**|\**\s+|\s+)imbecile\b/g, (m, a, s) => art(a) + s + "person with psychosis"],
+    [/\bImbecile\b/g, "Person with psychosis"],
+    [/\bimbecile\b/g, "person with psychosis"],
+    [/\b(is|was|are|were|be|being)( \**| )imbecilic\b/g, "$1$2in a state of psychosis"],
+    [/\bimbecility\b/g, "psychosis"],
+  ];
+  const fixTerms = (s) => {
+    s = String(s ?? "");
+    if (!s.includes("mbecil")) return s;
+    for (const [re, to] of TERM_RULES) s = s.replace(re, to);
+    return s;
+  };
+  // **bold** may hold *italics* ("**not a *bekhor***")
+  const md = (s) => esc(fixTerms(s)).replace(/\*\*((?:[^*]|\*[^*]+\*)+)\*\*/g, "<b>$1</b>").replace(/\*([^*]+)\*/g, "<i>$1</i>");
+
+  // Interface words, by the outline's language (outline.lang: "he" lays the outline out right to left).
+  const WORDS = {
+    en: { chart: "Chart", picture: "Illustration", key: "Key", openAll: "Open all", closeAll: "Collapse all", fold: "Show or hide this section", glance: "At a glance", depth: "Depth", depthLabel: "Contents depth", returns: "Returns to", onDaf: "On this daf", onOther: "On", noTerms: "No key terms for this daf.", summary: "Daf summary", takeaways: "Key takeaways", debates: "Key debates", sumTerms: "Key terms", see: "See", outcome: "Outcome", daf: "Daf",
+      more: { legal: "Legal term", background: "Background", realia: "Everyday life" } },
+    he: { chart: "טבלה", picture: "איור", key: "מקרא", openAll: "פתיחת הכול", closeAll: "קיפול הכול", fold: "הצגה או הסתרה של הקטע", glance: "במבט על", depth: "עומק", depthLabel: "עומק התוכן", returns: "חוזר אל", onDaf: "בדף זה", onOther: "ב", noTerms: "אין מושגי מפתח לדף זה.", summary: "סיכום הדף", takeaways: "עיקרי הדברים", debates: "מחלוקות מרכזיות", sumTerms: "מושגי מפתח", see: "ראו", outcome: "הכרעה", daf: "דף",
+      more: { legal: "מושג הלכתי", background: "רקע", realia: "חיי יום־יום" } },
+  };
+  const words = (lang) => WORDS[lang] || WORDS.en;
+  const isHe = (o) => (o && o.lang) === "he";
+  function setDir(container, lang) {
+    if (lang === "he") { container.setAttribute("dir", "rtl"); container.setAttribute("lang", "he"); }
+    // stated, not left unset, so an English outline stays left to right on a right-to-left page
+    else { container.setAttribute("dir", "ltr"); container.setAttribute("lang", "en"); }
+  }
+  const HEB = /[\u05D0-\u05EA]/;
+
+  function flat(nodes, depth = 1, out = []) {
+    (nodes || []).forEach((n) => { out.push({ n, depth }); flat(n.children, depth + 1, out); });
+    return out;
+  }
+
+  /* Key-term highlighting: the first occurrence of each term's aliases on the daf (gists and
+   * bullets) becomes a button. Matching runs over text between tags only, so it never breaks the
+   * <i>/<b> markup, and aliases are tried longest first ("olat tamid" before "tamid"). */
+  function termMatcher(keyTerms) {
+    const pairs = [];
+    // The term itself always counts, and every spelling is also tried with the prefix mark written
+    // either way (u-ketumah / u'ketumah / u’ketumah): older outlines used dashes, newer apostrophes.
+    (keyTerms || []).forEach((t, i) => [t.term, ...(t.aliases || [])].forEach((a) => {
+      if (!a) return;
+      new Set([a, a.replace(/-/g, "'"), a.replace(/'/g, "’"), a.replace(/-/g, "’")]).forEach((v) => pairs.push([v, i]));
+    }));
+    if (!pairs.length) return null;
+    pairs.sort((x, y) => y[0].length - x[0].length);
+    const byAlias = new Map(pairs.map(([a, i]) => [a.toLowerCase(), i]));
+    const q = (a) => a.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const lat = pairs.filter(([a]) => !HEB.test(a)), heb = pairs.filter(([a]) => HEB.test(a));
+    const parts = [];
+    if (lat.length) parts.push(`(?<![\\w'’])(?:${lat.map(([a]) => q(a)).join("|")})(?![\\w'’])`);
+    if (heb.length) parts.push(`(?<![\\u05D0-\\u05EA])(?:[ובלמשכה]{0,2})(?:${heb.map(([a]) => q(a)).join("|")})(?![\\u05D0-\\u05EA])`);
+    const re = new RegExp(`(${parts.join("|")})`, "gi");
+    const HE_NEG = /(?:^|[\s(])(?:שלא|לא|אין|שאין|אינו|אינה|שאינו|שאינה)\s+[ובלמשכה]{0,2}$/;
+    const strip = (m) => (HEB.test(m) && !byAlias.has(m) ? m.replace(/^[ובלמשכה]{1,2}/, (pre) => {
+      for (let k = pre.length; k >= 1; k--) if (byAlias.has(m.slice(k))) return pre.slice(0, k); return ""; }) : "");
+    return function mark(html, seen) {
+      return html.split(/(<[^>]+>)/).map((part) => part.startsWith("<") ? part : part.replace(re, (m, _g, off, whole) => {
+        const pre = strip(m), core = m.slice(pre.length);
+        const i = byAlias.get(core.toLowerCase());
+        if (i === undefined || seen.has(i)) return m;
+        if (HEB.test(core) && HE_NEG.test(whole.slice(Math.max(0, off - 12), off) + pre)) return m;
+        // a term right after a negation is its opposite (shelo lishmah, she'ein mesurin): not this entry
+        if (/(?:^|[\s(*])(?:shelo|she['’]lo|she['’]ein|she['’]eino|she['’]einah|lo|ein|eino|einah)\s+$/i.test(whole.slice(Math.max(0, off - 12), off))) return m;
+        seen.add(i);
+        return `${pre}<button type="button" class="ado-term" data-term="${i}">${core}</button>`;
+      })).join("");
+    };
+  }
+
+  /* Sage highlighting. Spellings vary between the outline and the sages' name lists (R./Rabbi,
+   * Yochanan/Yohanan, Yosei/Yose/Yossi, Yirmeya/Yirmeyah), so names are compared by a folded
+   * skeleton: title words normalized, then per word the first letter, the consonants after it,
+   * and whether it ends in a vowel ("Rav" and "Rava" stay apart). Candidates in the text are a
+   * title plus capitalized words, or a one-word name; the longest candidate that folds to a
+   * sage on this daf wins, trimming words from the end ("R. Abba's Challenge" -> "R. Abba"). */
+  const TITLE = { r: "r", rabbi: "r", rebbi: "r", "r.": "r" };
+  function foldWord(w) {
+    w = w.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[’'`]/g, "");
+    if (TITLE[w]) return TITLE[w];
+    if (w === "b." || w === "ben" || w === "bar" || w === "b") return "b";
+    w = w.replace(/kh|ch/g, "h").replace(/([aeiou])h$/, "$1").replace(/(.)\1+/g, "$1");
+    const end = /[aeiouy]$/.test(w) && w.length > 1 ? "V" : "";
+    return w[0] + w.slice(1).replace(/[aeiouy]/g, "") + end;
+  }
+  // "son of R. X", "bar R. X", "b. Rabbi X" all fold to "b X".
+  const foldName = (name) => name.replace(/[’']s$/, "").replace(/\bson of\b/g, "b").replace(/^#/, "")
+    .split(/\s+/).filter(Boolean).map(foldWord).join(" ").replace(/\bb r\b/g, "b");
+  const NAME_RE = /(?<![\w'’])(?:R\.|Rabbi|Rebbi|Rav|Rabban|Rabbah|Rabba|Mar|Bar|Reish)(?:\s+(?:b\.|ben|bar|son of|[A-Z][\w'’-]*)){1,6}|(?<![\w'’])[A-Z][a-z'’-]{2,}/g;
+  function hebSageMatcher(sages) {
+    const byName = new Map();
+    (sages || []).forEach((sg, i) => [sg.he, ...(sg.aliases || [])].forEach((a) => {
+      if (!a || !HEB.test(a)) return;
+      [a, a.replace(/^רבי /, "ר' "), a.replace(/^ר' /, "רבי ")].forEach((v) => byName.has(v) || byName.set(v, i));
+    }));
+    if (!byName.size) return null;
+    const names = [...byName.keys()].sort((x, y) => y.length - x.length).map((a) => a.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+    const re = new RegExp(`(?<![\\u05D0-\\u05EA'])([ובלמשכה]?)(${names.join("|")})(?![\\u05D0-\\u05EA])`, "g");
+    return function markSages(html, seen) {
+      let inButton = 0;
+      return html.split(/(<[^>]+>)/).map((part) => {
+        if (part.startsWith("<")) { if (/^<button/.test(part)) inButton++; else if (/^<\/button/.test(part)) inButton--; return part; }
+        if (inButton) return part;
+        return part.replace(re, (m, pre, name) => {
+          const i = byName.get(name);
+          if (i === undefined || seen.has("s" + i)) return m;
+          seen.add("s" + i);
+          return `${pre}<button type="button" class="ado-sage" data-sage="${i}">${name}</button>`;
+        });
+      }).join("");
+    };
+  }
+
+  function sageMatcher(sages) {
+    const byFold = new Map();
+    (sages || []).forEach((sg, i) => (sg.aliases || []).forEach((a) => {
+      const f = foldName(a);
+      if (f && !byFold.has(f)) byFold.set(f, i);
+    }));
+    if (!byFold.size) return null;
+    return function markSages(html, seen) {
+      let inButton = 0;
+      return html.split(/(<[^>]+>)/).map((part) => {
+        if (part.startsWith("<")) { if (/^<button/.test(part)) inButton++; else if (/^<\/button/.test(part)) inButton--; return part; }
+        if (inButton) return part;
+        return part.replace(NAME_RE, (m, ...args) => {
+          // A book of the Bible, not a sage: "(I Shmuel 1:22)", "Daniel 6:11". A numbered book
+          // before the name, or chapter:verse after it, marks a verse citation.
+          const at = args[args.length - 2], str = args[args.length - 1];
+          if (/(?:^|[\s(])(?:I{1,2}|[12])\s+$/.test(str.slice(Math.max(0, at - 6), at)) ||
+              /^\s+\d+:\d+/.test(str.slice(at + m.length))) return m;
+          const words = m.split(/\s+/);
+          for (let n = words.length; n >= 1; n--) {
+            const head = words.slice(0, n).join(" "), bare = head.replace(/[’']s$/, "");
+            // Trimming may drop a trailing ordinary word ("Challenge"), but never part of a longer
+            // name: not a patronymic ("Rabbah | bar Rav Huna"), and not the name after a bare
+            // title ("Rav | Nachman bar Yitzchak" is not Rav).
+            if (n < words.length && (/^(b\.|ben|bar|son)$/.test(words[n]) || /^(R\.|Rabbi|Rebbi|Rav|Rabban|Mar|Reish)$/.test(bare))) continue;
+            const i = byFold.get(foldName(bare));
+            if (i === undefined) continue;
+            const rest = m.slice(bare.length);
+            if (seen.has("s" + i)) return m;
+            seen.add("s" + i);
+            return `<button type="button" class="ado-sage" data-sage="${i}">${bare}</button>${rest}`;
+          }
+          return m;
+        });
+      }).join("");
+    };
+  }
+
+  // Rulings and outcomes in chart cells read at a glance: permitted / valid / acquired / succeeds in
+  // green, forbidden / invalid / not acquired / fails in red (the same colours as the pictures'
+  // check and X marks). Negative forms are matched first, so "not acquired" never turns green.
+  // Liable / exempt are left alone: whether liability is the good or bad outcome depends on the case.
+  const NO = String.raw`not\s+permitted|not\s+allowed|forbidden|prohibited|invalid|not\s+valid|ineffective|not\s+effective|` +
+    String.raw`fails|failed|does\s+not\s+(?:succeed|acquire|take\s+effect)|doesn['’]t\s+(?:succeed|acquire|take\s+effect)|` +
+    String.raw`not\s+acquired|no\s+acquisition|not\s+betrothed|no\s+betrothal`;
+  const OK = String.raw`permitted|allowed|valid|effective|succeeds|succeeded|acquires|acquired|takes\s+effect|betrothed`;
+  const RULING = new RegExp(String.raw`(^|[^\w'’-])(` + NO + String.raw`)(?![\w-])|(^|[^\w'’-])(` + OK + String.raw`)(?![\w-])`, "gi");
+  function rulings(html) {
+    // only outside tags: split on tags and color the text runs
+    return html.split(/(<[^>]+>)/).map((part) => part.startsWith("<") ? part :
+      part.replace(RULING, (m, p1, no, p2, ok) => no ? `${p1}<span class="ado-no">${no}</span>` : `${p2}<span class="ado-ok">${ok}</span>`)).join("");
+  }
+
+  // A cell that states one ruling is coloured whole, sentence and all, whether or not it uses the
+  // keyword ("Fully cooked food may be eaten even if left intentionally" is green; "Beit Hillel
+  // permit leaving the food" is green). A cell that says both ("permitted on Shabbat, forbidden on
+  // Yom Tov") stays plain, with only its ruling words coloured.
+  const CELL_NO = new RegExp(String.raw`(?:^|[^\w'’-])(?:` + NO +
+    String.raw`|may\s+not|must\s+not|may\s+no\s+longer|cannot\s+be\s+(?:eaten|used|redeemed)|forbids?|prohibits?)(?![\w-])`, "gi");
+  const CELL_OK = new RegExp(String.raw`(?:^|[^\w'’-])(?:` + OK +
+    String.raw`|permits?|may(?=\s+(?:be\s+\w+(?:ed|en|wn|lt|ld|ne|ut|ft|ght)\b|(?!(?:not|no|be|have|also|well|seem|mean|come|still)\b)\w+))|can\s+be\s+(?:eaten|used|redeemed))(?![\w-])`, "gi");
+  function cellTone(html) {
+    const text = html.replace(/<[^>]+>/g, " ")
+      .replace(/[“"][^”"]*[”"]/g, " ")                                   // quoted formulas and verses
+      .replace(/\b(?:that|lest|in\s+case)\s+(?:\S+\s+){0,2}may\b/gi, " ")   // "concern that he may sin"
+      .replace(/\b(?:answer|proof|argument|reading|objection|question|explanation|challenge|source|derivation|analogy|attempt|comparison)s?\s+(?:\S+\s+)?fail(?:s|ed)?\b/gi, " ");
+    const no = (text.match(CELL_NO) || []).length;
+    const ok = (text.replace(CELL_NO, " ").match(CELL_OK) || []).length;
+    return no && !ok ? "no" : ok && !no ? "ok" : null;
+  }
+  // Outcome tags (chart.tags): a closed list the outline pass picks from. Each has its word, the colour of
+  // the cell (null = neutral: whether paying or swearing is the good outcome depends on the case) and the
+  // badge drawn for it in the figure library (null = no artwork yet: the word alone). Shares follow a
+  // colon, one per party ("divides:1/2,1/2", "divides:3/4,1/4"). In a cell the badge is the icon alone (plus
+  // any shares), the word only as a tooltip; the key under the chart pairs each icon with its word. The
+  // cell's text always shows; the badges can be turned off (setOption("badges", false)).
+  const TAGS = {
+    pays: ["Pays", "משלם", null, "pays"], exempt: ["Exempt", "פטור", null, "exempt"],
+    oath: ["Swears", "נשבע", null, "oath"], "no-oath": ["No oath", "אינו נשבע", null, "no-oath"],
+    divides: ["Divides", "חולקים", null, "divides"], takes: ["Takes", "נוטל", null, "acquires"],
+    "no-claim": ["Has no claim", "אין לו טענה", "no", "no-claim"], keeps: ["Keeps it", "מחזיק בו", null, "acquires"],
+    returns: ["Returns it", "מחזיר", "ok", "returns"], "not-returned": ["Does not return it", "אינו מחזיר", "no", "not-returned"], holds: ["Holds it", "יהא מונח", "hold", "holds"],
+    acquires: ["Acquires", "קנה", "ok", "acquires"], "not-acquired": ["Not acquired", "לא קנה", "no", "not-acquired"],
+    permitted: ["Permitted", "מותר", "ok", "permitted"], forbidden: ["Forbidden", "אסור", "no", "forbidden"],
+    valid: ["Valid", "כשר", "ok", "permitted"], invalid: ["Invalid", "פסול", "no", "forbidden"],
+    effective: ["Takes effect", "חל", "ok", "permitted"], "not-effective": ["No effect", "לא חל", "no", "forbidden"],
+    // two sides of a ruling that is neither good nor bad (liable / not, obligated / not, impure / pure); no icon yet
+    applies: ["Applies", "הדין חל", null, null], "not-applies": ["Does not apply", "הדין אינו חל", null, null],
+  };
+  // outcomes that are neither good nor bad take a contrasting pair with no verdict, as in the pictures:
+  // blue for one side, amber for its opposite (the ruling words in a cell; see cellHTML)
+  const PAIR = { pays: "a", exempt: "b", oath: "a", "no-oath": "b", divides: "a", keeps: "b", takes: "a", holds: "b", applies: "a", "not-applies": "b" };
+  // shares show full size ("3/4"): the single fraction characters read too small (author, 2026-10-18)
+  const FRAC = {};
+  function tagInfo(tag, he) {
+    if (!tag) return null;
+    const [name, share] = String(tag).split(":"), t = TAGS[name];
+    if (!t) return null;
+    const shares = share ? share.split(/[,|]/).map((x) => FRAC[x.trim()] || x.trim()).join(", ") : "";
+    return { name, word: he ? t[1] : t[0], shares, tone: t[2], art: t[3], pair: PAIR[name] || null };
+  }
+  // a cell may carry two outcomes that go together: "oath+takes", "no-oath+divides:1/2,1/2"
+  const tagsOf = (tag, he) => tag ? String(tag).split("+").map((x) => tagInfo(x.trim(), he)).filter(Boolean) : [];
+  const svgOf = (t) => `<svg viewBox="0 0 40 40" aria-hidden="true"><use href="#badge-${t.art}"/></svg>`;
+  // in a cell: the icon and any shares, nothing else (a tag with no artwork yet falls back to its word)
+  const badgeHTML = (t) => t.art
+    ? `<span class="ado-badge ado-b-${esc(t.name)}" title="${esc(t.word)}" role="img" aria-label="${esc(t.word + (t.shares ? " " + t.shares : ""))}">${svgOf(t)}${t.shares ? `<span class="ado-share">${esc(t.shares)}</span>` : ""}</span>`
+    : `<span class="ado-badge ado-badge-w ado-b-${esc(t.name)}"><span>${esc(t.word)}</span></span>`;
+  // in the key: icon and word
+  const keyHTML = (t) => `<span class="ado-kitem">${t.art ? svgOf(t) : ""}<span>${esc(t.word)}</span></span>`;
+  function cellHTML(x, given, tag) {
+    // the outline's own marking (chart.tags, or the older chart.tones) when it has one; reading the
+    // words only for outlines made before either. A cell may list several items, one per line.
+    const h = md(x).replace(/\n/g, "<br>");
+    if (tag && tag.length) {
+      // the ruling's own words (**…** in the cell) a little larger, in the outcome's colour
+      const lead = tag.find((x) => x.tone === "ok" || x.tone === "no") || tag.find((x) => x.pair) || tag[0];
+      const rc = lead.tone === "ok" || lead.tone === "no" ? lead.tone : lead.pair ? `p${lead.pair}` : "";
+      const marked = /<b>/.test(h);
+      const body = marked ? h.replace(/<b>/g, `<b class="ado-rul${rc ? " ado-rul-" + rc : ""}">`) : h;
+      // a cell with marked ruling words keeps its text plain; otherwise its outcome colours it whole
+      // (green/red for a good/bad outcome, blue/amber for a pair such as swears / no oath)
+      const tc = !marked && rc ? ` class="ado-cell-${rc}"` : "";
+      return `<td${tc}><span class="ado-badges">${tag.map(badgeHTML).join("")}</span>${body}</td>`;
+    }
+    const tone = given !== undefined ? given : cellTone(h);
+    return tone ? `<td class="ado-cell-${tone}">${h}</td>` : `<td>${rulings(h)}</td>`;
+  }
+
+  // Charts and pictures carry a title and a number the page assigns in order ("Chart 2", "Illustration 3").
+  function chartHTML(c, num, W, he) {
+    const cols = (c.columns || []).map((h) => `<th scope="col">${md(h)}</th>`).join("");
+    const tags = Array.isArray(c.tags) ? c.tags : null, tones = !tags && Array.isArray(c.tones) ? c.tones : null;
+    const used = new Map();
+    const rows = (c.rows || []).map((r, ri) =>
+      `<tr>${r.map((x, i) => {
+        if (!i) return `<th scope="row">${md(x)}</th>`;
+        const t = tags ? tagsOf((tags[ri] || [])[i], he) : null;
+        if (t) t.forEach((x) => used.set(x.name, x));
+        return cellHTML(x, tones ? ((tones[ri] || [])[i] ?? null) : (tags ? null : undefined), t);
+      }).join("")}</tr>`).join("");
+    const title = c.title || c.caption || "";
+    const note = c.title && c.caption ? `<p class="ado-cnote">${md(c.caption)}</p>` : "";
+    // tags sharing one icon (keeps it / permitted) share one key entry: "✓ Permitted / Keeps it"
+    const byArt = new Map();
+    for (const t of used.values()) { const k = t.art || t.name, e = byArt.get(k); if (e) e.word += " / " + t.word; else byArt.set(k, { ...t }); }
+    // in the list's order, so opposites sit side by side (Swears, No oath; Acquires, Not acquired)
+    const ORDER = Object.keys(TAGS), entries = [...byArt.values()].sort((x, y) => ORDER.indexOf(x.name) - ORDER.indexOf(y.name));
+    const key = entries.length ? `<div class="ado-key"><span class="ado-keyl">${W.key}:</span>${entries.map(keyHTML).join("")}</div>` : "";
+    // the key sits in a box of its own just below the chart
+    return `<div class="ado-chartw"><div class="ado-chart"><table><caption><span class="ado-num">${W.chart} ${num}</span>${md(title)}</caption><thead><tr>${cols}</tr></thead><tbody>${rows}</tbody></table>${note}</div>${key}</div>`;
+  }
+
+  function illHTML(il, num, W) {
+    return `<figure class="ado-ill"><div class="ado-ibox"><div class="ado-ihead"><span class="ado-num">${W.picture} ${num}</span>${il.title ? md(il.title) : ""}</div><div class="ado-art">${il.svg}</div></div><figcaption>${md(il.caption)}</figcaption></figure>`;
+  }
+
+
+  /* Argument diagrams (outline section .diagrams[]): the shape of one sugya, drawn from a fixed set
+     of shapes the diagram pass picks and fills (daf-processor/diagram_pass.py holds the format):
+       search         a question, attempts at answering it, each standing or knocked out
+       answers        a question and several answers that stand side by side
+       dispute        one source (verse, Mishnah, term) read two to four ways, with what each means for cases
+       sources        several sources that teach one rule, and why all are needed
+       contradiction  two sources that clash, and the attempts to resolve them
+       other          a shape we don't have yet, filled as a tree of boxes (`tree`)
+     Boxes take the site's speaker colors (--vc-*, set by the page). Wide: alternatives side by side;
+     narrow (a container query, so a phone or a narrow panel): stacked, each branch with a rule beside it. */
+  const DG_WORDS = {
+    en: { diagram: "Diagram", context: "Context", mishnah: "Mishnah", baraita: "Baraita", verse: "Verse", statement: "Statement",
+          question: "Question", challenge: "Challenge", answer: "Answer", defense: "Defense", rule: "The rule", note: "Note",
+          proof: "Proof", position: "Position", clash: "Contradiction", dead: "Refuted", open: "Left open", key: "Key point",
+          rejected: "Rejected", why: "Why all are needed", proposed: "New shape", refuted: "Position refuted", deflection: "Deflection" },
+    he: { diagram: "תרשים", context: "רקע", mishnah: "משנה", baraita: "ברייתא", verse: "פסוק", statement: "מימרא",
+          question: "שאלה", challenge: "קושיה", answer: "תשובה", defense: "יישוב", rule: "הדין", note: "הערה",
+          proof: "ראיה", position: "שיטה", clash: "סתירה", dead: "נדחה", open: "תיקו", key: "הנקודה", rejected: "נדחה",
+          why: "למה צריך את כולם", proposed: "צורה חדשה", refuted: "השיטה נדחתה", deflection: "דחייה" },
+  };
+  const DG_KINDS = ["context", "mishnah", "baraita", "verse", "statement", "question", "challenge", "answer", "defense", "rule", "note", "proof", "position", "clash", "refuted", "deflection"];
+  // "21b.6" -> a number that sorts in text order
+  const dgLineKey = (l) => { const m = /^(\d+)([ab])\.(\d+)/.exec(l || ""); return m ? (+m[1] * 2 + (m[2] === "b")) * 1000 + +m[3] : null; };
+  // When the picture groups a diagram's main steps out of the Gemara's order (e.g. proofs sorted into
+  // one column per position), number them in the order the Gemara brings them. Main steps: each
+  // attempt's opening box; in a sources diagram, the sources; in a proposed shape, every box below the
+  // top level except replies (answers, defenses, rules, notes) and positions.
+  function dgOrder(d) {
+    const kindOf = (b) => (DG_KINDS.includes(b && b.kind) ? b.kind : "statement");
+    const leads = [];
+    switch (d.shape) {
+      case "search": case "answers": case "contradiction":
+        (d.tries || d.answers || []).forEach((t) => t.answer && leads.push(t.answer)); break;
+      case "sources": (d.sources || []).forEach((b) => leads.push(b)); break;
+      case "dispute": break;
+      default: {
+        const skip = ["answer", "defense", "deflection", "rule", "note", "context", "position", "refuted"];
+        const walk = (nodes, depth) => (nodes || []).forEach((n) => {
+          const b = n.box || n;
+          if (depth && !skip.includes(kindOf(b))) leads.push(b);
+          walk(n.then, depth + 1);
+        });
+        walk(d.tree, 0);
+      }
+    }
+    const keyed = leads.map((b, i) => ({ b, i, k: dgLineKey(b.line) }));
+    if (keyed.length < 3 || keyed.some((x) => x.k === null)) return new Map();
+    if (keyed.every((x, i) => !i || x.k >= keyed[i - 1].k)) return new Map();   // already in order
+    const ranked = [...keyed].sort((a, b) => a.k - b.k || a.i - b.i);
+    return new Map(ranked.map((x, r) => [x.b, r + 1]));
+  }
+  function diagramHTML(d, num, lang) {
+    const D = DG_WORDS[lang] || DG_WORDS.en;
+    const kindOf = (b) => (DG_KINDS.includes(b && b.kind) ? b.kind : "statement");
+    const order = dgOrder(d);
+    const box = (b, { mark, rej, label, cls = "" } = {}) => {
+      if (!b) return "";
+      const k = kindOf(b);
+      const ord = order.get(b);
+      const src = (k === "proof" || k === "challenge") && ["mishnah", "baraita", "verse", "statement"].includes(b.source)
+        ? `<span class="ado-dsrc ado-dsrc-${b.source}">${D[b.source]}</span>` : "";
+      const kick = (ord ? `<span class="ado-dord" title="${lang === "he" ? "סדר בגמרא" : "Order in the Gemara"}: ${ord}">${ord}</span>` : "") + [b.who ? `<span class="ado-dwho">${md(b.who)}</span>` : "", label === undefined ? D[k] : label, src, b.ref ? `<span class="ado-dref">${md(b.ref)}</span>` : ""]
+        .filter(Boolean).join(" · ");
+      const he = b.he ? `<span class="ado-dhe" lang="he" dir="rtl">${esc(b.he)}</span>` : "";
+      const mk = mark ? `<span class="ado-dmark ado-dmark-${mark}" aria-label="${mark === "ok" ? "stands" : D.rejected}">${mark === "ok" ? "✓" : "✗"}</span>` : "";
+      const assign = Array.isArray(b.assign) && b.assign.length
+        ? `<ul class="ado-dassign">${b.assign.map((x) => `<li>${md(x)}</li>`).join("")}</ul>` : "";
+      // a position takes the colour of who holds it (tanna'im purple, amora'im amber); a proof or a challenge from
+      // a source names it in the label, in that source's colour ("Challenge · Mishnah"), and keeps its own colour
+      const era = k === "position" && (b.era === "tanna" || b.era === "amora") ? ` ado-dera-${b.era}` : "";
+      return `<div class="ado-dbox ado-dk-${k}${era}${rej ? " ado-drej" : ""} ${cls}"${b.line ? ` data-line="${esc(b.line)}"` : ""}>${mk}<span class="ado-dkick">${kick}</span>${he}<span class="ado-dtext">${md(b.text)}</span>${assign}</div>`;
+    };
+    const lineKind = (b) => { const k = kindOf(b); return (k === "challenge" || k === "refuted" || k === "deflection") ? " ado-dred" : (k === "answer" || k === "defense" || k === "proof") ? " ado-dgreen" : k === "deflection" ? " ado-dred" : k === "rule" ? " ado-druling" : ""; };
+    const stub = (next) => `<div class="ado-dstub${next ? lineKind(next) : ""}"></div>`;
+    const chain = (bs, opts = []) => bs.map((b, i) => (i ? stub(b) : "") + box(b, opts[i] || {})).join("");
+    const cols = (items, cls) => items.length === 1 ? `<div class="ado-dcol">${items[0]}</div>`
+      : `<div class="ado-dcols ${cls}" style="--n:${items.length}">${items.map((x) => `<div class="ado-dcol">${x}</div>`).join("")}</div>`;
+    // one attempt: its answer, then the challenges and defenses on it, and how it ends
+    const tryCol = (t) => {
+      const bs = [t.answer, ...(t.steps || [])].filter(Boolean);
+      const out = t.outcome || "stands";
+      const opts = bs.map((_, i) => (i === bs.length - 1 && out === "stands") ? { mark: "ok" } : {});
+      if (out === "rejected") opts[0] = { ...opts[0], rej: true, mark: "no", label: D.rejected };
+      const end = out === "rejected" ? `${stub({ kind: "challenge" })}<span class="ado-dend ado-dend-no">${D.dead}</span>`
+        : out === "open" ? `${stub()}<span class="ado-dend">${D.open}</span>` : "";
+      return chain(bs, opts) + end;
+    };
+    // a proposed shape's tree: one child continues the chain, two or three sit side by side, more stack as a list
+    const tree = (nodes) => {
+      const items = (nodes || []).map((n) => box(n.box || n) + ((n.then || []).length ? stub((n.then[0] || {}).box || n.then[0]) + tree(n.then) : ""));
+      return items.length > 3 ? `<div class="ado-dlist">${items.map((x) => `<div class="ado-dcol">${x}</div>`).join("")}</div>` : cols(items, "ado-dsplit");
+    };
+    let body = "";
+    switch (d.shape) {
+      case "search":
+      case "answers":
+        body = box(d.question) + stub() + cols((d.tries || d.answers || []).map(tryCol), "ado-dsplit");
+        break;
+      case "contradiction":
+        body = cols((d.sides || []).map((b) => box(b)), "ado-djoin") + stub({ kind: "challenge" })
+          + box({ kind: "clash", text: d.clash, line: d.clash_line }) + stub() + cols((d.tries || []).map(tryCol), "ado-dsplit");
+        break;
+      case "dispute": {
+        const pos = d.positions || [];
+        const cases = d.cases || [];
+        // every outcome is a ruling, tied to its position by a dotted line. Its tag (the charts' outcome list)
+        // colours the ruling words as in a chart cell: green/red for a good/bad outcome, blue/amber for a pair
+        const outChip = (o) => {
+          const t = tagsOf(o.tag, lang === "he"), h = md(o.text);
+          const lead = t.find((x) => x.tone === "ok" || x.tone === "no") || t.find((x) => x.pair);
+          const rc = !lead ? "" : lead.tone === "ok" || lead.tone === "no" ? lead.tone : `p${lead.pair}`;
+          const marked = /<b>/.test(h);
+          const body = rc && marked ? h.replace(/<b>/g, `<b class="ado-rul ado-rul-${rc}">`) : rc ? `<span class="ado-rul-${rc}">${h}</span>` : h;
+          return `<div class="ado-dtie"></div><div class="ado-dout">${body}</div>`;
+        };
+        const fill = cases.length ? `<div class="ado-dtie ado-dfill"></div>` : "";
+        // narrow screens: each position's outcomes sit under it; wide: in rows across, aligned to the positions
+        body = box(d.source) + stub() + cols(pos.map((p, i) => box({ kind: "position", ...p }, p.kind ? {} : { label: "" }) + fill
+            + cases.map((c) => (c.outcomes || [])[i] ? `<div class="ado-dnarrow"><span class="ado-dcase">${md(c.label)}</span>${outChip(c.outcomes[i])}</div>` : "").join("")), "ado-dsplit")
+          + cases.map((c) => `<div class="ado-dwide"><div class="ado-dcase">${md(c.label)}</div><div class="ado-dcols" style="--n:${pos.length}">${(c.outcomes || []).map((o) => `<div class="ado-dcol">${outChip(o)}</div>`).join("")}</div></div>`).join("");
+        break;
+      }
+      case "sources":
+        body = cols((d.sources || []).map((b) => box(b)), "ado-djoin") + stub(d.rule) + box(d.rule || { kind: "rule", text: "" })
+          + (d.why_all ? `<div class="ado-dnote"><span class="ado-dkick">${D.why}</span>${md(d.why_all)}</div>` : "");
+        break;
+      default:
+        body = tree(d.tree || []);
+    }
+    const ctx = d.context ? box(d.context) + stub() : "";
+    // the ruling a sugya ends in, drawn apart from the argument (no line), unless the shape already joins it in
+    if (d.rule && d.shape !== "sources") body += `<div class="ado-druleap"></div>` + box({ kind: "rule", ...d.rule });
+    return `<figure class="ado-diagram" data-shape="${esc(d.shape || "other")}"${d.id ? ` data-diagram="${esc(d.id)}"` : ""}>
+      <div class="ado-dhead"><span class="ado-num">${D.diagram}${num ? " " + num : ""}</span>${md(d.title || "")}</div>
+      <div class="ado-dbody">${ctx}${body}</div>
+      ${d.key_point ? `<p class="ado-dkey"><b>${D.key}</b>${md(d.key_point)}</p>` : ""}
+    </figure>`;
+  }
+
+  // The amud a section starts on ("6b" from "6b.3"), and how a divider names it: "Daf 6b",
+  // or in Hebrew "דף ו:" (a dot for amud a, a colon for amud b).
+  function startAmud(n) {
+    const m = /^(\d+)([ab])\./.exec((n.text && n.text.from) || "");
+    return m ? { daf: +m[1], side: m[2], key: m[1] + m[2] } : null;
+  }
+  function hebNum(x) {
+    const ones = "אבגדהוזחט", tens = "יכלמנסעפצ", hund = "קרשת";
+    let s = "";
+    for (; x >= 400; x -= 400) s += "ת";
+    if (x >= 100) { s += hund[Math.floor(x / 100) - 1]; x %= 100; }
+    if (x === 15) return s + "טו";
+    if (x === 16) return s + "טז";
+    if (x >= 10) { s += tens[Math.floor(x / 10) - 1]; x %= 10; }
+    return x ? s + ones[x - 1] : s;
+  }
+  function amudDivider(a, W, he) {
+    const name = he ? `${hebNum(a.daf)}${a.side === "a" ? "." : ":"}` : a.key;
+    return `<div class="ado-amudline" role="separator" aria-label="${esc(W.daf + " " + name)}"><span>${esc(W.daf)} ${esc(name)}</span></div>`;
+  }
+
+  function rangeLabel(t) {
+    if (!t || !t.from) return "";
+    return t.from === t.to || !t.to ? t.from : `${t.from}–${t.to}`;
+  }
+
+  function outlineDepth(outline) {
+    const d = (ns) => Math.max(0, ...(ns || []).map((n) => 1 + d(n.children)));
+    return Math.max(1, d(outline.sections));
+  }
+
+  /* "At a glance": the outline's section titles, down to a chosen depth (1–5, default 2). The
+   * depth control sits in the list's own header and changes only the list, never the outline.
+   * Inline at the top of the outline it can fold away; in its own panel (which the host shows or
+   * hides as a whole) it is always open. */
+  function glanceHTML(outline, foldable, depth, open) {
+    const W = words(outline.lang);
+    const tops = outline.sections || [];
+    if (tops.length < 2 && !(tops[0]?.children || []).length) return "";
+    const max = outlineDepth(outline);
+    const d = Math.min(depth, max);
+    const cls = (lv) => "ado-gl" + (lv >= 2 ? " ado-gl2" : "") + (lv >= 3 ? " ado-gl3" : "");
+    const item = (n, lv) => `<li><button type="button" class="${cls(lv)}" data-goto="${esc(n.id)}">${md(n.title)}</button>` +
+      `${lv === 1 ? `<span class="ado-glam">${esc(n.amud)}</span>` : ""}` +
+      `${lv < d && (n.children || []).length ? `<ol>${n.children.map((c) => item(c, lv + 1)).join("")}</ol>` : ""}</li>`;
+    const ctl = `<div class="ado-gldepth" role="group" aria-label="${W.depthLabel}"><span>${W.depth}</span>${[1, 2, 3, 4, 5].map((k) =>
+      `<button type="button" data-gd="${k}" aria-pressed="${k === d}"${k > max ? " disabled" : ""}>${k}</button>`).join("")}</div>`;
+    const list = `<ol>${tops.map((n) => item(n, 1)).join("")}</ol>`;
+    return foldable
+      ? `<nav class="ado-glance" aria-label="${W.glance}"><details${open ? " open" : ""}><summary>${W.glance}</summary>${ctl}${list}</details></nav>`
+      : `<nav class="ado-glance" aria-label="${W.glance}"><div class="ado-glhead"><h2 class="ado-glh">${W.glance}</h2>${ctl}</div>${list}</nav>`;
+  }
+
+  // For each section id: itself and all its ancestors; whichever are listed get highlighted.
+  function glanceOwners(outline) {
+    const owners = {};
+    (function walk(ns, chain) {
+      (ns || []).forEach((n) => { owners[n.id] = [...chain, n.id]; walk(n.children, owners[n.id]); });
+    })(outline.sections, []);
+    return owners;
+  }
+
+  function markGlance(root, owners, id, scroll) {
+    root.querySelectorAll(".ado-gl.ado-on").forEach((x) => x.classList.remove("ado-on"));
+    let last = null;
+    (owners[id] || []).forEach((gid) => {
+      const b = root.querySelector(`.ado-gl[data-goto="${CSS.escape(gid)}"]`);
+      if (b) { b.classList.add("ado-on"); last = b; }
+    });
+    if (scroll && last) last.scrollIntoView({ block: "nearest" });
+  }
+
+  function mountGlance(el, outline, { foldable, depth = 2, open = false, onSection, onDepth, onOpen, scroll }) {
+    const owners = glanceOwners(outline);
+    let d = depth, marked = null, isOpen = open;
+    const draw = () => { el.innerHTML = glanceHTML(outline, foldable, d, isOpen); if (marked) markGlance(el, owners, marked, false); };
+    draw();
+    // "toggle" doesn't bubble, so listen in the capture phase; the open state survives redraws.
+    if (el._adoToggle) el.removeEventListener("toggle", el._adoToggle, true);
+    el._adoToggle = (e) => { if (e.target.tagName !== "DETAILS") return; isOpen = e.target.open; onOpen && onOpen(isOpen); };
+    el.addEventListener("toggle", el._adoToggle, true);
+    if (el._adoGlance) el.removeEventListener("click", el._adoGlance);
+    el._adoGlance = (e) => {
+      const k = e.target.closest("[data-gd]");
+      if (k && !k.disabled) { d = +k.dataset.gd; draw(); onDepth && onDepth(d); return; }
+      const b = e.target.closest(".ado-gl");
+      if (b && onSection) onSection(b.dataset.goto);
+    };
+    el.addEventListener("click", el._adoGlance);
+    return {
+      mark(id) { marked = id; markGlance(el, owners, id, scroll); },
+      setDepth(n) { if (n !== d) { d = n; draw(); } },
+    };
+  }
+
+  /* The glance in a panel of its own (web: a side column that stays in view). */
+  function glance(container, outline, { onSection, depth, onDepth } = {}) {
+    container.classList.add("ado", "ado-glance-panel");
+    setDir(container, outline.lang);
+    return mountGlance(container, outline, { foldable: false, depth, onSection, onDepth, scroll: true });
+  }
+
+  function render(container, opts) {
+    const { outline, keyTerms = [], onTerm, onSection, glance = true, glanceDepth = 2, onGlanceDepth,
+            glanceOpen = false, onGlanceOpen, sages = [], onSage, collapsible = false, measures = null } = opts;
+    const W = words(outline.lang);
+    const markTerms = termMatcher(keyTerms), markSages = isHe(outline) ? hebSageMatcher(sages) : sageMatcher(sages);
+    const mark = markTerms || markSages
+      ? (html, seen, sageSeen) => { if (markTerms) html = markTerms(html, seen); return markSages ? markSages(html, sageSeen) : html; }
+      : null;
+    const titles = {};
+    flat(outline.sections).forEach(({ n }) => (titles[n.id] = n.title));
+
+    // Key terms and sages link once per daf, at the first mention. Text the reader can hide
+    // (Detailed bullets, shiur insights) gets a link without using up that first mention, so the
+    // first one always stays visible.
+    const termsSeen = new Set(), sagesSeen = new Set();
+    let chartN = 0, picN = 0, dgN = 0, lastAmud = null;
+    function nodeHTML(n, depth) {
+      // A dotted line where the outline moves to a new amud, before the first section that starts
+      // on it, mirroring the page. Sections are visited in reading order, parents before children.
+      const a = startAmud(n);
+      let divider = "";
+      if (a) {
+        if (lastAmud && a.key !== lastAmud) divider = amudDivider(a, W, isHe(outline));
+        lastAmud = a.key;
+      }
+      // measures(html, seen): marks units of measure for the Reference popup (the page's
+      // measure-tags.js), each at its first mention in this section; text the reader can hide
+      // marks without using that mention up, as with key terms
+      const measSeen = new Set();
+      const mm = (h, hideable) => (measures ? measures(h, hideable ? new Set(measSeen) : measSeen) : h);
+      const m = (s, hideable) => mm(mark ? mark(md(s), hideable ? new Set(termsSeen) : termsSeen,
+                                               hideable ? new Set(sagesSeen) : sagesSeen) : md(s), hideable);
+      const ret = (n.returns_to || []).map((x) =>
+        `<button type="button" class="ado-ret" data-goto="${esc(x.id)}">↩ ${W.returns} ${md(titles[x.id] || x.id)}${x.note ? ` — ${md(x.note)}` : ""}</button>`).join("");
+      // The gist is marked before the bullets: a name or term links where the reader meets it first.
+      const gist = n.gist ? `<p class="ado-gist">${m(n.gist)}</p>` : "";
+      const bullets = (n.bullets || []).length
+        ? `<ul>${n.bullets.map((b) => {
+            const cls = [b.detail == 3 ? "ado-d3" : "", b.source === "shiur" ? "ado-shiur" : ""].join(" ").trim();
+            return `<li${cls ? ` class="${cls}"` : ""}>${m(b.text, b.detail == 3 || b.source === "shiur")}</li>`;
+          }).join("")}</ul>` : "";
+      // Collapsible: every heading shows, at every depth; a section's own text, charts and pictures
+      // (not its subsections) sit in .ado-body, shown when the section is open.
+      const own = !!(ret || gist || bullets || n.chart || n.illustration || (n.diagrams || []).length || n.continues);
+      const fold = collapsible && own
+        ? `<button type="button" class="ado-fold" aria-expanded="false" aria-label="${W.fold}" title="${W.fold}"></button>` : "";
+      return `${divider}<section class="ado-node ado-l${Math.min(depth, 5)}" data-id="${esc(n.id)}">
+        <div class="ado-head">${fold}<h${Math.min(depth + 1, 6)} class="ado-t">${md(n.title)}</h${Math.min(depth + 1, 6)}>
+          <span class="ado-amud" title="${esc(rangeLabel(n.text))}">${esc(n.amud)}</span>
+          ${n.flag ? `<span class="ado-flag">${esc(n.flag)}</span>` : ""}</div>
+        ${collapsible ? `<div class="ado-body">` : ""}
+        ${ret}
+        ${gist}
+        ${bullets}
+        ${n.chart ? chartHTML(n.chart, ++chartN, W, isHe(outline)) : ""}
+        ${n.illustration ? illHTML(n.illustration, ++picN, W) : ""}
+        ${(n.diagrams || []).map((d) => diagramHTML(d, ++dgN, outline.lang)).join("")}
+        ${n.continues ? `<p class="ado-cont">${md(n.continues)}</p>` : ""}
+        ${collapsible ? `</div>` : ""}
+        ${(n.children || []).map((k) => nodeHTML(k, depth + 1)).join("")}
+      </section>`;
+    }
+
+    container.classList.add("ado");
+    setDir(container, outline.lang);
+    container.dataset.level = container.dataset.level || "2";
+    container.classList.toggle("ado-collapsible", !!collapsible);
+    const foldbar = collapsible
+      ? `<div class="ado-foldbar"><button type="button" data-foldall="1">${W.openAll}</button><button type="button" data-foldall="0">${W.closeAll}</button></div>` : "";
+    // The daf summary (outline.daf_summary): a closed panel after the last section. Takeaways and
+    // debates link to the sections they come from; its key terms are a few of the daf's own.
+    function summaryHTML(ds) {
+      if (!ds || !((ds.takeaways || []).length || (ds.debates || []).length)) return "";
+      const see = (ids) => (ids || []).filter((id) => titles[id]).length
+        ? `<span class="ado-see">${W.see}: ${(ids || []).filter((id) => titles[id]).map((id) =>
+            `<button type="button" class="ado-sgo" data-goto="${esc(id)}">${md(titles[id])}</button>`).join(" · ")}</span>` : "";
+      const tk = (ds.takeaways || []).length ? `<div class="ado-sumsec"><h3>${W.takeaways}</h3><ul class="ado-tk">${ds.takeaways.map((t) =>
+        `<li>${md(t.text)} ${see(t.sections)}</li>`).join("")}</ul></div>` : "";
+      const db = (ds.debates || []).length ? `<div class="ado-sumsec"><h3>${W.debates}</h3>${ds.debates.map((d) => `<div class="ado-deb">
+          <p class="ado-debq">${md(d.question)}</p>
+          <ul class="ado-sides">${(d.sides || []).map((x) => `<li><b>${md(x.who)}:</b> ${md(x.view)}</li>`).join("")}</ul>
+          ${d.outcome ? `<p class="ado-debo"><b>${W.outcome}:</b> ${md(d.outcome)}</p>` : ""}${see(d.sections)}</div>`).join("")}</div>` : "";
+      const terms = (ds.key_terms || []).map((name) => {
+        const i = keyTerms.findIndex((t) => t.term === name);
+        const t = keyTerms[i];
+        if (!t) return "";
+        const short = String(t.definition || "").split(/(?<=[.!?])\s/)[0];
+        return `<dt>${t.hebrew ? `<span class="ado-heb" lang="he" dir="rtl">${esc(t.hebrew)}</span>, ` : ""}<button type="button" class="ado-term ado-sumterm" data-term="${i}"><i>${esc(t.term)}</i></button></dt><dd>${md(short)}</dd>`;
+      }).join("");
+      return `<section class="ado-sum"><button type="button" class="ado-sumtog" aria-expanded="false">${W.summary}</button>
+        <div class="ado-sumbody" hidden>${tk}${db}${terms ? `<div class="ado-sumsec"><h3>${W.sumTerms}</h3><dl class="ado-sumterms">${terms}</dl></div>` : ""}</div></section>`;
+    }
+
+    container.innerHTML = (glance && !collapsible ? `<div class="ado-glwrap"></div>` : "") + foldbar
+      + (outline.sections || []).map((n) => nodeHTML(n, 1)).join("") + summaryHTML(outline.daf_summary);
+
+    const sections = flat(outline.sections).map(({ n, depth }) => {
+      const el = container.querySelector(`.ado-node[data-id="${CSS.escape(n.id)}"]`);
+      return { id: n.id, title: n.title, amud: n.amud, from: n.text?.from, to: n.text?.to || n.text?.from,
+               depth, el, head: el.querySelector(":scope > .ado-head") };
+    });
+    const byId = Object.fromEntries(sections.map((s) => [s.id, s]));
+    const inline = glance && !collapsible ? mountGlance(container.querySelector(".ado-glwrap"), outline, {
+      foldable: true, depth: glanceDepth, onDepth: onGlanceDepth, open: glanceOpen, onOpen: onGlanceOpen,
+      onSection: (id) => { scrollToSection(id); onSection && onSection(id); } }) : null;
+
+    function scrollToSection(id, behavior = "smooth") {
+      const s = byId[id];
+      if (s) s.el.scrollIntoView({ behavior, block: "start" });
+    }
+
+    // One listener per container, replaced on re-render (the page swaps dafim in place).
+    if (container._adoClick) container.removeEventListener("click", container._adoClick);
+    container._adoClick = (e) => {
+      const t = e.target.closest(".ado-term");
+      if (t) { onTerm && onTerm(+t.dataset.term, t); return; }
+      const sg = e.target.closest(".ado-sage");
+      if (sg) { onSage && onSage(+sg.dataset.sage, sg); return; }
+      if (e.target.closest(".ado-glwrap")) return;   // the glance handles its own clicks
+      const f = e.target.closest(".ado-fold");
+      if (f) { toggle(f.closest(".ado-node")); return; }
+      const fa = e.target.closest("[data-foldall]");
+      if (fa) { setAll(fa.dataset.foldall === "1"); return; }
+      const st = e.target.closest(".ado-sumtog");
+      if (st) { setSummary(st.getAttribute("aria-expanded") !== "true"); return; }
+      const sgo = e.target.closest(".ado-sgo");
+      if (sgo) { const id = sgo.dataset.goto; if (collapsible && byId[id]) setOpen(byId[id].el, true);
+                 scrollToSection(id); onSection && onSection(id); return; }
+      const g = e.target.closest(".ado-ret");
+      if (g) { scrollToSection(g.dataset.goto); onSection && onSection(g.dataset.goto); return; }
+      const h = e.target.closest(".ado-head");
+      if (h && onSection) onSection(h.parentElement.dataset.id);
+    };
+    container.addEventListener("click", container._adoClick);
+
+    function setOpen(el, on) {
+      if (!el) return;
+      el.classList.toggle("ado-open", on);
+      const b = el.querySelector(":scope > .ado-head > .ado-fold");
+      if (b) b.setAttribute("aria-expanded", String(on));
+    }
+    function toggle(el) { setOpen(el, !el.classList.contains("ado-open")); }
+    function setSummary(on) {
+      const b = container.querySelector(".ado-sumtog"), body = container.querySelector(".ado-sumbody");
+      if (!b) return false;
+      b.setAttribute("aria-expanded", String(on));
+      body.hidden = !on;
+      return true;
+    }
+    function setAll(on) { sections.forEach((s) => setOpen(s.el, on)); }
+
+    return {
+      sections,
+      scrollToSection,
+      setLevel(lv) { container.dataset.level = String(lv); },
+      setGlanceDepth(d) { inline && inline.setDepth(d); },
+      hasSummary: !!container.querySelector(".ado-sum"),
+      // open the daf summary and bring it into view
+      openSummary() { if (setSummary(true)) container.querySelector(".ado-sum").scrollIntoView({ behavior: "smooth", block: "start" }); },
+      setOption(name, on) { container.toggleAttribute(`data-no-${name}`, !on); },
+      // collapsible outlines: open a section (its own text), or open / fold them all
+      open(id) { if (collapsible && byId[id]) setOpen(byId[id].el, true); },
+      setAll(on) { if (collapsible) setAll(on); },
+      markCurrent(id) {
+        container.querySelectorAll(".ado-current").forEach((x) => x.classList.remove("ado-current"));
+        if (byId[id]) byId[id].el.classList.add("ado-current");
+        inline && inline.mark(id);
+      },
+    };
+  }
+
+  /* The glossary list: used in a pop-out panel on the web and a bottom sheet in the apps. */
+  function glossary(container, keyTerms, { titles = {}, onSection, order = "daf", lang } = {}) {
+    container.classList.add("ado", "ado-gloss");
+    setDir(container, lang);
+    const W = words(lang);
+    // "daf": in the order the terms first come up in the outline; "alpha": A–Z by transliteration.
+    const secOrder = Object.keys(titles);
+    const firstAt = (t) => Math.min(...(t.sections || []).map((id) => { const k = secOrder.indexOf(id); return k < 0 ? 1e9 : k; }), 1e9);
+    const alphaKey = (t) => String(t.term || "").normalize("NFKD").replace(/[^A-Za-z \u05D0-\u05EA]/g, "").toLowerCase();
+    const items = (keyTerms || []).map((t, i) => `
+      <article class="ado-gterm" data-i="${i}" tabindex="-1">
+        <h3><span class="ado-gname">${esc(t.term)}</span>${t.hebrew && t.hebrew !== t.term ? `<span class="ado-heb" lang="he" dir="rtl">${esc(t.hebrew)}</span>` : ""}${t.more ? `<span class="ado-gmore">${esc(W.more[t.more] || t.more)}</span>` : ""}</h3>
+        <p class="ado-gsense">${esc(t.sense)}</p>
+        <p>${md(t.definition)}</p>
+        <p class="ado-gdaf"><span>${t.from ? `${W.onOther} ${esc(t.from)}` : W.onDaf}</span>${md(t.on_this_daf)}</p>
+        <p class="ado-gsecs">${(t.sections || []).map((id) =>
+          `<button type="button" data-goto="${esc(id)}">${md(titles[id] || id)}</button>`).join("")}</p>
+      </article>`).join("");
+    container.innerHTML = items || `<p class="ado-none">${W.noTerms}</p>`;
+    function sortBy(o) {
+      const els = [...container.querySelectorAll(".ado-gterm")];
+      const key = (el) => { const t = keyTerms[+el.dataset.i]; return o === "alpha" ? alphaKey(t) : [firstAt(t), +el.dataset.i]; };
+      els.sort((a, b) => { const x = key(a), y = key(b);
+        return o === "alpha" ? x.localeCompare(y, lang === "he" ? "he" : "en") : (x[0] - y[0]) || (x[1] - y[1]); });
+      els.forEach((el) => container.appendChild(el));
+    }
+    sortBy(order);
+    if (container._adoClick) container.removeEventListener("click", container._adoClick);
+    container._adoClick = (e) => {
+      const b = e.target.closest("[data-goto]");
+      if (b && onSection) onSection(b.dataset.goto);
+    };
+    container.addEventListener("click", container._adoClick);
+    return {
+      focus(i) {
+        container.querySelectorAll(".ado-gterm.ado-hit").forEach((x) => x.classList.remove("ado-hit"));
+        const el = container.querySelector(`.ado-gterm[data-i="${i}"]`);
+        if (!el) return;
+        el.classList.add("ado-hit");
+        el.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        el.focus({ preventScroll: true });
+      },
+      setOrder(o) { sortBy(o); },
+      filter(q) {
+        const s = q.trim().toLowerCase();
+        container.querySelectorAll(".ado-gterm").forEach((el) => {
+          el.hidden = !!s && !el.textContent.toLowerCase().includes(s);
+        });
+      },
+    };
+  }
+
+  /* The study tools without the outline: each section that owns a chart, illustration or diagram,
+     under its heading, the path of sections above it and its summary line, with the visuals the
+     reader chose. Built from an outline render() has drawn (copies of its own charts and pictures,
+     same numbers), so it serves the outline-off view, a visuals panel beside the outline and a
+     window. Sections with nothing to show are skipped. A click on a section calls onSection(id).
+     kinds: any of "charts", "ills", "diagrams". Diagrams are drawn by render() as .ado-diagram. */
+  const VIS = { charts: ".ado-chartw", ills: ".ado-ill", diagrams: ".ado-diagram" };
+  function visuals(container, outlineEl, { kinds = ["charts", "ills", "diagrams"], onSection, onTerm, onSage, lang, empty } = {}) {
+    container.classList.add("ado", "ado-vis");
+    setDir(container, lang);
+    container.dataset.level = outlineEl.dataset.level || "2";
+    const sel = kinds.map((k) => VIS[k]).filter(Boolean).join(",");
+    const nodes = [...outlineEl.querySelectorAll(".ado-node")];
+    const order = nodes.map((n) => n.dataset.id);
+    const own = (n) => sel ? [...n.querySelectorAll(sel)].filter((x) => x.closest(".ado-node") === n) : [];
+    const html = [];
+    for (const n of nodes) {
+      const items = own(n);
+      if (!items.length) continue;
+      const path = [];
+      for (let p = n.parentElement.closest(".ado-node"); p; p = p.parentElement.closest(".ado-node")) {
+        const t = p.querySelector(":scope > .ado-head .ado-t");
+        if (t) path.unshift(t.innerHTML);
+      }
+      const head = n.querySelector(":scope > .ado-head"), body = n.querySelector(":scope > .ado-body") || n;
+      const t = head.querySelector(".ado-t"), am = head.querySelector(".ado-amud");
+      const gist = [...body.children].find((x) => x.matches(".ado-gist"));
+      html.push(`<section class="ado-vsec" data-id="${esc(n.dataset.id)}">
+        ${path.length ? `<p class="ado-vpath">${path.join(" › ")}</p>` : ""}
+        <div class="ado-head ado-vhead"><h3 class="ado-t">${t ? t.innerHTML : ""}</h3>${am ? am.outerHTML : ""}</div>
+        ${gist ? gist.outerHTML : ""}
+        ${items.map((x) => x.outerHTML).join("")}
+      </section>`);
+    }
+    container.innerHTML = html.join("") || `<p class="ado-none">${empty || ""}</p>`;
+    const secs = [...container.querySelectorAll(".ado-vsec")];
+    if (container._adoClick) container.removeEventListener("click", container._adoClick);
+    container._adoClick = (e) => {
+      const t = e.target.closest(".ado-term");
+      if (t) { onTerm && onTerm(+t.dataset.term, t); return; }
+      const sg = e.target.closest(".ado-sage");
+      if (sg) { onSage && onSage(+sg.dataset.sage, sg); return; }
+      const s = e.target.closest(".ado-vsec");
+      if (s && onSection) onSection(s.dataset.id);
+    };
+    container.addEventListener("click", container._adoClick);
+    // the shown section for an outline section: its own, else its nearest ancestor's, else (only to
+    // scroll there) the last shown section before it
+    function find(id) {
+      const byId = (x) => secs.find((s) => s.dataset.id === x);
+      if (byId(id)) return { el: byId(id), own: true };
+      const node = outlineEl.querySelector(`.ado-node[data-id="${CSS.escape(id)}"]`);
+      for (let p = node && node.parentElement.closest(".ado-node"); p; p = p.parentElement.closest(".ado-node"))
+        if (byId(p.dataset.id)) return { el: byId(p.dataset.id), own: true };
+      const k = order.indexOf(id);
+      let prev = null;
+      for (const s of secs) if (order.indexOf(s.dataset.id) <= k) prev = s;
+      // before the first one: the first (the panel goes back to its top)
+      return prev || secs[0] ? { el: prev || secs[0], own: false } : null;
+    }
+    return {
+      count: secs.length,
+      ids: secs.map((s) => s.dataset.id),
+      els: secs,
+      // highlight the visuals of the section being read; scroll: bring them into view
+      mark(id, scroll, behavior = "smooth") {
+        secs.forEach((s) => s.classList.remove("ado-current"));
+        const f = find(id);
+        if (!f) return null;
+        if (f.own) f.el.classList.add("ado-current");
+        if (scroll) f.el.scrollIntoView({ behavior, block: "start" });
+        return f.el;
+      },
+    };
+  }
+
+  global.AnyDafOutline = { render, glance, glossary, visuals, VIS, md, esc, fixTerms, cellTone, RULING, diagram: diagramHTML };
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+<script>
+const ITEMS=[{"daf": "bava_kamma_10", "id": "bk10-carcass", "section": null, "lines": {"from": "10b.13", "to": "10b.24"}, "shape": "sources", "title": "Why the injured party keeps the carcass", "context": {"kind": "context", "text": "The Mishnah says one who caused damage owes \"payment for the damage.\" A baraita explains: if an ox worth 100 is killed and its carcass is worth 30, the one who caused it pays 70, and the owner keeps the carcass. Where is that learned?"}, "sources": [{"kind": "verse", "who": "R. Ami", "ref": "Leviticus 24:18", "he": "מַכֵּה נֶפֶשׁ בְּהֵמָה יְשַׁלְּמֶנָּה", "line": "10b.15", "text": "One who kills an animal \"shall pay for it,\" read as \"shall complete it\": he adds the 70 that completes the carcass's 30 to the full 100."}, {"kind": "verse", "who": "Rav Kahana", "ref": "Exodus 22:12", "he": "הַטְּרֵפָה לֹא יְשַׁלֵּם", "line": "10b.16", "text": "A paid watchman whose animal was torn \"shall not pay the torn animal\": he pays the loss, not the carcass, which the owner keeps."}, {"kind": "verse", "who": "Chizkiya", "ref": "Exodus 21:36", "he": "וְהַמֵּת יִהְיֶה לּוֹ", "line": "10b.17", "text": "When one ox kills another, \"the dead one shall be his\": the carcass belongs to the owner of the ox that was killed."}], "rule": {"kind": "rule", "text": "The carcass stays with the injured party, and the one who caused the damage pays only what the animal lost in value."}, "why_all": "Each verse alone could be limited to its own kind of case: killing an animal is rare, an animal torn in a watchman's care was not harmed by him directly, and an ox goring is damage done by one's property, not one's own body. So all three are needed.", "key_point": "Damages are measured by the loss in value, and the injured party keeps whatever is left.", "_group": "Worked example (hand-written, in the prompt)", "_gemara": [["10b.13", "§ The mishna teaches: In any case in which I facilitated part of the damage it caused, **I am liable for payments** of restitution **for damage it** caused, as if I were the one who facilitated the entire damage. The Gemara notes that the mishna **does not teach: I am liable for the damage it** caused, **rather:** I am liable **for payments** of restitution **for damage it** caused. The Hebrew terms: Payments of restitution [*tashlumim*], and: To complete [*lehashlim*], share the same Hebrew root. This alludes to the *halakha* that the payment of damages is required only in order to complete the injured party’s compensation, which is already partially accounted for, as the injured party is able to recover his dead animal’s current value by selling its carcass. Accordingly, the one liable for the damage is not required to pay the animal’s prior value; rather, he must pay only the difference in its value from before it was damaged and its current state."], ["10b.14", "The Gemara notes: **We** already **learned this, as the Sages taught** in a *baraita*: The mishna uses the term: **Payments** of restitution **for damage,** as opposed to simply stating: One is liable for the damage caused, to allude to the *halakha* that the one who is liable must pay only for the decrease in the value of the animal. This assumes that the injured party is able to recover his animal’s current value by selling the carcass. Therefore, the mishna **teaches that the owner** of the injured animal **attends to,** i.e., retains ownership of, **the animal carcass** so that, if he wishes to, he may sell it and keep the proceeds."], ["10b.15", "The Gemara asks: **From where are these matters** derived? **Rabbi Ami said: As the verse states: “One who strikes an animal shall pay for it [*yeshallemenna*]”** (Leviticus 24:18). **Do not read** the final word ***yeshallemenna*,** meaning he shall pay for it; **rather,** read it as though it were vocalized as ***yashlimenna*,** meaning he shall complete it, to teach that he shall complete the injured party’s compensation, which is already partially accounted for by the injured party’s right to sell his animal’s carcass."], ["10b.16", "**Rav Kahana said** that this *halakha* is derived **from here:** The verse states with regard to a case where an animal was entrusted with a paid bailee who did not fulfill his duty to safeguard it, and the animal was attacked by a wild beast: **“If it be torn in pieces, let him bring a witness, the torn animal he shall not pay”** (Exodus 22:12). Rav Kahana expounds the verse to mean that **he shall pay** only up **until** the value of the **torn animal;** but **he shall not pay** for the **torn animal itself.** In other words, he pays only the difference in value between the animal before it was injured and its current torn state. If the owner of the injured animal wishes to fully recover his loss he must sell the animal’s carcass and keep the proceeds."], ["10b.17", "**Ḥizkiyya said** that this *halakha* is derived **from here:** The verse states with regard to a person’s ox that fatally gored another ox: “He shall pay an ox for the ox, **and the carcass shall be his”** (Exodus 21:36), meaning the carcass belongs **to the injured** party, the owner of the gored animal."], ["10b.18", "**And similarly, the school of Ḥizkiyya taught** in a *baraita*: The verse states: **“And the carcass shall be his”** (Exodus 21:36). The verse means the carcass belongs **to the injured** party. Do **you say** it belongs **to the injured** party? **Or** perhaps **it** belongs **only to the one liable for the damage?** To this suggestion, **you should say: It could not have been that.**"], ["10b.19", "The Gemara asks: **What** does the *baraita* mean by: **It could not have been that?**"], ["10b.20", "**Abaye said: If it enters your mind** to say that the **animal carcass is** the property **of the one liable for the damage, let the Merciful One write:** “He shall pay **an ox for the ox,” and** then **be silent** and state no more. **Why do I** need the verse to continue: **“And the carcass shall be his”? Conclude from it** that the carcass belongs **to the injured** party."], ["10b.21", "The Gemara notes: **And** it is **necessary** to have multiple sources for this *halakha*, **as if the Merciful One wrote** only: **“One who strikes an animal shall pay for it,”** I could claim that only in that case does one have to pay for only part of the damage **because it is an uncommon** occurrence. **But** in the case of **a torn animal, which is a common** occurrence, **I will say** that his liability should **not** be limited to the difference in value between what the animal had been worth and the carcass, but he should pay for the entire value of the injured animal. Therefore, it is **necessary** to explicitly state the *halakha* also in that case."], ["10b.22", "**And if** the Torah **had taught us only** the case of **a torn animal,** I could claim that only in that case does one have to pay for only part of the damage **because** the damage occurred **by itself,** i.e., it was not directly caused by the one liable for it. **But** in the case of **one who strikes an animal,** who does so **by** direct **action, I will say that** his liability should **not** be limited. Therefore, it is necessary to explicitly state the *halakha* also in that case."], ["10b.23", "**And if** the Torah **had taught us only these two** cases, I could claim that only in those cases does one have to pay for only part of the damage, **this** one **because** it is **an uncommon** occurrence, **and that** one **because** the damage occurred **by itself. But** in a case where one’s ox gores another’s ox, of which the Torah states: **“And the carcass shall be his,” which is a common** occurrence, and the damage is considered to have been inflicted **by** its owner’s direct **action,** since it was under his guard, **I will say** his liability should **not** be limited."], ["10b.24", "**And if** the Torah **had taught us** only the case in the verse **“And the carcass shall be his,”** I could claim that only in that case does one have to pay for only part of the damage **because** it is one’s **property** that **causes damage. But here,** in the case of one who strikes another’s animal, **where one causes damage with** one’s own **body, I will say** his liability should **not** be limited. Therefore, it is **necessary** to explicitly state the *halakha* in each case."]]}, {"daf": "bava_kamma_27", "id": "bk27-jug", "section": null, "lines": {"from": "27b.2", "to": "27b.6"}, "shape": "answers", "title": "Why is the one who tripped on the jug exempt?", "context": {"kind": "mishnah", "line": "27b.2", "text": "Someone left a jug in the street, and a passer-by tripped over it and broke it. The passer-by does not pay for the jug."}, "question": {"kind": "question", "line": "27b.2", "text": "Why not? Even in a public street, he should have watched where he was walking."}, "tries": [{"outcome": "stands", "answer": {"kind": "answer", "who": "Rav", "line": "27b.3", "text": "The jugs filled the whole street, so he had no way through without breaking them."}, "steps": [{"kind": "challenge", "who": "Rav Pappa", "line": "27b.4", "text": "Then he would be exempt even for breaking a jug on purpose. Why does the Mishnah speak of tripping?"}, {"kind": "defense", "who": "Rav Zevid", "line": "27b.5", "text": "He is in fact exempt even on purpose. The Mishnah speaks of tripping because of its next clause: if he was hurt by the jug, its owner pays only if he tripped."}]}, {"outcome": "stands", "answer": {"kind": "answer", "who": "Shmuel", "line": "27b.3", "text": "It was dark, so he could not see the jug."}, "steps": []}, {"outcome": "stands", "answer": {"kind": "answer", "who": "R. Yochanan", "line": "27b.3", "text": "The jug was around a corner, so he came on it without warning."}, "steps": []}, {"outcome": "stands", "answer": {"kind": "answer", "who": "Ulla", "line": "27b.6", "text": "Even when the jug is in plain sight, people do not usually watch the road, so tripping is not negligent."}, "steps": []}], "key_point": "Rav, Shmuel and R. Yochanan each find a reason he could not fairly be expected to avoid the jug; Ulla holds that not watching the road is simply normal.", "_group": "Worked example (hand-written, in the prompt)", "_gemara": [["27b.2", "§ The mishna teaches concerning the vessel placed in the public domain: If **another** person **came and stumbled on it and broke it,** he is **exempt.** The Gemara asks: **Why** is he **exempt?** Although this happened in the public domain, **he should examine** the road **and** then continue **walking.**"], ["27b.3", "The Sages of the **school of Rav said in the name of Rav:** The ruling of the mishna is taught **with regard to** one who placed not just one barrel in the road, but rather **filled the entire public domain with barrels,** blocking the path. Since the public domain belongs to everyone, a pedestrian is entitled to traverse the road even if it necessitates breaking the vessels. **Shmuel says:** The ruling of the mishna is **taught with regard to** a case where he broke it in **the dark.** Therefore, he could not have avoided breaking the barrel by examining the road in front of him. **Rabbi Yoḥanan says:** The ruling of the mishna is **taught with regard to** a case where the barrel was placed at **the corner** of the road, and so the pedestrian could not have seen it, as he rounded the corner, before stumbling on it."], ["27b.4", "**Rav Pappa said: The mishna is precise only according to either** the explanation of **Shmuel or** that of **Rabbi Yoḥanan,** but not that of Rav. **As, if** the mishna is explained **in accordance with** the explanation of **Rav, what** is the reason it refers **specifically** to a case where one **stumbled** on the barrel? **Even if he broke** the barrel intentionally he should not be liable to pay, as the owner of the barrel had no right to block the public road."], ["27b.5", "**Rav Zevid said in the name of Rava** in defense of Rav’s explanation: **The same is true even if he broke** the barrel intentionally. **And** as for **this** fact, **that** the *tanna* of the mishna **teaches** a case where **he stumbled,** it is **because he wants to teach** in **the last clause: And if he incurred damage due to** the vessel, **the owner of the *ḥavit* is liable** to pay **for his damage. As** this ruling applies **specifically when he stumbled, but** if **he broke** the barrel intentionally and incurred damage in the process, the owner of the barrel is **not** required to compensate him. **What is the reason** for this? Although the pedestrian had the right to break the barrel, **it is he who damaged himself,** by not being careful while breaking it. Therefore, in **the first clause** the mishna **teaches** a case where **he stumbled.** Accordingly, the mishna’s wording is precise according to Rav’s explanation as well."], ["27b.6", "**Rabbi Abba said to Rav Ashi** that **this is what they say in the West,** Eretz Yisrael, **in the name of Rabbi Ulla,** in explanation of the mishna: Even if the barrel is clearly visible, one who stumbles on it is exempt from liability **because the** typical **manner of people is not to examine the roads,** as they assume that the road is unobstructed. Therefore, one who breaks an item placed in the road as a result of not watching is not liable to pay restitution."]]}, {"daf": "bava_metzia_3", "id": "bm3-yosi", "section": null, "lines": {"from": "3a.3", "to": "3a.9"}, "shape": "search", "title": "Why doesn't R. Yosi hold back the garment?", "context": {"kind": "context", "text": "Two people hold a garment, each saying all of it is his; the Mishnah has them swear and split it. Elsewhere (37a), two people left 100 and 200 with one bailee, and each now says the 200 is his. The Rabbis give each 100 and hold back the other 100. R. Yosi holds back the whole 300 until the truth comes out, so the liar gains nothing."}, "question": {"kind": "question", "line": "3a.6", "text": "According to R. Yosi the entire 300 is held back, including each person's 100 that is definitely his. If so, the garment, which may be only one person's, should certainly be held back."}, "tries": [{"outcome": "stands", "answer": {"kind": "answer", "line": "3a.7", "text": "With the deposit, one of the two is certainly lying, and R. Yosi penalizes him. With the garment, neither may be lying: both may have picked it up at the same moment."}, "steps": []}, {"outcome": "rejected", "answer": {"kind": "answer", "line": "3a.8", "text": "R. Yosi holds back the money to pressure the liar into admitting, since he loses his own 100 until he does. Holding back a found garment costs the liar nothing, so it would not pressure him."}, "steps": [{"kind": "challenge", "line": "3a.9", "text": "The Mishnah also covers two people who each say he bought the garment and paid for it. Holding it back would cost the liar his money, so it would pressure him, yet the Mishnah still has them split it."}]}], "key_point": "R. Yosi holds back property only to penalize someone who is certainly lying, and in the garment case there may be no liar.", "_group": "Worked example (hand-written, in the prompt)", "_gemara": [["3a.3", "§ The Gemara suggests: **Let us say that the mishna** is **not in accordance with** the opinion of **Rabbi Yosei. As, if** you say that the ruling is **in accordance with** the opinion of **Rabbi Yosei, doesn’t he say** that a case cannot be decided in a manner in which there is no deterrent for one taking a false claim to court (37a)? He says this with regard to a case where two people deposited money with the same person. One deposited one hundred dinars and one deposited two hundred, and the bailee forgot which of them deposited the larger sum. Subsequently, each claimed ownership of the larger sum and was prepared to take an oath to that effect. The Rabbis say that each should receive the smaller sum and the remainder should be held until Elijah the prophet prophetically resolves the uncertainty. Rabbi Yosei says: **If so, what did** the **swindler lose? Rather, the entire** deposit **will be placed** in a safe place **until Elijah comes.**"], ["3a.4", "The Gemara counters: **Rather, what** is suggested? Is it suggested that the mishna is in accordance with the opinion of **the Rabbis,** who disagree with Rabbi Yosei? **Since the Rabbis say** there: **The remainder is placed** in a safe place **until Elijah comes, this** case of the mishna concerning the garment **is also comparable to the remainder** in the case of the deposit, **as it is uncertain** to whom the entire garment belongs. It should therefore be placed in a safe place until the matter is resolved."], ["3a.5", "The Gemara answers: **What** is **this** comparison? **Granted, if you say** that the mishna is in accordance with the opinion of **the Rabbis there,** in the case of the depositors, **where these one hundred dinars certainly belong to** only **one of them** and **the Rabbis say** that **it is placed** in a safe place **until Elijah comes, here,** in the case of this mishna, **where there is** room **to say that it belongs to both of them, the Rabbis say** that **they divide** it **with** the proviso that they take **an oath.**"], ["3a.6", "**But if you say** that the mishna **is** in accordance with the opinion of **Rabbi Yosei,** there is a difficulty. **Now** consider, **if there,** in a case **where it is certain that there are one hundred dinars** that belong **to one** of the litigants **and there are one hundred dinars** that belong **to** the other **one,** nevertheless, **Rabbi Yosei says** that the entire sum **is placed** in a safe place **until Elijah comes, here, where there is** room **to say that it** all **belongs to** only **one of them, all the more so** is it **not** clear that it should be placed in a safe place until Elijah comes, as one of the claims may be entirely fraudulent?"], ["3a.7", "The Gemara rejects this suggestion: **You may even say** that the mishna is in accordance with the opinion of **Rabbi Yosei: There,** in the case of the deposit, **there is certainly a swindler** between the two depositors. By contrast, **here,** in the case of the mishna, **who is to say that there is a swindler? Say** that **both of them lifted** the garment **at the same time,** and therefore there is no reason to penalize them by placing the garment in a safe place."], ["3a.8", "**Alternatively,** there is room to distinguish between the cases: **There, Rabbi Yosei penalizes** the **swindler** by confiscating his deposit **so that he will admit** that he lied in order to receive his original deposit of one hundred dinars from the bailee. **Here,** in the case of the garment, **what loss** would a swindler **incur that** would prompt him to **admit** that he is lying? If the item is placed in a safe place, he loses nothing."], ["3a.9", "The Gemara rejects this alternative explanation: This distinction **works out well** in the case of **a found item** where he did not pay anything for it. Consequently, he has no incentive to admit that he lied. But in a case of **buying and selling, what is there to say?** Both parties paid for the item and prefer to receive the item. **Rather,** the distinction **is clearly as we explained initially.** The difference between the cases is that in the mishna, there is no certainty that one of them is lying."]]}, {"daf": "hullin_88", "id": "h88-blood", "section": null, "lines": {"from": "88a.4", "to": "88a.6"}, "shape": "dispute", "title": "How much of the blood must be covered?", "context": {"kind": "context", "text": "After slaughtering a bird or a wild animal, one must cover its blood with earth. The Mishnah requires covering even blood that spurted away from the rest or stayed on the knife."}, "source": {"kind": "verse", "ref": "Leviticus 17:13", "he": "וְשָׁפַךְ אֶת דָּמוֹ וְכִסָּהוּ בֶּעָפָר", "text": "\"He shall pour out **its blood** and cover it with earth.\" The three positions read \"its blood\" differently."}, "positions": [{"who": "The Rabbis", "line": "88a.6", "text": "\"Its blood\" means **all** of the blood, so every drop must be covered.", "era": "tanna"}, {"who": "R. Yehuda", "line": "88a.6", "text": "\"Its blood\" includes **any part** of the blood, so covering some of it is enough.", "era": "tanna"}, {"who": "Rabban Shimon b. Gamliel", "line": "88a.6", "text": "\"Its blood\" is the **life-blood**, the blood that flows as the animal dies.", "era": "tanna"}], "cases": [{"label": "Blood that spurted away or stayed on the knife", "outcomes": [{"text": "**Must be covered**", "tag": "applies"}, {"text": "**Exempt** if other blood was covered", "tag": "not-applies"}, {"text": "**Exempt** once the life-blood was covered", "tag": "not-applies"}]}], "key_point": "All three agree that the verse decides the case; they disagree on how much of the blood \"its blood\" means.", "_group": "Worked example (hand-written, in the prompt)", "_gemara": [["88a.4", "§ The mishna teaches that one is obligated to cover **blood that spurts** outside the pit over which the animal was slaughtered, or onto the wall, **and** blood **that** remained **on the** slaughtering **knife.** With regard to this *halakha*, **the Sages taught** in a *baraita*: The verse states: **“And he shall cover it”** (Leviticus 17:13), which **teaches that** one is **obligated to cover blood that spurted and** blood **that** remained **on the** slaughtering **knife. Rabbi Yehuda said: When** is this the *halakha*? **When there is no blood except that** blood. **But** if **there is** other **blood that is not that** blood, one is **exempt from covering** it."], ["88a.5", "**It is taught** in **another** *baraita*: The term: **“And he shall cover it,” teaches that** one is **obligated to cover all** of the **blood. From here** the Sages **stated:** With regard to **blood that spurts out and** blood **that** remains **on the sides** of the animal’s throat where it was slaughtered, one is **obligated to cover** it. **Rabban Shimon ben Gamliel said: In what** case **is this statement said?** It is said in a case **where** one **did not** already **cover the blood of the soul,** i.e., the blood that flows from the place of slaughter as the animal dies. **But if** one already **covered the blood of the soul,** he is **exempt from** the obligation **to cover** the blood that spurted out or the blood remaining on the sides of the animal’s neck in the area of slaughter."], ["88a.6", "The Gemara asks: **With regard to what** matter **do they disagree?** The Gemara responds: **The Rabbis hold** that the expression: **“Its blood”** (Leviticus 17:13), indicates an obligation to cover **all of its blood,** even the blood that spurts out. **Rabbi Yehuda holds** that **“its blood”** indicates that one may fulfill the mitzva with any part of the blood, **even** with **a small amount of its blood. And Rabban Shimon ben Gamliel holds** that **“its blood”** refers to the **special** blood, i.e., the blood of the soul."]]}];const REVIEW=false;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const SHAPES={search:'A search with a dead end',answers:'Answers side by side',dispute:'A dispute over one source',sources:'Several sources for one rule',contradiction:'Contradiction and resolution',other:'Proposed new shape'};
+const list=document.getElementById('list'),jump=document.getElementById('jump');let grp=null,html='';
+ITEMS.forEach((d,i)=>{
+ if(d._group!==grp){grp=d._group;html+=`<h2 class="grp" id="g${i}">${esc(grp)}</h2>`;jump.insertAdjacentHTML('beforeend',`<option value="g${i}">${esc(grp)}</option>`)}
+ if(d._skip){html+=`<div class="card"><div class="meta"><b>No diagram</b> <span>${esc(d._skip.lines?d._skip.lines.from+'–'+d._skip.lines.to:'')}</span></div><p class="skip">${esc(d._skip.title||'')}: ${esc(d._skip.reason||'')}</p>${REVIEW?form('skip_'+d.daf+'_'+i,true):''}</div>`;return}
+ const sh=d.shape||'other',rid=(d.daf+'_'+(d.id||i)).replace(/[^\w.-]/g,'_');
+ const gem=(d._gemara||[]).map(([l,t])=>`<p><code>${esc(l)}</code>${esc(t).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\*([^*]+)\*/g,'<i>$1</i>')}</p>`).join('');
+ html+=`<div class="card" id="c${i}"><div class="meta"><span class="shape ${sh==='other'?'other':''}">${esc(SHAPES[sh]||sh)}</span><b>${esc(d.daf)}</b><span>${esc(d.lines?d.lines.from+'–'+d.lines.to:'')}</span>${d.section?`<span>section ${esc(d.section)}</span>`:''}</div>
+  ${d.proposed?`<div class="prop"><b>Proposed shape: ${esc(d.proposed.name||'')}</b>${esc(d.proposed.description||'')}</div>`:''}
+  <div class="stage ado" data-i="${i}"></div>
+  ${gem?`<details class="gem"><summary>The Gemara (${(d._gemara||[]).length} lines)</summary>${gem}</details>`:''}
+  ${REVIEW?form(rid,false):''}</div>`;
+});
+list.innerHTML=html;
+document.querySelectorAll('.stage').forEach(el=>{el.innerHTML=AnyDafOutline.diagram(ITEMS[+el.dataset.i],0,'en')});
+jump.onchange=()=>document.getElementById(jump.value).scrollIntoView({behavior:'smooth'});
+document.querySelectorAll('[data-theme]').forEach(b=>b.onclick=()=>{document.documentElement.dataset.theme=b.dataset.theme;document.querySelectorAll('[data-theme]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.stage').forEach(s=>s.classList.toggle('phone',b.dataset.w==='phone'));document.querySelectorAll('[data-w]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+function form(id,skip){const o=skip?['Right: no diagram','Should have one']:['Good as is','Small fixes','Wrong shape','Should have no diagram'];
+ return `<form class="rv" data-id="${id}"><div class="opts">${o.map(x=>`<label><input type="radio" name="v" value="${esc(x)}"> ${esc(x)}</label>`).join('')}</div><textarea name="note" placeholder="Notes: wording, missing steps, a better shape…"></textarea><div class="row"><button>Save</button><span class="st"></span></div></form>`}
+
+</script>
+
