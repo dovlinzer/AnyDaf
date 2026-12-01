@@ -458,13 +458,15 @@ def write_runtime_diagrams(out, index):
         return
     have = {x["key"][: -len(x["mark"]) - 1] if x.get("mark") else x["key"] for x in index}
     per = {}
-    for f in sorted((DIAGRAMS / "results" / WITH_DIAGRAMS).glob("*__*.json")):
-        key = f.name.split("__")[0]
+    # the run's results, and the hand-written worked examples (examples/<key>.json, one diagram each)
+    srcs = [(f.name.split("__")[0], f) for f in sorted((DIAGRAMS / "results" / WITH_DIAGRAMS).glob("*__*.json"))]
+    srcs += [(f.stem, f) for f in sorted((DIAGRAMS / "examples").glob("*.json"))]
+    for key, f in srcs:
         if key in have:
             continue
         tr_, _ = parse_dir_name(key)
         j = json.loads(f.read_text(encoding="utf-8"))
-        for dg in j.get("diagrams") or []:
+        for dg in j.get("diagrams") or ([j] if j.get("shape") else []):
             ln = dg.get("lines") or {}
             a, b = (int(re.match(r"\d+", ln.get(k) or "0").group()) for k in ("from", "to"))
             for n in range(a, b + 1) if a and b else []:
