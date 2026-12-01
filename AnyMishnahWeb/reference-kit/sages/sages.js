@@ -827,8 +827,8 @@
           tip: 'בכל תא: החכמים המצוטטים ביותר, לפי א״ב (״עוד״ מוסיף את השאר). לחיצה על שם מציגה את רבותיו, תלמידיו ובני דורו.' },
   };
   const ct = (k, ...a) => (CW[S.o.lang] || CW.en)[k].replace(/\{(\d)\}/g, (_, i) => a[i]);
-  // clay (Mishnah): only the sages the Mishnah names, and only the Zugot and the tanna'im
-  const simple = () => !!S.o.clay;
+  // clay on the Mishnah: only the sages the Mishnah names, and only the Zugot and the tanna'im (iTalmud can have the clay box with the full Shas chart)
+  const simple = () => !!S.o.clay && S.o.corpus === 'mishnah';
   const inChart = x => ['tanna', 'amora', 'zug'].includes(x.kind) && !(simple() && (x.kind === 'amora' || (x.kind !== 'zug' && !countOf(x))));   // the Zugot all stand in the Mishnah (Avot 1, Eduyot, Chagigah 2:2), but their bare names (Hillel, Shammai) are not matched by the name counter, so their count is 0
   const searchable = x => ['tanna', 'zug'].includes(x.kind) || (!simple() && x.kind === 'amora');   // search reaches every tanna, counted in the Mishnah or not
   const COLS = ['Z', 'T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'TA', 'A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A7', 'A8', '?'];
@@ -1045,6 +1045,8 @@
     open,
     close,
     // the chart opens with every sage listed (a host setting), redrawn if it is on screen
+    // the clay box (pictures, Pirkei Avot sayings) on or off (a host setting); takes effect the next time a box opens
+    setClay(v) { S.o.clay = !!v; },
     setChartAllOpen(v) { S.o.chartAllOpen = !!v; C.open.clear(); if (C.host && S.data) chartDraw(); },
     chart,          // render the Shas-wide chart into an element (a page of its own)
     openChart,      // or open it over the page

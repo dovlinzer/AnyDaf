@@ -30,6 +30,8 @@ AnySages.init({base: 'sages/',            // where the site serves sages.json an
 AnySages.open('rabbi-akiva');             // the relationship box, for any key of sages.json
 AnySages.chart(element);                  // the Shas-wide chart, rendered into a page
 AnySages.openChart();                     // or opened over the page
+AnySages.setClay(true);                   // clay figures + Pirkei Avot sayings in the box (init option `clay`);
+                                          // the chart is cut to the Mishnah's sages only with corpus 'mishnah'
 ```
 The site copies `sages.json` and `quoted.json` to `base` and inlines (or loads) `sages.js` and
 `sages.css`. iTalmud: `AnyDafWeb/prototype/build_prototype.py` (`SAGES_KIT`), opened from a

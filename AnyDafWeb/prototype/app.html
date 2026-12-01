@@ -802,6 +802,8 @@ __SPRITE__
    <div class="grp"><span class="gl">Sages</span>
     <label class="tog" title="Open the chart of the sages with every name in each box"><input type="checkbox" id="sagesAllTog"> Sages chart: show every sage</label>
     <p class="sh">Off: the chart lists the best-known sages in each box, with the rest a click away.</p>
+    <label class="tog" title="Show each sage's relationships with pictures, as Illustrated Mishna does"><input type="checkbox" id="sagesClayTog"> Illustrated sages</label>
+    <p class="sh">A sage’s teachers and students as figures, with his sayings from Pirkei Avot beside his picture.</p>
     <a class="fine" href="sages" target="_blank" rel="noopener">The chart as a page ↗</a>
    </div>
   </div>
@@ -2370,6 +2372,8 @@ $('swinClose').onclick=()=>{$('swin').hidden=true};
 $('swinAll').onclick=()=>AnySages.openChart();
 $('sagesBtn').onclick=()=>AnySages.openChart();
 $('sagesAllTog').checked=!!prefs.sagesAll;
+$('sagesClayTog').checked=!!prefs.sagesClay;
+$('sagesClayTog').onchange=()=>{prefs.sagesClay=$('sagesClayTog').checked;savePrefs();AnySages.setClay(prefs.sagesClay)};
 $('sagesAllTog').onchange=()=>{prefs.sagesAll=$('sagesAllTog').checked;savePrefs();AnySages.setChartAllOpen(prefs.sagesAll)};
 // The last window touched sits on top.
 let zTop=20;function front(w){w.style.zIndex=++zTop}
@@ -2983,7 +2987,7 @@ $('dedDlg').addEventListener('click',e=>{if(e.target===$('dedDlg'))$('dedDlg').c
 <script>__SAGES_JS__</script>
 <script>
 // The relationship box (shared kit): a place a sage is named becomes a link to that daf here
-AnySages.init({base:'sages/',corpus:'bavli',lang:RTL?'he':'en',chartAllOpen:!!prefs.sagesAll,
+AnySages.init({base:'sages/',corpus:'bavli',lang:RTL?'he':'en',chartAllOpen:!!prefs.sagesAll,clay:!!prefs.sagesClay,
  credit:'Rabbi icon created by <a href="https://www.flaticon.com/free-icons/rabbi" target="_blank" rel="noopener" title="rabbi icons">Magnific – Flaticon</a> · Sayings from Pirkei Avot: Hebrew from the Torat Emet text (public domain), via Sefaria. English for chapters 3 to 6 based on the Sefaria Community Translation (CC0), smoothed by Claude; chapters 1 and 2 our own translation from the Hebrew, written by Claude. All under review. · Notable passages: chosen by Sefaria, excerpted from the William Davidson Edition (Koren Publishers, CC BY-NC 4.0), via Sefaria.',
  tractateName:tr=>{const x=TRACTATES.find(t=>t.text===tr||t.name===tr);return x?(RTL?x.he:x.name):tr},
  link:(corpus,tr,place)=>{const x=TRACTATES.find(t=>t.text===tr||t.name===tr);return x?hashFor(x.name,parseInt(place)):'#'}});
@@ -3168,7 +3172,8 @@ function firstHebWord(){const he=[...document.querySelectorAll('#text .item .he'
  const tw=document.createTreeWalker(he,NodeFilter.SHOW_TEXT);let n;while((n=tw.nextNode())){const m=/[א-ת][^\s]*/.exec(n.data);if(m){const r=document.createRange();r.setStart(n,m.index);r.setEnd(n,m.index+m[0].length);return{he,r:r.getBoundingClientRect()}}}return null}
 const shown=sel=>until(()=>[...document.querySelectorAll(sel)].find(vis),3000);
 const TOUR=[
- {t:'Welcome',x:'This tour shows the parts of the page, one at a time. Use Next and Back (or the arrow keys); Esc ends it. You can take it again from the ? button.',el:()=>$('outPick')||document.querySelector('.bar')},
+ {t:'Welcome',x:'This tour shows the parts of the page, one at a time. Use Next and Back (or the arrow keys); Esc ends it. You can take it again from the ? button.',el:()=>null},
+ {t:'Choose a daf',x:'Pick a daf from this menu. For now it lists the dafim that have an outline.',el:()=>{const o=$('outPick');return o&&!o.hidden&&vis(o)?o:null}},
  {t:'Study tools',x:'The outline, charts, illustrations and diagrams are separate tools. Turn on the ones you want; with the outline off, each chart and picture shows under its section. Settings can also give the charts and pictures a panel of their own.',el:()=>{needOutline();const t=$('tools');return t&&!t.hidden&&vis(t)?t:null}},
  {t:'The outline',x:'The daf’s argument, section by section, in the order the Gemara gives it. Click a heading’s arrow to open it.',el:()=>inOutline('.ado-node')},
  {t:'Open, fold, summarize',x:'Open every section at once, fold them back, or jump to the summary of the whole daf.',el:()=>document.querySelector('#outHead .ado-foldbar')},
@@ -3202,7 +3207,8 @@ const TOUR=[
   leave:()=>{if(!$('rwin').hidden)$('resBtn').click()}},
  {t:'The Sages of the Talmud',x:'All the sages, by generation and place, and how they are connected.',el:()=>$('sagesBtn')},
  {t:'Settings',x:'Layout (including “Daf at center” and a panel of its own for the charts and pictures), detail level, colors by speaker, all terms, margin sources and more.',el:()=>$('moreBtn')},
- {t:'Help',x:'The full guide, with a “Show me” for each part. That’s the tour!',el:()=>$('helpBtn')},
+ {t:'Help',x:'Click the ? at any time to open the help panel: the full guide, with a “Show me” for each part, and this tour again.',el:()=>$('helpBtn')},
+ {t:'The help panel',x:'Search the guide, or open any section; the ? closes it again. That’s the tour!',el:async()=>{setHelp(true);return shown('#helpPanel')},leave:()=>setHelp(false)},
 ];
 let tourAt=-1,tourEl=null,tourCard=null,tourRingEl=null,tourTok=0;
 function tourPlace(){if(tourAt<0)return;const c=tourCard,r=tourEl&&tourEl.isConnected?tourEl.getBoundingClientRect():null,W=innerWidth,H=innerHeight,cw=c.offsetWidth,ch=c.offsetHeight;
@@ -3239,9 +3245,7 @@ addEventListener('keydown',e=>{if(tourAt<0)return;if(e.key==='Escape'){tourEnd()
 $('helpTour').onclick=tourStart;HELP_SHOW.tour=tourStart;window.startTour=tourStart;
 // offered once, on a first visit (English interface; ?tour in a link starts it)
 if(!RTL&&q.has('tour'))until(()=>D).then(()=>setTimeout(tourStart,2500));   // after the page's own first daf has settled
-else if(!RTL&&!prefs.tourSeen)until(()=>D,15000).then(ok=>{if(!ok||prefs.tourSeen||tourAt>=0)return;const o=document.createElement('div');o.className='touroffer';
- o.innerHTML='<span>New here? Take a one-minute tour of the page.</span><button class="go">Start the tour</button><button>No thanks</button>';document.body.append(o);
- o.onclick=e=>{const b=e.target.closest('button');if(!b)return;prefs.tourSeen=true;savePrefs();o.remove();if(b.classList.contains('go'))tourStart()}});
+else if(!RTL&&!prefs.tourSeen)until(()=>D,15000).then(ok=>{if(!ok||prefs.tourSeen||tourAt>=0)return;setTimeout(()=>{if(!prefs.tourSeen&&tourAt<0)tourStart()},2500)});   // a first visit opens on the tour
 function show(k){const f=HELP_SHOW[k];if(f)Promise.resolve(f()).catch(e=>console.warn('help',k,e))}
 window.helpShow=show;
 if(q.get('show'))until(()=>secs.length).then(()=>setTimeout(()=>show(q.get('show')),800));

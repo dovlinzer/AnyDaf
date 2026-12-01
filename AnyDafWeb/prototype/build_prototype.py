@@ -15,6 +15,7 @@ import argparse
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -560,7 +561,7 @@ def sages_page(html):
             "var he=(new URLSearchParams(location.search).get('lang')||p.ui)==='he';"
             "if(he){document.documentElement.dir='rtl';document.getElementById('sgh1').textContent='חכמי התלמוד';document.getElementById('sgback').textContent='חזרה לתלמוד המאויר'}"
             "var T=function(tr){return TRACTATES.find(function(t){return t.text===tr||t.name===tr})};"
-            "AnySages.init({base:'sages/',corpus:'bavli',lang:he?'he':'en',chartAllOpen:!!p.sagesAll,"
+            "AnySages.init({base:'sages/',corpus:'bavli',lang:he?'he':'en',chartAllOpen:!!p.sagesAll,clay:!!p.sagesClay,"
             "credit:'Rabbi icon created by <a href=\"https://www.flaticon.com/free-icons/rabbi\" target=\"_blank\" rel=\"noopener\">Magnific – Flaticon</a> · Sayings from Pirkei Avot: Hebrew from the Torat Emet text (public domain), via Sefaria. English for chapters 3 to 6 based on the Sefaria Community Translation (CC0), smoothed by Claude; chapters 1 and 2 our own translation from the Hebrew, written by Claude. All under review. · Notable passages: chosen by Sefaria, excerpted from the William Davidson Edition (Koren Publishers, CC BY-NC 4.0), via Sefaria.',"
             "tractateName:function(tr){var x=T(tr);return x?(he?x.he:x.name):tr},"
             "link:function(c,tr,place){var x=T(tr);return x?'./#'+x.name.replace(/’/g,\"'\").replace(/ /g,'_')+'/'+parseInt(place):'#'}});"
@@ -668,3 +669,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+    shutil.rmtree(out / "sages" / "fig", ignore_errors=True)   # the clay pictures (Settings: Illustrated sages)
+    shutil.copytree(SAGES_KIT / "fig", out / "sages" / "fig", ignore=shutil.ignore_patterns("spare"))
