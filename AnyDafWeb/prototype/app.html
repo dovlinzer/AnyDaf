@@ -112,6 +112,7 @@ body.voices .vc-conclusion{font-weight:700}
 .vkey[hidden],body:not(.voices) .vkey,body:not(.voices) .vcl{display:none}
 #gem[data-mode="shiur"] .vkey{display:none}
 .vkey .vnote{cursor:help}
+#pageLay .plk rect{fill:var(--teal)}
 #pageLay .vcl{mix-blend-mode:lighten}#pageLay .vcl rect{fill:var(--vc)}
 .vkey span{display:inline-flex;align-items:center;gap:.3rem}.vkey i{width:.7rem;height:.7rem;border-radius:2px;background:var(--vc);display:inline-block}
 
@@ -966,7 +967,37 @@ const mu=(html,he)=>RTL||!(MEASURES_IN_TEXT||prefs.textLinks)?html:AnyDafMeasure
 // Settings → Text → "Links in the text" (prefs.textLinks): sages' names (once a line) and measures in the Gemara's
 // English and the shiur, underlined as in the outline. TL is this daf's sage matcher, or null.
 let TL=null;
-const sl=html=>TL?TL(html,new Set()):html;   // the Reference is English only so far
+const sl=html=>TL?TL(html,new Set()):html;
+// The same links in the Hebrew of a line (and so on the daf scan), but only for a sage or a measure the line's
+// English already links: the English settles what an ambiguous Hebrew word means (סלע a sela or a rock, אמה a cubit
+// or a maidservant, bare רב). Words are compared without vowels or cantillation. HL[label] = the marks of each
+// Gemara line, [first word, last word, 's'|'m', sage index | unit key], words counted by whitespace.
+let HL={};
+const hePlain=t=>t.replace(/[\u0591-\u05C7]/g,'').replace(/[׳`’]/g,"'").replace(/[״“”]/g,'"').replace(/^[(\["']+/,'').replace(/[.,:;?!)\]"']+$/,'').replace(/^ר$/,"ר'");
+const HE_PRE=/^[ודלבהכשמ]{1,2}/,HE_UNIT={};
+(AnyDafMeasures.UNITS||[]).forEach(([k,,he])=>{(HE_UNIT[k]=HE_UNIT[k]||[]).push(new RegExp(`^[והבלמשכד]{0,3}(?:${he})$`))});
+function heLinks(he,en){
+ const sg=[...new Set([...en.matchAll(/data-sage="(\d+)"/g)].map(m=>+m[1]))],ms=[...new Set([...en.matchAll(/data-m="([^"]+)"/g)].map(m=>m[1]))];
+ const toks=he.trim().split(/\s+/);if(!sg.length&&!ms.length)return{html:esc(he),marks:[]};
+ const raw=he.trim().split(/(?<=\S)(?=\s)|(?<=\s)(?=\S)/);   // words and the spaces between them
+ const pl=toks.map(t=>hePlain(t).replace(/'$/,"'")),used=new Set(),marks=[];
+ const free=(p,n)=>{for(let j=p;j<p+n;j++)if(j>=pl.length||used.has(j))return false;return true};
+ const take=(p,n,k,v)=>{for(let j=p;j<p+n;j++)used.add(j);marks.push([p,p+n-1,k,v])};
+ const first=(w,t)=>t===w||t.replace(HE_PRE,'')===w||(w==='רבי'&&(t==="ר'"||t.replace(HE_PRE,'')==="ר'"||/^[וד]?א"ר$/.test(t)));
+ sg.forEach(i=>{const nm=((D.sages||[])[i]||{}).he;if(!nm)return;const w=nm.split(/\s+/);
+  for(let p=0;p<pl.length;p++){if(!free(p,w.length)||!first(w[0],pl[p])||!w.slice(1).every((x,j)=>pl[p+1+j]===x))continue;
+   // a bare title (Rav, Rebbi) only where it stands alone: before a colon, or before "said"
+   if(w.length===1&&/^(רב|רבי)$/.test(w[0])&&!(/[:,]$/.test(toks[p])||/^ו?אמר$/.test(pl[p+1]||'')))continue;
+   take(p,w.length,'s',i);break}});
+ ms.forEach(k=>{const rs=HE_UNIT[k]||[];
+  for(let p=0;p<pl.length;p++){if(free(p,1)&&rs.some(r=>r.test(pl[p]))){take(p,1,'m',k);break}
+   if(free(p,2)&&rs.some(r=>r.test(pl[p]+' '+(pl[p+1]||'')))){take(p,2,'m',k);break}}});
+ if(!marks.length)return{html:esc(he),marks};
+ const at={};marks.forEach(m=>at[m[0]]=m);let html='',ti=-1,open=null;
+ raw.forEach(x=>{if(/^\s+$/.test(x)){html+=x;return}ti++;const m=at[ti];
+  if(m){open=m;html+=m[2]==='s'?`<button type="button" class="ado-sage" data-sage="${m[3]}">`:`<span class="mu" data-m="${m[3]}" tabindex="0" role="button" title="Tap for sizes">`}
+  html+=esc(x);if(open&&ti===open[1]){html+=open[2]==='s'?'</button>':'</span>';open=null}});
+ return{html,marks}}   // the Reference is English only so far
 const muOut=(html,seen)=>RTL?html:AnyDafMeasures.tag(html,'',seen);
 const prefs=(()=>{try{return JSON.parse(localStorage.getItem('adw')||'{}')}catch(e){return {}}})();
 function savePrefs(){try{localStorage.setItem('adw',JSON.stringify(prefs))}catch(e){}}
@@ -1066,10 +1097,14 @@ const firstAmud=s=>(s.from&&String(s.from).split('.')[0])||(String(s.amud||'').m
 // A daf with a Hebrew outline is the Israeli version: the Gemara with Steinsaltz's Hebrew
 // explanation in place of the English, and no English shiur (text or audio).
 let HE=false;
-const hxOf=it=>HE&&it.hx?`<p class="en hx" lang="he" dir="rtl">${md(it.hx)}</p>`:`<p class="en">${sl(mu(md(it.en),it.he))}</p>`;
+const hxOf=(it,en)=>HE&&it.hx?`<p class="en hx" lang="he" dir="rtl">${md(it.hx)}</p>`:`<p class="en">${en??sl(mu(md(it.en),it.he))}</p>`;
+const LINKS=()=>!!prefs.textLinks&&!RTL;
+// one Gemara line's Hebrew and English, with the links when they're on
+function lineHtml(it){const en=HE&&it.hx?null:sl(mu(md(it.en),it.he)),h=LINKS()&&en?heLinks(it.he,en):null;
+ if(h&&h.marks.length)HL[it.l]=h.marks;return{he:h?h.html:esc(it.he),en:hxOf(it,en)}}
 function renderDaf(d){
  D=d;current=null;
- TL=prefs.textLinks&&!RTL&&(d.sages||[]).length?AnyDafOutline.sageLinker(d.sages,'en'):null;
+ TL=prefs.textLinks&&!RTL&&(d.sages||[]).length?AnyDafOutline.sageLinker(d.sages,'en'):null;HL={};
  HE=RTL||!!(d.outline&&d.outline.lang==='he');document.body.classList.toggle('hemode',HE);
  const LS=HE?[['he','א','הגמרא בלבד'],['both','א+ביאור','הגמרא והביאור'],['en','ביאור','הביאור בלבד']]:[['he','א','Hebrew only'],['both','אA','Hebrew and English'],['en','A','English only']];
  LS.forEach(([l,t,a])=>document.querySelectorAll(`.seg.lang [data-l="${l}"]`).forEach(b=>{b.textContent=t;b.setAttribute('aria-label',a)}));
@@ -1080,7 +1115,7 @@ function renderDaf(d){
  let last='';
  $('text').innerHTML=d.items.map((it,i)=>{const am=it.l.split('.')[0];
   const brk=am!==last?`<div class="amudbreak" data-amud="${esc(am)}">${esc(amudName(d,am))}</div>`:'';last=am;
-  return `${brk}<div class="item${it.ctx?' ctx':''}" data-i="${i}"><span class="lab" hidden>${esc(it.l)}</span><div>${it.ctx?`<div class="note">${esc(tr(it.ctx))}</div>`:''}<p class="he" lang="he">${esc(it.he)}</p>${hxOf(it)}</div></div>`}).join('')
+  return `${brk}<div class="item${it.ctx?' ctx':''}" data-i="${i}"><span class="lab" hidden>${esc(it.l)}</span><div>${it.ctx?`<div class="note">${esc(tr(it.ctx))}</div>`:''}${(x=>`<p class="he" lang="he">${x.he}</p>${x.en}`)(lineHtml(it))}</div></div>`}).join('')
   +(HE?`<p class="credit" lang="he" dir="rtl">הביאור: ביאור הרב שטיינזלץ, מהדורת ויליאם דוידסון, ספריא (CC BY-NC).</p>`
       :`<p class="credit">English: The William Davidson Talmud, Sefaria (CC BY-NC).</p>`);
  itemEls=[...document.querySelectorAll('#text .item')];itemOrd=d.items.map(it=>d.order[it.l]);
@@ -1089,10 +1124,10 @@ function renderDaf(d){
  $('shiur').innerHTML=d.shiur.length?d.shiur.map(b=>{
   if(b.t==='amud')return `<div class="amudbreak">${esc(amudName(d,b.x))}</div>`;
   if(b.t==='h2')return `<h2>${md(b.x)}</h2>`;if(b.t==='h3')return `<h3>${md(b.x)}</h3>`;if(b.t==='hr')return '<hr>';
-  if(b.t==='q')return b.pairs.map(q=>`<div class="quote" data-o="${q.o??-1}"><span class="q-lab">${esc(q.l||'')}</span><p class="q-he" lang="he">${esc(q.he)}</p><p class="q-en">${sl(mu(md(q.en),q.he))}</p></div>`).join('');
+  if(b.t==='q')return b.pairs.map(q=>`<div class="quote" data-o="${q.o??-1}"><span class="q-lab">${esc(q.l||'')}</span>${(en=>{const h=LINKS()?heLinks(q.he,en):null;return `<p class="q-he" lang="he">${h?h.html:esc(q.he)}</p><p class="q-en">${en}</p>`})(sl(mu(md(q.en),q.he)))}</div>`).join('');
   return `<p>${sl(mu(md(b.x)))}</p>`}).join(''):'<p>There is no written shiur for this daf yet.</p>';
  quoteEls=[...document.querySelectorAll('#shiur .quote')].filter(q=>+q.dataset.o>=0);
- decorateXrefs(d);
+ decorateXrefs(d);if(amudShown)drawPageLinks(amudShown);
  // Outline
  // Settings "Key terms / All terms on the daf": the rest of the daf's terms (marked `more`) join the glossary and the links
  const terms=(d.keyTerms||[]).filter(t=>prefs.allTerms||!t.more);
@@ -1218,9 +1253,9 @@ function drawLayout(a){const L=layOf(a),svg=$('pageLay');closePop();hovEl=null;
  svg.innerHTML=Object.entries(L.g).map(([l,bs])=>bs.map(b=>r(b,'g',`data-l="${esc(l)}"`)).join('')).join('')
   +L.c.map((c,i)=>c.boxes.map(b=>r(b,'c',`data-c="${i}"`)).join('')).join('');
  if(current)markLayout(secs.find(x=>x.id===current));
- paintPageVoices(a)}
+ paintPageVoices(a);drawPageLinks(a)}
 function markLayout(s){const L=layOf(amudShown);if(!L||!s)return;const on=o=>s.a!=null&&o!=null&&o>=s.a&&o<=s.b;
- $('pageLay').querySelectorAll('rect').forEach(el=>{const l=el.dataset.l??L.c[+el.dataset.c].on;el.classList.toggle('on',on(D.order[l]))});
+ $('pageLay').querySelectorAll('rect.g,rect.c').forEach(el=>{const l=el.dataset.l??L.c[+el.dataset.c].on;el.classList.toggle('on',on(D.order[l]))});
  $('pageLay').querySelectorAll('.secp').forEach(e=>e.remove());
  const bs=Object.entries(L.g).filter(([l])=>on(D.order[l])).flatMap(([,b])=>b);if(bs.length)$('pageLay').prepend(outlinePath(rowHulls(bs),'secp'))}
 // Stay on the amud in view when the section is on it; otherwise its first amud with live text.
@@ -1232,14 +1267,36 @@ function scrollPageTo(){const b=$('pageImg'),first=$('pageLay').querySelector('r
   const top=r.top-br.top+b.scrollTop-b.clientHeight*.18,left=r.left+r.width/2-br.left+b.scrollLeft-b.clientWidth/2;
   b.scrollTo({top:Math.max(0,top),left:Math.max(0,left),behavior:'smooth'})};
  $('pageEl').complete?run():$('pageEl').addEventListener('load',run,{once:true})}
-function hitAt(x,y){const L=layOf(amudShown);if(!L)return null;const r=$('pageEl').getBoundingClientRect();
+// Rashi and Tosafot (L.c) count only for the long press / right-click lookup (withC): a tap or hover on them
+// marks nothing for now (author, 2026-12-01: the commentaries aren't texts the site engages yet)
+function hitAt(x,y,withC){const L=layOf(amudShown);if(!L)return null;const r=$('pageEl').getBoundingClientRect();
  const fx=(x-r.left)/r.width,fy=(y-r.top)/r.height,pad=.002;   // r: the scan itself, not the strip beside it
  const inb=b=>fx>=b[0]-pad&&fx<=b[0]+b[2]+pad&&fy>=b[1]-pad&&fy<=b[1]+b[3]+pad;
  for(const [l,bs] of Object.entries(L.g))if(bs.some(inb))return{l};
- for(let i=0;i<L.c.length;i++)if(L.c[i].boxes.some(inb))return{c:i};
+ if(withC)for(let i=0;i<L.c.length;i++)if(L.c[i].boxes.some(inb))return{c:i};
  return null}
+// Links on the scan (Settings → Text → Links in the text): each linked word of the Hebrew (HL) underlined in
+// teal under its printed words; PLK holds their boxes, as fractions of the page, for taps.
+let PLK=[];
+function drawPageLinks(a){const svg=$('pageLay');svg.querySelectorAll('.plk').forEach(g=>g.remove());PLK=[];
+ const L=layOf(a);if(!LINKS()||!L||!L.w||!D)return;let out='';
+ for(const [l,marks] of Object.entries(HL)){const rows=L.w[l],it=(D.items||[]).find(x=>x.l===l);if(l.split('.')[0]!==a||!rows||!it)continue;
+  const start=[],cnt=[];let hw=0;it.he.trim().split(/\s+/).forEach((tok,ti)=>{const c=(tok.match(HWRE)||[]).length;start[ti]=hw;cnt[ti]=c;hw+=c});
+  marks.forEach(([p,q,k,v])=>{if(start[p]==null||start[q]==null)return;const lo=start[p],hi=start[q]+cnt[q]-1;
+   for(const w of rows){let x0=1e9,x1=-1;for(let j=2;j<w.length;j+=3)if(w[j+2]>=lo&&w[j+2]<=hi){x0=Math.min(x0,w[j]);x1=Math.max(x1,w[j]+w[j+1])}
+    if(x1<0)continue;const x=x0/1e4,wd=(x1-x0)/1e4,y=w[0]/1e4,h=w[1]/1e4;
+    PLK.push({x,y,w:wd,h,k,v});out+=`<rect x="${x}" y="${y+h*.96}" width="${wd}" height="${Math.max(h*.07,.0012)}"/>`}})}
+ if(out)svg.insertAdjacentHTML('beforeend',`<g class="plk">${out}</g>`)}
+function linkAt(x,y){if(!PLK.length)return null;const r=$('pageEl').getBoundingClientRect(),fx=(x-r.left)/r.width,fy=(y-r.top)/r.height,pad=.002;
+ return PLK.find(b=>fx>=b.x-pad&&fx<=b.x+b.w+pad&&fy>=b.y-pad&&fy<=b.y+b.h+pad)||null}
+// a tap on a linked word: the sage's card, or the measure's sizes (the Reference popup opens on a .mu click; after
+// this tap's own click has passed, which would otherwise close it at once)
+function openLink(lk){if(lk.k==='s'){openSage(lk.v);return}
+ setTimeout(()=>{const m=document.createElement('span');m.className='mu';m.dataset.m=lk.v;m.style.cssText='position:fixed;left:-9999px;top:0';
+  document.body.append(m);m.click();m.remove()},60)}
 const hitSel=h=>h.l!=null?`rect.g[data-l="${CSS.escape(h.l)}"]`:`rect.c[data-c="${h.c}"]`;
 function hover(x,y){if($('pageLay').classList.contains('off'))return;const dot=document.elementFromPoint(x,y)?.closest('.pgdot');
+ if(!dot&&linkAt(x,y)){if(hovEl!=='link'){hovEl='link';drawHover(null)}$('pageImg').style.cursor='pointer';return}
  const h=dot?{l:dot.dataset.l.split(' ')[0]}:hitAt(x,y),sel=h?hitSel(h):null;
  if(sel===hovEl)return;hovEl=sel;drawHover(h);$('pageImg').style.cursor=sel?'pointer':''}
 // The passage under the pointer gets one border around its outside, not a box per printed line
@@ -1856,7 +1913,7 @@ function tapPage(x,y){const h=hitAt(x,y);if(!h||$('pageLay').classList.contains(
 // A right-click, or on a touch screen a long press (pan() below), on the Gemara, Rashi or Tosafot opens it alone;
 // nothing else moves. A plain tap still moves the outline and the audio.
 let longAt=0;   // when a long press last opened a passage: Android then also sends contextmenu, which mustn't open it twice
-function helpAt(x,y){const h=hitAt(x,y);if(!h)return false;
+function helpAt(x,y){const h=hitAt(x,y,true);if(!h)return false;
  $('pageLay').querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));$('pageLay').querySelectorAll(hitSel(h)).forEach(x=>x.classList.add('sel'));pageHelp(h,wordAt(x,y,h));return true}
 $('pageImg').addEventListener('contextmenu',e=>{if(e.target.closest('#pageMg,.pgtog,.pgdot'))return;
  if(Date.now()-longAt<1500){e.preventDefault();return}
@@ -2137,6 +2194,7 @@ function applyPage(z){const b=$('pageImg'),old=parseFloat(b.style.getPropertyVal
  // comment under it, and its text opens.
  b.addEventListener('pointerup',e=>{if(st)clearTimeout(st.timer);if(st&&st.long){st=null;return}const tap=st&&!st.moved;if(st&&st.moved)skimmed(skimKey('page'));st=null;b.classList.remove('grabbing');if(!tap)return;
   const dot=document.elementFromPoint(e.clientX,e.clientY)?.closest('.pgdot');if(dot){pgDot(dot);return}   // the pointer is captured, so not e.target
+  const lk=!$('pageLay').classList.contains('off')&&linkAt(e.clientX,e.clientY);if(lk){openLink(lk);return}
   const h=hitAt(e.clientX,e.clientY),L=layOf(amudShown),l=h&&(h.l!=null?h.l:L.c[h.c].on);
   const o=l&&!$('pageLay').classList.contains('off')?D.order[l]:null;
   if(o!=null){jumpAudio(o);textHold=Date.now()+2500;   // the audio with the outline, as on the text

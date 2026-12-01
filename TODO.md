@@ -211,6 +211,11 @@ daf's terms link to master entries from the start. Not built; awaiting the autho
       "ch"). Start with the glossary's key terms, which a known-spelling list can fix for free;
       respelling every Hebrew word is a much larger job. Author: wanted, not urgent.
 - [ ] Keep adding to `transliteration_exceptions.json` as conventional spellings come up.
+- [ ] **Rashi and Tosafot as texts the site engages** (author, 2026-12-01: off focus for now). Today a tap or hover
+      on them marks nothing; only the long-press / right-click word lookup works. Ideas for later: show and
+      highlight a comment when it's tapped; links for sages and measures in them (no English to anchor, so
+      from the name and unit lists alone); and when Tosafot cite another Gemara, open that Gemara (as the
+      margin sources do).
 
 ## Sages panel (pilot built 2026-09-24)
 
