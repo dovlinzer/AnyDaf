@@ -35,8 +35,8 @@ The outline, the charts, the illustrations and the diagrams are four separate wa
 - With the outline on, each chart and illustration sits in its own section of the outline.
 - With the outline off, each chart and illustration shows under its section's heading, with the sections above it and the section's summary line, so you know where it belongs. Click one and the text (and the audio) moves there. Sections with nothing to show are skipped.
 - A tool that has nothing on this daf is shown dashed. Diagrams are on their way.
-- **In their own panel:** Settings → Layout → *Charts and illustrations in their own panel* puts the outline in one panel and the visuals in another beside it (on wide screens). The visuals follow the section you're reading, and a ▦ or ◩ in an outline heading marks a visual in the other panel. Click a visual and the outline and the text move there. [[show:vispanel]]
-- **Daf at center:** each tool opens as a window of its own, from the strip at the right of the page.
+- **In their own panel:** Settings → Layout → *Charts and illustrations in their own panel* puts the outline in one panel and the visuals in another beside it (on wide screens), with the Charts, Illustrations and Diagrams switches at the top of that panel. The visuals follow the section you're reading, and a ▦ or ◩ in an outline heading marks a visual in the other panel. Click a visual and the outline and the text move there. [[show:vispanel]]
+- **Text layout:** with *Text* chosen under *What the page shows*, the daf, Gemara or shiur fills the page and the study tools open as windows from the strip at the right: **Study tools** (the outline with all four switches), **Outline** (the outline alone) and **Visuals** (charts, illustrations and diagrams, each switched on or off). A visual shown in the Visuals window leaves the outline. Windows can be moved, resized, or docked to a side.
 
 **The outline.** It follows the Gemara's own order and nests each step of the argument under the question it answers. Every heading is a short statement or question that sums up its section.
 
@@ -204,7 +204,7 @@ The gear on the bar opens Settings; ×, Esc or a click elsewhere closes it. Ever
 | Text | Follow the outline | On | The text scrolls with the outline |
 | Text | Margin sources | Under the line | Pills, a margin column, or off |
 | Text | Rambam references | English | Book names in English or Hebrew transliteration |
-| Layout | Outline / Both / Text / Daf at center | Both | What is on screen |
+| Layout | Outline / Both / Text | Both | What is on screen; Text puts the text in the middle with the study tools as windows |
 | Layout | Charts and illustrations in their own panel | Off | The visuals in a panel beside the outline (wide screens) |
 | Layout | Contents | Off | A contents column beside the outline |
 | Layout | Two text panes | Off | A second text pane (wide screens) |

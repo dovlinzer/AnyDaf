@@ -590,6 +590,7 @@ html[lang="he"] .outhead h1,html[lang="he"] .outhead p{font-family:var(--hebrew)
 .stabs button[aria-selected="true"]{color:var(--blue);border-bottom-color:var(--blue)}
 .stab{display:flex;flex-direction:column;gap:14px}.stab[hidden]{display:none}
 .more .sh{margin:-4px 0 0;font:12px/1.45 var(--sans);color:var(--muted)}
+.more label.tog{color:var(--blue);font-weight:600}   /* the setting's name, apart from its explanation below */
 .more .gl.sub{margin-top:6px}
 .more .gl{font:600 11px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 /* What to show: the outline, the text side, or both. On a phone only one at a time. */
@@ -756,8 +757,8 @@ __SPRITE__
   <div class="stabs" id="stabs" role="tablist" aria-label="Settings sections"><button role="tab" data-st="layout">Layout</button><button role="tab" data-st="outline">Study tools</button><button role="tab" data-st="text">Text</button><button role="tab" data-st="ref">Reference</button><button role="tab" data-st="fb">Feedback</button></div>
   <div class="stab" data-st="layout" role="tabpanel">
    <div class="grp layout"><span class="gl">What the page shows</span>
-    <div class="seg" id="showSeg" role="group" aria-label="Show"><button data-s="outline" title="Only the outline">Outline</button><button data-s="both" title="The outline with the text beside it">Both</button><button data-s="text" title="Only the Gemara, shiur or daf page">Text</button><button data-s="focus" title="The daf in the middle; the study tools open as windows (trial)">Daf at center</button></div>
-    <p class="sh"><b>Daf at center</b> (trial): the daf, Gemara or shiur fills the page, and the outline, charts, illustrations and diagrams open as windows you can move, resize or dock to a side.</p>
+    <div class="seg" id="showSeg" role="group" aria-label="Show"><button data-s="outline" title="Only the outline">Outline</button><button data-s="both" title="The outline with the text beside it">Both</button><button data-s="text" title="The daf, Gemara or shiur in the middle; the study tools open as windows from the strip at the right">Text</button></div>
+    <p class="sh"><b>Text</b>: the daf, Gemara or shiur fills the page, and the study tools open as windows from the strip at the right, to move, resize or dock to a side.</p>
    </div>
    <div class="grp"><span class="gl">Arrangement</span>
     <button class="btn" id="railBtn" aria-pressed="false" title="Show the contents beside the outline (wide screens)">Contents</button>
@@ -793,8 +794,8 @@ __SPRITE__
    <div class="grp"><span class="gl">Reading</span>
     <label class="tog"><input type="checkbox" id="syncTog" checked> Follow the outline</label>
     <p class="sh">The text moves to each section as you read the outline.</p>
-    <label class="tog"><input type="checkbox" id="vcTog"> Color the Gemara by speaker</label>
-    <p class="sh">Mishnah, baraita, questions, challenges, answers and verses in their own colors, in the text and on the daf. On a few dafim so far.</p>
+    <label class="tog" hidden><input type="checkbox" id="vcTog"> Color the Gemara by speaker</label>
+    <p class="sh" hidden>Mishnah, baraita, questions, challenges, answers and verses in their own colors, in the text and on the daf. On a few dafim so far.</p>
    </div>
    <div class="grp"><span class="gl">Margin sources</span>
     <div class="seg" id="xrSeg" role="group" aria-label="Margin sources"><button data-x="dots">Dots beside the line</button><button data-x="under">Under the line</button><button data-x="margin">In the margin</button><button data-x="off">Off</button></div>
@@ -827,10 +828,9 @@ __SPRITE__
 </div>
 <p class="dedline" id="dedLine" hidden></p>
 <nav class="frail" id="frail" aria-label="Study tools" hidden>
- <button type="button" data-fw="outline"><span>☰</span>Outline</button>
- <button type="button" data-fw="charts"><span>▦</span>Charts</button>
- <button type="button" data-fw="pictures"><span>◩</span>Illustrations</button>
- <button type="button" data-fw="diagrams"><span>⤳</span>Diagrams</button>
+ <button type="button" data-fw="study" title="The outline with its charts, illustrations and diagrams; switch each on or off"><span>⊞</span>Study tools</button>
+ <button type="button" data-fw="outline" title="The outline alone"><span>☰</span>Outline</button>
+ <button type="button" data-fw="visuals" title="Charts, illustrations and diagrams; switch each on or off"><span>▦</span>Visuals</button>
  <hr>
  <button type="button" data-fw="summary"><span>≡</span>Summary</button>
  <button type="button" data-fw="glossary"><span>Aa</span>Terms</button>
@@ -843,7 +843,7 @@ __SPRITE__
   <div class="outrow" id="outRow">
   <div class="pane" id="outPane"><div class="toolrow" id="tools" role="group" aria-label="Study tools" hidden><button type="button" data-tool="outline">Outline</button><button type="button" data-tool="charts">Charts</button><button type="button" data-tool="ills">Illustrations</button><button type="button" data-tool="diagrams">Diagrams</button></div><div class="out zoomable" id="outZoom"><header class="outhead" id="outHead" hidden><h1 id="outTitle"></h1><p id="outSum" hidden></p></header><div class="terms" id="terms"></div><div id="outline"><p class="loading">Loading…</p></div><div id="vis" hidden></div><div class="toolsnone" id="toolsNone" hidden></div></div></div>
   <div class="vgut" id="gVis" role="separator" aria-orientation="vertical" aria-label="Resize the visuals panel" title="Drag to resize · double-click to reset" hidden></div>
-  <div class="pane vispane" id="visPane" hidden><div class="out zoomable" id="visZoom"><div id="vis2"></div></div></div>
+  <div class="pane vispane" id="visPane" hidden><div class="toolrow" id="tools2" role="group" aria-label="Charts, illustrations and diagrams"><button type="button" data-tool="charts">Charts</button><button type="button" data-tool="ills">Illustrations</button><button type="button" data-tool="diagrams">Diagrams</button></div><div class="out zoomable" id="visZoom"><div id="vis2"></div></div></div>
   </div>
   <div class="foot" id="outFoot"></div>
   <button class="backaud" id="backOut" type="button" hidden>↩ Back to the audio</button>
@@ -1108,7 +1108,7 @@ function renderDaf(d){
   applyOptions();
   secs=view.sections.map(s=>({...s,a:d.order[s.from],b:d.order[s.to],am:firstAmud(s)}));
   applyTools();
-  if(focusOn()){['charts','pictures','diagrams','summary'].forEach(fwFill);requestAnimationFrame(fwMarks)}
+  if(focusOn()){['visuals','summary'].forEach(fwFill);requestAnimationFrame(fwMarks)}
  }else{
   $('outHead').hidden=true;
   // Every daf will get an outline; until then the text side is the whole page.
@@ -1348,7 +1348,7 @@ function fwMake(k,title){if(FW[k])return FW[k];const w=document.createElement('s
  w.innerHTML=`<div class="fwh"><b>${esc(tr(title))}</b><button type="button" data-d="left" title="${esc(tr('Dock on the left'))}">⇤</button><button type="button" data-d="right" title="${esc(tr('Dock on the right'))}">⇥</button><button type="button" data-d="x" aria-label="${esc(tr('Close'))}">×</button></div><div class="fwb"></div>`;
  document.body.append(w);FW[k]=w;
  const st=(prefs.fw||{})[k]||{};w._dock=st.dock||null;if(w._dock){w.classList.add('docked');w._dw=Math.round(Math.max(300,Math.min(480,innerWidth*.25)))}
- Object.assign(w.style,{left:(st.x??(innerWidth-560-90))+'px',top:(st.y??120)+'px',width:(st.w??520)+'px',height:(st.h??Math.min(620,innerHeight-160))+'px'});
+ Object.assign(w.style,{left:(st.x??(k==='visuals'?24:innerWidth-560-90))+'px',top:(st.y??120)+'px',width:(st.w??520)+'px',height:(st.h??Math.min(620,innerHeight-160))+'px'});
  const save=()=>{const r=w.getBoundingClientRect();prefs.fw=prefs.fw||{};prefs.fw[k]={x:Math.round(r.left),y:Math.round(r.top),w:Math.round(r.width),h:Math.round(r.height),dock:w._dock,open:!w.hidden};savePrefs()};
  w._save=save;
  w.querySelector('.fwh').addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;if(w._dock){fwDock(w,null)}
@@ -1377,10 +1377,15 @@ function fwLayoutDocks(){const top=$('main').getBoundingClientRect().top;let L=0
   Object.assign(w.style,{top:top+'px',height:(innerHeight-top)+'px',width:wd+'px',left:w._dock==='left'?L+'px':(innerWidth-74-R-wd)+'px'});
   if(w._dock==='left')L+=wd;else R+=wd});
  document.body.style.setProperty('--dockL',L+'px');document.body.style.setProperty('--dockR',R+'px');requestAnimationFrame(pgFitW)}
+// The real outline (#outPane) lives in one window at a time: Study tools (with its switches) or Outline (the outline
+// alone); opening one closes the other. Visuals is a view of the charts, illustrations and diagrams, with its own switches.
+const fwHost=()=>['study','outline'].find(k=>FW[k]&&!FW[k].hidden)||null;
 function fwOpen(k){if(!focusOn())return;
  if(k==='glossary'){openGloss(null);return}if(k==='sages'){$('sagesBtn').click();return}if(k==='measures'){$('refBtn').click();return}
- const title={outline:'Outline',charts:'Charts',pictures:'Illustrations',diagrams:'Diagrams',summary:'Daf summary'}[k];if(!title)return;
- const w=fwMake(k,title);if(k!=='outline')fwFill(k);
+ const title={study:'Study tools',outline:'Outline',visuals:'Visuals',summary:'Daf summary'}[k];if(!title)return;
+ const w=fwMake(k,title);
+ if(k==='study'||k==='outline'){const o=k==='study'?'outline':'study';if(FW[o]&&!FW[o].hidden)fwClose(o);w.querySelector('.fwb').append($('outPane'))}
+ else fwFill(k);
  w.hidden=false;w.style.zIndex=++fwZ;if(w._dock)fwDock(w,w._dock);w._save();fwMark();applyTools()}
 function fwClose(k){const w=FW[k];if(!w)return;if(w._dock){w._dock=null;w.classList.remove('docked')}   // a closed window forgets its dock
  w._save();w.hidden=true;fwLayoutDocks();fwMark();applyTools()}
@@ -1390,12 +1395,18 @@ function fwMark(){document.querySelectorAll('#frail [data-fw]').forEach(b=>{cons
 // the summary window: the daf summary
 const FW_KIND={charts:'charts',pictures:'ills',diagrams:'diagrams'},FWV={};
 const NONE_ON={charts:'No charts on this daf.',ills:'No illustrations on this daf.',diagrams:'No diagrams on this daf yet.'};
+prefs.fwKinds=prefs.fwKinds||{};
+const fwKindOn=k=>prefs.fwKinds[k]!==false;
 function fwFill(k){const w=FW[k];if(!w)return;const body=w.querySelector('.fwb');body.classList.add('ado');   // the renderer's styles are scoped to .ado
  delete FWV[k];
  if(!D||!D.outline){body.innerHTML=`<p>${esc(tr('No outline for this daf yet.'))}</p>`;return}
  if(k==='summary'){const sm=$('outline').querySelector('.ado-sumbody');body.innerHTML=sm?sm.innerHTML:`<p>${esc(tr('No summary for this daf yet.'))}</p>`;return}
- const kind=FW_KIND[k];
- FWV[k]=AnyDafOutline.visuals(body,$('outline'),visOpts([kind],tr(NONE_ON[kind])));
+ if(k!=='visuals')return;
+ const kinds=VKINDS.filter(fwKindOn);
+ body.innerHTML=`<div class="toolrow" role="group" aria-label="${esc(tr('Charts, illustrations and diagrams'))}">${VKINDS.map(x=>{const n=visCount(x);
+  return `<button type="button" data-vk="${x}" aria-pressed="${fwKindOn(x)}"${n?'':` class="none" title="${esc(tr(NONE_TIP[x]))}"`}>${esc(tr(TOOL_LAB[x]))}</button>`}).join('')}</div><div class="fwvis"></div>`;
+ body.querySelector('.toolrow').onclick=e=>{const b=e.target.closest('[data-vk]');if(!b)return;prefs.fwKinds[b.dataset.vk]=!fwKindOn(b.dataset.vk);savePrefs();fwFill('visuals');applyTools()};
+ FWV[k]=AnyDafOutline.visuals(body.querySelector('.fwvis'),$('outline'),visOpts(kinds,tr(kinds.length?'Nothing to show with these on this daf.':'Switch one on above.')));
  if(current)FWV[k].mark(current,true,'auto')}
 function fwMarkCur(scroll){Object.entries(FWV).forEach(([k,v])=>{const w=FW[k];if(w&&!w.hidden)v.mark(current,scroll)})}
 // marks in the Gemara: at the first line of each section with a chart, illustration or diagram
@@ -1408,7 +1419,8 @@ function fwMarks(){document.querySelectorAll('#text .fmk').forEach(x=>x.remove()
   m.innerHTML=ks.map(([k,id])=>`<button type="button" data-k="${k}" data-id="${esc(id)}" title="${esc(tr(MARK_TITLE[k]))}">${VIS_ICON[FW_KIND[k]]}</button>`).join('');
   itemEls[+i].prepend(m)})}
 const MARK_TITLE={charts:'Open the chart',pictures:'Open the illustration',diagrams:'Open the diagram'};
-function fwShowItem(k,id){fwOpen(k);setCurrent(id,true);if(FWV[k])FWV[k].mark(id,true)}
+function fwShowItem(k,id){const kind=FW_KIND[k];if(kind&&!fwKindOn(kind)){prefs.fwKinds[kind]=true;savePrefs()}
+ if(FW.visuals&&!FW.visuals.hidden)fwFill('visuals');fwOpen('visuals');setCurrent(id,true);if(FWV.visuals)FWV.visuals.mark(id,true)}
 
 // ---------- the study tools: Outline, Charts, Illustrations, Diagrams ----------
 // Switches at the top of the outline side, in any combination, remembered (prefs.tools). With the outline off,
@@ -1426,25 +1438,32 @@ function visOpts(kinds,empty){return{kinds,lang:D&&D.outline&&D.outline.lang,emp
 const visCount=k=>D&&D.outline?$('outline').querySelectorAll(AnyDafOutline.VIS[k]).length:0;
 // the visuals have a pane of their own: wide screens, outline on, something to show beside it
 function visSplit(){return !!prefs.visPanel&&!narrow.matches&&!focusOn()&&curView()!=='text'&&innerWidth>=1200&&!!view&&toolOn('outline')&&VKINDS.some(toolOn)}
-function applyTools(){const has=!!(D&&D.outline&&view),focus=focusOn(),out=toolOn('outline'),kinds=VKINDS.filter(toolOn),split=has&&visSplit();
- $('tools').hidden=!has||focus;
+function applyTools(){const has=!!(D&&D.outline&&view),focus=focusOn(),split=has&&visSplit();
+ // Text: the outline is in the Study tools window (switches as usual) or the Outline window (the outline alone);
+ // the kinds switched on in an open Visuals window show there instead of in the outline
+ const host=focus?fwHost():null,alone=focus&&host==='outline';
+ const winKinds=focus&&FW.visuals&&!FW.visuals.hidden?VKINDS.filter(fwKindOn):[];
+ const out=alone||toolOn('outline'),kinds=VKINDS.filter(k=>toolOn(k)&&!winKinds.includes(k));
+ $('tools').hidden=!has||split||(focus&&host!=='study');$('tools2').hidden=!split;
+ $('tools2').querySelectorAll('[data-tool]').forEach(b=>{const k=b.dataset.tool,n=visCount(k);
+  b.setAttribute('aria-pressed',String(toolOn(k)));b.classList.toggle('none',!n);b.title=n?'':tr(NONE_TIP[k])});
  $('tools').querySelectorAll('[data-tool]').forEach(b=>{const k=b.dataset.tool,n=k==='outline'?1:visCount(k);
   b.setAttribute('aria-pressed',String(toolOn(k)));b.classList.toggle('none',!n);b.title=n?'':tr(NONE_TIP[k])});
- const o=$('outline'),showOut=!has||focus||out;
+ const o=$('outline'),showOut=!has||out;
  // the outline's own charts and pictures hide when switched off, or shown elsewhere (their panel or window)
- const away=k=>focus?!!(FW[k==='ills'?'pictures':k]&&!FW[k==='ills'?'pictures':k].hidden):(!toolOn(k)||split);
+ const away=k=>alone||!toolOn(k)||split||winKinds.includes(k);
  VKINDS.forEach(k=>o.toggleAttribute('data-hide-'+k,has&&away(k)));
  o.hidden=!showOut;$('terms').hidden=!prefs.terms||!showOut;
  const fb=$('outHead').querySelector('.ado-foldbar');if(fb)fb.querySelectorAll('[data-foldall]').forEach(x=>x.hidden=!showOut);
  // the outline off: the visuals under their sections, or a note when nothing is on
- const solo=has&&!focus&&!out&&kinds.length>0;$('vis').hidden=!solo;visView=solo?AnyDafOutline.visuals($('vis'),o,visOpts(kinds,tr('Nothing to show with these tools on this daf.'))):null;
+ const solo=has&&!out&&kinds.length>0;$('vis').hidden=!solo;visView=solo?AnyDafOutline.visuals($('vis'),o,visOpts(kinds,tr('Nothing to show with these tools on this daf.'))):null;
  if(!solo)$('vis').innerHTML='';
- const none=has&&!focus&&!out&&!kinds.length;$('toolsNone').hidden=!none;
+ const none=has&&!out&&!kinds.length;$('toolsNone').hidden=!none;
  if(none)$('toolsNone').innerHTML=`${esc(tr('Every study tool is off. Turn one on:'))}<div>${TOOLS.map(k=>`<button class="btn" type="button" data-tool="${k}">${esc(tr(TOOL_LAB[k]))}</button>`).join('')}</div>`;
  // the visuals panel
  $('main').classList.toggle('vispanel',split);$('visPane').hidden=$('gVis').hidden=!split;
  vis2View=split?AnyDafOutline.visuals($('vis2'),o,visOpts(kinds,tr('Nothing to show with these tools on this daf.'))):null;if(!split)$('vis2').innerHTML='';
- visMarks(has?VKINDS.filter(k=>away(k)&&(focus||toolOn(k))):[]);
+ visMarks(has?VKINDS.filter(k=>winKinds.includes(k)?(alone||toolOn(k)):(split&&toolOn(k))):[]);
  setWidths();if(current){visView&&visView.mark(current,false);vis2View&&vis2View.mark(current,true,'auto')}}
 // small marks in the outline's headings where its visuals belong, when they're shown elsewhere
 function visMarks(kinds){$('outline').querySelectorAll('.ado-vmk').forEach(x=>x.remove());if(!kinds.length)return;
@@ -1455,7 +1474,7 @@ function visMarks(kinds){$('outline').querySelectorAll('.ado-vmk').forEach(x=>x.
 function setTool(k,on){prefs.tools[k]=on;savePrefs();applyTools();
  // the view that's left keeps the reader's place
  if(current){const c=current;requestAnimationFrame(()=>{outHold=Date.now()+900;outScrollTo(c,'auto')})}}
-$('tools').onclick=$('toolsNone').onclick=e=>{const b=e.target.closest('[data-tool]');if(b)setTool(b.dataset.tool,!toolOn(b.dataset.tool))};
+$('tools').onclick=$('tools2').onclick=$('toolsNone').onclick=e=>{const b=e.target.closest('[data-tool]');if(b)setTool(b.dataset.tool,!toolOn(b.dataset.tool))};
 // the outline side scrolls to a section: in the outline, or in the visuals when the outline is off
 function outScrollTo(id,behavior){if(visView)visView.mark(id,true,behavior);else view&&view.scrollToSection(id,behavior)}
 $('visPanelTog').checked=!!prefs.visPanel;
@@ -1463,9 +1482,12 @@ $('visPanelTog').onchange=()=>{prefs.visPanel=$('visPanelTog').checked;savePrefs
 addEventListener('resize',()=>{clearTimeout(applyTools._t);applyTools._t=setTimeout(()=>{if(!!vis2View!==(!!D&&!!view&&visSplit()))applyTools()},150)});
 // switching the layout on and off: the outline moves into its window and back
 function setFocus(on){const was=document.body.classList.contains('focus');document.body.classList.toggle('focus',on);$('frail').hidden=!on;
- if(on===was&&!(on&&!FW.outline))return;
- if(on){const w=fwMake('outline','Outline');w.querySelector('.fwb').append($('outPane'));
-  const st=(prefs.fw||{});Object.keys(st).forEach(k=>{if(st[k].open&&k!=='outline')fwOpen(k)});if(!st.outline||st.outline.open!==false)fwOpen('outline');
+ if(on===was&&!(on&&!FW.study))return;
+ if(on){const st=(prefs.fw||{});
+  fwMake('study','Study tools').querySelector('.fwb').append($('outPane'));
+  Object.keys(st).forEach(k=>{if(st[k].open&&!['study','outline'].includes(k))fwOpen(k)});
+  // first time: the Study tools window opens; afterwards, whichever outline window was open
+  if(st.outline&&st.outline.open)fwOpen('outline');else if(!st.study||st.study.open!==false)fwOpen('study');
   fwMarks()}
  else{$('outRow').prepend($('outPane'));Object.values(FW).forEach(w=>w.hidden=true);document.body.style.setProperty('--dockL','0px');document.body.style.setProperty('--dockR','0px')}
  fwLayoutDocks();fwMark()}
@@ -1500,6 +1522,7 @@ async function paintPageVoices(a){const svg=$('pageLay');svg.querySelectorAll('.
   const role=[];let hw=0;it.he.split(/\s+/).forEach((tok,ti)=>{const c=(tok.match(HWRE)||[]).length;const r=(sp.find(([x,y])=>ti>=x&&ti<y)||[])[2];for(let j=0;j<c;j++)role[hw++]=r});
   for(const w of rows)for(let k=2;k<w.length;k+=3){const r=role[w[k+2]];if(r)out+=`<rect class="vc-${r}" x="${w[k]/1e4}" y="${w[0]/1e4}" width="${w[k+1]/1e4}" height="${w[1]/1e4}"/>`}}
  if(out)svg.insertAdjacentHTML('afterbegin',`<g class="vcl">${out}</g>`)}
+prefs.voices=false;   // turned off for now (author, 2026-12-01); the setting is hidden
 $('vcTog').checked=!!prefs.voices;$('vcTog').onchange=()=>{prefs.voices=$('vcTog').checked;savePrefs();paintVoices()};
 function textWord(e){const he=e.target.closest('#text .item .he,#shiur .quote .q-he');if(!he)return false;
  const w=wordIn(he,e.clientX,e.clientY);if(!w)return false;let l,i=w.i;
@@ -2191,8 +2214,10 @@ if(!prefs.layout){prefs.layout=prefs.nav||!ENTRY_TEXT?'both':'text';
  // the AnyDaf address is for learning the daf: the page and the shiur, side by side (author, 2026-10-09)
  if(ENTRY_TEXT&&!prefs.nav){prefs.pane='page';prefs.pane2='shiur';prefs.split=true}
  savePrefs()}
-function curView(){if(narrow.matches)return phoneView;const l=prefs.layout==='focus'?'text':prefs.layout;return l==='outline'&&noOutline?'text':l}
-const focusOn=()=>prefs.layout==='focus'&&!narrow.matches;
+if(prefs.layout==='focus')prefs.layout='text';   // "Daf at center" is now what Text means
+function curView(){if(narrow.matches)return phoneView;const l=prefs.layout;return l==='outline'&&noOutline?'text':l}
+// Text on a wide screen: the text in the middle, the study tools as windows
+const focusOn=()=>prefs.layout==='text'&&!narrow.matches;
 const textHidden=()=>curView()==='outline';
 function markPaneSeg(){const v=curView();document.querySelectorAll('#paneSeg button').forEach(x=>x.setAttribute('aria-pressed',String(
  narrow.matches&&v==='outline'?x.dataset.p==='outline':x.dataset.p===mode)));
@@ -3234,7 +3259,7 @@ const TOUR=[
  {t:'Resources',x:'Articles, teshuvot and shiurim on this daf from the YCT Torah Library.',el:async()=>{if($('rwin').hidden)$('resBtn').click();return shown('#rwin')},
   leave:()=>{if(!$('rwin').hidden)$('resBtn').click()}},
  {t:'The Sages of the Talmud',x:'All the sages, by generation and place, and how they are connected.',el:()=>$('sagesBtn')},
- {t:'Settings',x:'Layout (including “Daf at center” and a panel of its own for the charts and pictures), detail level, colors by speaker, all terms, margin sources and more.',el:()=>$('moreBtn')},
+ {t:'Settings',x:'Layout (the text in the middle with the study tools as windows, or a panel of its own for the charts and pictures), detail level, all terms, margin sources and more.',el:()=>$('moreBtn')},
  {t:'Help',x:'Click the ? at any time to open the help panel: the full guide, with a “Show me” for each part, and this tour again.',el:()=>$('helpBtn')},
  {t:'The help panel',x:'Search the guide, or open any section; the ? closes it again. That’s the tour!',el:async()=>{setHelp(true);return shown('#helpPanel')},leave:()=>setHelp(false)},
 ];
