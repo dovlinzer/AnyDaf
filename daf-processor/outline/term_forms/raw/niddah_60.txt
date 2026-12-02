@@ -1,0 +1,27 @@
+Looking at each term in the text:
+
+**tliyah (תולה)** - appears throughout as תולה/תולין/תולות etc.
+
+**ketem (כתם)** - appears as כתם/כתמים/הכתם etc.
+
+**shomeret yom keneged yom (שומרת יום כנגד יום)** - appears explicitly
+
+**dam tohar (דם טוהר)** - appears explicitly
+
+**re'uyah lirot (ראויה לראות)** - appears in various forms
+
+**eino mekabel tum'ah eino mekabel ketamim** - appears as the rule stated by R. Nechemia
+
+**shiur veset (שיעור וסת)** - appears explicitly once
+
+```json
+{
+  "tliyah": ["תולה", "אינה תולה", "תולין", "אין תולין", "תולות", "לתלות", "תליא", "לא תליא", "תולה בה", "תתלה"],
+  "ketem": ["כתם", "כתמים", "הכתם", "כתמה", "בכתם"],
+  "shomeret yom keneged יום": ["שומרת יום כנגד יום"],
+  "dam tohar": ["דם טוהר"],
+  "re'uyah lirot": ["ראויה לראות", "הראויה לראות", "בראויה לראות", "רואה", "שאינה רואה", "ראויות לראות", "ראויות", "לראות"],
+  "eino mekabel tum'ah eino mekabel ketamim": ["כל דבר שאינו מקבל טומאה — אינו מקבל כתמים"],
+  "shiur veset": ["שיעור וסת"]
+}
+```

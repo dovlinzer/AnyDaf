@@ -445,6 +445,8 @@ body.dragging{cursor:col-resize;user-select:none}
 .tlg button.moved{background:var(--amber-soft)}
 #text .ado-sage,#shiur .ado-sage{font:inherit;color:var(--teal);background:none;border:0;border-bottom:1px dotted var(--teal);padding:0;cursor:pointer}
 #text .ado-sage:hover,#shiur .ado-sage:hover{border-bottom-style:solid}
+#text .ado-term,#shiur .ado-term{font:inherit;color:inherit;background:var(--term);border:0;border-bottom:1px dashed var(--blue);border-radius:3px 3px 0 0;padding:0 2px;cursor:pointer}
+#text .ado-term:hover,#shiur .ado-term:hover{border-bottom-style:solid}
 .tlg button.moved.on{background:var(--blue);color:var(--panel)}   /* the selected sage stays blue even if he moved (white on amber was unreadable) */
 .tlg button:hover{outline:1px solid var(--blue)}
 .sage{padding:12px 4px 14px;border-top:1px solid var(--line);scroll-margin-top:6px;border-radius:4px}
@@ -976,9 +978,15 @@ let HL={};
 const hePlain=t=>t.replace(/[\u0591-\u05C7]/g,'').replace(/[׳`’]/g,"'").replace(/[״“”]/g,'"').replace(/^[(\["']+/,'').replace(/[.,:;?!)\]"']+$/,'').replace(/^ר$/,"ר'");
 const HE_PRE=/^[ודלבהכשמ]{1,2}/,HE_UNIT={};
 (AnyDafMeasures.UNITS||[]).forEach(([k,,he])=>{(HE_UNIT[k]=HE_UNIT[k]||[]).push(new RegExp(`^[והבלמשכד]{0,3}(?:${he})$`))});
+// Glossary terms are found the other way round: the English translates them (שכחה is "a forgotten sheaf"), so the
+// Hebrew is the anchor. A term's own Hebrew (any prefix on its first word) or the forms the term-forms pass found for
+// it in this daf's text (term.forms, copied as they stand) mark it, once a line; a tap opens its glossary entry.
+let CURTERMS=[],TERMRX=[];
+function termMatchers(terms){CURTERMS=terms;TERMRX=terms.map((t,i)=>{const own=hePlain(t.hebrew||'').split(/\s+/).filter(Boolean);
+ return {i,own,forms:(t.forms||[]).map(f=>f.split(/\s+/))}}).filter(x=>x.own.length||x.forms.length)}
 function heLinks(he,en){
  const sg=[...new Set([...en.matchAll(/data-sage="(\d+)"/g)].map(m=>+m[1]))],ms=[...new Set([...en.matchAll(/data-m="([^"]+)"/g)].map(m=>m[1]))];
- const toks=he.trim().split(/\s+/);if(!sg.length&&!ms.length)return{html:esc(he),marks:[]};
+ const toks=he.trim().split(/\s+/);if(!sg.length&&!ms.length&&!TERMRX.length)return{html:esc(he),marks:[]};
  const raw=he.trim().split(/(?<=\S)(?=\s)|(?<=\s)(?=\S)/);   // words and the spaces between them
  const pl=toks.map(t=>hePlain(t).replace(/'$/,"'")),used=new Set(),marks=[];
  const free=(p,n)=>{for(let j=p;j<p+n;j++)if(j>=pl.length||used.has(j))return false;return true};
@@ -989,14 +997,19 @@ function heLinks(he,en){
    // a bare title (Rav, Rebbi) only where it stands alone: before a colon, or before "said"
    if(w.length===1&&/^(רב|רבי)$/.test(w[0])&&!(/[:,]$/.test(toks[p])||/^ו?אמר$/.test(pl[p+1]||'')))continue;
    take(p,w.length,'s',i);break}});
+ TERMRX.forEach(T=>{const at=(w,p,pre)=>w.every((x,j)=>j||!pre?pl[p+j]===x:(pl[p]===x||pl[p].replace(HE_PRE,'')===x));
+  for(let p=0;p<pl.length;p++){let n=0;
+   for(const w of T.forms)if(free(p,w.length)&&at(w,p,false)){n=w.length;break}
+   if(!n&&T.own.length&&free(p,T.own.length)&&at(T.own,p,true))n=T.own.length;
+   if(n){take(p,n,'t',T.i);break}}});
  ms.forEach(k=>{const rs=HE_UNIT[k]||[];
   for(let p=0;p<pl.length;p++){if(free(p,1)&&rs.some(r=>r.test(pl[p]))){take(p,1,'m',k);break}
    if(free(p,2)&&rs.some(r=>r.test(pl[p]+' '+(pl[p+1]||'')))){take(p,2,'m',k);break}}});
  if(!marks.length)return{html:esc(he),marks};
  const at={};marks.forEach(m=>at[m[0]]=m);let html='',ti=-1,open=null;
  raw.forEach(x=>{if(/^\s+$/.test(x)){html+=x;return}ti++;const m=at[ti];
-  if(m){open=m;html+=m[2]==='s'?`<button type="button" class="ado-sage" data-sage="${m[3]}">`:`<span class="mu" data-m="${m[3]}" tabindex="0" role="button" title="Tap for sizes">`}
-  html+=esc(x);if(open&&ti===open[1]){html+=open[2]==='s'?'</button>':'</span>';open=null}});
+  if(m){open=m;html+=m[2]==='s'?`<button type="button" class="ado-sage" data-sage="${m[3]}">`:m[2]==='t'?`<button type="button" class="ado-term" data-tterm="${m[3]}" title="${esc(tr('Glossary'))}">`:`<span class="mu" data-m="${m[3]}" tabindex="0" role="button" title="Tap for sizes">`}
+  html+=esc(x);if(open&&ti===open[1]){html+=open[2]==='m'?'</span>':'</button>';open=null}});
  return{html,marks}}   // the Reference is English only so far
 const muOut=(html,seen)=>RTL?html:AnyDafMeasures.tag(html,'',seen);
 const prefs=(()=>{try{return JSON.parse(localStorage.getItem('adw')||'{}')}catch(e){return {}}})();
@@ -1105,6 +1118,7 @@ function lineHtml(it){const en=HE&&it.hx?null:sl(mu(md(it.en),it.he)),h=LINKS()&
 function renderDaf(d){
  D=d;current=null;
  TL=prefs.textLinks&&!RTL&&(d.sages||[]).length?AnyDafOutline.sageLinker(d.sages,'en'):null;HL={};
+ termMatchers(LINKS()?(d.keyTerms||[]).filter(t=>prefs.allTerms||!t.more):[]);
  HE=RTL||!!(d.outline&&d.outline.lang==='he');document.body.classList.toggle('hemode',HE);
  const LS=HE?[['he','א','הגמרא בלבד'],['both','א+ביאור','הגמרא והביאור'],['en','ביאור','הביאור בלבד']]:[['he','א','Hebrew only'],['both','אA','Hebrew and English'],['en','A','English only']];
  LS.forEach(([l,t,a])=>document.querySelectorAll(`.seg.lang [data-l="${l}"]`).forEach(b=>{b.textContent=t;b.setAttribute('aria-label',a)}));
@@ -1293,7 +1307,7 @@ function linkAt(x,y){if(!PLK.length)return null;const r=$('pageEl').getBoundingC
  return PLK.find(b=>fx>=b.x-pad&&fx<=b.x+b.w+pad&&fy>=b.y-pad&&fy<=b.y+b.h+pad)||null}
 // a tap on a linked word: the sage's card, or the measure's sizes (the Reference popup opens on a .mu click; after
 // this tap's own click has passed, which would otherwise close it at once)
-function openLink(lk){if(lk.k==='s'){openSage(lk.v);return}
+function openLink(lk){if(lk.k==='s'){openSage(lk.v);return}if(lk.k==='t'){openGloss(lk.v);return}
  setTimeout(()=>{const m=document.createElement('span');m.className='mu';m.dataset.m=lk.v;m.style.cssText='position:fixed;left:-9999px;top:0';
   document.body.append(m);m.click();m.remove()},60)}
 const hitSel=h=>h.l!=null?`rect.g[data-l="${CSS.escape(h.l)}"]`:`rect.c[data-c="${h.c}"]`;
@@ -1598,6 +1612,8 @@ $('textLinksTog').checked=!!prefs.textLinks;$('textLinksTog').onchange=()=>{pref
 // a sage's name in the text opens the sages panel, without moving the outline or the audio
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#text .ado-sage,#shiur .ado-sage');if(!b)return;
  e.stopPropagation();e.preventDefault();openSage(+b.dataset.sage)},true);
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#text .ado-term,#shiur .ado-term');if(!b)return;
+ e.stopPropagation();e.preventDefault();openGloss(+b.dataset.tterm)},true);
 prefs.voices=false;   // turned off for now (author, 2026-12-01); the setting is hidden
 $('vcTog').checked=!!prefs.voices;$('vcTog').onchange=()=>{prefs.voices=$('vcTog').checked;savePrefs();paintVoices()};
 function textWord(e){const he=e.target.closest('#text .item .he,#shiur .quote .q-he');if(!he)return false;

@@ -527,6 +527,11 @@ def build_daf(spec, src, pages, out):
     mt = DP / "outline" / "results" / key / f"05_more_terms_{tag or 'opus55'}.json"
     if mt.exists():
         terms += [{**t, "more": t.get("group") or "legal"} for t in json.loads(mt.read_text(encoding="utf-8"))]
+    # the forms each term takes in this daf's Hebrew (daf-processor/term_forms_pass.py), for links in the text
+    tf = DP / "outline" / "term_forms" / f"{key}.json"
+    if tf.exists():
+        forms = json.loads(tf.read_text(encoding="utf-8"))
+        terms = [{**t, "forms": forms[t["term"]]} if t.get("term") in forms else t for t in terms]
     outline = {k: v for k, v in outline.items() if k not in EDITORIAL and k != "key_terms"}
     clean(outline.get("sections"))
 

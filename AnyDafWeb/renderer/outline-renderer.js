@@ -834,9 +834,19 @@
     const order = nodes.map((n) => n.dataset.id);
     const own = (n) => sel ? [...n.querySelectorAll(sel)].filter((x) => x.closest(".ado-node") === n) : [];
     const html = [];
+    // the outline's "Daf 11a" lines, so the visuals on their own (their panel, a window) still show where each amud starts:
+    // the line last passed before each node, drawn before the first shown section after it
+    const lineBefore = new Map();
+    { let cur = null;
+      for (const el of outlineEl.querySelectorAll(".ado-amudline, .ado-node")) {
+        if (el.matches(".ado-amudline")) cur = el; else lineBefore.set(el, cur);
+      } }
+    let lastLine = null;
     for (const n of nodes) {
       const items = own(n);
       if (!items.length) continue;
+      const ln = lineBefore.get(n);
+      if (ln && ln !== lastLine) { html.push(ln.outerHTML); lastLine = ln; }
       const path = [];
       for (let p = n.parentElement.closest(".ado-node"); p; p = p.parentElement.closest(".ado-node")) {
         const t = p.querySelector(":scope > .ado-head .ado-t");
