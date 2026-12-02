@@ -3368,12 +3368,15 @@ HB.addEventListener('click',e=>{const im=e.target.closest('.hfig img');if(im){co
  const w=e.target.closest('[data-walk]');if(w){tourStart(w.dataset.walk);return}
  if(e.target.closest('[data-act="tour"]'))tourStart()});
 $('helpZoom').onclick=()=>{$('helpZoom').hidden=true};
+// a block's words for search: no "Show me" labels or picture captions, list items kept apart
+function plainText(el){const c=el.cloneNode(true);c.querySelectorAll('.hshow,figure').forEach(x=>x.remove());c.querySelectorAll('li,td,th').forEach(x=>x.append(' '));
+ return c.textContent.replace(/\s+/g,' ').trim()}
 // search: the parts (or chapter openings) that mention every word, each with a line of context
 $('helpFind').addEventListener('input',()=>{const q=$('helpFind').value.trim(),w=q.toLowerCase().split(/\s+/).filter(Boolean);
  if(!w.length){helpGo(prefs.helpView||'home');return}
  const hits=new Map();
- CH.forEach(s=>{let part=null;[...s.children].forEach(el=>{if(el.classList.contains('hlead'))part=el;if(el.matches('h2,.hparts,.hfoot'))return;
-  const tx=el.textContent.replace(/\s+/g,' '),lo=tx.toLowerCase();if(!w.every(x=>lo.includes(x)))return;
+ CH.forEach(s=>{let part=null;[...s.children].forEach(el=>{if(el.classList.contains('hlead'))part=el;if(el.matches('h2,.hparts,.hfoot,figure'))return;
+  const tx=plainText(el),lo=tx.toLowerCase();if(!w.every(x=>lo.includes(x)))return;
   const key=part?part.id:s.id;if(hits.has(key))return;
   const at=lo.indexOf(w[0]),from=Math.max(0,at-50),snip=(from?'…':'')+tx.slice(from,from+150)+(tx.length>from+150?'…':'');
   hits.set(key,{t:chapName(s)+(part?' › '+part.dataset.t:''),snip})})});
@@ -3726,7 +3729,7 @@ async function tourGo(i,dir=1){const tok=++tourTok;tourGoing=i;const pv=T[tourAt
  tourCard.innerHTML=`<button class="tx" data-t="end" aria-label="End the tour">×</button>${T.name?`<div class="tk">${esc(T.name)}</div>`:''}<h3>${esc(st.t)}</h3><p>${esc(st.x)}</p>${st.walks?`<div class="twalks">${Object.entries(WALK_INFO).map(([k,w])=>`<button data-walk="${k}">${esc(w.t)}</button>`).join('')}</div>`:''}
   <div class="tnav"><span class="n">${tourAt+1} of ${shown}</span>${tourAt>0?'<button data-t="back">Back</button>':''}<button class="next" data-t="next">${tourAt===T.length-1?'Done':'Next'}</button></div>`;
  tourCard.querySelector('.next').focus({preventScroll:true})}
-async function tourStart(name){tourEnd();setHelp(false);setMenu(false);setMore(false);T=typeof name==='string'&&WALKS[name]||TOUR;tourThisLoad=true;
+async function tourStart(name){tourEnd();setHelp(false);setMenu(false);setMore(false);T=typeof name==='string'&&WALKS[name]||TOUR;tourThisLoad=true;document.querySelectorAll('.touroffer').forEach(o=>o.remove());
  if(T!==TOUR){prefs.walked={...(prefs.walked||{}),[name]:1};savePrefs();updNew()}
  // the tour needs a daf with an outline: the example (again if the page's own first load lands after it)
  for(let k=0;k<4&&!(D&&D.outline&&secs.length);k++){goDaf('Bava Metzia',3,'Example');await until(()=>D&&D.outline&&secs.length,4000);await sleep(700)}
