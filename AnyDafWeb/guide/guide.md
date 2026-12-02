@@ -3,7 +3,7 @@
      that runs the action x in app.html's HELP_SHOW. Built into the site by build_prototype.py (build_help.py). -->
 
 @group Start here: getting-started, things-you-might-miss
-@group Studying the daf: outline-charts-and-illustrations, diagrams, arranging-the-page, key-terms-sages-and-measures, the-text-side, dictionaries-and-cross-references
+@group Studying the daf: outline-charts-and-illustrations, sugya-diagrams, arranging-the-page, key-terms-sages-and-measures, the-text-side, dictionaries-and-cross-references
 @group More: shiur-and-resources, quizzes-games, settings, hebrew-phones-and-shortcuts
 @howto Look up a word -> dictionaries-and-cross-references--word-lookup
 @howto Listen to the shiur -> shiur-and-resources--listening-to-the-shiur
@@ -16,7 +16,7 @@
 
 > What's on the screen, and how to choose a daf.
 
-The Illustrated Talmud puts study tools for the daf beside the daf itself: an outline of the sugya's logic, charts, illustrations and diagrams of each sugya's argument, with key terms and the Sages linked throughout. You choose which tools to see. Next to it you can show the printed Vilna page, the Gemara text with translation, or the written shiur, and you can listen to the shiur while you read.
+The Illustrated Talmud puts study tools for the daf beside the daf itself: an outline of the sugya's logic, charts, illustrations and sugya diagrams that show each sugya's shape, with key terms and the Sages linked throughout. You choose which tools to see. Next to it you can show the printed Vilna page, the Gemara text with translation, or the written shiur, and you can listen to the shiur while you read.
 
 ![The outline beside the Gemara, on Bava Metzia 3](img/overview.png)
 
@@ -27,7 +27,7 @@ The Illustrated Talmud puts study tools for the daf beside the daf itself: an ou
 **The screen at a glance**
 
 - **Top bar:** the daf picker, the language button (English / עברית), the light-blue study tools (Quizzes & Games, Resources), the ruler (weights, measures and money), the bearded-face button (the Sages chart), the gear (Settings), and ? (Help: the user's guide, the tour and the walkthroughs).
-- **Study tools side:** switches for Outline, Charts, Illustrations and Diagrams, then the daf's title and a one-sentence summary, Open all / Collapse all, and the tools you've chosen.
+- **Study tools side:** switches for Outline, Charts, Illustrations and Sugya diagrams, then the daf's title and a one-sentence summary, Open all / Collapse all, and the tools you've chosen.
 - **Text side:** a header with Daf / Gemara / Shiur, section pills, and its own masechet, daf and amud pickers. Under it is the text, and at its foot the Listen button.
 
 **Choosing a daf** [[show:picker]]
@@ -41,7 +41,7 @@ The Illustrated Talmud puts study tools for the daf beside the daf itself: an ou
 
 > The outline's structure, and how the charts and illustrations show a daf's cases.
 
-The outline, the charts, the illustrations and the diagrams are four separate ways of summarizing and showing the daf. The outline lays out its argument step by step; the charts and illustrations make its cases visible at a glance; the diagrams map each sugya's argument: the question, the answers, the challenges and how each one ends.
+The outline, the charts, the illustrations and the sugya diagrams are four separate ways of summarizing and showing the daf. The outline lays out its argument step by step; the charts and illustrations make its cases visible at a glance; the sugya diagrams show each sugya's shape: the question, the answers, the challenges and how each one ends.
 
 **The outline.** It follows the Gemara's own order and nests each step of the argument under the question it answers. Every heading is a short statement or question that sums up its section.
 
@@ -75,12 +75,12 @@ The outline, the charts, the illustrations and the diagrams are four separate wa
 
 ![An illustration of the case and each opinion's ruling](img/illustration.png)
 
-## Diagrams
+## Sugya diagrams
 
-> How a diagram maps a sugya, and clicking a box to find its line.
+> How a sugya diagram shows the shape of a sugya, and clicking a box to find its line.
 @walk diagrams
 
-A diagram maps the argument of one sugya: what is asked, the answers and attempts, the challenges and defences, and how each line of argument ends. It sits in the outline at the section where its sugya begins. [[show:diagram]]
+A sugya diagram lays out the shape of one sugya: what is asked, the answers and attempts, the challenges and defences, and how each line of argument ends. It sits in the outline at the section where its sugya begins. [[show:diagram]]
 
 **Shapes.** Each sugya gets the shape that fits it: a question and the answers tried, one source read several ways, two positions each tested by challenges, several sources for one rule, or two sources that contradict.
 
@@ -104,15 +104,15 @@ A diagram maps the argument of one sugya: what is asked, the answers and attempt
 - With the outline off, each chart and illustration shows under its section's heading, with the sections above it and the section's summary line, so you know where it belongs. Click one and the text (and the audio) moves there. Sections with nothing to show are skipped.
 - A tool that has nothing on this daf is shown dashed.
 
-**Visuals in their own panel.** Settings → Layout → *Charts and illustrations in their own panel* splits the study-tools side in two on wide screens: the outline in one panel, and its charts, illustrations and diagrams in another beside it, with their own switches at the top. The visuals follow the section you're reading, and a ▦, ◩ or ⤳ in an outline heading marks a visual waiting in the other panel. Click a visual and the outline and the text move there. Drag the divider between the panels to share the width. [[show:vispanel]]
+**Visuals in their own panel.** Settings → Layout → *Charts and illustrations in their own panel* splits the study-tools side in two on wide screens: the outline in one panel, and its charts, illustrations and sugya diagrams in another beside it, with their own switches at the top. The visuals follow the section you're reading, and a ▦, ◩ or ⤳ in an outline heading marks a visual waiting in the other panel. Click a visual and the outline and the text move there. Drag the divider between the panels to share the width. [[show:vispanel]]
 
 **The daf at the centre** [[show:textlayout]]
 
 Choose *Text* under Settings → Layout → *What the page shows*, and the daf, the Gemara or the shiur fills the page. The study tools wait in a strip down the right side, and each opens as a window over the text:
 
-- **Study tools:** the outline with its charts, illustrations and diagrams, and the four switches.
+- **Study tools:** the outline with its charts, illustrations and sugya diagrams, and the four switches.
 - **Outline:** the outline alone, its visuals left out.
-- **Visuals:** the charts, illustrations and diagrams, each switched on or off at the top of the window. A visual shown there leaves the outline window, which keeps a mark in its place.
+- **Visuals:** the charts, illustrations and sugya diagrams, each switched on or off at the top of the window. A visual shown there leaves the outline window, which keeps a mark in its place.
 - **Summary, Terms, Sages, Measures:** the daf's summary, its glossary, its sages, and the weights-and-measures reference.
 
 Drag a window by its header to move it, drag its corner to resize it, or dock it to the left or right edge. Small marks in the Gemara's left margin open the Visuals window at that section. Windows and their places are remembered.
@@ -269,7 +269,7 @@ The gear on the bar opens Settings; ×, Esc or a click elsewhere closes it. Its 
 - **What the page shows** (*Both*, the default): *Both* puts the study tools beside the text. *Text* puts the daf, Gemara or shiur in the centre, with the study tools as windows opened from a strip at the right. *Outline* shows the study tools alone.
 - **Contents** (off): a column listing the outline's sections, to jump between them. It has its own depth control and a Close button.
 - **Two text panes** (off, wide screens): a second text pane, for example the daf page beside the Gemara. Each pane has its own Daf / Gemara / Shiur switch, and a click in one moves the other to the same line.
-- **Charts and illustrations in their own panel** (off, wide screens): the outline in one panel and its charts, illustrations and diagrams in another beside it, following the section you're reading.
+- **Charts and illustrations in their own panel** (off, wide screens): the outline in one panel and its charts, illustrations and sugya diagrams in another beside it, following the section you're reading.
 - **Swap sides:** puts the text on the other side of the page.
 
 **Study tools**
@@ -300,7 +300,7 @@ The gear on the bar opens Settings; ×, Esc or a click elsewhere closes it. Its 
 - **Flags on headings** (off): a flag beside each heading, to send us a note on that section.
 - **Your notes on this daf:** the notes you've sent.
 
-The switches for Outline, Charts, Illustrations and Diagrams are at the top of the study-tools side, not in Settings.
+The switches for Outline, Charts, Illustrations and Sugya diagrams are at the top of the study-tools side, not in Settings.
 
 Settings also links to two pages worth bookmarking: the [Sages chart](sages.html) and the [weights, measures and money reference](reference).
 
@@ -336,7 +336,7 @@ Add `?lang=he` or `?lang=en` to a link to open it in that language.
 
 > Quick tips.
 
-1. **Click a box in a diagram** to see the line of Gemara it comes from, marked on the daf page and in the text.
+1. **Click a box in a sugya diagram** to see the line of Gemara it comes from, marked on the daf page and in the text.
 2. **Right-click a word** on the daf page or in the Gemara (or long-press it) to see its meaning, with its whole line in translation.
 3. **Click any line to start the shiur there.** You don't need to scrub through the audio.
 4. **Turn on Links in the text** to tap sages, measures and terms right in the Gemara and on the printed page.

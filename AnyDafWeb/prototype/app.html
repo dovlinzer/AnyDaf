@@ -773,7 +773,7 @@ __SPRITE__
     <label class="tog" id="splitOpt" title="Show a second text beside the first"><input type="checkbox" id="splitTog"> Two text panes</label>
     <p class="sh">For example the daf page beside the Gemara text; the two move together.</p>
     <label class="tog" id="visPanelOpt"><input type="checkbox" id="visPanelTog"> Charts and illustrations in their own panel</label>
-    <p class="sh">The outline in one panel and its charts, illustrations and diagrams in another beside it, following the section you’re reading. On wide screens.</p>
+    <p class="sh">The outline in one panel and its charts, illustrations and sugya diagrams in another beside it, following the section you’re reading. On wide screens.</p>
     <button class="btn" id="sideBtn" type="button" aria-label="Move the text to the other side">⇄ Swap sides</button>
    </div>
   </div>
@@ -837,9 +837,9 @@ __SPRITE__
 </div>
 <p class="dedline" id="dedLine" hidden></p>
 <nav class="frail" id="frail" aria-label="Study tools" hidden>
- <button type="button" data-fw="study" title="The outline with its charts, illustrations and diagrams; switch each on or off"><span>⊞</span>Study tools</button>
+ <button type="button" data-fw="study" title="The outline with its charts, illustrations and sugya diagrams; switch each on or off"><span>⊞</span>Study tools</button>
  <button type="button" data-fw="outline" title="The outline alone"><span>☰</span>Outline</button>
- <button type="button" data-fw="visuals" title="Charts, illustrations and diagrams; switch each on or off"><span>▦</span>Visuals</button>
+ <button type="button" data-fw="visuals" title="Charts, illustrations and sugya diagrams; switch each on or off"><span>▦</span>Visuals</button>
  <hr>
  <button type="button" data-fw="summary"><span>≡</span>Summary</button>
  <button type="button" data-fw="glossary"><span>Aa</span>Terms</button>
@@ -850,9 +850,9 @@ __SPRITE__
  <nav class="railp" aria-label="At a glance"><div class="railtop"><button class="btn" id="railClose" type="button" aria-label="Close Contents">Close</button></div><div class="zoomable" id="rail"></div></nav>
  <div class="col" id="outCol">
   <div class="outrow" id="outRow">
-  <div class="pane" id="outPane"><div class="toolrow" id="tools" role="group" aria-label="Study tools" hidden><button type="button" data-tool="outline">Outline</button><button type="button" data-tool="charts">Charts</button><button type="button" data-tool="ills">Illustrations</button><button type="button" data-tool="diagrams">Diagrams</button></div><div class="out zoomable" id="outZoom"><header class="outhead" id="outHead" hidden><h1 id="outTitle"></h1><p id="outSum" hidden></p></header><div class="terms" id="terms"></div><div id="outline"><p class="loading">Loading…</p></div><div id="vis" hidden></div><div class="toolsnone" id="toolsNone" hidden></div></div></div>
+  <div class="pane" id="outPane"><div class="toolrow" id="tools" role="group" aria-label="Study tools" hidden><button type="button" data-tool="outline">Outline</button><button type="button" data-tool="charts">Charts</button><button type="button" data-tool="ills">Illustrations</button><button type="button" data-tool="diagrams">Sugya diagrams</button></div><div class="out zoomable" id="outZoom"><header class="outhead" id="outHead" hidden><h1 id="outTitle"></h1><p id="outSum" hidden></p></header><div class="terms" id="terms"></div><div id="outline"><p class="loading">Loading…</p></div><div id="vis" hidden></div><div class="toolsnone" id="toolsNone" hidden></div></div></div>
   <div class="vgut" id="gVis" role="separator" aria-orientation="vertical" aria-label="Resize the visuals panel" title="Drag to resize · double-click to reset" hidden></div>
-  <div class="pane vispane" id="visPane" hidden><div class="toolrow" id="tools2" role="group" aria-label="Charts, illustrations and diagrams"><button type="button" data-tool="charts">Charts</button><button type="button" data-tool="ills">Illustrations</button><button type="button" data-tool="diagrams">Diagrams</button></div><div class="out zoomable" id="visZoom"><div id="vis2"></div></div></div>
+  <div class="pane vispane" id="visPane" hidden><div class="toolrow" id="tools2" role="group" aria-label="Charts, illustrations and sugya diagrams"><button type="button" data-tool="charts">Charts</button><button type="button" data-tool="ills">Illustrations</button><button type="button" data-tool="diagrams">Sugya diagrams</button></div><div class="out zoomable" id="visZoom"><div id="vis2"></div></div></div>
   </div>
   <div class="foot" id="outFoot"></div>
   <button class="backaud" id="backOut" type="button" hidden>↩ Back to the audio</button>
@@ -1025,12 +1025,12 @@ function savePrefs(){try{localStorage.setItem('adw',JSON.stringify(prefs))}catch
 // the code goes through tr(), keyed by the English.
 const UI=(()=>{const q=new URLSearchParams(location.search).get('lang');if(q==='he'||q==='en'){prefs.ui=q;savePrefs()}return prefs.ui==='he'?'he':'en'})();
 const RTL=UI==='he';
-const HEW={'Illustrations':'איורים','Diagrams':'תרשימים','Study':'לימוד','Charts and illustrations in their own panel':'טבלאות ואיורים בחלונית נפרדת',
- 'The outline in one panel and its charts, illustrations and diagrams in another beside it, following the section you’re reading. On wide screens.':'המתווה בחלונית אחת, והטבלאות, האיורים והתרשימים בחלונית לצדה, העוקבת אחרי הקטע שקוראים. במסכים רחבים.',
- '(trial): the daf, Gemara or shiur fills the page, and the outline, charts, illustrations and diagrams open as windows you can move, resize or dock to a side.':'(ניסיוני): הדף, הגמרא או השיעור ממלאים את העמוד, והמתווה, הטבלאות, האיורים והתרשימים נפתחים בחלונות שאפשר להזיז, לשנות את גודלם או להצמיד לצד.',
+const HEW={'Illustrations':'איורים','Sugya diagrams':'תרשימי סוגיה','Study':'לימוד','Charts and illustrations in their own panel':'טבלאות ואיורים בחלונית נפרדת',
+ 'The outline in one panel and its charts, illustrations and sugya diagrams in another beside it, following the section you’re reading. On wide screens.':'המתווה בחלונית אחת, והטבלאות, האיורים והתרשימים בחלונית לצדה, העוקבת אחרי הקטע שקוראים. במסכים רחבים.',
+ '(trial): the daf, Gemara or shiur fills the page, and the outline, charts, illustrations and sugya diagrams open as windows you can move, resize or dock to a side.':'(ניסיוני): הדף, הגמרא או השיעור ממלאים את העמוד, והמתווה, הטבלאות, האיורים והתרשימים נפתחים בחלונות שאפשר להזיז, לשנות את גודלם או להצמיד לצד.',
  'The daf in the middle; the study tools open as windows (trial)':'הדף במרכז; כלי הלימוד נפתחים בחלונות (ניסיוני)',
- 'No illustrations on this daf.':'אין איורים בדף זה.','No diagrams on this daf yet.':'אין עדיין תרשימים בדף זה.','No charts on this daf':'אין טבלאות בדף זה',
- 'No illustrations on this daf':'אין איורים בדף זה','No diagrams on this daf yet':'אין עדיין תרשימים בדף זה','Open the illustration':'פתיחת האיור','Open the diagram':'פתיחת התרשים',
+ 'No illustrations on this daf.':'אין איורים בדף זה.','No sugya diagrams on this daf yet.':'אין עדיין תרשימי סוגיה בדף זה.','No charts on this daf':'אין טבלאות בדף זה',
+ 'No illustrations on this daf':'אין איורים בדף זה','No sugya diagrams on this daf yet':'אין עדיין תרשימי סוגיה בדף זה','Open the illustration':'פתיחת האיור','Open the diagram':'פתיחת תרשים הסוגיה',
  'Every study tool is off. Turn one on:':'כל כלי הלימוד כבויים. הפעילו אחד:','Nothing to show with these tools on this daf.':'אין מה להציג בכלים אלה בדף זה.',
  'Resize the visuals panel':'שינוי רוחב חלונית האיורים','Layout':'פריסה','Text':'טקסט','Reference':'עזרים','Feedback':'משוב','What the page shows':'מה מוצג בעמוד','Arrangement':'סידור','Detail':'פירוט','Sections':'פרקים','Terms':'מושגים','Charts':'טבלאות','Reading':'קריאה','Rambam references':'הפניות לרמב"ם','Your notes on this daf':'ההערות שלך על הדף','Key terms list at the top of the outline':'רשימת מושגי המפתח בראש המתווה','(trial): the daf, Gemara or shiur fills the page, and the outline, charts and pictures open as windows you can move, resize or dock to a side.':'(ניסיוני): הדף, הגמרא או השיעור ממלאים את העמוד, והמתווה, הטבלאות והאיורים נפתחים בחלונות שאפשר להזיז, לשנות את גודלם או להצמיד לצד.','A list of the outline’s sections in a column of its own.':'רשימת פרקי המתווה בעמודה משלה.','For example the daf page beside the Gemara text; the two move together.':'למשל צילום הדף לצד טקסט הגמרא; השניים זזים יחד.','Points from the recorded shiur, marked as such, beside the Gemara’s own.':'נקודות מהשיעור המוקלט, מסומנות ככאלה, לצד דברי הגמרא.','Headings only, each opening with its arrow. Off: the whole outline at once.':'כותרות בלבד, וכל אחת נפתחת בחץ שלה. כבוי: כל המתווה בבת אחת.','Key terms are the few the sugya turns on. All terms adds the other legal terms, background and everyday words, in the glossary and as links.':'מושגי המפתח הם המעטים שהסוגיה סובבת עליהם. "כל המושגים" מוסיף את שאר המושגים ההלכתיים, מושגי הרקע ומילים מחיי היום־יום, במילון וכקישורים.','The text moves to each section as you read the outline.':'הטקסט עובר לכל פרק בזמן קריאת המתווה.','Mishnah, baraita, questions, challenges, answers and verses in their own colors, in the text and on the daf. On a few dafim so far.':'משנה, ברייתא, שאלות, קושיות, תשובות ופסוקים, כל אחד בצבעו, בטקסט ועל הדף. בינתיים בדפים מעטים.','Where each line is codified in halakha, where else in Shas it appears, and the verses it quotes.':'היכן נפסקה כל שורה להלכה, היכן עוד היא מופיעה בש"ס, והפסוקים שהיא מביאה.','Off: the chart lists the best-known sages in each box, with the rest a click away.':'כבוי: בכל תיבה מופיעים החכמים הידועים, והשאר בלחיצה.','A flag beside each heading, to send a note on that section.':'דגל ליד כל כותרת, לשליחת הערה על אותו פרק.','Explanation':'ביאור','The subsections below carry this part.':'הפרקים שלהלן מפרטים חלק זה.','Daf at center':'הדף במרכז','Charts':'טבלאות','Pictures':'איורים','Daf summary':'סיכום הדף','Terms':'מושגים','Measures':'מידות','Dock on the left':'הצמדה לשמאל','Dock on the right':'הצמדה לימין','Open the chart':'פתיחת הטבלה','Open the picture':'פתיחת האיור','No charts on this daf.':'אין טבלאות בדף זה.','No pictures on this daf.':'אין איורים בדף זה.','No summary for this daf yet.':'אין עדיין סיכום לדף זה.','No outline for this daf yet.':'אין עדיין מתווה לדף זה.','Dots beside the line':'נקודות לצד השורה','Close':'סגירה','Key terms':'מושגי מפתח','All terms on the daf':'כל המושגים בדף','Outline':'מתווה','Map':'מפה','Statement':'מימרא','Resolution':'הכרעה','Proof':'ראיה','Dispute':'מחלוקת','Ruling':'הלכה','Aside':'אגב','answers':'עונה על','challenges':'מקשה על','supports':'מסייע ל','qualifies':'מסייג את','continues':'ממשיך את','returns to':'חוזר אל','Each box is a part of the sugya, nested under what it answers or develops; an arrow shows a box responding to something further up. Click a box to open that part of the outline.':'כל תיבה היא חלק מהסוגיה, משובצת תחת מה שהיא עונה עליו או מפתחת; חץ מראה תיבה המגיבה למשהו שלמעלה ממנה. לחיצה על תיבה פותחת את החלק הזה של המתווה.','rejected':'נדחה','The parts below carry this one.':'החלקים שלהלן מפרטים חלק זה.','Color the Gemara by speaker':'צביעת הגמרא לפי דובר','Mishnah':'משנה','Baraita / tannaitic source':'ברייתא / מקור תנאי','Verse':'פסוק','Question':'שאלה','Challenge':'קושיה','Answer':'תשובה','An amora’s statement':'מימרא של אמורא','Story':'מעשה','Conclusion':'מסקנה','Uncolored: the Gemara’s own voice (stam). Marked automatically, so some lines may be off.':'ללא צבע: לשון הגמרא עצמה (סתמא). הסימון נעשה אוטומטית, ולכן ייתכנו טעויות.','Hebrew':'עברית','Common Aramaic word':'מילה ארמית נפוצה','In English':'באנגלית','or':'או','Jastrow refers to':'יאסטרוב מפנה אל','See':'ראו','Steinsaltz':'שטיינזלץ','Looking up':'מחפש את','No dictionary entry found for':'לא נמצא ערך במילון עבור','Entries for the form':'ערכים לצורה','Other possible forms:':'צורות אפשריות נוספות:','More':'עוד','from':'מתוך','Sefaria has no English translation of this passage.':'אין בספריא תרגום לאנגלית לקטע זה.','Sources':'מקורות','Rambam references':'הפניות לרמב"ם','Show the sources':'הצגת המקורות','Hide the sources':'הסתרת המקורות','Off':'כבוי','Margin sources':'מראי מקומות','Under the line':'מתחת לשורה','In the margin':'בשוליים','Halakha':'הלכה','Shas':'ש"ס','Verse':'פסוק','Go to this daf':'לדף זה','Open on Sefaria':'פתיחה בספריא','Show the passage':'הצגת הקטע','Hide the passage':'הסתרת הקטע','Loading…':'טוען…','Sefaria has no text for this reference.':'אין בספריא טקסט למקור זה.','Couldn’t load this passage. Use “Open on Sefaria” below.':'לא ניתן לטעון את הקטע. אפשר לפתוח אותו בספריא.','Ein Mishpat':'עין משפט','Mesoret HaShas':'מסורת הש"ס','Verses':'פסוקים','Daf summary':'סיכום הדף','Relationships':'קשרים','All sages':'כל החכמים','Sages':'חכמים','Sages chart: show every sage':'לוח החכמים: כל החכמים','The chart as a page ↗':'הלוח בעמוד נפרד ↗','Sages of the Talmud':'חכמי התלמוד',
  'Choose a daf':'בחירת דף','Continue Learning':'להמשך הלימוד',"Today's Learning":'הלימוד היום',"This Week's Learning":'הלימוד השבוע',"This Month's Learning":'הלימוד החודש','Illustrated Talmud':'התלמוד המאויר','Yeshivat Chovevei Torah':'ישיבת חובבי תורה','Previous daf':'הדף הקודם','Previous daf (←)':'הדף הקודם (→)','Masechet':'מסכת','Daf':'דף','Next daf':'הדף הבא','Next daf (→)':'הדף הבא (←)',
@@ -1180,7 +1180,7 @@ function renderDaf(d){
   $('outline').innerHTML=RTL?`<div class="nooutline"><p class="t">לדף זה עדיין אין מתווה בעברית.</p>
    <p>הגמרא עם ביאור הרב שטיינזלץ וצילום הדף נמצאים כאן לקריאה${narrow.matches?': בחרו "גמרא" או "דף" למעלה':', לצד ההודעה הזו'}.</p>
    ${narrow.matches?'<button class="btn" type="button" id="toText">לקריאת הגמרא</button> ':''}${enOut?'<button class="btn" type="button" id="toEn">הצגת המתווה באנגלית</button>':''}</div>`
-   :`<div class="nooutline"><p class="t">No study tools for this daf yet: no outline, charts, illustrations or diagrams.</p>
+   :`<div class="nooutline"><p class="t">No study tools for this daf yet: no outline, charts, illustrations or sugya diagrams.</p>
    <p>The Gemara, the written shiur and the daf page are all here to read${narrow.matches?': choose Gemara, Shiur or Daf above':' beside this'}.</p>
    ${narrow.matches?'<button class="btn" type="button" id="toText">Read the Gemara</button>':''}</div>`;
   const tt=$('toText');if(tt)tt.onclick=()=>{if(mode==='page')setPane('text');setView('text')};
@@ -1463,7 +1463,7 @@ function fwLayoutDocks(){const top=$('main').getBoundingClientRect().top;let L=0
   if(w._dock==='left')L+=wd;else R+=wd});
  document.body.style.setProperty('--dockL',L+'px');document.body.style.setProperty('--dockR',R+'px');requestAnimationFrame(pgFitW)}
 // The real outline (#outPane) lives in one window at a time: Study tools (with its switches) or Outline (the outline
-// alone); opening one closes the other. Visuals is a view of the charts, illustrations and diagrams, with its own switches.
+// alone); opening one closes the other. Visuals is a view of the charts, illustrations and sugya diagrams, with its own switches.
 const fwHost=()=>['study','outline'].find(k=>FW[k]&&!FW[k].hidden)||null;
 function fwOpen(k){if(!focusOn())return;
  if(k==='glossary'){openGloss(null);return}if(k==='sages'){$('sagesBtn').click();return}if(k==='measures'){$('refBtn').click();return}
@@ -1476,19 +1476,19 @@ function fwClose(k){const w=FW[k];if(!w)return;if(w._dock){w._dock=null;w.classL
  w._save();w.hidden=true;fwLayoutDocks();fwMark();applyTools()}
 function fwMark(){document.querySelectorAll('#frail [data-fw]').forEach(b=>{const w=FW[b.dataset.fw];
  b.setAttribute('aria-pressed',String(!!w&&!w.hidden))})}
-// Charts, illustrations and diagrams windows: the visuals view of that one kind (each under its section);
+// Charts, illustrations and sugya diagrams windows: the visuals view of that one kind (each under its section);
 // the summary window: the daf summary
 const FW_KIND={charts:'charts',pictures:'ills',diagrams:'diagrams'},FWV={};
-const NONE_ON={charts:'No charts on this daf.',ills:'No illustrations on this daf.',diagrams:'No diagrams on this daf yet.'};
+const NONE_ON={charts:'No charts on this daf.',ills:'No illustrations on this daf.',diagrams:'No sugya diagrams on this daf yet.'};
 prefs.fwKinds=prefs.fwKinds||{};
 const fwKindOn=k=>prefs.fwKinds[k]!==false;
 function fwFill(k){const w=FW[k];if(!w)return;const body=w.querySelector('.fwb');body.classList.add('ado');   // the renderer's styles are scoped to .ado
  delete FWV[k];
- if(!D||!D.outline){body.innerHTML=`<p>${esc(tr(k==='summary'?'No summary for this daf yet.':'No charts, illustrations or diagrams for this daf yet.'))}</p>`;return}
+ if(!D||!D.outline){body.innerHTML=`<p>${esc(tr(k==='summary'?'No summary for this daf yet.':'No charts, illustrations or sugya diagrams for this daf yet.'))}</p>`;return}
  if(k==='summary'){const sm=$('outline').querySelector('.ado-sumbody');body.innerHTML=sm?sm.innerHTML:`<p>${esc(tr('No summary for this daf yet.'))}</p>`;return}
  if(k!=='visuals')return;
  const kinds=VKINDS.filter(fwKindOn);
- body.innerHTML=`<div class="toolrow" role="group" aria-label="${esc(tr('Charts, illustrations and diagrams'))}">${VKINDS.map(x=>{const n=visCount(x);
+ body.innerHTML=`<div class="toolrow" role="group" aria-label="${esc(tr('Charts, illustrations and sugya diagrams'))}">${VKINDS.map(x=>{const n=visCount(x);
   return `<button type="button" data-vk="${x}" aria-pressed="${fwKindOn(x)}"${n?'':` class="none" title="${esc(tr(NONE_TIP[x]))}"`}>${esc(tr(TOOL_LAB[x]))}</button>`}).join('')}</div><div class="fwvis"></div>`;
  body.querySelector('.toolrow').onclick=e=>{const b=e.target.closest('[data-vk]');if(!b)return;prefs.fwKinds[b.dataset.vk]=!fwKindOn(b.dataset.vk);savePrefs();fwFill('visuals');applyTools()};
  FWV[k]=AnyDafOutline.visuals(body.querySelector('.fwvis'),$('outline'),visOpts(kinds,tr(kinds.length?'Nothing to show with these on this daf.':'Switch one on above.')));
@@ -1513,8 +1513,8 @@ function fwShowItem(k,id){const kind=FW_KIND[k];if(kind&&!fwKindOn(kind)){prefs.
 // pane beside the outline that follows the section being read (vis2View), and the outline keeps a small mark
 // where each one belongs. In Daf at center each tool is a window instead (the strip's buttons).
 const TOOLS=['outline','charts','ills','diagrams'],VKINDS=['charts','ills','diagrams'],VIS_ICON={charts:'▦',ills:'◩',diagrams:'⤳'};
-const TOOL_LAB={outline:'Outline',charts:'Charts',ills:'Illustrations',diagrams:'Diagrams'};
-const NONE_TIP={charts:'No charts on this daf',ills:'No illustrations on this daf',diagrams:'No diagrams on this daf yet'};
+const TOOL_LAB={outline:'Outline',charts:'Charts',ills:'Illustrations',diagrams:'Sugya diagrams'};
+const NONE_TIP={charts:'No charts on this daf',ills:'No illustrations on this daf',diagrams:'No sugya diagrams on this daf yet'};
 prefs.tools=prefs.tools||{};
 const toolOn=k=>prefs.tools[k]!==false;
 let visView=null,vis2View=null;
@@ -3333,7 +3333,7 @@ $('helpGrip').addEventListener('pointerdown',e=>{e.preventDefault();const mv=ev=
 // The guide, one chapter at a time (author, 2026-12-02: a flat document read as "read all of this").
 // Front page: "How do I…?" questions, the chapters in groups, the tour and the walkthroughs. A chapter lists its
 // parts at the top and ends with its walkthrough and the chapters either side. Search lists the parts that match.
-const WALK_INFO={diagrams:{t:'Diagrams',x:'How a diagram maps a sugya, and finding a box’s line'},
+const WALK_INFO={diagrams:{t:'Sugya diagrams',x:'How a diagram shows a sugya’s shape, and finding a box’s line'},
  layouts:{t:'Layouts and windows',x:'Tools on and off, the visuals panel, the daf at the centre'},
  links:{t:'Terms, sages and measures',x:'The links in the outline and in the Gemara'},
  gemara:{t:'Word lookup and margin sources',x:'Looking up a word, and the sources beside each line'},
@@ -3388,7 +3388,7 @@ res.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.s
 if(!RTL&&prefs.helpOpen)setHelp(true);
 // ---- the ? button opens a menu: the guide, the tour, the walkthroughs, What's new ----
 const WHATSNEW=[
- {id:'diagrams',d:'December 2026',t:'Argument diagrams',x:'Each sugya’s argument mapped: positions, challenges and defences, and how it ends. Click a box to see its line in the Gemara.',walk:'diagrams'},
+ {id:'diagrams',d:'December 2026',t:'Sugya diagrams',x:'The shape of each sugya at a glance: positions, challenges and defences, and how it ends. Click a box to see its line in the Gemara.',walk:'diagrams'},
  {id:'layouts',d:'December 2026',t:'New ways to arrange the page',x:'Put the daf at the centre with the study tools as windows, or the visuals in a panel of their own.',walk:'layouts'},
  {id:'links',d:'December 2026',t:'Links in the Gemara',x:'Sages, measures and key terms linked in the Gemara itself and on the printed daf (Settings → Text).',walk:'links'},
  {id:'settings',d:'December 2026',t:'Settings in tabs',x:'Settings are now in five tabs, each choice with a line saying what it does.',walk:'settings'}];
@@ -3478,8 +3478,8 @@ const HELP_SHOW={
  resources:()=>$('resBtn').click(),
  settings:()=>{setMore(true);ring('#more')},
  lang:()=>ring('#uiBtn','English / Hebrew'),
- diagram:async()=>{const d=await inOutline('.ado-diagram');if(!d)return ring('#tools','No diagrams on this daf yet');ring(d,'A sugya’s argument')},
- diagramline:async()=>{const b=await dgBox();if(!b)return ring('#tools','No diagrams on this daf yet');await ring(b,'Click a box…');b.click();
+ diagram:async()=>{const d=await inOutline('.ado-diagram');if(!d)return ring('#tools','No sugya diagrams on this daf yet');ring(d,'A sugya diagram')},
+ diagramline:async()=>{const b=await dgBox();if(!b)return ring('#tools','No sugya diagrams on this daf yet');await ring(b,'Click a box…');b.click();
   await sleep(1200);const m=document.querySelector('#pageLay .dhlp')||[...document.querySelectorAll('.dhl')].find(vis);if(m)ring(m,'…and its line is marked')},
  textlayout:async()=>{setMore(false);setView('text');await sleep(500);ring('#frail','Open the study tools from here')},
  textlinks:async()=>{if(!prefs.textLinks){setMore(true);setSTab('text');return ring($('textLinksTog').closest('label'),'Turn this on')}
@@ -3501,12 +3501,12 @@ const TOUR=[
  {t:'Welcome',x:'This tour shows the parts of the page, one at a time: use Next and Back, or the arrow keys; Esc ends it. Help is always here, under this ? button: the user’s guide, this tour again, and step-by-step walkthroughs of each feature.',
   el:()=>{const b=$('helpBtn');return b&&!b.hidden&&vis(b)?b:null}},
  {t:'Choose a daf',x:'Pick a daf from this menu. For now it lists the dafim that have an outline.',el:()=>{const o=$('outPick');return o&&!o.hidden&&vis(o)?o:null}},
- {t:'Study tools',x:'The outline, charts, illustrations and diagrams are separate tools. Turn on the ones you want; with the outline off, each chart, picture and diagram shows under its section. Settings → Layout can also put the outline and the visuals in two panels side by side.',el:()=>{needOutline();const t=$('tools');return t&&!t.hidden&&vis(t)?t:null}},
+ {t:'Study tools',x:'The outline, charts, illustrations and sugya diagrams are separate tools. Turn on the ones you want; with the outline off, each chart, picture and sugya diagram shows under its section. Settings → Layout can also put the outline and the visuals in two panels side by side.',el:()=>{needOutline();const t=$('tools');return t&&!t.hidden&&vis(t)?t:null}},
  {t:'The outline',x:'The daf’s argument, section by section, in the order the Gemara gives it. Click a heading’s arrow to open it.',el:()=>inOutline('.ado-node')},
  {t:'Open, fold, summarize',x:'Open every section at once, fold them back, or jump to the summary of the whole daf.',el:()=>document.querySelector('#outHead .ado-foldbar')},
  {t:'Charts',x:'Where the Gemara lays out several cases or opinions, a chart puts them side by side. The icons show each outcome.',el:()=>inOutline('.ado-chartw')},
  {t:'Illustrations',x:'Pictures of the cases the Gemara discusses.',el:()=>inOutline('.ado-ill')},
- {t:'Diagrams',x:'A diagram maps a sugya’s argument: the question, the answers tried, the challenges and defences, and how each one ends. Each box is coloured by what it does.',el:()=>inOutline('.ado-diagram')},
+ {t:'Sugya diagrams',x:'A sugya diagram shows the shape of a sugya: the question, the answers tried, the challenges and defences, and how each one ends. Each box is coloured by what it does.',el:()=>inOutline('.ado-diagram')},
  {t:'From a box to the Gemara',x:'Click a box and the line it comes from is marked, in the box’s colour, on the daf page and in the text. The outline and the audio stay where they are.',
   el:async()=>{const b=await dgBox();if(!b)return null;b.click();await sleep(400);return b},leave:()=>{if(typeof markDiagramLine==='function')markDiagramLine(null);if(typeof dgMark==='function')dgMark(null)}},
  {t:'Key terms',x:'Underlined terms open their definition. Settings can show every term on the daf, not only the key ones.',el:()=>inOutline('.ado-term')},
@@ -3588,8 +3588,8 @@ async function linksOn(){if(!prefs.textLinks){prefs.textLinks=true;$('textLinksT
 
 const WALKS={
  diagrams:Object.assign([
-  {t:'Diagrams',x:'A diagram maps the argument of one sugya, so you can see its whole shape at once: what is asked, what is tried, what is challenged and how it all comes out. This walkthrough takes you through one on Bava Metzia 3.',el:()=>null},
-  {t:'A diagram',x:'Each diagram is numbered and sits in the outline at the section where its sugya begins. Its title is the question the sugya asks.',el:()=>diagN(0)},
+  {t:'Sugya diagrams',x:'A sugya diagram lays out the shape of one sugya, so you can see it whole at once: what is asked, what is tried, what is challenged and how it all comes out. This walkthrough takes you through one on Bava Metzia 3.',el:()=>null},
+  {t:'A sugya diagram',x:'Each sugya diagram is numbered and sits in the outline at the section where its sugya begins. Its title is the question the sugya asks.',el:()=>diagN(0)},
   {t:'The context',x:'The tinted band at the top sets the scene: the case, and the earlier ruling or dispute the sugya builds on.',el:()=>diagN(0,'.ado-dk-context')},
   {t:'Positions',x:'Here the Gemara weighs two positions side by side. A position takes the colour of who holds it: purple for a tanna, amber for an amora.',el:()=>diagN(0,'.ado-dk-position')},
   {t:'Challenges and defences',x:'Under each position, what is raised against it (red) and the answer that defends it (green). Read each column down: green is always for its position, red against it.',el:()=>diagN(0,'.ado-dk-challenge')},
@@ -3601,26 +3601,26 @@ const WALKS={
   {t:'In the Gemara text',x:'The same click marks the line in the Gemara text and the written shiur, whichever is showing.',el:async()=>{await dgClick('text');return firstIn('#text .item.dhl')}},
   {t:'Other shapes',x:'Not every sugya is two positions. This one asks a question and tries answers in turn; each answer is challenged, and you see which one holds.',el:()=>diagN(1,'.ado-dk-question')},
   {t:'When the Gemara changes its mind',x:'Teal boxes mark an assumption the Gemara starts from, and the new understanding it moves to once that assumption falls.',el:async()=>(await diagN(2,'.ado-dk-shift'))||diagN(2,'.ado-dk-assumption')},
-  {t:'Diagrams on their own',x:'Turn the outline off and the diagrams (with the charts and illustrations) show on their own, each under its section’s heading. A click moves the text there.',
+  {t:'Sugya diagrams on their own',x:'Turn the outline off and the sugya diagrams (with the charts and illustrations) show on their own, each under its section’s heading. A click moves the text there.',
    el:async()=>{await stage({layout:'both',tools:{outline:false,diagrams:true}});return firstIn('#vis .ado-diagram')||$('vis')}},
-  {t:'The Diagrams switch',x:'This switch turns diagrams on or off wherever they appear. That’s diagrams!',el:async()=>{await stage({layout:'both',tools:{outline:true}});return $('tools').querySelector('[data-tool="diagrams"]')}},
- ],{name:'Diagrams'}),
+  {t:'The Sugya diagrams switch',x:'This switch turns sugya diagrams on or off wherever they appear. That’s sugya diagrams!',el:async()=>{await stage({layout:'both',tools:{outline:true}});return $('tools').querySelector('[data-tool="diagrams"]')}},
+ ],{name:'Sugya diagrams'}),
 
  layouts:Object.assign([
   {t:'Arranging the page',x:'The page can be laid out several ways: the outline beside the text, the visuals in a panel of their own, or the daf in the middle with everything else in windows. Each choice is remembered; this walkthrough puts the page back as it was when it ends.',el:()=>null},
-  {t:'Four study tools',x:'Outline, Charts, Illustrations and Diagrams are separate tools. Each switch turns one on or off, in any combination.',el:async()=>{await stage({layout:'both',tools:{outline:true,charts:true,ills:true,diagrams:true},visPanel:false});return $('tools')}},
-  {t:'Visuals without the outline',x:'With the outline off, each chart, illustration and diagram shows under its section’s heading, so you can study the visuals alone. Click one and the text and audio move there.',
+  {t:'Four study tools',x:'Outline, Charts, Illustrations and Sugya diagrams are separate tools. Each switch turns one on or off, in any combination.',el:async()=>{await stage({layout:'both',tools:{outline:true,charts:true,ills:true,diagrams:true},visPanel:false});return $('tools')}},
+  {t:'Visuals without the outline',x:'With the outline off, each chart, illustration and sugya diagram shows under its section’s heading, so you can study the visuals alone. Click one and the text and audio move there.',
    el:async()=>{await stage({layout:'both',tools:{outline:false},visPanel:false});return $('vis')}},
   {t:'Only some visuals',x:'Turn a kind off and it leaves every view. Here only the charts are left.',
    el:async()=>{await stage({layout:'both',tools:{outline:false,charts:true,ills:false,diagrams:false},visPanel:false});return $('vis')}},
   {t:'Visuals in their own panel',x:'Settings → Layout → “Charts and illustrations in their own panel” splits the study side in two: the outline, and beside it the visuals of the section you are reading. On wide screens.',
    el:async()=>{await stage({layout:'both',tools:{outline:true,charts:true,ills:true,diagrams:true},visPanel:true});const v=$('visPane');return v&&!v.hidden?v:null}},
-  {t:'Marks in the outline',x:'A small ▦ (chart), ◩ (illustration) or ⤳ (diagram) in a heading tells you that section has a visual waiting in the other panel.',
+  {t:'Marks in the outline',x:'A small ▦ (chart), ◩ (illustration) or ⤳ (sugya diagram) in a heading tells you that section has a visual waiting in the other panel.',
    el:async()=>{await stage({visPanel:true});return firstIn('#outline .ado-vmk')}},
-  {t:'The panel’s own switches',x:'The visuals panel has its own Charts, Illustrations and Diagrams switches. Drag the divider between the panels to share the width.',el:async()=>{await stage({visPanel:true});const t=$('tools2');return t&&vis(t)?t:null}},
+  {t:'The panel’s own switches',x:'The visuals panel has its own Charts, Illustrations and Sugya diagrams switches. Drag the divider between the panels to share the width.',el:async()=>{await stage({visPanel:true});const t=$('tools2');return t&&vis(t)?t:null}},
   {t:'The daf at the centre',x:'Settings → Layout → Text puts the daf, Gemara or shiur in the middle of the page. The study tools wait in this strip.',
    el:async()=>{await stage({layout:'text',visPanel:false,tools:{outline:true,charts:true,ills:true,diagrams:true}});const f=$('frail');return f&&!f.hidden?f:null}},
-  {t:'Windows',x:'Each button opens a window over the text. Study tools: the outline with its visuals. Outline: the outline alone. Visuals: the charts, illustrations and diagrams.',
+  {t:'Windows',x:'Each button opens a window over the text. Study tools: the outline with its visuals. Outline: the outline alone. Visuals: the charts, illustrations and sugya diagrams.',
    el:async()=>{await stage({layout:'text'});fwOpen('study');await sleep(400);return FW.study&&!FW.study.hidden?FW.study:null}},
   {t:'Move, resize, dock',x:'Drag a window by its header, resize it from its corner, or dock it to the left or right edge with these buttons. × closes it. Windows and their places are remembered.',
    el:async()=>{await stage({layout:'text'});fwOpen('study');await sleep(300);return FW.study&&FW.study.querySelector('.fwh')}},
@@ -3695,7 +3695,7 @@ const WALKS={
   {t:'What the page shows',x:'Both: the study tools beside the text. Text: the daf or text in the centre, with the study tools as windows. Outline: the study tools alone.',el:inSet('layout','#showSeg')},
   {t:'Contents',x:'A column listing the outline’s sections, to jump between them.',el:inSet('layout','#railBtn')},
   {t:'Two text panes',x:'A second text pane, for example the daf page beside the Gemara. A click in one moves the other to the same line. Wide screens.',el:inSet('layout','#splitOpt')},
-  {t:'Visuals in their own panel',x:'The outline in one panel, its charts, illustrations and diagrams in another beside it. Wide screens.',el:inSet('layout','#visPanelOpt')},
+  {t:'Visuals in their own panel',x:'The outline in one panel, its charts, illustrations and sugya diagrams in another beside it. Wide screens.',el:inSet('layout','#visPanelOpt')},
   {t:'Swap sides',x:'Puts the text on the other side of the page.',el:inSet('layout','#sideBtn')},
   {t:'Detail level',x:'Headlines, Standard or Detailed: how much of each section shows. Shiur insights adds the points drawn from the shiur, marked as such.',el:inSet('outline',()=>$('levels').closest('.grp'))},
   {t:'Folding',x:'Collapsible outline gives each heading an arrow that opens its section; off shows the whole outline with an At a glance list. Start with sections open opens every daf unfolded.',el:inSet('outline',()=>$('optCollapse').closest('.grp'))},
@@ -3752,7 +3752,7 @@ else if(!RTL&&!prefs.tourSeen)until(()=>D,15000).then(ok=>{if(!ok||prefs.tourSee
 setInterval(()=>{if(RTL||tourAt>=0||tourThisLoad||!prefs.tourSeen||(prefs.walked||{}).diagrams||prefs.hintDiag||document.querySelector('.touroffer'))return;
  if(!document.querySelector('#outline .ado-diagram')||!vis($('main')))return;   // the daf has one (the outline opens folded, so it may not show yet)
  prefs.hintDiag=1;savePrefs();const o=document.createElement('div');o.className='touroffer';o.setAttribute('role','status');
- o.innerHTML='<span>This daf has argument diagrams. Want a 1-minute look at how they work?</span><button class="go" type="button">Show me</button><button type="button">No thanks</button>';
+ o.innerHTML='<span>This daf has sugya diagrams. Want a 1-minute look at how they work?</span><button class="go" type="button">Show me</button><button type="button">No thanks</button>';
  document.body.append(o);const t=setTimeout(()=>o.remove(),30000);
  o.onclick=e=>{const b=e.target.closest('button');if(!b)return;clearTimeout(t);o.remove();if(b.classList.contains('go'))tourStart('diagrams')}},2500);
 function show(k){const f=HELP_SHOW[k];if(f)Promise.resolve(f()).catch(e=>console.warn('help',k,e))}
