@@ -231,7 +231,7 @@
 .ado .ado-dk-challenge,.ado .ado-dk-clash{--c:var(--dg-challenge)}.ado .ado-dk-answer,.ado .ado-dk-defense{--c:var(--dg-answer)}
 .ado .ado-dk-rule{--c:var(--dg-rule);border-width:2.5px;border-radius:28px;padding:9px 22px 10px}.ado .ado-dk-rule>.ado-dmark{inset-inline-end:22px}.ado .ado-dk-note{--c:var(--ado-muted);border-style:dashed;background:var(--ado-panel)}
 .ado .ado-drej{border-style:dashed;background:var(--ado-panel);color:var(--ado-muted)}
-.ado .ado-drej>.ado-dkick{color:var(--dg-challenge)}
+.ado .ado-drej>.ado-dkick{color:var(--c)}
 .ado .ado-dmark{position:absolute;top:-9px;inset-inline-end:10px;width:19px;height:19px;border-radius:50%;display:grid;place-items:center;
   font:700 11.5px var(--ado-sans);color:var(--ado-panel)}
 .ado .ado-dmark-ok{background:var(--dg-answer)}.ado .ado-dmark-no{background:var(--dg-challenge)}

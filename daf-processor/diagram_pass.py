@@ -84,7 +84,7 @@ Every box is {"kind": ..., "text": ..., "who": optional sage or group, "he": opt
 2. **answers**: one question and several answers that stand side by side (often from different amoraim), some perhaps challenged and defended.
    {"shape": "answers", "question": box, "tries": [try, ...]} (two to four tries)
 3. **dispute**: one source (a verse, a Mishnah's word, a term) read two to four ways, and what each reading means for one or two cases.
-   {"shape": "dispute", "source": box, "positions": [{"who": ..., "text": ..., "line": ..., "kind": optional}], "cases": [{"label": the case, "outcomes": [{"text": ..., "tag": optional, "line": optional}, one per position, in the same order]}]}
+   {"shape": "dispute", "source": box, "positions": [{"who": ..., "text": ..., "line": ..., "kind": optional}], "cases": [{"label": the case, "outcomes": [{"text": ..., "tag": optional, "line": the line where this position's ruling for this case is stated (often a later line than the position itself)}, one per position, in the same order]}]}
    `cases` is optional (0-2). Each outcome is that position's ruling for the case. `tag` marks it from the outcome list below, so the site can colour the ruling words; in a tagged outcome wrap the ruling words in double asterisks ("**Forbidden**", "**the kohen gets nothing**"). Leave `tag` out when no tag fits (liable to a punishment, obligated, pure or impure, doubtful): never stretch one to fit.
 4. **sources**: several sources (usually verses, from different amoraim) for one rule, often with the Gemara's explanation of why all are needed.
    {"shape": "sources", "sources": [box, ...] (two to four), "rule": box (kind "rule"), "why_all": optional text}

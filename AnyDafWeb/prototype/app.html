@@ -2720,8 +2720,11 @@ function dgAfterLoad(){const p=pendingDhl;pendingDhl=null;if(!p||!D)return;const
  visibleModes().forEach(m=>paneToLine(m,p.l,o,false));markDiagramLine(p.l,o);setTimeout(()=>markDiagramLine(p.l,o),600)}
 document.addEventListener('click',e=>{const b=e.target.closest('.ado-diagram .ado-dbox[data-line],.ado-diagram .ado-dout[data-line]');if(!b||!D)return;
  const l=b.dataset.line,o=D.order[l],c=getComputedStyle(b).getPropertyValue('--c').trim();
- if(o==null){const n=parseInt(l,10);if(!n||!navAt||n===navAt.n)return;e.stopPropagation();e.preventDefault();
-  pendingDhl={l,c};goDaf(navAt.t,n,navAt.v);return}
+ // a line on another daf, or on an amud this daf only shows at its edge (its page isn't this daf's): open that daf
+ const am=l.split('.')[0],offPage=o!=null&&visibleModes().includes('page')&&!(D.images||{})[am];
+ if(o==null||offPage){const n=parseInt(l,10);if(!n||!navAt||n===navAt.n){if(o==null)return}else{e.stopPropagation();e.preventDefault();
+  pendingDhl={l,c};goDaf(navAt.t,n,navAt.v);return}}
+ if(o==null)return;
  e.stopPropagation();e.preventDefault();
  dgMark(b,c);
  const go=()=>{textHold=Date.now()+2500;outHold=Date.now()+2000;
