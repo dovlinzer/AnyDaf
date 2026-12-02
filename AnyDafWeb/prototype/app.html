@@ -338,7 +338,7 @@ body.pg-shut .pgmg,body.xr-off .pgmg{display:none!important}
 #pageXr .pgtog button{right:-3px;width:20px}
 .pgtog button:hover{color:var(--blue);border-color:var(--blue)}
 #pageXr .pgtog{display:none}body.pg-shut #pageXr .pgtog{display:block}
-.pagebar .laynote{font-size:12px;color:var(--amber)}
+.pagebar .laynote{font-size:12px;color:var(--amber)}.pagebar .laynote.flash{font-weight:700}
 .pagepop{position:relative;border:1px solid var(--line);border-radius:6px;background:var(--panel);box-shadow:var(--shadow);padding:10px 12px;padding-inline-end:34px;max-height:38%;overflow:auto;font-size:14px}
 .pagepop .x{position:absolute;top:4px;inset-inline-end:6px;border:0;background:none;font-size:18px;color:var(--muted);cursor:pointer;padding:2px 6px}
 .pagepop .who{font:600 11px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
@@ -1043,7 +1043,7 @@ const HEW={'Illustrations':'איורים','Diagrams':'תרשימים','Study':'�
  // built by the code
  'Key terms · {0}':'מושגי מפתח · {0}','Sages · {0}':'חכמים · {0}','‹ Previous daf · {0}':'‹ הדף הקודם · {0}','Next daf · {0} ›':'הדף הבא · {0} ›',
  'Continues on the next daf':'ממשיך בדף הבא',"Before this daf's outline":'לפני המתווה של הדף','{0}, Vilna page':'{0}, צילום דף וילנא',
- 'No live text for this amud yet.':'לעמוד זה עדיין אין סימון שורות.','Line positions on this amud are approximate.':'מיקומי השורות בעמוד זה משוערים.',
+ 'No live text for this amud yet.':'לעמוד זה עדיין אין סימון שורות.','Line positions on this amud are approximate.':'מיקומי השורות בעמוד זה משוערים.','Line positions on this amud are approximate, so the line isn’t marked on the page.':'מיקומי השורות בעמוד זה משוערים, ולכן השורה אינה מסומנת בעמוד.',
  "This line belongs to the previous daf's outline.":'שורה זו שייכת למתווה של הדף הקודם.',"This line belongs to the next daf's outline.":'שורה זו שייכת למתווה של הדף הבא.',
  "This line is outside the daf's outline.":'שורה זו מחוץ למתווה של הדף.','On the Gemara:':'על הגמרא:','Reading <b>{0}</b> · {1}':'קוראים: <b>{0}</b> · {1}',
  'This outline predates line links, so the text follows by amud only.':'מתווה זה קודם לקישור לפי שורות, ולכן הטקסט עוקב רק לפי עמוד.',
@@ -2703,8 +2703,13 @@ function markDiagramLine(l,o){document.querySelectorAll('.dhl').forEach(x=>x.cla
  dhlLine=l?{l,o}:null;if(!l)return;
  const i=itemOrd.indexOf(o);if(i>=0)itemEls[i].classList.add('dhl');
  const q=audQuote(o);if(q)q.classList.add('dhl');
+ const L=layOf(amudShown);
+ // an amud whose line positions are only approximate: no mark on the scan (it would land in the wrong place), and
+ // the note above the page says why for a few seconds
+ if(L&&L.rough){if(visibleModes().includes('page')&&l.split('.')[0]===amudShown){const n=$('layNote');n.textContent=tr('Line positions on this amud are approximate, so the line isn’t marked on the page.');
+   n.classList.add('flash');clearTimeout(n._t);n._t=setTimeout(()=>{n.classList.remove('flash');n.textContent=tr('Line positions on this amud are approximate.')},4000)}return}
  const rs=$('pageLay').querySelectorAll(`rect.g[data-l="${CSS.escape(l)}"]`);rs.forEach(r=>r.classList.add('dhl'));
- const L=layOf(amudShown);if(rs.length&&L&&L.g[l])$('pageLay').appendChild(outlinePath(L.g[l],'dhlp'))}
+ if(rs.length&&L&&L.g[l])$('pageLay').appendChild(outlinePath(L.g[l],'dhlp'))}
 // A box on another daf (a sugya that runs on): that daf opens, and the box and its line are marked there.
 let pendingDhl=null;
 function dgMark(b,c){document.querySelectorAll('.ado-diagram .dsel').forEach(x=>x.classList.remove('dsel'));if(b)b.classList.add('dsel');
