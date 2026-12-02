@@ -46,6 +46,54 @@
         "/private/tmp/claude-501/-Users-dovlinzer-claudecode-AnyDaf/2536a100-f0dd-4772-9e7d-45e9a2aed914/scratchpad/site_ui"
       ],
       "port": 7826
+    },
+    {
+      "name": "reference-test",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "7827",
+        "--directory",
+        "/private/tmp/claude-501/-Users-dovlinzer-claudecode-AnyDaf/2536a100-f0dd-4772-9e7d-45e9a2aed914/scratchpad/site_ref"
+      ],
+      "port": 7827
+    },
+    {
+      "name": "site-xrefs",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "7841",
+        "--directory",
+        "/private/tmp/claude-501/-Users-dovlinzer-claudecode-AnyDaf/2536a100-f0dd-4772-9e7d-45e9a2aed914/scratchpad/site_xr"
+      ],
+      "port": 7841
+    },
+    {
+      "name": "anydaf-site-local",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "7830",
+        "--directory",
+        "/Users/dovlinzer/claudecode/AnyDaf/AnyDafWeb/site"
+      ],
+      "port": 7830
+    },
+    {
+      "name": "diagram-site",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "7850",
+        "--directory",
+        "/private/tmp/claude-501/-Users-dovlinzer-claudecode-AnyDaf/bb778f44-c7bf-4872-974f-5ebc3667eb33/scratchpad/site_dg"
+      ],
+      "port": 7850
     }
   ]
 }
