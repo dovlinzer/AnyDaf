@@ -264,7 +264,9 @@
 /* a working assumption the Gemara starts from, and the new understanding it shifts to when that falls: both teal (an
    assumption, not an answer); the ✓ on the new one says it won out */
 .ado .ado-dk-assumption,.ado .ado-dk-shift{--c:var(--dg-assume,#2C6A6E)}
-.ado .ado-drejw{color:var(--dg-challenge)}
+/* "Rejected" stays secondary: the soft red of a question, lighter weight; the box's own role word leads */
+.ado .ado-drejw{color:var(--dg-question);font-weight:600}
+.ado .ado-drej>.ado-dmark-no{background:var(--dg-question)}
 /* a dispute's rulings, below one another: room above each later case's label */
 .ado .ado-dwide~.ado-dwide .ado-dcase{margin-top:16px}.ado .ado-dnarrow~.ado-dnarrow .ado-dcase{margin-top:14px}
 /* a contradiction: the two sources joined by a two-way arrow, and a line from its middle down to the clash */
