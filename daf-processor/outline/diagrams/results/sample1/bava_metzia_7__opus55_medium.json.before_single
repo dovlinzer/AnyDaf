@@ -1,0 +1,362 @@
+{
+ "daf": "bava_metzia_7",
+ "spec": "bava_metzia_7:opus55_medium",
+ "diagrams": [
+  {
+   "lines": {
+    "from": "7a.15",
+    "to": "7a.22"
+   },
+   "section": "s9",
+   "title": "When does the disputed note need ratification?",
+   "shape": "dispute",
+   "context": {
+    "kind": "context",
+    "line": "7a.18",
+    "text": "Rebbi requires the note to be ratified through its signatories, and Rabban Shimon b. Gamliel says they divide. The Gemara asks whether Rebbi then lets the creditor collect the whole debt, when the Mishnah has two people holding a garment divide it."
+   },
+   "source": {
+    "kind": "baraita",
+    "line": "7a.15",
+    "text": "A creditor and a debtor are both holding a promissory note. The creditor says the debt is unpaid and he dropped the note and found it again. The debtor says he repaid the loan, got the note back, and then lost it."
+   },
+   "positions": [
+    {
+     "who": "Rebbi",
+     "line": "7a.20",
+     "era": "tanna",
+     "text": "Even when the debtor admits he wrote the note, it must still be ratified (*kiyum shtar*: confirming the witnesses' signatures). Unratified, the note is only a shard: its force comes from the debtor alone, and he says he paid."
+    },
+    {
+     "who": "Rabban Shimon b. Gamliel",
+     "line": "7a.22",
+     "era": "tanna",
+     "text": "Once the debtor admits he wrote the note, it needs no ratification, so the note stands even without it."
+    }
+   ],
+   "cases": [
+    {
+     "label": "The note has been ratified",
+     "outcomes": [
+      {
+       "text": "**They divide**: the debtor pays half",
+       "tag": "pays",
+       "line": "7a.19"
+      },
+      {
+       "text": "**They divide**: the debtor pays half",
+       "tag": "pays",
+       "line": "7a.19"
+      }
+     ]
+    },
+    {
+     "label": "The note has not been ratified",
+     "outcomes": [
+      {
+       "text": "**The debtor pays nothing**",
+       "tag": "exempt",
+       "line": "7a.20"
+      },
+      {
+       "text": "**They divide**: the debtor pays half",
+       "tag": "pays",
+       "line": "7a.22"
+      }
+     ]
+    }
+   ],
+   "key_point": "According to Rava in Rav Nachman's name, both tanna'im divide a ratified note. They disagree only on whether a debtor's admission that he wrote the note can replace ratification when he also says he paid it.",
+   "id": "bava_metzia_7-d1"
+  },
+  {
+   "lines": {
+    "from": "7b.3",
+    "to": "7b.12"
+   },
+   "section": "s13",
+   "title": "Does R. Yosei suspect that the debt was repaid?",
+   "shape": "contradiction",
+   "context": {
+    "kind": "context",
+    "line": "7b.1",
+    "text": "As Rava reads the baraita, someone finds a promissory note that the court has already ratified. The Rabbis say it is never returned, for fear it was repaid. R. Yosei says it keeps its presumption of being valid."
+   },
+   "sides": [
+    {
+     "kind": "baraita",
+     "who": "R. Yosei",
+     "line": "7b.3",
+     "text": "A found note is returned to the creditor. We do not suspect it was repaid."
+    },
+    {
+     "kind": "baraita",
+     "who": "R. Yosei",
+     "line": "7b.5",
+     "text": "A ketubah found in the market, when the husband says he paid it: if the wife is still married, it goes back to her. If she is widowed or divorced, it is given to neither side, since she may have been paid."
+    }
+   ],
+   "clash": "On the note R. Yosei ignores the chance of repayment, yet on a widow's or divorcée's ketubah he takes it into account.",
+   "clash_line": "7b.3",
+   "tries": [
+    {
+     "outcome": "stands",
+     "answer": {
+      "kind": "answer",
+      "line": "7b.6",
+      "text": "Reverse the names in the note baraita: R. Yosei is the one who never releases the note, and the Rabbis are the ones who say it keeps its presumption."
+     },
+     "steps": [
+      {
+       "kind": "challenge",
+       "line": "7b.7",
+       "text": "Then the Rabbis contradict themselves. On the note they ignore repayment, yet in the ketubah baraita the first opinion gives the ketubah to neither side."
+      },
+      {
+       "kind": "defense",
+       "line": "7b.8",
+       "text": "The ketubah baraita is entirely R. Yosei's, with words missing. 'Return it to neither' refers only to a widow or divorcée; during the marriage it goes back to the wife."
+      }
+     ]
+    },
+    {
+     "outcome": "stands",
+     "answer": {
+      "kind": "answer",
+      "who": "Rav Pappa",
+      "line": "7b.10",
+      "text": "Do not reverse anything. R. Yosei never suspects repayment, even after widowhood or divorce. On the ketubah he argues from the Rabbis' own view: at least during the marriage it should go to the wife, since a ketubah is not yet due then."
+     },
+     "steps": [
+      {
+       "kind": "note",
+       "who": "The Rabbis",
+       "line": "7b.11",
+       "text": "The Rabbis reply that even during the marriage the husband may have paid her in bundles of money and taken the ketubah back."
+      }
+     ]
+    },
+    {
+     "outcome": "stands",
+     "answer": {
+      "kind": "answer",
+      "who": "Ravina",
+      "line": "7b.12",
+      "text": "Reverse the note baraita. The Rabbis withhold a found ketubah not for fear it was paid, but because the husband may have written a second ketubah to replace the lost one. R. Yosei does not worry about two ketubot, since this rarely happens."
+     },
+     "steps": []
+    }
+   ],
+   "key_point": "A found document is held back either for fear the debt was paid or for fear a replacement document was written, and each resolution assigns these concerns to R. Yosei and the Rabbis differently.",
+   "id": "bava_metzia_7-d2"
+  },
+  {
+   "lines": {
+    "from": "7b.13",
+    "to": "7b.15"
+   },
+   "section": "s19",
+   "title": "When does R. Yochanan say the note is divided equally?",
+   "shape": "search",
+   "context": {
+    "kind": "context",
+    "line": "7b.13",
+    "text": "Rabban Shimon b. Gamliel says the creditor and debtor holding a note divide it. R. Elazar limits this to both holding the same part: both the *tofes* (the standard wording) or both the *toref* (the names, amount and date). If one holds each part, each takes his own part. R. Yochanan says they always divide."
+   },
+   "question": {
+    "kind": "question",
+    "line": "7b.14",
+    "text": "Does R. Yochanan divide equally even when one holds the tofes and the other holds the toref?"
+   },
+   "tries": [
+    {
+     "outcome": "rejected",
+     "answer": {
+      "kind": "assumption",
+      "who": "R. Yochanan",
+      "line": "7b.13",
+      "text": "The division is equal even when one holds the tofes and the other the toref."
+     },
+     "steps": [
+      {
+       "kind": "challenge",
+       "source": "baraita",
+       "line": "7b.14",
+       "text": "Rav Tachlifa's baraita rules that each holder takes up to where his hand reaches. So each should keep the part he is holding."
+      }
+     ]
+    },
+    {
+     "outcome": "stands",
+     "answer": {
+      "kind": "shift",
+      "line": "7b.14",
+      "text": "R. Yochanan speaks of a toref lying in the middle of the note, held by neither of them."
+     },
+     "steps": [
+      {
+       "kind": "challenge",
+       "line": "7b.15",
+       "text": "If neither holds the toref, an equal division is obvious and need not be stated."
+      },
+      {
+       "kind": "defense",
+       "line": "7b.15",
+       "text": "It is needed when the toref lies closer to one of them. He cannot insist on a cut that leaves the toref on his side, because the other can demand a cut the other way, so they share it."
+      }
+     ]
+    }
+   ],
+   "key_point": "Each holder keeps the part in his own hand, but a part lying between them is shared, even when it lies nearer one side.",
+   "id": "bava_metzia_7-d3"
+  },
+  {
+   "lines": {
+    "from": "7b.19",
+    "to": "8a.3"
+   },
+   "section": "s21",
+   "title": "Does 'they divide' mean cutting the object?",
+   "shape": "other",
+   "proposed": {
+    "name": "Proof ladder",
+    "description": "A claim tested by a series of proofs brought in its favor. Each proof is shown with the deflection that turns it aside, or it is marked as the proof that holds. The claim sits on top, the proofs hang beneath it side by side in the Gemara's order, and the decisive proof closes the row."
+   },
+   "context": {
+    "kind": "context",
+    "line": "7b.17",
+    "text": "Ravina has just explained that the holders of the tofes and the toref divide the note's value, not the paper itself. The Gemara asks whether every 'they divide' in the chapter works the same way."
+   },
+   "tree": [
+    {
+     "box": {
+      "kind": "statement",
+      "line": "7b.19",
+      "text": "Wherever we said 'they divide,' it means dividing the item's value, not cutting the item itself."
+     },
+     "then": [
+      {
+       "box": {
+        "kind": "proof",
+        "source": "mishnah",
+        "line": "7b.19",
+        "text": "Two people holding a garment divide it. Cutting the garment in two would ruin it."
+       },
+       "then": [
+        {
+         "box": {
+          "kind": "deflection",
+          "line": "8a.1",
+          "text": "It is not ruined: each half can be made into a garment for small children."
+         },
+         "then": []
+        }
+       ]
+      },
+      {
+       "box": {
+        "kind": "proof",
+        "source": "statement",
+        "who": "Rava",
+        "line": "8a.2",
+        "text": "Rava rules that a garment woven with gold is divided. Cutting it would ruin it."
+       },
+       "then": [
+        {
+         "box": {
+          "kind": "deflection",
+          "line": "8a.2",
+          "text": "It is not ruined: each half can be made into a garment for the children of kings."
+         },
+         "then": []
+        }
+       ]
+      },
+      {
+       "box": {
+        "kind": "proof",
+        "source": "mishnah",
+        "line": "8a.3",
+        "text": "Two people riding an animal divide it. A kosher animal could be slaughtered and its meat shared, but cutting up a non-kosher animal leaves nothing of value."
+       },
+       "then": []
+      }
+     ]
+    }
+   ],
+   "rule": {
+    "kind": "rule",
+    "line": "8a.3",
+    "text": "'They divide' means they divide the item's monetary value, for the animal and the note alike."
+   },
+   "key_point": "The non-kosher animal shows that 'they divide' must refer to value, since the animal cannot be cut without destroying it.",
+   "id": "bava_metzia_7-d4"
+  }
+ ],
+ "skipped": [
+  {
+   "title": "Which doubtful animals are counted for animal tithe?",
+   "lines": {
+    "from": "7a.2",
+    "to": "7a.3"
+   },
+   "section": "s1",
+   "reason": "A short question with one rejected suggestion and a one-line answer (Rav Nachman's redemption lambs), closing the previous daf's proof. It is too small to need its own picture."
+  },
+  {
+   "title": "Was the disputed bathhouse consecrated?",
+   "lines": {
+    "from": "7a.4",
+    "to": "7a.6"
+   },
+   "section": "s2",
+   "reason": "A single ruling (Rav Nachman: what cannot be won in court cannot be consecrated), with one challenge from R. Yochanan and one answer (land is always in its owner's possession). It is a short clarification without a branching shape."
+  },
+  {
+   "title": "Each holder takes what is in his hand",
+   "lines": {
+    "from": "7a.7",
+    "to": "7a.8"
+   },
+   "section": "s6",
+   "reason": "A baraita and a one-line reconciliation with the Mishnah (both hold only the fringes). It is too small for a diagram."
+  },
+  {
+   "title": "Acquiring with a cloth by grasping part of it",
+   "lines": {
+    "from": "7a.9",
+    "to": "7a.12"
+   },
+   "section": "s7",
+   "reason": "An inference by Rav Mesharshiya, one question from Rav Chisda's ruling on a get held by a string, and a one-line distinction (divorce needs severance, a sale needs only giving). It is a short clarification."
+  },
+  {
+   "title": "Gold woven into the disputed garment",
+   "lines": {
+    "from": "7a.13",
+    "to": "7a.14"
+   },
+   "section": "s8",
+   "reason": "One ruling of Rava, sharpened through two 'obvious' questions. It is a short clarification."
+  },
+  {
+   "title": "Why a note in a judge's hands is not released",
+   "lines": {
+    "from": "7a.23",
+    "to": "7b.2"
+   },
+   "section": "s12",
+   "reason": "A single explanation by Rava: a third party found a note the court had already ratified, and it is still not returned for fear it was repaid. It is a short clarification."
+  },
+  {
+   "title": "What is half a note worth?",
+   "lines": {
+    "from": "7b.16",
+    "to": "7b.18"
+   },
+   "section": "s20",
+   "reason": "One question (what use is a piece of a note?) and Ravina's single answer (they divide its value, and the holder of the toref gets what the date adds, the right to collect from liened property). It is a short clarification."
+  }
+ ],
+ "problems": []
+}

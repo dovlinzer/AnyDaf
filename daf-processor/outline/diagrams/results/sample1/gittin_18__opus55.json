@@ -278,63 +278,47 @@
    },
    "section": "s18",
    "title": "R. Yehoshua b. Levi's ruling on the ten signers",
-   "shape": "other",
-   "proposed": {
-    "name": "combined ruling",
-    "description": "A single ruling that takes one side in each of two separate disputes. At the top is the ruling. Below it are two side-by-side branches, one per dispute: each shows the challenge that the ruling contradicts one sage, and the answer naming which sage's view the ruling follows on that dispute. The reader sees at a glance which side the ruling takes in each dispute."
-   },
+   "shape": "contest",
    "context": {
     "kind": "context",
     "text": "A husband told ten men to write a get for his wife. Two signed that day, and the rest over the next ten days. Two earlier disputes bear on this. Does R. Shimon's leniency for a late signing reach ten days (R. Yochanan) or only that night (Reish Lakish)? And are the extra signers mere stipulation signers (R. Yochanan) or witnesses (Reish Lakish)?"
    },
-   "tree": [
+   "key_point": "R. Yehoshua b. Levi needs R. Shimon only because he takes Reish Lakish's view of the signers and R. Yochanan's view of the delay; that is why he relies on it only in exigent circumstances.",
+   "id": "gittin_18-d5",
+   "positions": [
     {
-     "box": {
+     "position": {
       "kind": "answer",
       "who": "R. Yehoshua b. Levi",
       "line": "19a.1",
-      "text": "R. Shimon, who validates a get signed after it was written, may be relied on in exigent circumstances, so the woman is divorced."
+      "text": "R. Shimon, who validates a get signed after it was written, may be relied on in exigent circumstances, so the woman is divorced.",
+      "era": "amora"
      },
-     "then": [
+     "steps": [
       {
-       "box": {
-        "kind": "challenge",
-        "line": "19a.2",
-        "text": "Reish Lakish limits R. Shimon's leniency to signing that same night, not up to ten days later."
-       },
-       "then": [
-        {
-         "box": {
-          "kind": "answer",
-          "line": "19a.2",
-          "text": "On how long the delay may be, he follows R. Yochanan, who allows up to ten days."
-         },
-         "then": []
-        }
-       ]
+       "kind": "challenge",
+       "line": "19a.2",
+       "text": "Reish Lakish limits R. Shimon's leniency to signing that same night, not up to ten days later."
       },
       {
-       "box": {
-        "kind": "challenge",
-        "line": "19a.3",
-        "text": "R. Yochanan says only two are witnesses and the rest sign by stipulation, so R. Shimon's leniency would not even be needed."
-       },
-       "then": [
-        {
-         "box": {
-          "kind": "answer",
-          "line": "19a.3",
-          "text": "On why the others sign, he follows Reish Lakish: all ten are witnesses, so the late signers matter."
-         },
-         "then": []
-        }
-       ]
+       "kind": "defense",
+       "line": "19a.2",
+       "text": "On how long the delay may be, he follows R. Yochanan, who allows up to ten days."
+      },
+      {
+       "kind": "challenge",
+       "line": "19a.3",
+       "text": "R. Yochanan says only two are witnesses and the rest sign by stipulation, so R. Shimon's leniency would not even be needed."
+      },
+      {
+       "kind": "defense",
+       "line": "19a.3",
+       "text": "On why the others sign, he follows Reish Lakish: all ten are witnesses, so the late signers matter."
       }
-     ]
+     ],
+     "outcome": "stands"
     }
-   ],
-   "key_point": "R. Yehoshua b. Levi needs R. Shimon only because he takes Reish Lakish's view of the signers and R. Yochanan's view of the delay; that is why he relies on it only in exigent circumstances.",
-   "id": "gittin_18-d5"
+   ]
   }
  ],
  "skipped": [

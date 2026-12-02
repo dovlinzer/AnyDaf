@@ -203,62 +203,46 @@
    },
    "section": "s10",
    "title": "How can a date betroth if it's worth under a perutah?",
-   "shape": "other",
-   "proposed": {
-    "name": "Statement tested against several sources",
-    "description": "An amora's statement sits at the top. Beneath it, side by side, are the sources or rulings that seem to conflict with it, each followed by the answer that reconciles it. The picture shows a single statement holding up against several tests, often answered the same way each time."
-   },
-   "tree": [
+   "shape": "contest",
+   "context": null,
+   "key_point": "An item worth a perutah here makes a certain betrothal; one worth less still makes a doubtful betrothal, since it may be worth a perutah elsewhere.",
+   "id": "kiddushin_12-d4",
+   "positions": [
     {
-     "box": {
+     "position": {
       "kind": "statement",
       "who": "Shmuel",
       "line": "12a.12",
-      "text": "If a man betrothed a woman with a date, she is betrothed, even where a *kor* of dates sells for a dinar and one date is worth far less than a perutah. The date may be worth a perutah in Media."
+      "text": "If a man betrothed a woman with a date, she is betrothed, even where a *kor* of dates sells for a dinar and one date is worth far less than a perutah. The date may be worth a perutah in Media.",
+      "era": "amora"
      },
-     "then": [
+     "steps": [
       {
-       "box": {
-        "kind": "challenge",
-        "source": "mishnah",
-        "line": "12a.13",
-        "text": "Beit Hillel in the Mishnah require a perutah or something worth a perutah, not less."
-       },
-       "then": [
-        {
-         "box": {
-          "kind": "answer",
-          "line": "12a.13",
-          "text": "The Mishnah sets the threshold for certain betrothal. Shmuel speaks of a doubtful betrothal (*safek kiddushin*), which still needs to be taken into account."
-         },
-         "then": []
-        }
-       ]
+       "kind": "challenge",
+       "source": "mishnah",
+       "line": "12a.13",
+       "text": "Beit Hillel in the Mishnah require a perutah or something worth a perutah, not less."
       },
       {
-       "box": {
-        "kind": "challenge",
-        "who": "Rav Shimi bar Chiyya",
-        "line": "12a.14",
-        "text": "A man betrothed a woman with a bundle of rags. Before Rav, Rav Shimi bar Chiyya ruled that she was betrothed only if the rags were worth a perutah."
-       },
-       "then": [
-        {
-         "box": {
-          "kind": "answer",
-          "line": "12a.14",
-          "text": "Rav Shimi was deciding whether the betrothal was certain. Below a perutah it is still doubtful, as Shmuel says."
-         },
-         "then": []
-        }
-       ]
+       "kind": "defense",
+       "line": "12a.13",
+       "text": "The Mishnah sets the threshold for certain betrothal. Shmuel speaks of a doubtful betrothal (*safek kiddushin*), which still needs to be taken into account."
+      },
+      {
+       "kind": "challenge",
+       "who": "Rav Shimi bar Chiyya",
+       "line": "12a.14",
+       "text": "A man betrothed a woman with a bundle of rags. Before Rav, Rav Shimi bar Chiyya ruled that she was betrothed only if the rags were worth a perutah."
+      },
+      {
+       "kind": "defense",
+       "line": "12a.14",
+       "text": "Rav Shimi was deciding whether the betrothal was certain. Below a perutah it is still doubtful, as Shmuel says."
       }
-     ]
+     ],
+     "outcome": "stands"
     }
-   ],
-   "context": null,
-   "key_point": "An item worth a perutah here makes a certain betrothal; one worth less still makes a doubtful betrothal, since it may be worth a perutah elsewhere.",
-   "id": "kiddushin_12-d4"
+   ]
   },
   {
    "lines": {

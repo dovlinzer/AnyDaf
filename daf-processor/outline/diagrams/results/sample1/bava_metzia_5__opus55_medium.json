@@ -178,89 +178,60 @@
    },
    "section": "s9",
    "title": "The shepherd who denied: who swears on the rest?",
-   "shape": "other",
-   "proposed": {
-    "name": "ruling with objections",
-    "description": "A ruling on a case at the top, refined through one exchange, and then several independent objections to it drawn side by side beneath, each followed by the reply that answers it. It shows a conclusion that stands after being tested from different angles."
+   "shape": "contest",
+   "context": {
+    "kind": "context",
+    "line": "5a.14",
+    "text": "Owners handed animals to a shepherd daily before witnesses. One day they gave them without witnesses, and he said he never received any. Witnesses then testified that he ate two of them."
    },
-   "tree": [
-    {
-     "box": {
-      "kind": "context",
-      "line": "5a.14",
-      "text": "Owners handed animals to a shepherd daily before witnesses. One day they gave them without witnesses, and he said he never received any. Witnesses then testified that he ate two of them."
-     },
-     "then": [
-      {
-       "box": {
-        "kind": "statement",
-        "who": "R. Zeira",
-        "line": "5a.14",
-        "text": "By R. Chiya's first *halakha*, witnesses to part of the claim obligate an oath on the rest, so an oath is owed on the remaining animals."
-       },
-       "then": [
-        {
-         "box": {
-          "kind": "challenge",
-          "who": "Abaye",
-          "line": "5a.15",
-          "text": "The witnesses have shown he is a robber, and a robber cannot be trusted to swear."
-         },
-         "then": [
-          {
-           "box": {
-            "kind": "answer",
-            "who": "R. Zeira",
-            "line": "5a.15",
-            "text": "I meant the owners swear in his place and collect (*she'kenegdo nishba ve'notel*)."
-           },
-           "then": [
-            {
-             "box": {
-              "kind": "challenge",
-              "line": "5a.17",
-              "text": "Even without R. Chiya, Rav Nachman requires an oath of inducement (*shevuat heset*) from one who denies everything, so the owners should swear and collect anyway."
-             },
-             "then": [
-              {
-               "box": {
-                "kind": "defense",
-                "line": "5b.1",
-                "text": "Rav Nachman's oath is a rabbinic ordinance, and so is the opponent swearing in place of a suspect. One rabbinic ordinance is not built on another."
-               },
-               "then": []
-              }
-             ]
-            },
-            {
-             "box": {
-              "kind": "challenge",
-              "line": "5b.2",
-              "text": "Rav Yehuda says an ordinary shepherd is disqualified. He should be barred from swearing simply for being a shepherd, without the witnesses."
-             },
-             "then": [
-              {
-               "box": {
-                "kind": "defense",
-                "line": "5b.3",
-                "text": "That is a shepherd of his own animals. One hired for others' flocks gains nothing by trespassing, and a person does not sin for no gain. Otherwise handing animals to a shepherd would be forbidden as \"a stumbling block before the blind.\""
-               },
-               "then": []
-              }
-             ]
-            }
-           ]
-          }
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   ],
-   "context": null,
    "key_point": "R. Chiya's first halakha matters here because only a Torah-level oath, when the defendant cannot take it, passes to the owners to swear and collect.",
-   "id": "bava_metzia_5-d4"
+   "id": "bava_metzia_5-d4",
+   "positions": [
+    {
+     "position": {
+      "kind": "statement",
+      "who": "R. Zeira",
+      "line": "5a.14",
+      "text": "By R. Chiya's first *halakha*, witnesses to part of the claim obligate an oath on the rest, so an oath is owed on the remaining animals.",
+      "era": "amora"
+     },
+     "steps": [
+      {
+       "kind": "challenge",
+       "who": "Abaye",
+       "line": "5a.15",
+       "text": "The witnesses have shown he is a robber, and a robber cannot be trusted to swear."
+      },
+      {
+       "kind": "defense",
+       "who": "R. Zeira",
+       "line": "5a.15",
+       "text": "I meant the owners swear in his place and collect (*she'kenegdo nishba ve'notel*)."
+      },
+      {
+       "kind": "challenge",
+       "line": "5a.17",
+       "text": "Even without R. Chiya, Rav Nachman requires an oath of inducement (*shevuat heset*) from one who denies everything, so the owners should swear and collect anyway."
+      },
+      {
+       "kind": "defense",
+       "line": "5b.1",
+       "text": "Rav Nachman's oath is a rabbinic ordinance, and so is the opponent swearing in place of a suspect. One rabbinic ordinance is not built on another."
+      },
+      {
+       "kind": "challenge",
+       "line": "5b.2",
+       "text": "Rav Yehuda says an ordinary shepherd is disqualified. He should be barred from swearing simply for being a shepherd, without the witnesses."
+      },
+      {
+       "kind": "defense",
+       "line": "5b.3",
+       "text": "That is a shepherd of his own animals. One hired for others' flocks gains nothing by trespassing, and a person does not sin for no gain. Otherwise handing animals to a shepherd would be forbidden as \"a stumbling block before the blind.\""
+      }
+     ],
+     "outcome": "stands"
+    }
+   ]
   },
   {
    "lines": {

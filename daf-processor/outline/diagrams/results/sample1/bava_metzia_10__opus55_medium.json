@@ -88,104 +88,74 @@
    },
    "section": "s8",
    "title": "Do a person's four cubits acquire for him everywhere?",
-   "shape": "other",
-   "proposed": {
-    "name": "Challenged statement",
-    "description": "One amora's statement at the top, with the objections raised against it side by side beneath it. Under each objection sit the alternative answers that defend the statement, each followed by any further challenge and defense, so the reader sees which limits the statement ends up with."
-   },
+   "shape": "contest",
    "context": {
     "kind": "mishnah",
     "line": "10a.13",
     "text": "Someone saw a found item and fell on it, and another person came and seized it. The one who seized it acquires it."
    },
-   "tree": [
+   "key_point": "The four-cubit enactment does not work when a person's act shows he chose another mode of acquiring, and in the alternative answers it is limited to uncrowded public places, not an owner's field.",
+   "id": "bava_metzia_10-d2",
+   "positions": [
     {
-     "box": {
+     "position": {
       "kind": "statement",
       "who": "Reish Lakish, citing Abba Kohen Bardela",
       "line": "10a.14",
-      "text": "The four cubits around a person acquire ownerless items for him everywhere. The Sages enacted this so that people would not come to quarrel."
+      "text": "The four cubits around a person acquire ownerless items for him everywhere. The Sages enacted this so that people would not come to quarrel.",
+      "era": "amora"
      },
-     "then": [
+     "steps": [
       {
-       "box": {
-        "kind": "challenge",
-        "source": "mishnah",
-        "who": "R. Chiyya bar Yosef",
-        "line": "10a.16",
-        "text": "Mishnah Pe'ah: a poor man who fell on *pe'ah* (the corner of the field left for the poor) or spread his cloak over it acquires nothing, and others may move him off it. His four cubits should have acquired it for him."
-       },
-       "then": [
-        {
-         "box": {
-          "kind": "answer",
-          "line": "10a.19",
-          "text": "His silence alone would not matter, since the enactment works without words. But by falling he showed that he wanted to acquire by falling, which is not valid, and not through his four cubits."
-         },
-         "then": []
-        },
-        {
-         "box": {
-          "kind": "answer",
-          "who": "Rav Pappa",
-          "line": "10b.1",
-          "text": "Four cubits were enacted for public land, not for an owner's field. The Torah gave the poor the right to walk there and collect *pe'ah*, not to treat the field as their own courtyard."
-         },
-         "then": []
-        }
-       ]
+       "kind": "challenge",
+       "source": "mishnah",
+       "who": "R. Chiyya bar Yosef",
+       "line": "10a.16",
+       "text": "Mishnah Pe'ah: a poor man who fell on *pe'ah* (the corner of the field left for the poor) or spread his cloak over it acquires nothing, and others may move him off it. His four cubits should have acquired it for him."
       },
       {
-       "box": {
-        "kind": "challenge",
-        "source": "mishnah",
-        "who": "R. Ya'akov bar Idi",
-        "line": "10b.2",
-        "text": "Our Mishnah: the one who fell on the find loses it to the one who seized it. His four cubits should have acquired it for him."
-       },
-       "then": [
-        {
-         "box": {
-          "kind": "answer",
-          "line": "10b.3",
-          "text": "The same answer: by falling he showed he chose falling over his four cubits."
-         },
-         "then": []
-        },
-        {
-         "box": {
-          "kind": "answer",
-          "who": "Rav Sheshet",
-          "line": "10b.4",
-          "text": "Four cubits were enacted for an alleyway, where crowds do not press. They do not work in the crowded public domain."
-         },
-         "then": [
-          {
-           "box": {
-            "kind": "challenge",
-            "line": "10b.5",
-            "text": "Reish Lakish said \"everywhere,\" which would include the public domain."
-           },
-           "then": [
-            {
-             "box": {
-              "kind": "defense",
-              "line": "10b.6",
-              "text": "\"Everywhere\" adds only the sides of the public domain, where crowds do not press."
-             },
-             "then": []
-            }
-           ]
-          }
-         ]
-        }
-       ]
+       "kind": "defense",
+       "line": "10a.19",
+       "text": "His silence alone would not matter, since the enactment works without words. But by falling he showed that he wanted to acquire by falling, which is not valid, and not through his four cubits."
+      },
+      {
+       "kind": "defense",
+       "who": "Rav Pappa",
+       "line": "10b.1",
+       "text": "Four cubits were enacted for public land, not for an owner's field. The Torah gave the poor the right to walk there and collect *pe'ah*, not to treat the field as their own courtyard."
+      },
+      {
+       "kind": "challenge",
+       "source": "mishnah",
+       "who": "R. Ya'akov bar Idi",
+       "line": "10b.2",
+       "text": "Our Mishnah: the one who fell on the find loses it to the one who seized it. His four cubits should have acquired it for him."
+      },
+      {
+       "kind": "defense",
+       "line": "10b.3",
+       "text": "The same answer: by falling he showed he chose falling over his four cubits."
+      },
+      {
+       "kind": "defense",
+       "who": "Rav Sheshet",
+       "line": "10b.4",
+       "text": "Four cubits were enacted for an alleyway, where crowds do not press. They do not work in the crowded public domain."
+      },
+      {
+       "kind": "challenge",
+       "line": "10b.5",
+       "text": "Reish Lakish said \"everywhere,\" which would include the public domain."
+      },
+      {
+       "kind": "defense",
+       "line": "10b.6",
+       "text": "\"Everywhere\" adds only the sides of the public domain, where crowds do not press."
       }
-     ]
+     ],
+     "outcome": "stands"
     }
-   ],
-   "key_point": "The four-cubit enactment does not work when a person's act shows he chose another mode of acquiring, and in the alternative answers it is limited to uncrowded public places, not an owner's field.",
-   "id": "bava_metzia_10-d2"
+   ]
   },
   {
    "lines": {

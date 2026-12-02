@@ -469,7 +469,9 @@
           const end = out === "refuted" && !hasRef ? `${stub({ kind: "challenge" })}<span class="ado-dend ado-dend-no">${D.dead}</span>`
             : out === "stands" ? `${stub({ kind: "answer" })}<span class="ado-dend ado-dend-ok">${D.stands}</span>`
             : out === "open" ? `${stub()}<span class="ado-dend">${D.open}</span>` : "";
-          return box({ kind: "position", ...p.position }) + (steps.length ? stub(steps[0]) + chain(steps) : "") + end;
+          // a statement or an answer tested on its own (one column) keeps its own label; its colour still says who holds it
+          const pk = (p.position || {}).kind, own = pk && pk !== "position" && D[pk];
+          return box({ ...p.position, kind: "position" }, own ? { label: D[pk] } : {}) + (steps.length ? stub(steps[0]) + chain(steps) : "") + end;
         };
         body = (d.source ? box(d.source) + stub() : "") + cols((d.positions || []).map(col), "ado-dsplit");
         break;

@@ -1,0 +1,372 @@
+{
+ "daf": "bava_metzia_9",
+ "spec": "bava_metzia_9:opus55_medium",
+ "diagrams": [
+  {
+   "lines": {
+    "from": "8b.13",
+    "to": "9a.7"
+   },
+   "section": "s2",
+   "title": "Does the camel-and-donkey baraita exclude riding?",
+   "shape": "answers",
+   "context": {
+    "kind": "baraita",
+    "line": "8b.13",
+    "text": "The Gemara is asking whether sitting on an animal (*rokhev*) acquires it. A baraita says that two people pulling a camel or driving a donkey, or one pulling and one driving, acquire it \"in that manner.\" R. Yehuda says pulling acquires only a camel and driving only a donkey."
+   },
+   "question": {
+    "kind": "question",
+    "line": "9a.2",
+    "text": "The baraita lists only pulling and driving. That suggests riding does not acquire, and it also suggests \"in that manner\" leaves something out."
+   },
+   "tries": [
+    {
+     "outcome": "stands",
+     "answer": {
+      "kind": "answer",
+      "line": "9a.3",
+      "text": "Riding acquires as well. The baraita names pulling and driving only to reject R. Yehuda: even the reverse method, such as pulling a donkey or driving a camel, acquires."
+     },
+     "steps": [
+      {
+       "kind": "challenge",
+       "line": "9a.4",
+       "text": "If every method works for both animals, the baraita should have combined them: \"pulling or driving, whether a camel or a donkey.\""
+      },
+      {
+       "kind": "defense",
+       "line": "9a.5",
+       "text": "Even the first tanna agrees with R. Yehuda about one reverse method. Some say pulling a donkey fails, others say driving a camel fails."
+      }
+     ]
+    },
+    {
+     "outcome": "stands",
+     "answer": {
+      "kind": "answer",
+      "line": "9a.6",
+      "text": "Alternative version: the phrase \"in that manner\" was taken to exclude riding. Instead it excludes the reverse method."
+     },
+     "steps": [
+      {
+       "kind": "challenge",
+       "line": "9a.7",
+       "text": "If the reverse method is excluded, the first tanna says the same thing as R. Yehuda."
+      },
+      {
+       "kind": "defense",
+       "line": "9a.7",
+       "text": "They differ on one reverse method, which the first tanna allows. Some say pulling a donkey is the one that fails, others say driving a camel."
+      }
+     ]
+    }
+   ],
+   "key_point": "The baraita's wording is explained as aimed at R. Yehuda's natural-method rule, so it proves nothing about riding.",
+   "id": "bava_metzia_9-d1"
+  },
+  {
+   "lines": {
+    "from": "9a.8",
+    "to": "9a.15"
+   },
+   "section": "s5",
+   "title": "If the rider drives, who gets the reins?",
+   "shape": "search",
+   "context": {
+    "kind": "baraita",
+    "line": "9a.8",
+    "text": "A baraita: one person sits on a donkey and another holds its reins. The rider acquires the donkey and the holder acquires the reins. This looks like proof that sitting acquires. The Gemara answers that the rider is driving the donkey with his feet."
+   },
+   "question": {
+    "kind": "question",
+    "line": "9a.9",
+    "text": "If the rider is actively driving the donkey, he should acquire at least part of the reins attached to it. So the baraita's division needs explaining."
+   },
+   "tries": [
+    {
+     "outcome": "rejected",
+     "answer": {
+      "kind": "answer",
+      "line": "9a.9",
+      "text": "Emend the baraita: the rider gets the donkey and half the reins, and the holder gets the other half."
+     },
+     "steps": [
+      {
+       "kind": "challenge",
+       "line": "9a.10",
+       "text": "The rider gets his half because a competent person lifted it for him. But the holder does not own the donkey, and the reins are tied to it, so the holder has no act that acquires his half."
+      }
+     ]
+    },
+    {
+     "outcome": "rejected",
+     "answer": {
+      "kind": "answer",
+      "line": "9a.11",
+      "text": "Emend it differently: the rider gets the donkey and almost all the reins, and the holder gets only what is in his hand."
+     },
+     "steps": [
+      {
+       "kind": "challenge",
+       "line": "9a.12",
+       "text": "Lifting a find for another person works only when he lifts it with that person in mind. The holder lifted the reins for himself, so if he acquires nothing by lifting, he cannot acquire them for the rider."
+      }
+     ]
+    },
+    {
+     "outcome": "stands",
+     "answer": {
+      "kind": "answer",
+      "who": "Rav Ashi",
+      "line": "9a.13",
+      "text": "The rider gets the donkey and its halter, and the holder gets what is in his hand. The middle stretch of reins belongs to neither."
+     },
+     "steps": []
+    },
+    {
+     "outcome": "rejected",
+     "answer": {
+      "kind": "answer",
+      "who": "R. Abbahu",
+      "line": "9a.14",
+      "text": "Keep the text as taught: the holder gets all the reins, since he could pull them loose and draw them to himself."
+     },
+     "steps": [
+      {
+       "kind": "challenge",
+       "line": "9a.15",
+       "text": "A garment lies half on the ground and half on a pillar, and two people each lift one half. By this reasoning only the one lifting from the ground would acquire, since he could pull it all to himself. That cannot be the law, so R. Abbahu's view is an error."
+      }
+     ]
+    }
+   ],
+   "key_point": "Each party acquires only what falls within his own act of acquisition; being able to pull the rest toward oneself does not count as lifting it.",
+   "id": "bava_metzia_9-d2"
+  },
+  {
+   "lines": {
+    "from": "9a.16",
+    "to": "9b.1"
+   },
+   "section": "s9",
+   "title": "Why doesn't riding acquire in the city?",
+   "shape": "search",
+   "context": {
+    "kind": "baraita",
+    "line": "9a.16",
+    "who": "R. Eliezer",
+    "text": "R. Eliezer: riding in the field or leading in the city acquires. The Gemara reads \"riding\" as driving with the feet, which is a second kind of leading, so the baraita does not prove that merely sitting acquires."
+   },
+   "question": {
+    "kind": "question",
+    "line": "9a.17",
+    "text": "If the rider drives the animal with his feet, he is leading it. Why should that fail in the city?"
+   },
+   "tries": [
+    {
+     "outcome": "rejected",
+     "answer": {
+      "kind": "answer",
+      "who": "Rav Kahana",
+      "line": "9a.17",
+      "text": "People do not normally ride in the city, so riding there is not an act of acquisition."
+     },
+     "steps": [
+      {
+       "kind": "challenge",
+       "who": "Rav Ashi",
+       "line": "9a.18",
+       "text": "People do not normally lift a purse on Shabbat, yet one who lifts a found purse on Shabbat acquires it. An unusual act still acquires."
+      }
+     ]
+    },
+    {
+     "outcome": "stands",
+     "answer": {
+      "kind": "shift",
+      "line": "9a.19",
+      "text": "The baraita speaks of a sale in which the seller said \"acquire it the way people normally acquire.\" On those terms, riding in the city does not acquire. A find is acquired even by riding there."
+     },
+     "steps": [
+      {
+       "kind": "note",
+       "line": "9b.1",
+       "text": "Even in a sale, riding in the city acquires in the public domain, or when the buyer is an important person, a woman, or a person of low standing, since for them riding is normal."
+      }
+     ]
+    }
+   ],
+   "key_point": "An unusual act still acquires a find; the normal-practice rule binds only a sale made on the seller's terms.",
+   "id": "bava_metzia_9-d3"
+  },
+  {
+   "lines": {
+    "from": "9b.2",
+    "to": "9b.8"
+   },
+   "section": "s12",
+   "title": "Does pulling an animal acquire the vessels on it?",
+   "shape": "other",
+   "proposed": {
+    "name": "defended ruling",
+    "description": "A question gets one answer, and the Gemara then tests that answer with several independent challenges, each answered in turn. The question and answer run down the middle, and the challenge–defense pairs branch side by side beneath the answer, so the reader sees one rule surviving each test."
+   },
+   "tree": [
+    {
+     "box": {
+      "kind": "question",
+      "who": "R. Elazar",
+      "line": "9b.3",
+      "text": "A seller says \"pull this animal and acquire the vessels on it.\" Does pulling the animal acquire the vessels? (The question first read \"in order to acquire\"; that wording is not a transfer, since the seller never said \"acquire.\")"
+     },
+     "then": [
+      {
+       "box": {
+        "kind": "answer",
+        "who": "Rava",
+        "line": "9b.4",
+        "text": "Even if he said \"acquire the animal and acquire the vessels,\" the vessels are not acquired. An animal is a *chatzer mehalekhet* (a mobile courtyard), and a mobile courtyard does not acquire what lies in it."
+       },
+       "then": [
+        {
+         "box": {
+          "kind": "challenge",
+          "line": "9b.5",
+          "text": "Perhaps the vessels are acquired while the animal stands still."
+         },
+         "then": [
+          {
+           "box": {
+            "kind": "defense",
+            "line": "9b.5",
+            "text": "Whatever does not acquire while moving also does not acquire while standing or sitting."
+           },
+           "then": []
+          }
+         ]
+        },
+        {
+         "box": {
+          "kind": "challenge",
+          "who": "Rav Pappa and Rav Huna b. Rav Yehoshua",
+          "line": "9b.7",
+          "text": "Fish jump into a moving boat. The boat would then be a mobile courtyard and its owner would not acquire the fish."
+         },
+         "then": [
+          {
+           "box": {
+            "kind": "defense",
+            "who": "Rava",
+            "line": "9b.7",
+            "text": "The boat itself is still; the water carries it."
+           },
+           "then": []
+          }
+         ]
+        },
+        {
+         "box": {
+          "kind": "challenge",
+          "who": "Ravina",
+          "line": "9b.8",
+          "text": "A husband throws a bill of divorce into the basket of a woman walking in the public domain. She would then not be divorced."
+         },
+         "then": [
+          {
+           "box": {
+            "kind": "defense",
+            "who": "Rav Ashi",
+            "line": "9b.8",
+            "text": "The basket itself is still; she walks beneath it."
+           },
+           "then": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "context": {
+    "kind": "context",
+    "text": "One's courtyard acquires objects placed in it, and an animal one owns could serve as such a courtyard for the load it carries."
+   },
+   "rule": {
+    "kind": "rule",
+    "line": "9b.6",
+    "text": "The load is acquired through the animal only when the animal is bound."
+   },
+   "key_point": "Only something that moves by itself is a mobile courtyard; a boat or basket carried by something else still acquires.",
+   "id": "bava_metzia_9-d4"
+  },
+  {
+   "lines": {
+    "from": "9b.10",
+    "to": "10a.2"
+   },
+   "section": "s17",
+   "title": "Where do R. Eliezer and the Rabbis disagree about pe'ah?",
+   "shape": "contest",
+   "context": {
+    "kind": "mishnah",
+    "line": "9b.10",
+    "text": "Someone gleaned *pe'ah* (the corner of the field left for the poor) and said \"this is for So-and-so, a poor man.\" R. Eliezer: he acquired it for the poor man. The Rabbis: he must give it to the first poor person he meets."
+   },
+   "source": null,
+   "positions": [
+    {
+     "position": {
+      "kind": "position",
+      "who": "Ulla",
+      "era": "amora",
+      "line": "9b.11",
+      "text": "They disagree only when a rich man gleans for a poor man. R. Eliezer chains two *migos* (\"since\" arguments): since he could renounce his property and become poor, the pe'ah is fit for him; since he can take it for himself, he can take it for another. The Rabbis accept one *migo* but not two. A poor man gleaning for a poor man needs only one, so all agree he acquires."
+     },
+     "steps": [
+      {
+       "kind": "challenge",
+       "source": "mishnah",
+       "who": "Rav Nachman",
+       "line": "10a.1",
+       "text": "With a find, everyone counts as poor. Our Mishnah lets the pedestrian keep a find the rider asked for, so lifting for another did not acquire for the rider. That fits the Rabbis only if they dispute even poor for poor; on Ulla's view it fits neither R. Eliezer nor the Rabbis."
+      },
+      {
+       "kind": "defense",
+       "who": "Ulla",
+       "line": "10a.2",
+       "text": "The Mishnah speaks of a pedestrian who says he meant from the outset to take the find for himself, so he never lifted it for the rider."
+      }
+     ],
+     "outcome": "stands"
+    },
+    {
+     "position": {
+      "kind": "position",
+      "who": "Rav Nachman",
+      "era": "amora",
+      "line": "9b.14",
+      "text": "They disagree even when a poor man gleans for a poor man. Then our Mishnah, where the pedestrian keeps the find, follows the Rabbis."
+     },
+     "steps": [],
+     "outcome": "open"
+    }
+   ],
+   "key_point": "Whether the Mishnah shows that lifting a find for another fails depends on whether the pedestrian meant it for himself from the start.",
+   "id": "bava_metzia_9-d5"
+  }
+ ],
+ "skipped": [
+  {
+   "title": "Rider asks pedestrian to hand him a find",
+   "lines": {
+    "from": "9b.9",
+    "to": "9b.9"
+   },
+   "section": "s16",
+   "reason": "A Mishnah stating two rulings; its meaning is argued in the next sugya."
+  }
+ ],
+ "problems": []
+}

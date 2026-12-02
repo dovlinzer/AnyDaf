@@ -207,88 +207,7 @@
    },
    "section": "s12",
    "title": "Does pulling an animal acquire the vessels on it?",
-   "shape": "other",
-   "proposed": {
-    "name": "defended ruling",
-    "description": "A question gets one answer, and the Gemara then tests that answer with several independent challenges, each answered in turn. The question and answer run down the middle, and the challenge–defense pairs branch side by side beneath the answer, so the reader sees one rule surviving each test."
-   },
-   "tree": [
-    {
-     "box": {
-      "kind": "question",
-      "who": "R. Elazar",
-      "line": "9b.3",
-      "text": "A seller says \"pull this animal and acquire the vessels on it.\" Does pulling the animal acquire the vessels? (The question first read \"in order to acquire\"; that wording is not a transfer, since the seller never said \"acquire.\")"
-     },
-     "then": [
-      {
-       "box": {
-        "kind": "answer",
-        "who": "Rava",
-        "line": "9b.4",
-        "text": "Even if he said \"acquire the animal and acquire the vessels,\" the vessels are not acquired. An animal is a *chatzer mehalekhet* (a mobile courtyard), and a mobile courtyard does not acquire what lies in it."
-       },
-       "then": [
-        {
-         "box": {
-          "kind": "challenge",
-          "line": "9b.5",
-          "text": "Perhaps the vessels are acquired while the animal stands still."
-         },
-         "then": [
-          {
-           "box": {
-            "kind": "defense",
-            "line": "9b.5",
-            "text": "Whatever does not acquire while moving also does not acquire while standing or sitting."
-           },
-           "then": []
-          }
-         ]
-        },
-        {
-         "box": {
-          "kind": "challenge",
-          "who": "Rav Pappa and Rav Huna b. Rav Yehoshua",
-          "line": "9b.7",
-          "text": "Fish jump into a moving boat. The boat would then be a mobile courtyard and its owner would not acquire the fish."
-         },
-         "then": [
-          {
-           "box": {
-            "kind": "defense",
-            "who": "Rava",
-            "line": "9b.7",
-            "text": "The boat itself is still; the water carries it."
-           },
-           "then": []
-          }
-         ]
-        },
-        {
-         "box": {
-          "kind": "challenge",
-          "who": "Ravina",
-          "line": "9b.8",
-          "text": "A husband throws a bill of divorce into the basket of a woman walking in the public domain. She would then not be divorced."
-         },
-         "then": [
-          {
-           "box": {
-            "kind": "defense",
-            "who": "Rav Ashi",
-            "line": "9b.8",
-            "text": "The basket itself is still; she walks beneath it."
-           },
-           "then": []
-          }
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   ],
+   "shape": "contest",
    "context": {
     "kind": "context",
     "text": "One's courtyard acquires objects placed in it, and an animal one owns could serve as such a courtyard for the load it carries."
@@ -299,7 +218,61 @@
     "text": "The load is acquired through the animal only when the animal is bound."
    },
    "key_point": "Only something that moves by itself is a mobile courtyard; a boat or basket carried by something else still acquires.",
-   "id": "bava_metzia_9-d4"
+   "id": "bava_metzia_9-d4",
+   "positions": [
+    {
+     "position": {
+      "kind": "answer",
+      "who": "Rava",
+      "line": "9b.4",
+      "text": "Even if he said \"acquire the animal and acquire the vessels,\" the vessels are not acquired. An animal is a *chatzer mehalekhet* (a mobile courtyard), and a mobile courtyard does not acquire what lies in it.",
+      "era": "amora"
+     },
+     "steps": [
+      {
+       "kind": "challenge",
+       "line": "9b.5",
+       "text": "Perhaps the vessels are acquired while the animal stands still."
+      },
+      {
+       "kind": "defense",
+       "line": "9b.5",
+       "text": "Whatever does not acquire while moving also does not acquire while standing or sitting."
+      },
+      {
+       "kind": "challenge",
+       "who": "Rav Pappa and Rav Huna b. Rav Yehoshua",
+       "line": "9b.7",
+       "text": "Fish jump into a moving boat. The boat would then be a mobile courtyard and its owner would not acquire the fish."
+      },
+      {
+       "kind": "defense",
+       "who": "Rava",
+       "line": "9b.7",
+       "text": "The boat itself is still; the water carries it."
+      },
+      {
+       "kind": "challenge",
+       "who": "Ravina",
+       "line": "9b.8",
+       "text": "A husband throws a bill of divorce into the basket of a woman walking in the public domain. She would then not be divorced."
+      },
+      {
+       "kind": "defense",
+       "who": "Rav Ashi",
+       "line": "9b.8",
+       "text": "The basket itself is still; she walks beneath it."
+      }
+     ],
+     "outcome": "stands"
+    }
+   ],
+   "source": {
+    "kind": "question",
+    "who": "R. Elazar",
+    "line": "9b.3",
+    "text": "A seller says \"pull this animal and acquire the vessels on it.\" Does pulling the animal acquire the vessels? (The question first read \"in order to acquire\"; that wording is not a transfer, since the seller never said \"acquire.\")"
+   }
   },
   {
    "lines": {

@@ -9,78 +9,57 @@
    },
    "section": "s1",
    "title": "Why a shevi'it animal's firstborn is exempt but challah is not",
-   "shape": "other",
-   "proposed": {
-    "name": "Challenged ruling",
-    "description": "A single ruling is tested by a series of challenges in one column. Each challenge is followed by the defense that answers it, and any supporting source is attached to that defense. The column is drawn top to bottom, with challenges in red and defenses in green, so the reader sees the ruling survive each test in turn."
-   },
-   "tree": [
-    {
-     "box": {
-      "kind": "statement",
-      "who": "Rav Chisda",
-      "line": "12b.8",
-      "he": "לְאׇכְלָה",
-      "text": "An animal bought with *shevi'it* (Sabbatical-year) produce takes on that produce's sanctity. Its firstborn is not a *bekhor*, but when it is slaughtered the kohen's gifts must still be given. *Shevi'it* produce is given \"for eating,\" not for burning. Parts of a *bekhor* are burned on the altar, while the kohen eats the gifts."
-     },
-     "then": [
-      {
-       "box": {
-        "kind": "challenge",
-        "source": "mishnah",
-        "line": "12b.10",
-        "text": "A mishnah says that one who eats *shevi'it* dough before *challah* is taken from it is liable to death at the hand of Heaven, so such dough owes *challah*. Yet *challah* that becomes impure is burned, so by Rav Chisda's reasoning the dough should be exempt."
-       },
-       "then": [
-        {
-         "box": {
-          "kind": "defense",
-          "line": "12b.11",
-          "ref": "Numbers 15:21",
-          "he": "לְדֹרֹתֵיכֶם",
-          "text": "*Challah* is different. The Torah says \"throughout your generations,\" which includes the Sabbatical Year."
-         },
-         "then": [
-          {
-           "box": {
-            "kind": "proof",
-            "source": "baraita",
-            "line": "12b.12",
-            "text": "A baraita derives the death penalty for eating untithed *shevi'it* dough from the same words, \"throughout your generations.\""
-           },
-           "then": [
-            {
-             "box": {
-              "kind": "challenge",
-              "line": "12b.13",
-              "text": "Then let the *bekhor* follow *challah*: the firstborn of a *shevi'it* animal should also be holy despite the burning."
-             },
-             "then": [
-              {
-               "box": {
-                "kind": "defense",
-                "line": "12b.13",
-                "text": "Dough is mainly for eating and is burned only if it becomes impure. The altar portions of a *bekhor* are mainly for burning."
-               },
-               "then": []
-              }
-             ]
-            }
-           ]
-          }
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   ],
+   "shape": "contest",
    "context": {
     "kind": "context",
     "text": "Produce of the Sabbatical Year (*shevi'it*) may be used only for eating, not for trade or burning. Money from its sale, and an animal bought with that money, carry the same restriction."
    },
    "key_point": "A *shevi'it* restriction against burning blocks an obligation whose main purpose is burning (the *bekhor*), but not one where burning happens only by mishap (*challah*).",
-   "id": "bekhorot_13-d1"
+   "id": "bekhorot_13-d1",
+   "positions": [
+    {
+     "position": {
+      "kind": "statement",
+      "who": "Rav Chisda",
+      "line": "12b.8",
+      "he": "לְאׇכְלָה",
+      "text": "An animal bought with *shevi'it* (Sabbatical-year) produce takes on that produce's sanctity. Its firstborn is not a *bekhor*, but when it is slaughtered the kohen's gifts must still be given. *Shevi'it* produce is given \"for eating,\" not for burning. Parts of a *bekhor* are burned on the altar, while the kohen eats the gifts.",
+      "era": "amora"
+     },
+     "steps": [
+      {
+       "kind": "challenge",
+       "source": "mishnah",
+       "line": "12b.10",
+       "text": "A mishnah says that one who eats *shevi'it* dough before *challah* is taken from it is liable to death at the hand of Heaven, so such dough owes *challah*. Yet *challah* that becomes impure is burned, so by Rav Chisda's reasoning the dough should be exempt."
+      },
+      {
+       "kind": "defense",
+       "line": "12b.11",
+       "ref": "Numbers 15:21",
+       "he": "לְדֹרֹתֵיכֶם",
+       "text": "*Challah* is different. The Torah says \"throughout your generations,\" which includes the Sabbatical Year."
+      },
+      {
+       "kind": "proof",
+       "source": "baraita",
+       "line": "12b.12",
+       "text": "A baraita derives the death penalty for eating untithed *shevi'it* dough from the same words, \"throughout your generations.\""
+      },
+      {
+       "kind": "challenge",
+       "line": "12b.13",
+       "text": "Then let the *bekhor* follow *challah*: the firstborn of a *shevi'it* animal should also be holy despite the burning."
+      },
+      {
+       "kind": "defense",
+       "line": "12b.13",
+       "text": "Dough is mainly for eating and is burned only if it becomes impure. The altar portions of a *bekhor* are mainly for burning."
+      }
+     ],
+     "outcome": "stands"
+    }
+   ]
   },
   {
    "lines": {

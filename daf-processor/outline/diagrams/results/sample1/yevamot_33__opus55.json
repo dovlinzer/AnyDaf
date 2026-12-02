@@ -156,67 +156,51 @@
    },
    "section": "s16",
    "title": "Were the brides switched on purpose or by accident?",
-   "shape": "other",
-   "proposed": {
-    "name": "claim with supporting proofs",
-    "description": "A question is answered by one claim, and the Gemara then brings several sources to support it. Each proof either stands or is turned aside by a deflection. The claim sits at the top, and each proof hangs below it as its own branch, ending in a deflection or standing alone."
-   },
+   "shape": "contest",
    "context": {
     "kind": "mishnah",
     "line": "33b.9",
     "text": "Two men betrothed two women, and at the wedding canopy \"they switched\" (*hechlifu*) the brides. Each man is liable for a married woman and possibly more. The women are separated from their husbands for three months, and minors who cannot bear children return to their husbands at once."
    },
-   "tree": [
+   "key_point": "The sin-offerings and the women's return to their husbands both require an accidental switch, so the Mishnah reads \"they were switched.\"",
+   "id": "yevamot_33-d3",
+   "positions": [
     {
-     "box": {
-      "kind": "question",
+     "position": {
+      "kind": "answer",
+      "who": "Rav Yehuda",
+      "he": "הוּחְלְפוּ",
       "line": "33b.11",
-      "text": "\"They switched\" suggests a deliberate act. Would the Mishnah deal with such wicked men? Also, R. Chiyya counts sixteen sin-offerings here, but a deliberate sin brings no offering."
+      "text": "Read *huchlafu*, \"they were switched\": the brides were exchanged by accident.",
+      "era": "amora"
      },
-     "then": [
+     "steps": [
       {
-       "box": {
-        "kind": "answer",
-        "who": "Rav Yehuda",
-        "he": "הוּחְלְפוּ",
-        "line": "33b.11",
-        "text": "Read *huchlafu*, \"they were switched\": the brides were exchanged by accident."
-       },
-       "then": [
-        {
-         "box": {
-          "kind": "proof",
-          "source": "mishnah",
-          "line": "33b.12",
-          "text": "Minors are returned to their husbands at once. A woman who sinned deliberately could not return, so the switch must have been accidental."
-         },
-         "then": [
-          {
-           "box": {
-            "kind": "deflection",
-            "line": "33b.12",
-            "text": "This proves nothing. The seduction of a minor counts as rape, and a woman who was raped may return to an Israelite husband."
-           },
-           "then": []
-          }
-         ]
-        },
-        {
-         "box": {
-          "kind": "proof",
-          "source": "mishnah",
-          "line": "33b.13",
-          "text": "Adult women are separated for three months only in case they are pregnant, which implies they may return afterward. That is possible only if the switch was accidental. This proof stands."
-         },
-         "then": []
-        }
-       ]
+       "kind": "proof",
+       "source": "mishnah",
+       "line": "33b.12",
+       "text": "Minors are returned to their husbands at once. A woman who sinned deliberately could not return, so the switch must have been accidental."
+      },
+      {
+       "kind": "deflection",
+       "line": "33b.12",
+       "text": "This proves nothing. The seduction of a minor counts as rape, and a woman who was raped may return to an Israelite husband."
+      },
+      {
+       "kind": "proof",
+       "source": "mishnah",
+       "line": "33b.13",
+       "text": "Adult women are separated for three months only in case they are pregnant, which implies they may return afterward. That is possible only if the switch was accidental. This proof stands."
       }
-     ]
+     ],
+     "outcome": "stands"
     }
    ],
-   "key_point": "The sin-offerings and the women's return to their husbands both require an accidental switch, so the Mishnah reads \"they were switched.\"",
-   "id": "yevamot_33-d3"
+   "source": {
+    "kind": "question",
+    "line": "33b.11",
+    "text": "\"They switched\" suggests a deliberate act. Would the Mishnah deal with such wicked men? Also, R. Chiyya counts sixteen sin-offerings here, but a deliberate sin brings no offering."
+   }
   },
   {
    "lines": {

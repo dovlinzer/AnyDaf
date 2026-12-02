@@ -217,80 +217,61 @@
    },
    "section": "s21",
    "title": "Does 'they divide' mean cutting the object?",
-   "shape": "other",
-   "proposed": {
-    "name": "Proof ladder",
-    "description": "A claim tested by a series of proofs brought in its favor. Each proof is shown with the deflection that turns it aside, or it is marked as the proof that holds. The claim sits on top, the proofs hang beneath it side by side in the Gemara's order, and the decisive proof closes the row."
-   },
+   "shape": "contest",
    "context": {
     "kind": "context",
     "line": "7b.17",
     "text": "Ravina has just explained that the holders of the tofes and the toref divide the note's value, not the paper itself. The Gemara asks whether every 'they divide' in the chapter works the same way."
    },
-   "tree": [
-    {
-     "box": {
-      "kind": "statement",
-      "line": "7b.19",
-      "text": "Wherever we said 'they divide,' it means dividing the item's value, not cutting the item itself."
-     },
-     "then": [
-      {
-       "box": {
-        "kind": "proof",
-        "source": "mishnah",
-        "line": "7b.19",
-        "text": "Two people holding a garment divide it. Cutting the garment in two would ruin it."
-       },
-       "then": [
-        {
-         "box": {
-          "kind": "deflection",
-          "line": "8a.1",
-          "text": "It is not ruined: each half can be made into a garment for small children."
-         },
-         "then": []
-        }
-       ]
-      },
-      {
-       "box": {
-        "kind": "proof",
-        "source": "statement",
-        "who": "Rava",
-        "line": "8a.2",
-        "text": "Rava rules that a garment woven with gold is divided. Cutting it would ruin it."
-       },
-       "then": [
-        {
-         "box": {
-          "kind": "deflection",
-          "line": "8a.2",
-          "text": "It is not ruined: each half can be made into a garment for the children of kings."
-         },
-         "then": []
-        }
-       ]
-      },
-      {
-       "box": {
-        "kind": "proof",
-        "source": "mishnah",
-        "line": "8a.3",
-        "text": "Two people riding an animal divide it. A kosher animal could be slaughtered and its meat shared, but cutting up a non-kosher animal leaves nothing of value."
-       },
-       "then": []
-      }
-     ]
-    }
-   ],
    "rule": {
     "kind": "rule",
     "line": "8a.3",
     "text": "'They divide' means they divide the item's monetary value, for the animal and the note alike."
    },
    "key_point": "The non-kosher animal shows that 'they divide' must refer to value, since the animal cannot be cut without destroying it.",
-   "id": "bava_metzia_7-d4"
+   "id": "bava_metzia_7-d4",
+   "positions": [
+    {
+     "position": {
+      "kind": "statement",
+      "line": "7b.19",
+      "text": "Wherever we said 'they divide,' it means dividing the item's value, not cutting the item itself.",
+      "era": "amora"
+     },
+     "steps": [
+      {
+       "kind": "proof",
+       "source": "mishnah",
+       "line": "7b.19",
+       "text": "Two people holding a garment divide it. Cutting the garment in two would ruin it."
+      },
+      {
+       "kind": "deflection",
+       "line": "8a.1",
+       "text": "It is not ruined: each half can be made into a garment for small children."
+      },
+      {
+       "kind": "proof",
+       "source": "statement",
+       "who": "Rava",
+       "line": "8a.2",
+       "text": "Rava rules that a garment woven with gold is divided. Cutting it would ruin it."
+      },
+      {
+       "kind": "deflection",
+       "line": "8a.2",
+       "text": "It is not ruined: each half can be made into a garment for the children of kings."
+      },
+      {
+       "kind": "proof",
+       "source": "mishnah",
+       "line": "8a.3",
+       "text": "Two people riding an animal divide it. A kosher animal could be slaughtered and its meat shared, but cutting up a non-kosher animal leaves nothing of value."
+      }
+     ],
+     "outcome": "stands"
+    }
+   ]
   }
  ],
  "skipped": [

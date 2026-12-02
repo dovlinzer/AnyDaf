@@ -85,116 +85,83 @@
    },
    "section": "s18",
    "title": "Why does Devarim 17:1 teach the private altar?",
-   "shape": "other",
-   "proposed": {
-    "name": "elimination",
-    "description": "A verse, or a seemingly extra teaching, is assigned to one subject. Other candidate subjects are then proposed one after another, and each is ruled out by showing it already has its own source. The diagram shows the assignment at the top, with side-by-side branches below, each a candidate paired with the source that rules it out, so the original assignment is left standing."
-   },
-   "tree": [
-    {
-     "box": {
-      "kind": "statement",
-      "who": "R. Elazar",
-      "line": "14b.4",
-      "text": "In the Mishnah, read \"liable\" instead of \"exempt.\" It speaks of offering an animal blemished before consecration on a *bamat yachid* (a private altar, in the era when such altars were permitted). He receives lashes."
-     },
-     "then": [
-      {
-       "box": {
-        "kind": "verse",
-        "who": "R. Elazar",
-        "ref": "Deuteronomy 17:1",
-        "he": "לֹא תִזְבַּח לַה׳ אֱלֹהֶיךָ שׁוֹר וָשֶׂה",
-        "line": "14b.5",
-        "text": "\"You shall not sacrifice to the Lord an ox or a sheep\" with a blemish. The public altar already has its own verse (Leviticus 22:22), so this verse must teach the private altar."
-       },
-       "then": [
-        {
-         "box": {
-          "kind": "challenge",
-          "line": "14b.6",
-          "text": "Apply the verse to a firstborn instead. Since a firstborn is holy even when blemished, one might think it may also be offered blemished."
-         },
-         "then": [
-          {
-           "box": {
-            "kind": "answer",
-            "line": "14b.7",
-            "ref": "Deuteronomy 15:21",
-            "text": "The firstborn has its own explicit verse: \"lame or blind… you shall not sacrifice it.\""
-           },
-           "then": []
-          }
-         ]
-        },
-        {
-         "box": {
-          "kind": "challenge",
-          "line": "14b.8",
-          "text": "Apply it to animal tithe. The tithe is holy even when blemished (\"he shall not inquire whether good or bad\"), so one might think it may be offered blemished."
-         },
-         "then": [
-          {
-           "box": {
-            "kind": "answer",
-            "line": "14b.9",
-            "text": "The tithe is learned from the firstborn through the shared word \"passing\" (a *gezera shava*), so it needs no verse of its own."
-           },
-           "then": []
-          }
-         ]
-        },
-        {
-         "box": {
-          "kind": "challenge",
-          "line": "14b.10",
-          "text": "Apply it to a *temurah* (an animal substituted for an offering). A substitute becomes holy even when blemished, so one might think it may be offered blemished."
-         },
-         "then": [
-          {
-           "box": {
-            "kind": "answer",
-            "line": "14b.11",
-            "ref": "Leviticus 27:10",
-            "text": "\"It and its substitute\" compares the substitute to the original offering. The original may not be offered blemished, so neither may the substitute."
-           },
-           "then": []
-          }
-         ]
-        },
-        {
-         "box": {
-          "kind": "challenge",
-          "who": "R. Zeira",
-          "line": "14b.12",
-          "text": "Apply it to the offspring of offerings. Offspring are holy even when blemished, through their mother, so one might think they may be offered blemished."
-         },
-         "then": [
-          {
-           "box": {
-            "kind": "answer",
-            "who": "Rava",
-            "line": "14b.13",
-            "source": "baraita",
-            "ref": "Deuteronomy 12:26",
-            "text": "The school of R. Yishmael already taught this. \"Your sacred items\" means substitutes, \"which you have\" means offspring, and \"your vows\" compares them to a vowed offering, which may not be offered blemished."
-           },
-           "then": []
-          }
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   ],
+   "shape": "contest",
    "context": {
     "kind": "mishnah",
     "line": "14b.4",
     "text": "The Mishnah rules that one who slaughters outside the Temple an animal that was blemished before it was consecrated is exempt, since it has only *kedushat damim* (its value is holy, not its body)."
    },
    "key_point": "Each animal that is holy despite a blemish already has its own source barring it from the altar, so Devarim 17:1 is free to forbid a blemished animal on a private altar.",
-   "id": "bekhorot_14-d2"
+   "id": "bekhorot_14-d2",
+   "positions": [
+    {
+     "position": {
+      "kind": "statement",
+      "who": "R. Elazar",
+      "line": "14b.4",
+      "text": "In the Mishnah, read \"liable\" instead of \"exempt.\" It speaks of offering an animal blemished before consecration on a *bamat yachid* (a private altar, in the era when such altars were permitted). He receives lashes.",
+      "era": "amora"
+     },
+     "steps": [
+      {
+       "kind": "proof",
+       "who": "R. Elazar",
+       "ref": "Deuteronomy 17:1",
+       "he": "לֹא תִזְבַּח לַה׳ אֱלֹהֶיךָ שׁוֹר וָשֶׂה",
+       "line": "14b.5",
+       "text": "\"You shall not sacrifice to the Lord an ox or a sheep\" with a blemish. The public altar already has its own verse (Leviticus 22:22), so this verse must teach the private altar.",
+       "source": "verse"
+      },
+      {
+       "kind": "challenge",
+       "line": "14b.6",
+       "text": "Apply the verse to a firstborn instead. Since a firstborn is holy even when blemished, one might think it may also be offered blemished."
+      },
+      {
+       "kind": "defense",
+       "line": "14b.7",
+       "ref": "Deuteronomy 15:21",
+       "text": "The firstborn has its own explicit verse: \"lame or blind… you shall not sacrifice it.\""
+      },
+      {
+       "kind": "challenge",
+       "line": "14b.8",
+       "text": "Apply it to animal tithe. The tithe is holy even when blemished (\"he shall not inquire whether good or bad\"), so one might think it may be offered blemished."
+      },
+      {
+       "kind": "defense",
+       "line": "14b.9",
+       "text": "The tithe is learned from the firstborn through the shared word \"passing\" (a *gezera shava*), so it needs no verse of its own."
+      },
+      {
+       "kind": "challenge",
+       "line": "14b.10",
+       "text": "Apply it to a *temurah* (an animal substituted for an offering). A substitute becomes holy even when blemished, so one might think it may be offered blemished."
+      },
+      {
+       "kind": "defense",
+       "line": "14b.11",
+       "ref": "Leviticus 27:10",
+       "text": "\"It and its substitute\" compares the substitute to the original offering. The original may not be offered blemished, so neither may the substitute."
+      },
+      {
+       "kind": "challenge",
+       "who": "R. Zeira",
+       "line": "14b.12",
+       "text": "Apply it to the offspring of offerings. Offspring are holy even when blemished, through their mother, so one might think they may be offered blemished."
+      },
+      {
+       "kind": "defense",
+       "who": "Rava",
+       "line": "14b.13",
+       "source": "baraita",
+       "ref": "Deuteronomy 12:26",
+       "text": "The school of R. Yishmael already taught this. \"Your sacred items\" means substitutes, \"which you have\" means offspring, and \"your vows\" compares them to a vowed offering, which may not be offered blemished."
+      }
+     ],
+     "outcome": "stands"
+    }
+   ]
   }
  ],
  "skipped": [

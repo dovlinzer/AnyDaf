@@ -59,59 +59,46 @@
    },
    "section": "s6",
    "title": "Why must a substitute made after redemption die?",
-   "shape": "other",
-   "proposed": {
-    "name": "Ruling under challenge",
-    "description": "A single ruling, stated with its reason, is tested by a challenge comparing it to a parallel case that is treated more leniently. The defense explains why the parallel does not apply. It is drawn as a vertical chain: ruling, then challenge, then the defense in one or two steps, ending with the ruling still standing."
-   },
+   "shape": "contest",
    "context": {
     "kind": "baraita",
     "line": "16a.6",
     "text": "An animal consecrated and later blemished makes an animal sacred if it is offered as its substitute (*temurah*). This holds both before and after the animal itself is redeemed."
    },
-   "tree": [
+   "key_point": "A substitute follows the status of the animal it replaced. The substitute of an ordinary offering needs redemption before it can be eaten, and this one cannot be redeemed.",
+   "id": "bekhorot_16-d2",
+   "positions": [
     {
-     "box": {
+     "position": {
       "kind": "statement",
       "who": "Rav Nachman",
       "line": "16a.6",
-      "text": "A substitute made after the redemption must die. It cannot be offered, because its sanctity comes from a sanctity already pushed off the altar. It cannot be redeemed, because its sanctity is too weak to pass onto the redemption money."
+      "text": "A substitute made after the redemption must die. It cannot be offered, because its sanctity comes from a sanctity already pushed off the altar. It cannot be redeemed, because its sanctity is too weak to pass onto the redemption money.",
+      "era": "amora"
      },
-     "then": [
+     "steps": [
       {
-       "box": {
-        "kind": "challenge",
-        "who": "Rav Amram",
-        "line": "16a.7",
-        "text": "Let the owners eat it once it is blemished. A mishnah rules that the substitute of a firstborn or of an animal tithe, and its offspring forever, is eaten blemished by the owners without redemption."
-       },
-       "then": [
-        {
-         "box": {
-          "kind": "defense",
-          "who": "Abaye",
-          "line": "16a.8",
-          "text": "A substitute takes on the status of the animal it replaced. A firstborn or tithe is itself eaten blemished by its owners, so its substitute is too."
-         },
-         "then": [
-          {
-           "box": {
-            "kind": "defense",
-            "who": "Abaye",
-            "line": "16a.9",
-            "text": "This substitute counts as the substitute of an ordinary offering, and ordinary offerings are eaten only after redemption. Its sanctity is too weak to be redeemed, so it can never be eaten."
-           },
-           "then": []
-          }
-         ]
-        }
-       ]
+       "kind": "challenge",
+       "who": "Rav Amram",
+       "line": "16a.7",
+       "text": "Let the owners eat it once it is blemished. A mishnah rules that the substitute of a firstborn or of an animal tithe, and its offspring forever, is eaten blemished by the owners without redemption."
+      },
+      {
+       "kind": "defense",
+       "who": "Abaye",
+       "line": "16a.8",
+       "text": "A substitute takes on the status of the animal it replaced. A firstborn or tithe is itself eaten blemished by its owners, so its substitute is too."
+      },
+      {
+       "kind": "defense",
+       "who": "Abaye",
+       "line": "16a.9",
+       "text": "This substitute counts as the substitute of an ordinary offering, and ordinary offerings are eaten only after redemption. Its sanctity is too weak to be redeemed, so it can never be eaten."
       }
-     ]
+     ],
+     "outcome": "stands"
     }
-   ],
-   "key_point": "A substitute follows the status of the animal it replaced. The substitute of an ordinary offering needs redemption before it can be eaten, and this one cannot be redeemed.",
-   "id": "bekhorot_16-d2"
+   ]
   },
   {
    "lines": {

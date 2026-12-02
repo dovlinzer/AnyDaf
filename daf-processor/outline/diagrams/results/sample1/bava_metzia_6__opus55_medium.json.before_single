@@ -1,0 +1,362 @@
+{
+ "daf": "bava_metzia_6",
+ "spec": "bava_metzia_6:opus55_medium",
+ "diagrams": [
+  {
+   "lines": {
+    "from": "5b.9",
+    "to": "6a.4"
+   },
+   "section": "s3",
+   "title": "Is one suspect about money suspect about oaths?",
+   "shape": "other",
+   "proposed": {
+    "name": "proof gauntlet",
+    "description": "A principle is supported by a series of cases, one after another. Each case is either deflected, sometimes with its own challenge and defense, or left standing, and the cases that stand settle the principle. It is drawn as one downward chain: the principle at the top, then each proof followed by its deflection, ending in the conclusion."
+   },
+   "context": {
+    "kind": "context",
+    "line": "5b.8",
+    "text": "Two people holding a garment each swear that at least half is his, and they divide it. R. Yochanan says the oath was enacted so that people will not grab someone else's garment and claim it."
+   },
+   "tree": [
+    {
+     "box": {
+      "kind": "question",
+      "line": "5b.9",
+      "text": "The oath assumes one of them may be grabbing a garment that is not his. Someone willing to steal should also be willing to swear falsely, so how can his oath be trusted?"
+     },
+     "then": [
+      {
+       "box": {
+        "kind": "answer",
+        "line": "5b.10",
+        "text": "We do not assume that one who is dishonest about money will also swear falsely."
+       },
+       "then": [
+        {
+         "box": {
+          "kind": "proof",
+          "source": "verse",
+          "line": "5b.10",
+          "text": "The Torah has one who admits part of a claim swear about the rest, even though he may be lying about money."
+         },
+         "then": [
+          {
+           "box": {
+            "kind": "deflection",
+            "who": "Rabba",
+            "line": "5b.11",
+            "text": "That debtor is not a thief. He means to pay everything and is only buying time. Rav Chisda supports this: one shown to have falsely denied a loan may still testify, but one who falsely denied a deposit may not."
+           },
+           "then": [
+            {
+             "box": {
+              "kind": "proof",
+              "source": "baraita",
+              "who": "Rami bar Chama",
+              "line": "5b.13",
+              "text": "All four kinds of bailee swear when they admit part of a claim and deny part. A bailee who denies a deposit would be stealing, yet he swears."
+             },
+             "then": [
+              {
+               "box": {
+                "kind": "deflection",
+                "line": "5b.14",
+                "text": "A bailee may also be buying time, hoping to catch the thief or to find the lost animal in the marsh and bring it back."
+               },
+               "then": [
+                {
+                 "box": {
+                  "kind": "challenge",
+                  "line": "5b.15",
+                  "text": "If so, one who denies a deposit could always be buying time. Why is he disqualified as a witness?"
+                 },
+                 "then": [
+                  {
+                   "box": {
+                    "kind": "defense",
+                    "line": "5b.16",
+                    "text": "He is disqualified only when witnesses show that the deposit was in his house and he knew it, or that he was holding it, as he denied it."
+                   },
+                   "then": [
+                    {
+                     "box": {
+                      "kind": "proof",
+                      "source": "statement",
+                      "who": "Rav Huna",
+                      "line": "5b.17",
+                      "text": "A bailee who offers to pay for a lost deposit still swears that it is not in his possession, even though he may be keeping it."
+                     },
+                     "then": [
+                      {
+                       "box": {
+                        "kind": "deflection",
+                        "line": "5b.18",
+                        "text": "He can tell himself that keeping it is fine because he is paying its value."
+                       },
+                       "then": [
+                        {
+                         "box": {
+                          "kind": "challenge",
+                          "who": "Rav Acha of Difti",
+                          "line": "5b.19",
+                          "text": "Taking another's item even for payment violates \"You shall not covet.\""
+                         },
+                         "then": [
+                          {
+                           "box": {
+                            "kind": "defense",
+                            "line": "5b.20",
+                            "text": "Most people think \"You shall not covet\" applies only to taking something without paying, so he does not see himself as a thief."
+                           },
+                           "then": [
+                            {
+                             "box": {
+                              "kind": "proof",
+                              "source": "statement",
+                              "line": "6a.3",
+                              "text": "Rav Nachman's oath for one who denies the whole debt, R. Chiya's oath for both the storekeeper and the laborers, and Rav Sheshet's three oaths for a bailee are all given to people who may be dishonest about money, and no excuse is offered for them."
+                             },
+                             "then": [
+                              {
+                               "box": {
+                                "kind": "answer",
+                                "line": "6a.4",
+                                "text": "Conclusion: suspicion about money does not make a person suspect about oaths."
+                               },
+                               "then": []
+                              }
+                             ]
+                            }
+                           ]
+                          }
+                         ]
+                        }
+                       ]
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "key_point": "Each case is first explained away as someone buying time or excusing himself, but cases with no such excuse show that an oath binds even someone suspected about money.",
+   "id": "bava_metzia_6-d1"
+  },
+  {
+   "lines": {
+    "from": "6a.5",
+    "to": "6a.9"
+   },
+   "section": "s8",
+   "title": "Abaye: why a grabber would not swear falsely",
+   "shape": "search",
+   "context": {
+    "kind": "context",
+    "text": "Several oaths are given to people who may be keeping money that is not theirs. Abaye explains why they can be trusted without assuming that a knowing thief fears a false oath."
+   },
+   "question": {
+    "kind": "question",
+    "line": "6a.5",
+    "text": "If the defendant may be keeping what is not his, why can the court rely on his oath?"
+   },
+   "tries": [
+    {
+     "outcome": "rejected",
+     "answer": {
+      "kind": "answer",
+      "who": "Abaye",
+      "line": "6a.5",
+      "text": "He may believe the plaintiff owes him an old loan. He keeps the item as repayment, not as theft."
+     },
+     "steps": [
+      {
+       "kind": "challenge",
+       "line": "6a.6",
+       "text": "If he is sure he is owed, he could swear in good conscience, so the oath tells us nothing. He might as well take it without an oath."
+      }
+     ]
+    },
+    {
+     "outcome": "stands",
+     "answer": {
+      "kind": "shift",
+      "line": "6a.7",
+      "text": "He is only unsure whether he is owed an old loan. Because of that doubt he will not swear firmly that the item is his."
+     },
+     "steps": [
+      {
+       "kind": "challenge",
+       "line": "6a.8",
+       "text": "If a doubt is enough for him to seize money, it should also be enough for him to swear."
+      },
+      {
+       "kind": "defense",
+       "who": "Rav Sheshet son of Rav Idi",
+       "line": "6a.9",
+       "text": "People avoid a doubtful oath but not doubtful money, because money can be given back and an oath cannot be taken back."
+      }
+     ]
+    }
+   ],
+   "key_point": "A person who is unsure will act on that doubt with money, which can be returned, but not with an oath, which cannot.",
+   "id": "bava_metzia_6-d2"
+  },
+  {
+   "lines": {
+    "from": "6a.10",
+    "to": "6a.15"
+   },
+   "section": "s9",
+   "title": "Does seizing the garment in court count?",
+   "shape": "search",
+   "context": {
+    "kind": "mishnah",
+    "text": "When two people are holding a garment, each swears that he owns at least half and they divide it."
+   },
+   "question": {
+    "kind": "question",
+    "who": "R. Zeira",
+    "line": "6a.12",
+    "text": "One of them pulls the whole garment away in front of the judges. The other was silent at first and protested only later. Did his silence concede that it is the other's, or did he stay quiet because the judges had seen the grab?"
+   },
+   "tries": [
+    {
+     "outcome": "rejected",
+     "answer": {
+      "kind": "proof",
+      "source": "baraita",
+      "who": "Rav Nachman",
+      "line": "6a.13",
+      "text": "A baraita says that if the garment is in only one person's hand, the other must bring proof. Read literally this is obvious, so it must mean one who seized it in court, and that person keeps it."
+     },
+     "steps": [
+      {
+       "kind": "deflection",
+       "line": "6a.14",
+       "text": "The baraita may speak of two who were told to divide the garment and came back with one holding it. The other says he rented his half to him, but after calling him a robber he would not have rented it to him without witnesses."
+      },
+      {
+       "kind": "deflection",
+       "line": "6a.15",
+       "text": "Or it is literal: one held the garment and the other only its edge. Even Sumchos, who divides doubtful property without an oath, agrees that holding the edge counts for nothing."
+      }
+     ]
+    }
+   ],
+   "key_point": "The baraita can be read as cases where possession was clear, so R. Zeira's question about a seizure in court stays open.",
+   "id": "bava_metzia_6-d3"
+  },
+  {
+   "lines": {
+    "from": "6a.16",
+    "to": "7a.1"
+   },
+   "section": "s14",
+   "title": "Does a priest keep a doubtful firstborn he seizes?",
+   "shape": "contest",
+   "context": {
+    "kind": "context",
+    "line": "6b.1",
+    "text": "If the court lets one who seizes a disputed item keep it, can a claimant consecrate it without seizing it? A declaration to the Temple counts like a transfer, but one can consecrate only what is in his possession (Leviticus 27:14). Two people disputed a bathhouse, and one of them consecrated it. The Rabbis stopped bathing there and sent Rabba to ask Rav Chisda."
+   },
+   "positions": [
+    {
+     "position": {
+      "kind": "position",
+      "who": "Rav Hamnuna",
+      "era": "amora",
+      "line": "6b.3",
+      "text": "A priest who seizes an animal that may be a firstborn keeps it. That potential claim already makes the animal holy, so consecrating the bathhouse without seizing it takes effect."
+     },
+     "steps": [
+      {
+       "kind": "proof",
+       "source": "mishnah",
+       "line": "6b.3",
+       "text": "The Teharot mishnah leaves a doubtful firstborn with its owner, since the claimant must bring proof, which means a priest who seized it would keep it. A baraita still forbids shearing or working the animal even when he has not seized it."
+      },
+      {
+       "kind": "deflection",
+       "who": "Rabba",
+       "line": "6b.4",
+       "text": "A priest who seizes it is made to return it. Shearing and work are forbidden because a firstborn's holiness comes into being by itself, not from anyone's claim to it."
+      },
+      {
+       "kind": "refuted",
+       "line": "7a.1",
+       "text": "The tithe baraita shows that a priest who seizes such an animal must give it back."
+      }
+     ],
+     "outcome": "refuted"
+    },
+    {
+     "position": {
+      "kind": "position",
+      "who": "Rabba",
+      "era": "amora",
+      "line": "6b.4",
+      "text": "A priest who seizes a doubtful firstborn is made to return it. It belongs to the owner."
+     },
+     "steps": [
+      {
+       "kind": "proof",
+       "source": "baraita",
+       "who": "Rav Chananya",
+       "line": "6b.6",
+       "text": "Doubtful firstborns go into the pen to be counted for the animal tithe. If a priest could keep them, the owner would be exempting his flock with the priest's animals."
+      },
+      {
+       "kind": "deflection",
+       "who": "Abaye",
+       "line": "6b.7",
+       "text": "This may be an owner with only 9 animals plus the doubtful one. If it is his, he tithes 10 properly; if it is the priest's, 9 animals owe no tithe. Either way he is covered."
+      },
+      {
+       "kind": "defense",
+       "who": "Abaye",
+       "line": "6b.8",
+       "text": "Abaye takes this back. If a counted animal jumps back into the pen, the whole pen is exempt, although an either-way count would work there too, by Rava's rule that a count fit to reach ten exempts the animals counted."
+      },
+      {
+       "kind": "defense",
+       "line": "7a.1",
+       "text": "The Torah requires a certain tenth, not a doubtful one. So the doubtful firstborns in the pen must belong to the owner outright."
+      }
+     ],
+     "outcome": "stands"
+    }
+   ],
+   "key_point": "A doubtful firstborn belongs to its owner, and a priest who seizes it must give it back. Its holiness comes from the animal itself, so Rav Hamnuna's proof for the bathhouse fails.",
+   "id": "bava_metzia_6-d4"
+  }
+ ],
+ "skipped": [
+  {
+   "title": "Why must the two garment-holders swear?",
+   "lines": {
+    "from": "5b.8",
+    "to": "5b.8"
+   },
+   "section": "s2",
+   "reason": "A single question and one answer: R. Yochanan explains that the oath is a rabbinic enactment, so that people will not seize others' garments. It sets up the next sugya but has no argument of its own."
+  }
+ ],
+ "problems": [
+  "#2 Is one suspect about money suspect about: 15 boxes"
+ ]
+}

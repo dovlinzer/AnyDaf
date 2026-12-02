@@ -143,79 +143,58 @@
    },
    "section": "s10",
    "title": "Where do we learn that betrothal money goes to the father?",
-   "shape": "other",
-   "proposed": {
-    "name": "challenge chain",
-    "description": "One answer is given and then pressed by a series of challenges, each narrowing the case, and each is met by a new source until the answer stands complete. It is drawn as a single vertical chain: question, answer, then alternating challenge and defense boxes. Each defense keeps its source reference, so the reader sees how the claim is built up step by step."
-   },
-   "tree": [
-    {
-     "box": {
-      "kind": "question",
-      "line": "3b.4",
-      "text": "Where do we learn that a woman is acquired with money, and that when a father gives his daughter in betrothal the money is his?"
-     },
-     "then": [
-      {
-       "box": {
-        "kind": "answer",
-        "who": "Rav Yehuda in the name of Rav",
-        "ref": "Exodus 21:11",
-        "he": "וְיָצְאָה חִנָּם אֵין כָּסֶף",
-        "line": "3b.5",
-        "text": "When a Hebrew maidservant goes free she leaves \"without money\": no money goes to this master. But money is paid to another master when she leaves his authority, namely her father, when she leaves through betrothal."
-       },
-       "then": [
-        {
-         "box": {
-          "kind": "challenge",
-          "line": "3b.6",
-          "text": "Perhaps the money is paid to the daughter herself, not to her father."
-         },
-         "then": [
-          {
-           "box": {
-            "kind": "defense",
-            "ref": "Deuteronomy 22:16",
-            "he": "אֶת בִּתִּי נָתַתִּי לָאִישׁ הַזֶּה",
-            "line": "3b.6",
-            "text": "The father is the one who receives the betrothal (\"I gave my daughter to this man\"), so the money is his and not hers."
-           },
-           "then": [
-            {
-             "box": {
-              "kind": "challenge",
-              "line": "3b.7",
-              "text": "That may hold only for a minor, who cannot accept betrothal herself. A *na'arah* (a girl from twelve to twelve and a half) can accept betrothal, so she should be able to betroth herself and keep the money."
-             },
-             "then": [
-              {
-               "box": {
-                "kind": "defense",
-                "ref": "Numbers 30:17",
-                "he": "בִּנְעֻרֶיהָ בֵּית אָבִיהָ",
-                "line": "3b.7",
-                "text": "\"In her youth, in her father's house\": everything a girl gains during her youth belongs to her father, including her betrothal money."
-               },
-               "then": []
-              }
-             ]
-            }
-           ]
-          }
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   ],
+   "shape": "contest",
    "context": {
     "kind": "context",
     "text": "The Mishnah lists money as a way of betrothal. A Mishnah in *Ketubot* adds that a father has authority over his daughter's betrothal by money, document or intercourse."
    },
    "key_point": "Three verses build the rule step by step: money is paid when a girl leaves her father's authority, the father is the one who gives her, and even a *na'arah*'s gains belong to him.",
-   "id": "kiddushin_3-d3"
+   "id": "kiddushin_3-d3",
+   "positions": [
+    {
+     "position": {
+      "kind": "answer",
+      "who": "Rav Yehuda in the name of Rav",
+      "ref": "Exodus 21:11",
+      "he": "וְיָצְאָה חִנָּם אֵין כָּסֶף",
+      "line": "3b.5",
+      "text": "When a Hebrew maidservant goes free she leaves \"without money\": no money goes to this master. But money is paid to another master when she leaves his authority, namely her father, when she leaves through betrothal.",
+      "era": "amora"
+     },
+     "steps": [
+      {
+       "kind": "challenge",
+       "line": "3b.6",
+       "text": "Perhaps the money is paid to the daughter herself, not to her father."
+      },
+      {
+       "kind": "defense",
+       "ref": "Deuteronomy 22:16",
+       "he": "אֶת בִּתִּי נָתַתִּי לָאִישׁ הַזֶּה",
+       "line": "3b.6",
+       "text": "The father is the one who receives the betrothal (\"I gave my daughter to this man\"), so the money is his and not hers."
+      },
+      {
+       "kind": "challenge",
+       "line": "3b.7",
+       "text": "That may hold only for a minor, who cannot accept betrothal herself. A *na'arah* (a girl from twelve to twelve and a half) can accept betrothal, so she should be able to betroth herself and keep the money."
+      },
+      {
+       "kind": "defense",
+       "ref": "Numbers 30:17",
+       "he": "בִּנְעֻרֶיהָ בֵּית אָבִיהָ",
+       "line": "3b.7",
+       "text": "\"In her youth, in her father's house\": everything a girl gains during her youth belongs to her father, including her betrothal money."
+      }
+     ],
+     "outcome": "stands"
+    }
+   ],
+   "source": {
+    "kind": "question",
+    "line": "3b.4",
+    "text": "Where do we learn that a woman is acquired with money, and that when a father gives his daughter in betrothal the money is his?"
+   }
   }
  ],
  "skipped": [

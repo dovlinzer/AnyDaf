@@ -9,153 +9,100 @@
    },
    "section": "s3",
    "title": "Is one suspect about money suspect about oaths?",
-   "shape": "other",
-   "proposed": {
-    "name": "proof gauntlet",
-    "description": "A principle is supported by a series of cases, one after another. Each case is either deflected, sometimes with its own challenge and defense, or left standing, and the cases that stand settle the principle. It is drawn as one downward chain: the principle at the top, then each proof followed by its deflection, ending in the conclusion."
-   },
+   "shape": "contest",
    "context": {
     "kind": "context",
     "line": "5b.8",
     "text": "Two people holding a garment each swear that at least half is his, and they divide it. R. Yochanan says the oath was enacted so that people will not grab someone else's garment and claim it."
    },
-   "tree": [
+   "key_point": "Each case is first explained away as someone buying time or excusing himself, but cases with no such excuse show that an oath binds even someone suspected about money.",
+   "id": "bava_metzia_6-d1",
+   "positions": [
     {
-     "box": {
-      "kind": "question",
-      "line": "5b.9",
-      "text": "The oath assumes one of them may be grabbing a garment that is not his. Someone willing to steal should also be willing to swear falsely, so how can his oath be trusted?"
+     "position": {
+      "kind": "answer",
+      "line": "5b.10",
+      "text": "We do not assume that one who is dishonest about money will also swear falsely.",
+      "era": "amora"
      },
-     "then": [
+     "steps": [
       {
-       "box": {
-        "kind": "answer",
-        "line": "5b.10",
-        "text": "We do not assume that one who is dishonest about money will also swear falsely."
-       },
-       "then": [
-        {
-         "box": {
-          "kind": "proof",
-          "source": "verse",
-          "line": "5b.10",
-          "text": "The Torah has one who admits part of a claim swear about the rest, even though he may be lying about money."
-         },
-         "then": [
-          {
-           "box": {
-            "kind": "deflection",
-            "who": "Rabba",
-            "line": "5b.11",
-            "text": "That debtor is not a thief. He means to pay everything and is only buying time. Rav Chisda supports this: one shown to have falsely denied a loan may still testify, but one who falsely denied a deposit may not."
-           },
-           "then": [
-            {
-             "box": {
-              "kind": "proof",
-              "source": "baraita",
-              "who": "Rami bar Chama",
-              "line": "5b.13",
-              "text": "All four kinds of bailee swear when they admit part of a claim and deny part. A bailee who denies a deposit would be stealing, yet he swears."
-             },
-             "then": [
-              {
-               "box": {
-                "kind": "deflection",
-                "line": "5b.14",
-                "text": "A bailee may also be buying time, hoping to catch the thief or to find the lost animal in the marsh and bring it back."
-               },
-               "then": [
-                {
-                 "box": {
-                  "kind": "challenge",
-                  "line": "5b.15",
-                  "text": "If so, one who denies a deposit could always be buying time. Why is he disqualified as a witness?"
-                 },
-                 "then": [
-                  {
-                   "box": {
-                    "kind": "defense",
-                    "line": "5b.16",
-                    "text": "He is disqualified only when witnesses show that the deposit was in his house and he knew it, or that he was holding it, as he denied it."
-                   },
-                   "then": [
-                    {
-                     "box": {
-                      "kind": "proof",
-                      "source": "statement",
-                      "who": "Rav Huna",
-                      "line": "5b.17",
-                      "text": "A bailee who offers to pay for a lost deposit still swears that it is not in his possession, even though he may be keeping it."
-                     },
-                     "then": [
-                      {
-                       "box": {
-                        "kind": "deflection",
-                        "line": "5b.18",
-                        "text": "He can tell himself that keeping it is fine because he is paying its value."
-                       },
-                       "then": [
-                        {
-                         "box": {
-                          "kind": "challenge",
-                          "who": "Rav Acha of Difti",
-                          "line": "5b.19",
-                          "text": "Taking another's item even for payment violates \"You shall not covet.\""
-                         },
-                         "then": [
-                          {
-                           "box": {
-                            "kind": "defense",
-                            "line": "5b.20",
-                            "text": "Most people think \"You shall not covet\" applies only to taking something without paying, so he does not see himself as a thief."
-                           },
-                           "then": [
-                            {
-                             "box": {
-                              "kind": "proof",
-                              "source": "statement",
-                              "line": "6a.3",
-                              "text": "Rav Nachman's oath for one who denies the whole debt, R. Chiya's oath for both the storekeeper and the laborers, and Rav Sheshet's three oaths for a bailee are all given to people who may be dishonest about money, and no excuse is offered for them."
-                             },
-                             "then": [
-                              {
-                               "box": {
-                                "kind": "answer",
-                                "line": "6a.4",
-                                "text": "Conclusion: suspicion about money does not make a person suspect about oaths."
-                               },
-                               "then": []
-                              }
-                             ]
-                            }
-                           ]
-                          }
-                         ]
-                        }
-                       ]
-                      }
-                     ]
-                    }
-                   ]
-                  }
-                 ]
-                }
-               ]
-              }
-             ]
-            }
-           ]
-          }
-         ]
-        }
-       ]
+       "kind": "proof",
+       "source": "verse",
+       "line": "5b.10",
+       "text": "The Torah has one who admits part of a claim swear about the rest, even though he may be lying about money."
+      },
+      {
+       "kind": "deflection",
+       "who": "Rabba",
+       "line": "5b.11",
+       "text": "That debtor is not a thief. He means to pay everything and is only buying time. Rav Chisda supports this: one shown to have falsely denied a loan may still testify, but one who falsely denied a deposit may not."
+      },
+      {
+       "kind": "proof",
+       "source": "baraita",
+       "who": "Rami bar Chama",
+       "line": "5b.13",
+       "text": "All four kinds of bailee swear when they admit part of a claim and deny part. A bailee who denies a deposit would be stealing, yet he swears."
+      },
+      {
+       "kind": "deflection",
+       "line": "5b.14",
+       "text": "A bailee may also be buying time, hoping to catch the thief or to find the lost animal in the marsh and bring it back."
+      },
+      {
+       "kind": "challenge",
+       "line": "5b.15",
+       "text": "If so, one who denies a deposit could always be buying time. Why is he disqualified as a witness?"
+      },
+      {
+       "kind": "defense",
+       "line": "5b.16",
+       "text": "He is disqualified only when witnesses show that the deposit was in his house and he knew it, or that he was holding it, as he denied it."
+      },
+      {
+       "kind": "proof",
+       "source": "statement",
+       "who": "Rav Huna",
+       "line": "5b.17",
+       "text": "A bailee who offers to pay for a lost deposit still swears that it is not in his possession, even though he may be keeping it."
+      },
+      {
+       "kind": "deflection",
+       "line": "5b.18",
+       "text": "He can tell himself that keeping it is fine because he is paying its value."
+      },
+      {
+       "kind": "challenge",
+       "who": "Rav Acha of Difti",
+       "line": "5b.19",
+       "text": "Taking another's item even for payment violates \"You shall not covet.\""
+      },
+      {
+       "kind": "defense",
+       "line": "5b.20",
+       "text": "Most people think \"You shall not covet\" applies only to taking something without paying, so he does not see himself as a thief."
+      },
+      {
+       "kind": "proof",
+       "source": "statement",
+       "line": "6a.3",
+       "text": "Rav Nachman's oath for one who denies the whole debt, R. Chiya's oath for both the storekeeper and the laborers, and Rav Sheshet's three oaths for a bailee are all given to people who may be dishonest about money, and no excuse is offered for them."
+      },
+      {
+       "kind": "defense",
+       "line": "6a.4",
+       "text": "Conclusion: suspicion about money does not make a person suspect about oaths."
       }
-     ]
+     ],
+     "outcome": "stands"
     }
    ],
-   "key_point": "Each case is first explained away as someone buying time or excusing himself, but cases with no such excuse show that an oath binds even someone suspected about money.",
-   "id": "bava_metzia_6-d1"
+   "source": {
+    "kind": "question",
+    "line": "5b.9",
+    "text": "The oath assumes one of them may be grabbing a garment that is not his. Someone willing to steal should also be willing to swear falsely, so how can his oath be trusted?"
+   }
   },
   {
    "lines": {
