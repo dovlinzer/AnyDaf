@@ -3247,6 +3247,7 @@ body.helpleft #helpGrip{left:auto;right:-4px}
 /* the guided tour: an outline that follows the part shown, and a small card with Back / Next */
 .tourring{position:fixed;z-index:2147483500;pointer-events:none;border:3px solid #e8a020;border-radius:10px;box-shadow:0 0 0 9999px rgba(10,14,24,.28);transition:all .25s ease}
 .tourcard{position:fixed;z-index:2147483600;width:min(340px,calc(100vw - 32px));background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:14px 16px 12px;font:14.5px/1.5 var(--sans);transition:top .25s ease,left .25s ease}
+.tourcard .tk{font:600 11px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 3px}
 .tourcard h3{margin:0 0 6px;font:650 16px/1.3 var(--sans);color:var(--blue)}
 .tourcard p{margin:0 0 12px}
 .tourcard .tnav{display:flex;align-items:center;gap:8px}
@@ -3589,7 +3590,8 @@ const WALKS={
   {t:'Feedback',x:'Flags on headings puts a flag beside each heading, to send us a note on that section; “Your notes on this daf” lists what you have sent. That’s Settings!',el:inSet('fb',()=>$('flagTog').closest('.grp'))},
  ],{name:'Settings',end:()=>setMore(false)}),
 };
-let T=TOUR,tourLayout=null,tourAt=-1,tourEl=null,tourCard=null,tourRingEl=null,tourTok=0;
+let T=TOUR,tourGoing=null,tourLayout=null,tourAt=-1,tourEl=null,tourCard=null,tourRingEl=null,tourTok=0;
+const tourBase=()=>tourGoing!=null?Math.max(0,Math.min(T.length-1,tourGoing)):tourAt;   // the step being loaded, else the one shown
 function tourPlace(){if(tourAt<0)return;const c=tourCard,r=tourEl&&tourEl.isConnected?tourEl.getBoundingClientRect():null,W=innerWidth,H=innerHeight,cw=c.offsetWidth,ch=c.offsetHeight;
  if(r&&r.width){Object.assign(tourRingEl.style,{display:'',left:r.left-6+'px',top:r.top-6+'px',width:r.width+12+'px',height:r.height+12+'px'});
   let top=r.bottom+14,left=Math.min(Math.max(16,r.left),W-cw-16);
@@ -3598,15 +3600,15 @@ function tourPlace(){if(tourAt<0)return;const c=tourCard,r=tourEl&&tourEl.isConn
   Object.assign(c.style,{top:top+'px',left:left+'px'})}
  else{tourRingEl.style.display='none';Object.assign(c.style,{top:(H-ch)/2+'px',left:(W-cw)/2+'px'})}
  requestAnimationFrame(tourPlace)}
-async function tourGo(i,dir=1){const tok=++tourTok;const pv=T[tourAt];if(pv&&pv.leave)try{pv.leave()}catch(e){}
- while(i>=0&&i<T.length){const st=T[i];let el=null;try{el=await Promise.race([st.el(),sleep(2500).then(()=>null)])}catch(e){}
+async function tourGo(i,dir=1){const tok=++tourTok;tourGoing=i;const pv=T[tourAt];if(pv&&pv.leave)try{pv.leave()}catch(e){}
+ while(i>=0&&i<T.length){tourGoing=i;const st=T[i];let el=null;try{el=await Promise.race([st.el(),sleep(T===TOUR?2500:6000).then(()=>null)])}catch(e){}   // walkthrough steps set up more of the page
   if(tok!==tourTok)return;
   if(el&&vis(el)||i===0||i===T.length-1){tourAt=i;tourEl=el;break}i+=dir}
- if(i<0||i>=T.length)return tourEnd();
+ tourGoing=null;if(i<0||i>=T.length)return tourEnd();
  const st=T[tourAt];if(tourEl)tourEl.scrollIntoView({block:'nearest',behavior:'smooth'});
  const shown=T.length;
- tourCard.innerHTML=`<button class="tx" data-t="end" aria-label="End the tour">×</button><h3>${esc(st.t)}</h3><p>${esc(st.x)}</p>
-  <div class="tnav"><span class="n">${T.name?esc(T.name)+' · ':''}${tourAt+1} of ${shown}</span>${tourAt>0?'<button data-t="back">Back</button>':''}<button class="next" data-t="next">${tourAt===T.length-1?'Done':'Next'}</button></div>`;
+ tourCard.innerHTML=`<button class="tx" data-t="end" aria-label="End the tour">×</button>${T.name?`<div class="tk">${esc(T.name)}</div>`:''}<h3>${esc(st.t)}</h3><p>${esc(st.x)}</p>
+  <div class="tnav"><span class="n">${tourAt+1} of ${shown}</span>${tourAt>0?'<button data-t="back">Back</button>':''}<button class="next" data-t="next">${tourAt===T.length-1?'Done':'Next'}</button></div>`;
  tourCard.querySelector('.next').focus({preventScroll:true})}
 async function tourStart(name){tourEnd();setHelp(false);setMore(false);T=typeof name==='string'&&WALKS[name]||TOUR;
  // the tour needs a daf with an outline: the example (again if the page's own first load lands after it)
@@ -3615,12 +3617,12 @@ async function tourStart(name){tourEnd();setHelp(false);setMore(false);T=typeof 
  tourRingEl=document.createElement('div');tourRingEl.className='tourring';tourCard=document.createElement('div');tourCard.className='tourcard';
  tourCard.setAttribute('role','dialog');tourCard.setAttribute('aria-label','Tour of the page');document.body.append(tourRingEl,tourCard);
  tourCard.onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;const t=b.dataset.t;
-  if(t==='end'||(t==='next'&&tourAt===T.length-1))tourEnd();else if(t==='next')tourGo(tourAt+1,1);else tourGo(tourAt-1,-1)};
+  if(t==='end'||(t==='next'&&tourAt===T.length-1))tourEnd();else if(t==='next')tourGo(tourBase()+1,1);else tourGo(tourBase()-1,-1)};
  if(T!==TOUR)wtSave();else{prefs.tourSeen=true;savePrefs()}tourAt=0;await tourGo(0);requestAnimationFrame(tourPlace)}
 function tourEnd(){const was=tourAt>=0;const pv=T[tourAt];if(pv&&pv.leave)try{pv.leave()}catch(e){}tourTok++;if(was&&T!==TOUR){try{T.end&&T.end()}catch(e){}try{wtRestore()}catch(e){console.warn(e)}}tourAt=-1;tourEl=null;tourCard&&tourCard.remove();tourRingEl&&tourRingEl.remove();tourCard=tourRingEl=null}
 addEventListener('keydown',e=>{if(tourAt<0)return;if(e.key==='Escape'){tourEnd();e.stopPropagation()}
- else if(e.key==='ArrowRight'){e.preventDefault();e.stopImmediatePropagation();tourAt===T.length-1?tourEnd():tourGo(tourAt+1,1)}
- else if(e.key==='ArrowLeft'){e.preventDefault();e.stopImmediatePropagation();if(tourAt>0)tourGo(tourAt-1,-1)}},true);
+ else if(e.key==='ArrowRight'){e.preventDefault();e.stopImmediatePropagation();tourBase()===T.length-1?tourEnd():tourGo(tourBase()+1,1)}
+ else if(e.key==='ArrowLeft'){e.preventDefault();e.stopImmediatePropagation();if(tourBase()>0)tourGo(tourBase()-1,-1)}},true);
 $('helpTour').onclick=()=>tourStart();HELP_SHOW.tour=()=>tourStart();window.startTour=tourStart;
 Object.keys(WALKS).forEach(k=>{HELP_SHOW['walk_'+k]=()=>tourStart(k)});
 // offered once, on a first visit (English interface; ?tour in a link starts it)
