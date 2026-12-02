@@ -345,13 +345,13 @@
     en: { diagram: "Diagram", context: "Context", mishnah: "Mishnah", baraita: "Baraita", verse: "Verse", statement: "Statement",
           question: "Question", challenge: "Challenge", answer: "Answer", defense: "Defense", rule: "The rule", note: "Note",
           proof: "Proof", position: "Position", clash: "Contradiction", dead: "Refuted", open: "Left open", key: "Key point",
-          rejected: "Rejected", why: "Why all are needed", proposed: "New shape", refuted: "Position refuted", deflection: "Deflection", stands: "Stands" },
+          rejected: "Rejected", why: "Why all are needed", proposed: "New shape", refuted: "Position refuted", deflection: "Deflection", stands: "Stands", assumption: "Assumption", shift: "New understanding" },
     he: { diagram: "תרשים", context: "רקע", mishnah: "משנה", baraita: "ברייתא", verse: "פסוק", statement: "מימרא",
           question: "שאלה", challenge: "קושיה", answer: "תשובה", defense: "יישוב", rule: "הדין", note: "הערה",
           proof: "ראיה", position: "שיטה", clash: "סתירה", dead: "נדחה", open: "תיקו", key: "הנקודה", rejected: "נדחה",
-          why: "למה צריך את כולם", proposed: "צורה חדשה", refuted: "השיטה נדחתה", deflection: "דחייה", stands: "עומדת" },
+          why: "למה צריך את כולם", proposed: "צורה חדשה", refuted: "השיטה נדחתה", deflection: "דחייה", stands: "עומדת", assumption: "הנחה", shift: "הבנה חדשה" },
   };
-  const DG_KINDS = ["context", "mishnah", "baraita", "verse", "statement", "question", "challenge", "answer", "defense", "rule", "note", "proof", "position", "clash", "refuted", "deflection"];
+  const DG_KINDS = ["context", "mishnah", "baraita", "verse", "statement", "question", "challenge", "answer", "defense", "rule", "note", "proof", "position", "clash", "refuted", "deflection", "assumption", "shift"];
   // "21b.6" -> a number that sorts in text order
   const dgLineKey = (l) => { const m = /^(\d+)([ab])\.(\d+)/.exec(l || ""); return m ? (+m[1] * 2 + (m[2] === "b")) * 1000 + +m[3] : null; };
   // When the picture groups a diagram's main steps out of the Gemara's order (e.g. proofs sorted into
@@ -414,7 +414,8 @@
       const bs = [t.answer, ...(t.steps || [])].filter(Boolean);
       const out = t.outcome || "stands";
       const opts = bs.map((_, i) => (i === bs.length - 1 && out === "stands") ? { mark: "ok" } : {});
-      if (out === "rejected") opts[0] = { ...opts[0], rej: true, mark: "no", label: D.rejected };
+      // a rejected answer is still an answer (or an assumption): "Answer · Rejected"
+      if (out === "rejected") opts[0] = { ...opts[0], rej: true, mark: "no", label: `${D[kindOf(bs[0])] || D.answer} · <span class="ado-drejw">${D.rejected}</span>` };
       const end = out === "rejected" ? `${stub({ kind: "challenge" })}<span class="ado-dend ado-dend-no">${D.dead}</span>`
         : out === "open" ? `${stub()}<span class="ado-dend">${D.open}</span>` : "";
       return chain(bs, opts) + end;
@@ -431,7 +432,9 @@
         body = box(d.question) + stub() + cols((d.tries || d.answers || []).map(tryCol), "ado-dsplit");
         break;
       case "contradiction":
-        body = cols((d.sides || []).map((b) => box(b)), "ado-djoin") + stub({ kind: "challenge" })
+        const sd = d.sides || [];
+        body = (sd.length === 2 ? `<div class="ado-dvs">${box(sd[0])}<div class="ado-dvsm" aria-hidden="true"><span class="ado-dvsr"></span><span class="ado-dvsd"></span></div>${box(sd[1])}</div>`
+          : cols(sd.map((b) => box(b)), "ado-djoin")) + stub({ kind: "challenge" })
           + box({ kind: "clash", text: d.clash, line: d.clash_line }) + stub() + cols((d.tries || []).map(tryCol), "ado-dsplit");
         break;
       case "dispute": {
@@ -439,19 +442,20 @@
         const cases = d.cases || [];
         // every outcome is a ruling, tied to its position by a dotted line. Its tag (the charts' outcome list)
         // colours the ruling words as in a chart cell: green/red for a good/bad outcome, blue/amber for a pair
-        const outChip = (o) => {
+        const outChip = (o, i) => {
+          const ln = o.line || (pos[i] || {}).line;
           const t = tagsOf(o.tag, lang === "he"), h = md(o.text);
           const lead = t.find((x) => x.tone === "ok" || x.tone === "no") || t.find((x) => x.pair);
           const rc = !lead ? "" : lead.tone === "ok" || lead.tone === "no" ? lead.tone : `p${lead.pair}`;
           const marked = /<b>/.test(h);
           const body = rc && marked ? h.replace(/<b>/g, `<b class="ado-rul ado-rul-${rc}">`) : rc ? `<span class="ado-rul-${rc}">${h}</span>` : h;
-          return `<div class="ado-dtie"></div><div class="ado-dout">${body}</div>`;
+          return `<div class="ado-dtie"></div><div class="ado-dout"${ln ? ` data-line="${esc(ln)}"` : ""}>${body}</div>`;
         };
         const fill = cases.length ? `<div class="ado-dtie ado-dfill"></div>` : "";
         // narrow screens: each position's outcomes sit under it; wide: in rows across, aligned to the positions
         body = box(d.source) + stub() + cols(pos.map((p, i) => box({ kind: "position", ...p }, p.kind ? {} : { label: "" }) + fill
-            + cases.map((c) => (c.outcomes || [])[i] ? `<div class="ado-dnarrow"><span class="ado-dcase">${md(c.label)}</span>${outChip(c.outcomes[i])}</div>` : "").join("")), "ado-dsplit")
-          + cases.map((c) => `<div class="ado-dwide"><div class="ado-dcase">${md(c.label)}</div><div class="ado-dcols" style="--n:${pos.length}">${(c.outcomes || []).map((o) => `<div class="ado-dcol">${outChip(o)}</div>`).join("")}</div></div>`).join("");
+            + cases.map((c) => (c.outcomes || [])[i] ? `<div class="ado-dnarrow"><span class="ado-dcase">${md(c.label)}</span>${outChip(c.outcomes[i], i)}</div>` : "").join("")), "ado-dsplit")
+          + cases.map((c) => `<div class="ado-dwide"><div class="ado-dcase">${md(c.label)}</div><div class="ado-dcols" style="--n:${pos.length}">${(c.outcomes || []).map((o, i) => `<div class="ado-dcol">${outChip(o, i)}</div>`).join("")}</div></div>`).join("");
         break;
       }
       // positions tested by sources: under each position, in order, what is brought against it (challenge,

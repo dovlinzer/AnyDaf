@@ -500,9 +500,9 @@ body.dragging{cursor:col-resize;user-select:none}
 html[lang="he"] .item.dhl,html[lang="he"] .quote.dhl{box-shadow:inset -4px 0 0 var(--dhl)}
 .lay .g.dhl{fill:color-mix(in srgb,var(--dhl) 30%,transparent)}
 .lay .dhlp{fill:none;stroke:var(--dhl);stroke-width:2;stroke-linecap:square;vector-effect:non-scaling-stroke}
-.ado-diagram .ado-dbox[data-line]{cursor:pointer}
+.ado-diagram .ado-dbox[data-line],.ado-diagram .ado-dout[data-line]{cursor:pointer}
 .ado-diagram .ado-dbox[data-line]:hover{box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 35%,transparent)}
-.ado-diagram .ado-dbox.dsel{box-shadow:0 0 0 2.5px var(--c)}
+.ado-diagram .ado-dbox.dsel,.ado-diagram .ado-dout.dsel{box-shadow:0 0 0 2.5px var(--c)}
 .text,.shiur{touch-action:manipulation}   /* taps are quick (no double-tap zoom delay) */
 .pfh{font:600 11.5px var(--sans);border:1px solid var(--teal);color:var(--teal);background:var(--panel);border-radius:999px;padding:2px 10px;cursor:pointer;margin-top:6px}
 .pl{font:500 11px var(--sans);color:var(--teal);background:none;border:1px solid var(--teal-line);border-radius:999px;padding:1px 8px;cursor:pointer;margin-inline-start:6px;vertical-align:middle}
@@ -2705,11 +2705,20 @@ function markDiagramLine(l,o){document.querySelectorAll('.dhl').forEach(x=>x.cla
  const q=audQuote(o);if(q)q.classList.add('dhl');
  const rs=$('pageLay').querySelectorAll(`rect.g[data-l="${CSS.escape(l)}"]`);rs.forEach(r=>r.classList.add('dhl'));
  const L=layOf(amudShown);if(rs.length&&L&&L.g[l])$('pageLay').appendChild(outlinePath(L.g[l],'dhlp'))}
-document.addEventListener('click',e=>{const b=e.target.closest('.ado-diagram .ado-dbox[data-line]');if(!b||!D)return;
- const l=b.dataset.line,o=D.order[l];if(o==null)return;
+// A box on another daf (a sugya that runs on): that daf opens, and the box and its line are marked there.
+let pendingDhl=null;
+function dgMark(b,c){document.querySelectorAll('.ado-diagram .dsel').forEach(x=>x.classList.remove('dsel'));if(b)b.classList.add('dsel');
+ if(c)document.documentElement.style.setProperty('--dhl',c)}
+function dgAfterLoad(){const p=pendingDhl;pendingDhl=null;if(!p||!D)return;const o=D.order[p.l];if(o==null)return;
+ const b=[...document.querySelectorAll(`.ado-diagram [data-line="${CSS.escape(p.l)}"]`)].find(x=>x.offsetParent);dgMark(b,p.c);
+ if(b)b.scrollIntoView({block:'center'});textHold=Date.now()+2500;outHold=Date.now()+2000;
+ visibleModes().forEach(m=>paneToLine(m,p.l,o,false));markDiagramLine(p.l,o);setTimeout(()=>markDiagramLine(p.l,o),600)}
+document.addEventListener('click',e=>{const b=e.target.closest('.ado-diagram .ado-dbox[data-line],.ado-diagram .ado-dout[data-line]');if(!b||!D)return;
+ const l=b.dataset.line,o=D.order[l],c=getComputedStyle(b).getPropertyValue('--c').trim();
+ if(o==null){const n=parseInt(l,10);if(!n||!navAt||n===navAt.n)return;e.stopPropagation();e.preventDefault();
+  pendingDhl={l,c};goDaf(navAt.t,n,navAt.v);return}
  e.stopPropagation();e.preventDefault();
- document.querySelectorAll('.ado-dbox.dsel').forEach(x=>x.classList.remove('dsel'));b.classList.add('dsel');
- const c=getComputedStyle(b).getPropertyValue('--c').trim();if(c)document.documentElement.style.setProperty('--dhl',c);
+ dgMark(b,c);
  const go=()=>{textHold=Date.now()+2500;outHold=Date.now()+2000;
   visibleModes().forEach(m=>paneToLine(m,l,o,false));markDiagramLine(l,o);
   if(visibleModes().includes('page'))$('pageEl').complete?setTimeout(()=>markDiagramLine(l,o),60):$('pageEl').addEventListener('load',()=>markDiagramLine(l,o),{once:true})};
@@ -3052,7 +3061,7 @@ async function load(key,t,n){const tok=++navToken;
  $('outline').innerHTML=`<p class="loading">${tr('Loading…')}</p>`;
  try{const ck=key||`${t}|${n}`;
   const d=cache[ck]||(cache[ck]=(key?fetch(`data/${key}.json`).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}):runtimeDaf(t,n)));
-  const data=await d;if(tok!==navToken)return;renderDaf(data);
+  const data=await d;if(tok!==navToken)return;renderDaf(data);if(pendingDhl)setTimeout(dgAfterLoad,350);
   const was=curView();noOutline=!data.outline;
   if(noOutline&&narrow.matches&&phoneView==='outline')setView('text');
   else if(curView()!==was){applyView();if(was==='outline'&&current){const c=current;current=null;setCurrent(c)}}}

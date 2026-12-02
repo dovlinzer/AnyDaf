@@ -45,7 +45,7 @@ PILOT = ["bava_metzia_3:example", "bava_metzia_11:opus55_medium", "bekhorot_13:e
 
 SHAPES = ["search", "answers", "dispute", "sources", "contradiction", "contest", "other"]
 KINDS = ["context", "mishnah", "baraita", "verse", "statement", "question", "challenge", "answer", "defense",
-         "rule", "note", "proof", "position", "refuted", "deflection"]
+         "rule", "note", "proof", "position", "refuted", "deflection", "assumption", "shift"]
 OUTCOMES = ["stands", "rejected", "open"]
 from outline_pass import OUTCOME_TAGS  # the charts' closed outcome list
 
@@ -76,19 +76,19 @@ A sugya is one self-contained discussion: a question and the attempts to answer 
 
 ## The shapes and their slots
 
-Every box is {"kind": ..., "text": ..., "who": optional sage or group, "he": optional short Hebrew quote, "ref": optional verse or source reference, "line": the line label it comes from}. Kinds: context, mishnah, baraita, verse, statement (an amora's teaching), question, challenge, answer, defense (an answer to a challenge on an answer), rule (a halakhic ruling: what the law is), note, proof (a source brought in support of a position or claim; add "source": "mishnah" | "baraita" | "verse" | "statement" for what it is; a challenge drawn from a source gets the same `source`), deflection (a reply that shows a proof does not prove the point: "here we are dealing with...", "that is a special rule"), position (one side's view in a dispute; add "era": "tanna" or "amora" for who holds it), refuted (the end of a position the Gemara refutes outright: one short sentence saying what knocked it out; in a tree it closes that position's branch). Keep the two endings apart: "refuted" says how the argument ended, "rule" says what the law is. The site colours each kind; a sage's name goes in `who`, never in the text's opening words.
+Every box is {"kind": ..., "text": ..., "who": optional sage or group, "he": optional short Hebrew quote, "ref": optional verse or source reference, "line": the line label it comes from}. Kinds: context, mishnah, baraita, verse, statement (an amora's teaching), question, challenge, answer, defense (an answer to a challenge on an answer), rule (a halakhic ruling: what the law is), note, proof (a source brought in support of a position or claim; add "source": "mishnah" | "baraita" | "verse" | "statement" for what it is; a challenge drawn from a source gets the same `source`), deflection (a reply that shows a proof does not prove the point: "here we are dealing with...", "that is a special rule"), position (one side's view in a dispute; add "era": "tanna" or "amora" for who holds it), assumption (a working assumption the Gemara starts from, often unstated as an answer: "the Mishnah is like R. Chiyya's first teaching"), shift (the new understanding the Gemara moves to once a challenge knocks its assumption out: "rather, it is like his other teaching"), refuted (the end of a position the Gemara refutes outright: one short sentence saying what knocked it out; in a tree it closes that position's branch). Keep the two endings apart: "refuted" says how the argument ended, "rule" says what the law is. The site colours each kind; a sage's name goes in `who`, never in the text's opening words.
 
 1. **search**: one question, two or three attempts to answer it; at least one attempt is knocked out (a dead end) or the question is left open.
    {"shape": "search", "question": box, "tries": [try, ...]}
-   A try is {"answer": box, "steps": [boxes: the challenges on this answer and the defenses of it, in order], "outcome": "stands" | "rejected" | "open"}. "rejected": a challenge defeats it and the Gemara leaves it so. "open": the Gemara leaves it undecided (teiku).
+   A try is {"answer": box, "steps": [boxes: the challenges on this answer and the defenses of it, in order], "outcome": "stands" | "rejected" | "open"}. When the Gemara is working from an assumption rather than answering a question, and a challenge makes it shift ("…but there…! Rather, …"), the first try's box is an "assumption" (outcome "rejected") and the next try's box is a "shift". "rejected": a challenge defeats it and the Gemara leaves it so. "open": the Gemara leaves it undecided (teiku).
 2. **answers**: one question and several answers that stand side by side (often from different amoraim), some perhaps challenged and defended.
    {"shape": "answers", "question": box, "tries": [try, ...]} (two to four tries)
 3. **dispute**: one source (a verse, a Mishnah's word, a term) read two to four ways, and what each reading means for one or two cases.
-   {"shape": "dispute", "source": box, "positions": [{"who": ..., "text": ..., "line": ..., "kind": optional}], "cases": [{"label": the case, "outcomes": [{"text": ..., "tag": optional}, one per position, in the same order]}]}
+   {"shape": "dispute", "source": box, "positions": [{"who": ..., "text": ..., "line": ..., "kind": optional}], "cases": [{"label": the case, "outcomes": [{"text": ..., "tag": optional, "line": optional}, one per position, in the same order]}]}
    `cases` is optional (0-2). Each outcome is that position's ruling for the case. `tag` marks it from the outcome list below, so the site can colour the ruling words; in a tagged outcome wrap the ruling words in double asterisks ("**Forbidden**", "**the kohen gets nothing**"). Leave `tag` out when no tag fits (liable to a punishment, obligated, pure or impure, doubtful): never stretch one to fit.
 4. **sources**: several sources (usually verses, from different amoraim) for one rule, often with the Gemara's explanation of why all are needed.
    {"shape": "sources", "sources": [box, ...] (two to four), "rule": box (kind "rule"), "why_all": optional text}
-5. **contradiction**: two sources that seem to clash, and the attempts to resolve them.
+5. **contradiction**: two sources the Gemara itself sets against each other (*rami*, "this baraita contradicts that one", "R. Meir contradicts himself"), and the attempts to resolve them. Not for a source raised against an amora's statement (*meitivei*, "come and hear… this is a difficulty for X"): that is a challenge to the statement, in a search or answers shape (the statement as the context or the answer, the source as the challenge), following the Gemara's own order.
    {"shape": "contradiction", "sides": [box, box], "clash": the contradiction in one sentence, "clash_line": optional, "tries": [try, ...]}
    A resolving answer may add "assign": [what source 1 speaks of, what source 2 speaks of].
 6. **contest**: two to four positions (or readings of one statement) side by side, each tested by sources brought against it or for it, in order, until it stands or falls.
@@ -107,6 +107,10 @@ Every diagram also has:
 The same closed list the site's charts use:
 {OUTCOME_TAGS_RULES}
 Within one case, tag every outcome for the same issue, so the reader compares like with like.
+
+## Line labels
+
+Each box's `line` is the line where the Gemara says that step: the question where it is asked, the challenge where it is raised, the answer where it is given, not where an earlier premise was stated or where the passage began. Check every box against the text. A conditional step ("this works out according to X; but according to Y, why is the verse needed?") puts the question on the "but according to Y" line; the "works out according to X" part is context, not an answer.
 
 ## How to write a box
 

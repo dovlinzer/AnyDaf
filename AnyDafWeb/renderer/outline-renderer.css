@@ -256,11 +256,24 @@
   color:var(--c);background:color-mix(in srgb,var(--c) var(--dg-tint),var(--ado-panel))}
 .ado .ado-dtie{width:0;height:10px;border-inline-start:2px dotted color-mix(in srgb,var(--dg-rule) 55%,transparent);margin:0 auto;flex:none}
 .ado .ado-dfill{flex:1 1 auto;min-height:8px}
-.ado .ado-dk-refuted{--c:var(--dg-challenge);border-width:2.5px;background:color-mix(in srgb,var(--dg-challenge) 12%,var(--ado-panel))}
+.ado .ado-dk-refuted{--c:var(--dg-challenge);border-width:2.5px;border-radius:28px;padding:9px 22px 10px;background:color-mix(in srgb,var(--dg-challenge) 12%,var(--ado-panel))}
 .ado .ado-dk-refuted>.ado-dkick{color:var(--dg-challenge)}
 .ado .ado-druling{background:var(--dg-rule)}
 /* proof / deflection: the same pair as answer / challenge (green supports, red pushes away) */
 .ado .ado-dk-deflection{--c:var(--dg-challenge)}
+/* a working assumption the Gemara starts from (teal), and the new understanding it shifts to when that falls (green) */
+.ado .ado-dk-assumption{--c:var(--dg-assume,#2C6A6E)}.ado .ado-dk-shift{--c:var(--dg-answer)}
+.ado .ado-drejw{color:var(--dg-challenge)}
+/* a dispute's rulings, below one another: room above each later case's label */
+.ado .ado-dwide~.ado-dwide .ado-dcase{margin-top:16px}.ado .ado-dnarrow~.ado-dnarrow .ado-dcase{margin-top:14px}
+/* a contradiction: the two sources joined by a two-way arrow, and a line from its middle down to the clash */
+.ado .ado-dvs{display:grid;grid-template-columns:minmax(0,1fr) 46px minmax(0,1fr);align-items:stretch}
+.ado .ado-dvsm{position:relative}
+.ado .ado-dvsr{position:absolute;left:4px;right:4px;top:50%;height:2px;margin-top:-1px;background:var(--dg-challenge)}
+.ado .ado-dvsr::before,.ado .ado-dvsr::after{content:"";position:absolute;top:-5px;border:6px solid transparent}
+.ado .ado-dvsr::before{left:-4px;border-right:8px solid var(--dg-challenge);border-left:0}
+.ado .ado-dvsr::after{right:-4px;border-left:8px solid var(--dg-challenge);border-right:0}
+.ado .ado-dvsd{position:absolute;left:50%;top:50%;bottom:0;width:2px;margin-left:-1px;background:var(--dg-challenge)}
 .ado .ado-dera-tanna{--c:var(--dg-source)}.ado .ado-dera-amora{--c:var(--dg-amora)}
 .ado .ado-dsrc-mishnah{color:var(--dg-mishnah)}.ado .ado-dsrc-baraita{color:var(--dg-source)}.ado .ado-dsrc-verse{color:var(--dg-verse)}.ado .ado-dsrc-statement{color:var(--dg-amora)}
 .ado .ado-druleap{height:18px}
@@ -271,6 +284,8 @@
 .ado .ado-dkey{margin:10px 2px 0;font:500 15px/1.5 var(--ado-serif)}
 .ado .ado-dkey b{font:600 10.5px var(--ado-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ado-muted);margin-inline-end:8px}
 @container (max-width:540px){
+  .ado .ado-dvs{grid-template-columns:minmax(0,1fr)}.ado .ado-dvsm{height:30px}.ado .ado-dvsr,.ado .ado-dvsd{display:none}
+  .ado .ado-dvsm::after{content:"↕";position:absolute;inset:0;display:grid;place-items:center;color:var(--dg-challenge);font-size:20px;line-height:1}
   .ado .ado-dcols{grid-template-columns:minmax(0,1fr);gap:12px}
   .ado .ado-dsplit,.ado .ado-djoin{padding:0}
   .ado .ado-dsplit::before,.ado .ado-djoin::after,.ado .ado-dsplit>.ado-dcol::before,.ado .ado-djoin>.ado-dcol::after{display:none}
