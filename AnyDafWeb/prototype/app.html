@@ -112,7 +112,7 @@ body.voices .vc-conclusion{font-weight:700}
 .vkey[hidden],body:not(.voices) .vkey,body:not(.voices) .vcl{display:none}
 #gem[data-mode="shiur"] .vkey{display:none}
 .vkey .vnote{cursor:help}
-#pageLay .plk rect{fill:#D97706}   /* amber, apart from the section's blue border on the scan */
+#pageLay .plk line{stroke:#D97706;stroke-width:1.3;stroke-dasharray:4 3;opacity:.85;vector-effect:non-scaling-stroke}   /* a thin dashed amber line, apart from the section's blue border */
 #pageLay .vcl{mix-blend-mode:lighten}#pageLay .vcl rect{fill:var(--vc)}
 .vkey span{display:inline-flex;align-items:center;gap:.3rem}.vkey i{width:.7rem;height:.7rem;border-radius:2px;background:var(--vc);display:inline-block}
 
@@ -443,9 +443,10 @@ body.dragging{cursor:col-resize;user-select:none}
 .tlg .row2{border-top:1px dashed var(--line)}
 .tlg button{font:500 11px/1.25 var(--sans);text-align:start;border:0;border-radius:4px;padding:1px 5px;background:var(--term);color:var(--ink);cursor:pointer;max-width:100%}
 .tlg button.moved{background:var(--amber-soft)}
-#text .ado-sage,#shiur .ado-sage{font:inherit;color:var(--teal);background:none;border:0;border-bottom:1px dotted var(--teal);padding:0;cursor:pointer}
+/* links in the text: the words keep their own colour, with a thin dashed underline (teal for sages, blue for terms) */
+#text .ado-sage,#shiur .ado-sage{font:inherit;color:inherit;background:none;border:0;border-bottom:1px dashed color-mix(in srgb,var(--teal) 70%,transparent);padding:0;cursor:pointer}
 #text .ado-sage:hover,#shiur .ado-sage:hover{border-bottom-style:solid}
-#text .ado-term,#shiur .ado-term{font:inherit;color:inherit;background:var(--term);border:0;border-bottom:1px dashed var(--blue);border-radius:3px 3px 0 0;padding:0 2px;cursor:pointer}
+#text .ado-term,#shiur .ado-term{font:inherit;color:inherit;background:none;border:0;border-bottom:1px dashed color-mix(in srgb,var(--blue) 60%,transparent);padding:0;cursor:pointer}
 #text .ado-term:hover,#shiur .ado-term:hover{border-bottom-style:solid}
 .tlg button.moved.on{background:var(--blue);color:var(--panel)}   /* the selected sage stays blue even if he moved (white on amber was unreadable) */
 .tlg button:hover{outline:1px solid var(--blue)}
@@ -1301,7 +1302,7 @@ function drawPageLinks(a){const svg=$('pageLay');svg.querySelectorAll('.plk').fo
   marks.forEach(([p,q,k,v])=>{if(start[p]==null||start[q]==null)return;const lo=start[p],hi=start[q]+cnt[q]-1;
    for(const w of rows){let x0=1e9,x1=-1;for(let j=2;j<w.length;j+=3)if(w[j+2]>=lo&&w[j+2]<=hi){x0=Math.min(x0,w[j]);x1=Math.max(x1,w[j]+w[j+1])}
     if(x1<0)continue;const x=x0/1e4,wd=(x1-x0)/1e4,y=w[0]/1e4,h=w[1]/1e4;
-    PLK.push({x,y,w:wd,h,k,v});out+=`<rect x="${x}" y="${y+h*.96}" width="${wd}" height="${Math.max(h*.07,.0012)}"/>`}})}
+    PLK.push({x,y,w:wd,h,k,v});out+=`<line x1="${x}" y1="${y+h*.98}" x2="${x+wd}" y2="${y+h*.98}"/>`}})}
  if(out)svg.insertAdjacentHTML('beforeend',`<g class="plk">${out}</g>`)}
 function linkAt(x,y){if(!PLK.length)return null;const r=$('pageEl').getBoundingClientRect(),fx=(x-r.left)/r.width,fy=(y-r.top)/r.height,pad=.002;
  return PLK.find(b=>fx>=b.x-pad&&fx<=b.x+b.w+pad&&fy>=b.y-pad&&fy<=b.y+b.h+pad)||null}
