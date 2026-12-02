@@ -43,3 +43,15 @@ new cut is one line.
 
 Narration for calm90: `voice/calm90/SCRIPT.md`. Record title, s1 … s10, end, then
 `python3 voice/import.py <folder> --edit calm90` and `npm run rendercalmv`.
+
+## Round 2 (December 2026)
+
+The site changed (sugya diagrams, links in the text, layouts, Settings tabs, help), so the takes were redone.
+`SHOTLIST.md` is the plan: feature clips (30–60 s), a ~90 s overview with voiceover, and a 4–5 min tour in
+chapters, all ending on *Illustrated. Interactive. In reach.*
+
+    node capture/round2.mjs                 # all takes -> public/clips/R_*.mp4 (+ .marks.json, .cam.json)
+    node capture/round2.mjs diagrams links  # just these
+
+Takes: opening, chart, illustration, diagrams, links, words (Hullin 88a), sources, listen, layouts, quiz,
+resources, help. All on Bava Metzia 3 (Example) except words. The edits for round 2 are not built yet.
