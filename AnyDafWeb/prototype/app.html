@@ -28,7 +28,7 @@ __SAGES_CSS__
 .sage .relbtn,#swinAll{font:inherit;font-size:13px;border:1px solid var(--accent,#1b3a8a);background:none;color:var(--accent,#1b3a8a);border-radius:12px;padding:1px 10px;cursor:pointer;margin-top:4px}
 /* The Reference popup (weights, measures, money) from Illustrated Mishna: its rules read --card and
    --fg; the button sits in the bar beside the gear instead of floating over a header */
-.mpop{--card:var(--panel);--fg:var(--ink);z-index:62;box-sizing:border-box}
+.mpop{--card:var(--panel);--fg:var(--ink);z-index:100000;box-sizing:border-box}
 .mpop .mtabs button.on,.mpop .mvf button.on{color:var(--panel)}
 .bar .refbtn{position:static;width:34px;height:34px;border-radius:999px;border:1px solid var(--line);background:var(--panel);box-shadow:none;color:var(--muted)}
 .bar .refbtn:hover{color:var(--blue);border-color:var(--blue)}
@@ -178,7 +178,7 @@ body.xr-dots .xchips,body.xr-dots .xrl,body.xr-dots .xmg{display:none!important}
 body.xr-dots .xtick{display:flex;right:-22px;top:12px;padding:3px;border-radius:6px}
 body.xr-dots .xtick i{width:7px;height:7px}
 body.xr-dots .xtick:hover,.xtick.open{background:var(--grey-soft)}
-.xrpop{position:fixed;z-index:60;width:min(320px,calc(100vw - 16px));max-height:min(60vh,460px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:10px 12px 8px;font:13px/1.5 var(--sans)}
+.xrpop{position:fixed;z-index:100000;width:min(320px,calc(100vw - 16px));max-height:min(60vh,460px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:10px 12px 8px;font:13px/1.5 var(--sans)}
 .xrpop[hidden]{display:none}
 .xrpop .xrpx{position:absolute;top:4px;right:6px;border:0;background:none;color:var(--muted);font-size:17px;cursor:pointer}
 .xrpop .xpk{border-inline-start:3px solid var(--k);padding:2px 0 2px 9px;margin-bottom:8px}
@@ -577,7 +577,7 @@ html[lang="he"] .outhead h1,html[lang="he"] .outhead p{font-family:var(--hebrew)
    an Options button, leaving the daf picker and the view switch. */
 /* Settings: a vertical panel dropping from the gear at the bar's end */
 .bar{position:relative}
-.more{display:none;position:absolute;top:calc(100% + 4px);inset-inline-end:12px;z-index:60;width:min(300px,calc(100vw - 24px));
+.more{display:none;position:absolute;top:calc(100% + 4px);inset-inline-end:12px;z-index:100000;width:min(300px,calc(100vw - 24px));
  flex-direction:column;align-items:stretch;gap:14px;padding:12px 16px 16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);max-height:calc(100vh - 120px);overflow:auto}
 .bar.open .more{display:flex}
 .morehead{display:flex;align-items:center;justify-content:space-between}
@@ -1445,9 +1445,9 @@ function fwMake(k,title){if(FW[k])return FW[k];const w=document.createElement('s
  w.querySelector('.fwh').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;
   if(b.dataset.d==='x')fwClose(k);else fwDock(w,w._dock===b.dataset.d?null:b.dataset.d);save()});
  new ResizeObserver(()=>{if(!w.hidden)clearTimeout(w._rt),w._rt=setTimeout(save,300)}).observe(w);
- w.addEventListener('pointerdown',()=>{w.style.zIndex=++fwZ},true);
+ w.addEventListener('pointerdown',()=>front(w),true);
  return w}
-let fwZ=45;
+var zTop=100;
 // docking snaps at once to a quarter of the width (300-480px); undocking returns the window to a floating size
 function fwDock(w,side){w._dock=side;w.classList.toggle('docked',!!side);
  if(side)w._dw=Math.round(Math.max(300,Math.min(480,innerWidth*.25)));
@@ -1470,7 +1470,7 @@ function fwOpen(k){if(!focusOn())return;
  const w=fwMake(k,title);
  if(k==='study'||k==='outline'){const o=k==='study'?'outline':'study';if(FW[o]&&!FW[o].hidden)fwClose(o);w.querySelector('.fwb').append($('outPane'))}
  else fwFill(k);
- w.hidden=false;w.style.zIndex=++fwZ;if(w._dock)fwDock(w,w._dock);w._save();fwMark();applyTools()}
+ w.hidden=false;front(w,true);if(w._dock)fwDock(w,w._dock);w._save();fwMark();applyTools()}
 function fwClose(k){const w=FW[k];if(!w)return;if(w._dock){w._dock=null;w.classList.remove('docked')}   // a closed window forgets its dock
  w._save();w.hidden=true;fwLayoutDocks();fwMark();applyTools()}
 function fwMark(){document.querySelectorAll('#frail [data-fw]').forEach(b=>{const w=FW[b.dataset.fw];
@@ -2390,7 +2390,7 @@ $('sideBtn').onclick=()=>setSide(!$('main').classList.contains('textleft'));
 
 // ---------- practice (games) pop-out ----------
 let games=null;
-function setPractice(open){$('pwin').hidden=!open;$('practiceBtn').setAttribute('aria-pressed',String(open));if(open)front($('pwin'))}
+function setPractice(open){$('pwin').hidden=!open;$('practiceBtn').setAttribute('aria-pressed',String(open));if(open)front($('pwin'),true)}
 $('practiceBtn').onclick=()=>setPractice($('pwin').hidden);
 $('pwinClose').onclick=()=>setPractice(false);
 // ---------- glossary pop-out ----------
@@ -2402,7 +2402,7 @@ function toOutlineSide(w){const r=outlineSide();if(!r||w.dataset.moved)return;co
 new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{   // the measures popup (reference kit): centred on the outline
  if(!(n.classList&&n.classList.contains('mpop'))||n.classList.contains('inline'))return;const r=outlineSide();if(!r)return;
  const hw=n.offsetWidth/2;n.style.left=Math.max(hw+8,Math.min(innerWidth-hw-8,r.left+r.width/2))+'px'}))).observe(document.body,{childList:true});
-function openGloss(i){const w=$('gwin'),was=w.hidden;w.hidden=false;if(was)toOutlineSide(w);if(i!=null&&gloss)gloss.focus(i)}
+function openGloss(i){const w=$('gwin'),was=w.hidden;w.hidden=false;if(was)toOutlineSide(w);front(w,true);if(i!=null&&gloss)gloss.focus(i)}
 $('terms').onclick=e=>{const b=e.target.closest('[data-t]');if(b)openGloss(+b.dataset.t)};
 $('gwinClose').onclick=()=>{$('gwin').hidden=true};
 $('gq').oninput=e=>gloss&&gloss.filter(e.target.value);
@@ -2488,7 +2488,7 @@ function where(i,x){const ids=new Set();
  x.lines.forEach(l=>{const o=D.order[l];if(o==null)return;let best=null;
   for(const s of secs)if(s.a!=null&&o>=s.a&&o<=s.b&&(!best||s.depth>=best.depth))best=s;if(best)ids.add(best.id)});
  return secs.filter(s=>ids.has(s.id))}
-function openSage(i){const w=$('swin'),was=w.hidden;w.hidden=false;if(was)toOutlineSide(w);front(w);showSage(i)}
+function openSage(i){const w=$('swin'),was=w.hidden;w.hidden=false;if(was)toOutlineSide(w);front(w,true);showSage(i)}
 // Jumping to a sage: the card goes to the top of the list, highlighted, and the timeline scrolls
 // to that sage's name and highlights it, so the neighbours in time and place are in view.
 function markChip(i,smooth){const box=$('stl');box.querySelectorAll('button.on').forEach(b=>b.classList.remove('on'));
@@ -2511,19 +2511,26 @@ $('slist').addEventListener('scroll',()=>{if(Date.now()<sageJump)return;const L=
  if(card)markChip(+card.id.slice(2),false)},{passive:true});
 $('stl').onclick=e=>{const s=e.target.closest('[data-s]');if(s)showSage(+s.dataset.s)};
 $('slist').onclick=e=>{const s=e.target.closest('[data-s]'),c=e.target.closest('[data-sec]'),r=e.target.closest('[data-rel]');
- if(r){AnySages.open(r.dataset.rel);return}
+ if(r){AnySages.open(r.dataset.rel);kitFront();return}
  if(s)showSage(+s.dataset.s);else if(c)setCurrent(c.dataset.sec,true)};
 $('sOrder').onclick=e=>{const b=e.target.closest('[data-o]');if(!b)return;prefs.sOrder=b.dataset.o;savePrefs();renderSages(D.sages||[])};
 $('swinClose').onclick=()=>{$('swin').hidden=true};
-$('swinAll').onclick=()=>AnySages.openChart();
-$('sagesBtn').onclick=()=>AnySages.openChart();
+const kitFront=()=>setTimeout(()=>['.sgc-wrap','.sgx'].forEach(q=>document.querySelectorAll(q).forEach(x=>{if(x.offsetParent||getComputedStyle(x).display!=='none')front(x,true)})),0);
+$('swinAll').onclick=()=>{AnySages.openChart();kitFront()};
+$('sagesBtn').onclick=()=>{AnySages.openChart();kitFront()};
 $('sagesAllTog').checked=!!prefs.sagesAll;
 $('sagesClayTog').checked=!!prefs.sagesClay;
 $('sagesClayTog').onchange=()=>{prefs.sagesClay=$('sagesClayTog').checked;savePrefs();AnySages.setClay(prefs.sagesClay)};
 $('sagesAllTog').onchange=()=>{prefs.sagesAll=$('sagesAllTog').checked;savePrefs();AnySages.setChartAllOpen(prefs.sagesAll)};
 // The last window touched sits on top.
-let zTop=20;function front(w){w.style.zIndex=++zTop}
-['gwin','swin','pwin'].forEach(id=>$(id).addEventListener('pointerdown',()=>front($(id))));
+// One stack for every window: the one opened or clicked last comes to the front (the Glossary, Sages, Resources and
+// Quizzes windows, the Text layout's windows, the help panel, and the kit's Sages chart, Relationships box and Measures
+// popup). It starts above all their fixed layers; the Settings panel and the sources box are menus and stay above it.
+// open=true (a window just opened): it also takes keyboard focus, so Esc and the arrow keys go to it
+function front(w,open){if(!w)return;w.style.zIndex=++zTop;if(open){if(!w.hasAttribute('tabindex'))w.tabIndex=-1;w.focus({preventScroll:true})}}
+['gwin','swin','pwin','helpPanel'].forEach(id=>$(id)&&$(id).addEventListener('pointerdown',()=>front($(id))));
+new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1&&n.matches('.sgx,.sgc-wrap,.mpop')){front(n,!n.matches('.mpop'));
+ if(!n._fr){n._fr=1;n.addEventListener('pointerdown',()=>front(n))}}}))).observe(document.body,{childList:true});
 
 
 
@@ -2613,7 +2620,7 @@ function countResources(){const d=D;if(!d)return;$('resBtn').innerHTML=tr('Resou
   // has more (nearby dafim and the whole tractate)
   $('resBtn').innerHTML=tr('Resources');
   $('resBtn').title=tr('Articles, teshuvot and shiurim from the YCT Torah Library on this daf')}).catch(()=>{})}
-$('resBtn').onclick=()=>{const open=$('rwin').hidden;$('rwin').hidden=!open;$('resBtn').setAttribute('aria-pressed',String(open));if(open){front($('rwin'));showResources()}};
+$('resBtn').onclick=()=>{const open=$('rwin').hidden;$('rwin').hidden=!open;$('resBtn').setAttribute('aria-pressed',String(open));if(open){front($('rwin'),true);showResources()}};
 $('rwinClose').onclick=()=>{$('rwin').hidden=true;$('resBtn').setAttribute('aria-pressed','false')};
 $('rwin').addEventListener('pointerdown',()=>front($('rwin')));
 
