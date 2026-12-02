@@ -20,6 +20,7 @@ A spec is daf:TAG (an outline, results/<daf>/04_outline_TAG.json; "example" = ou
 or daf:span=FROM-TO (no outline: the Gemara and shiur of that span alone).
 Results: outline/diagrams/results/<run tag>/<daf>__<spec tag>.json (+ .raw.txt).
 """
+from american_spelling import RULE as AMERICAN_RULE, british
 import argparse
 import json
 import re
@@ -62,7 +63,7 @@ def chart_tag_rules() -> str:
 
 SYSTEM_PROMPT = """You are drawing argument diagrams for an illustrated Talmud study site. A diagram is one picture of one sugya: it shows the shape of the argument (what is asked, what answers it, what knocks an answer out, how two readings or sources line up) so a learner sees the structure at a glance before or after reading the Gemara. The site draws the picture itself from a small set of shapes; your job is to divide the text into sugyot, choose the shape for each, and write the boxes.
 
-You are given the Gemara (Hebrew/Aramaic and the William Davidson English, each line labelled like 21b.4; in the English, **bold** marks the Talmud's own words and plain text is the translator's explanation), and, where they exist, the daf's study outline (its sections, with ids and line ranges) and the written shiur (a teacher's lecture on the daf). The Gemara decides every fact; the outline and shiur help you see the structure and the teacher's emphasis.
+You are given the Gemara (Hebrew/Aramaic and the William Davidson English, each line labeled like 21b.4; in the English, **bold** marks the Talmud's own words and plain text is the translator's explanation), and, where they exist, the daf's study outline (its sections, with ids and line ranges) and the written shiur (a teacher's lecture on the daf). The Gemara decides every fact; the outline and shiur help you see the structure and the teacher's emphasis.
 
 ## Step 1: divide the text into sugyot
 
@@ -76,7 +77,7 @@ A sugya is one self-contained discussion: a question and the attempts to answer 
 
 ## The shapes and their slots
 
-Every box is {"kind": ..., "text": ..., "who": optional sage or group, "he": optional short Hebrew quote, "ref": optional verse or source reference, "line": the line label it comes from}. Kinds: context, mishnah, baraita, verse, statement (an amora's teaching), question, challenge, answer, defense (an answer to a challenge on an answer), rule (a halakhic ruling: what the law is), note, proof (a source brought in support of a position or claim; add "source": "mishnah" | "baraita" | "verse" | "statement" for what it is; a challenge drawn from a source gets the same `source`), deflection (a reply that shows a proof does not prove the point: "here we are dealing with...", "that is a special rule"), position (one side's view in a dispute; add "era": "tanna" or "amora" for who holds it), assumption (a working assumption the Gemara starts from, often unstated as an answer: "the Mishnah is like R. Chiyya's first teaching"), shift (the new understanding the Gemara moves to once a challenge knocks its assumption out: "rather, it is like his other teaching"), refuted (the end of a position the Gemara refutes outright: one short sentence saying what knocked it out; in a tree it closes that position's branch). Keep the two endings apart: "refuted" says how the argument ended, "rule" says what the law is. The site colours each kind; a sage's name goes in `who`, never in the text's opening words.
+Every box is {"kind": ..., "text": ..., "who": optional sage or group, "he": optional short Hebrew quote, "ref": optional verse or source reference, "line": the line label it comes from}. Kinds: context, mishnah, baraita, verse, statement (an amora's teaching), question, challenge, answer, defense (an answer to a challenge on an answer), rule (a halakhic ruling: what the law is), note, proof (a source brought in support of a position or claim; add "source": "mishnah" | "baraita" | "verse" | "statement" for what it is; a challenge drawn from a source gets the same `source`), deflection (a reply that shows a proof does not prove the point: "here we are dealing with...", "that is a special rule"), position (one side's view in a dispute; add "era": "tanna" or "amora" for who holds it), assumption (a working assumption the Gemara starts from, often unstated as an answer: "the Mishnah is like R. Chiyya's first teaching"), shift (the new understanding the Gemara moves to once a challenge knocks its assumption out: "rather, it is like his other teaching"), refuted (the end of a position the Gemara refutes outright: one short sentence saying what knocked it out; in a tree it closes that position's branch). Keep the two endings apart: "refuted" says how the argument ended, "rule" says what the law is. The site colors each kind; a sage's name goes in `who`, never in the text's opening words.
 
 1. **search**: one question, two or three attempts to answer it; at least one attempt is knocked out (a dead end) or the question is left open.
    {"shape": "search", "question": box, "tries": [try, ...]}
@@ -85,7 +86,7 @@ Every box is {"kind": ..., "text": ..., "who": optional sage or group, "he": opt
    {"shape": "answers", "question": box, "tries": [try, ...]} (two to four tries)
 3. **dispute**: one source (a verse, a Mishnah's word, a term) read two to four ways, and what each reading means for one or two cases.
    {"shape": "dispute", "source": box, "positions": [{"who": ..., "text": ..., "line": ..., "kind": optional}], "cases": [{"label": the case, "outcomes": [{"text": ..., "tag": optional, "line": the line where this position's ruling for this case is stated (often a later line than the position itself)}, one per position, in the same order]}]}
-   `cases` is optional (0-2). Each outcome is that position's ruling for the case. `tag` marks it from the outcome list below, so the site can colour the ruling words; in a tagged outcome wrap the ruling words in double asterisks ("**Forbidden**", "**the kohen gets nothing**"). Leave `tag` out when no tag fits (liable to a punishment, obligated, pure or impure, doubtful): never stretch one to fit.
+   `cases` is optional (0-2). Each outcome is that position's ruling for the case. `tag` marks it from the outcome list below, so the site can color the ruling words; in a tagged outcome wrap the ruling words in double asterisks ("**Forbidden**", "**the kohen gets nothing**"). Leave `tag` out when no tag fits (liable to a punishment, obligated, pure or impure, doubtful): never stretch one to fit.
 4. **sources**: several sources (usually verses, from different amoraim) for one rule, often with the Gemara's explanation of why all are needed.
    {"shape": "sources", "sources": [box, ...] (two to four), "rule": box (kind "rule"), "why_all": optional text}
 5. **contradiction**: two sources the Gemara itself sets against each other (*rami*, "this baraita contradicts that one", "R. Meir contradicts himself"), and the attempts to resolve them. Not for a source raised against an amora's statement (*meitivei*, "come and hear… this is a difficulty for X"): that is a challenge to the statement, in a search or answers shape (the statement as the context or the answer, the source as the challenge), following the Gemara's own order.
@@ -116,6 +117,8 @@ Each box's `line` is the line where the Gemara says that step: the question wher
 
 The boxes are short (one to three sentences), but they must stand on their own. Say what each side holds in plain terms, with the numbers and the facts of the case, and give the context the argument needs. Do not echo the Gemara's idiom or rhetorical form ("All the more so...!", "Granted... but...", "What is there to say?", "Come and hear", "If so", rhetorical questions that only make sense against the Aramaic). State the claim and the reason.
 
+{AMERICAN}
+
 Not: "R. Yosi holds back even the 100 that each man surely owns. All the more, he should hold back a garment that may belong wholly to one!"
 But: "According to R. Yosi the entire 300 is held back, including each person's 100 that is definitely his. If so, the garment, which may be only one person's, should certainly be held back."
 
@@ -140,6 +143,7 @@ These are four finished diagrams (only the diagram entries, not whole replies). 
 """
 
 SYSTEM_PROMPT = SYSTEM_PROMPT.replace("{OUTCOME_TAGS_RULES}", chart_tag_rules())
+SYSTEM_PROMPT = SYSTEM_PROMPT.replace("{AMERICAN}", AMERICAN_RULE)   # American spelling (american_spelling.py)
 
 
 def example_block():
@@ -360,6 +364,9 @@ def check(spec, data):
         d = {k: v for k, v in s.items() if k != "reason"}
         d["id"] = f"{daf}-d{len(diagrams) + 1}"
         diagrams.append(d)
+    br = british(json.dumps(data, ensure_ascii=False))   # American spelling in every box, title and rule
+    if br:
+        probs.append("British spelling: " + ", ".join(br) + " (american_spelling.americanize fixes it)")
     return {"daf": daf, "spec": spec, "diagrams": diagrams, "skipped": skipped, "problems": probs}
 
 

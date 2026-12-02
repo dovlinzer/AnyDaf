@@ -212,7 +212,7 @@
   }
 
   // Rulings and outcomes in chart cells read at a glance: permitted / valid / acquired / succeeds in
-  // green, forbidden / invalid / not acquired / fails in red (the same colours as the pictures'
+  // green, forbidden / invalid / not acquired / fails in red (the same colors as the pictures'
   // check and X marks). Negative forms are matched first, so "not acquired" never turns green.
   // Liable / exempt are left alone: whether liability is the good or bad outcome depends on the case.
   const NO = String.raw`not\s+permitted|not\s+allowed|forbidden|prohibited|invalid|not\s+valid|ineffective|not\s+effective|` +
@@ -226,10 +226,10 @@
       part.replace(RULING, (m, p1, no, p2, ok) => no ? `${p1}<span class="ado-no">${no}</span>` : `${p2}<span class="ado-ok">${ok}</span>`)).join("");
   }
 
-  // A cell that states one ruling is coloured whole, sentence and all, whether or not it uses the
+  // A cell that states one ruling is colored whole, sentence and all, whether or not it uses the
   // keyword ("Fully cooked food may be eaten even if left intentionally" is green; "Beit Hillel
   // permit leaving the food" is green). A cell that says both ("permitted on Shabbat, forbidden on
-  // Yom Tov") stays plain, with only its ruling words coloured.
+  // Yom Tov") stays plain, with only its ruling words colored.
   const CELL_NO = new RegExp(String.raw`(?:^|[^\w'’-])(?:` + NO +
     String.raw`|may\s+not|must\s+not|may\s+no\s+longer|cannot\s+be\s+(?:eaten|used|redeemed)|forbids?|prohibits?)(?![\w-])`, "gi");
   const CELL_OK = new RegExp(String.raw`(?:^|[^\w'’-])(?:` + OK +
@@ -243,7 +243,7 @@
     const ok = (text.replace(CELL_NO, " ").match(CELL_OK) || []).length;
     return no && !ok ? "no" : ok && !no ? "ok" : null;
   }
-  // Outcome tags (chart.tags): a closed list the outline pass picks from. Each has its word, the colour of
+  // Outcome tags (chart.tags): a closed list the outline pass picks from. Each has its word, the color of
   // the cell (null = neutral: whether paying or swearing is the good outcome depends on the case) and the
   // badge drawn for it in the figure library (null = no artwork yet: the word alone). Shares follow a
   // colon, one per party ("divides:1/2,1/2", "divides:3/4,1/4"). In a cell the badge is the icon alone (plus
@@ -288,12 +288,12 @@
     // words only for outlines made before either. A cell may list several items, one per line.
     const h = md(x).replace(/\n/g, "<br>");
     if (tag && tag.length) {
-      // the ruling's own words (**…** in the cell) a little larger, in the outcome's colour
+      // the ruling's own words (**…** in the cell) a little larger, in the outcome's color
       const lead = tag.find((x) => x.tone === "ok" || x.tone === "no") || tag.find((x) => x.pair) || tag[0];
       const rc = lead.tone === "ok" || lead.tone === "no" ? lead.tone : lead.pair ? `p${lead.pair}` : "";
       const marked = /<b>/.test(h);
       const body = marked ? h.replace(/<b>/g, `<b class="ado-rul${rc ? " ado-rul-" + rc : ""}">`) : h;
-      // a cell with marked ruling words keeps its text plain; otherwise its outcome colours it whole
+      // a cell with marked ruling words keeps its text plain; otherwise its outcome colors it whole
       // (green/red for a good/bad outcome, blue/amber for a pair such as swears / no oath)
       const tc = !marked && rc ? ` class="ado-cell-${rc}"` : "";
       return `<td${tc}><span class="ado-badges">${tag.map(badgeHTML).join("")}</span>${body}</td>`;
@@ -399,8 +399,8 @@
       const mk = mark ? `<span class="ado-dmark ado-dmark-${mark}" aria-label="${mark === "ok" ? "stands" : D.rejected}">${mark === "ok" ? "✓" : "✗"}</span>` : "";
       const assign = Array.isArray(b.assign) && b.assign.length
         ? `<ul class="ado-dassign">${b.assign.map((x) => `<li>${md(x)}</li>`).join("")}</ul>` : "";
-      // a position takes the colour of who holds it (tanna'im purple, amora'im amber); a proof or a challenge from
-      // a source names it in the label, in that source's colour ("Challenge · Mishnah"), and keeps its own colour
+      // a position takes the color of who holds it (tanna'im purple, amora'im amber); a proof or a challenge from
+      // a source names it in the label, in that source's color ("Challenge · Mishnah"), and keeps its own color
       const era = k === "position" && (b.era === "tanna" || b.era === "amora") ? ` ado-dera-${b.era}` : "";
       return `<div class="ado-dbox ado-dk-${k}${era}${rej ? " ado-drej" : ""} ${cls}"${b.line ? ` data-line="${esc(b.line)}"` : ""}>${mk}<span class="ado-dkick">${kick}</span>${he}<span class="ado-dtext">${md(b.text)}</span>${assign}</div>`;
     };
@@ -441,7 +441,7 @@
         const pos = d.positions || [];
         const cases = d.cases || [];
         // every outcome is a ruling, tied to its position by a dotted line. Its tag (the charts' outcome list)
-        // colours the ruling words as in a chart cell: green/red for a good/bad outcome, blue/amber for a pair
+        // colors the ruling words as in a chart cell: green/red for a good/bad outcome, blue/amber for a pair
         const outChip = (o, i) => {
           const ln = o.line || (pos[i] || {}).line;
           const t = tagsOf(o.tag, lang === "he"), h = md(o.text);
@@ -469,7 +469,7 @@
           const end = out === "refuted" && !hasRef ? `${stub({ kind: "challenge" })}<span class="ado-dend ado-dend-no">${D.dead}</span>`
             : out === "stands" ? `${stub({ kind: "answer" })}<span class="ado-dend ado-dend-ok">${D.stands}</span>`
             : out === "open" ? `${stub()}<span class="ado-dend">${D.open}</span>` : "";
-          // a statement or an answer tested on its own (one column) keeps its own label; its colour still says who holds it
+          // a statement or an answer tested on its own (one column) keeps its own label; its color still says who holds it
           const pk = (p.position || {}).kind, own = pk && pk !== "position" && D[pk];
           return box({ ...p.position, kind: "position" }, own ? { label: D[pk] } : {}) + (steps.length ? stub(steps[0]) + chain(steps) : "") + end;
         };

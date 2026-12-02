@@ -13,6 +13,19 @@ AnyDaf is a Talmud study app with parallel iOS (Swift/SwiftUI) and Android (Kotl
 3. **Only search broadly** (Grep/Glob/Explore agent) when the right file genuinely isn't clear from the tables or the user's description — and even then, ask the user which file is involved before doing a full codebase scan.
 4. **Targeted Grep is fine** inside a known file to jump to the right line quickly.
 
+## Spelling: American, everywhere (author's rule, 2026-12-02)
+
+Everything we write that readers see uses **American spelling**: color, center, honor, neighbor, defense,
+analyze, recognize, canceled, labeled, judgment, gray, toward. This covers the site's own text (app.html, the
+renderer, games, the help guide, the tour and walkthroughs, Settings), the apps, and everything the passes
+generate (outlines, charts, illustration labels, sugya diagrams, key terms, summaries, quizzes). Not Sefaria's
+text (the Gemara's translation, sages' bios), which we show as Sefaria has it.
+`daf-processor/american_spelling.py` holds the list (`BRITISH`), the prompt line (`RULE`, spliced into the
+outline and diagram passes' prompts as `{AMERICAN}`), `british(text)` (used by `outline_pass.check_output()`
+and `diagram_pass.check()`, which flag "British spelling: ..." at harvest), and `americanize(text)` to fix it.
+When adding a pass that writes English for readers, splice in `RULE` and run `british()` on its output.
+Code names (`--grey` CSS variables, `centre` in the Sages kit's code) don't matter; text readers see does.
+
 ## Repository Layout
 
 ```

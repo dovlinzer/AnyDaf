@@ -83,7 +83,7 @@ def strip_editorial(o: dict) -> dict:
 
 
 def example_pair() -> str:
-    # the English version the Hebrew model was written from (the example was revised afterwards, 2026-10-18)
+    # the English version the Hebrew model was written from (the example was revised afterward, 2026-10-18)
     en = json.loads((HERE / "outline" / "example_chagigah_6.before_voice.json").read_text(encoding="utf-8"))
     en["key_terms"] = json.loads((HERE / "outline" / "key_terms_example_chagigah_6.json").read_text(encoding="utf-8"))["key_terms"]
     en["sages"] = EXAMPLE_SAGES

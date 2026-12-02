@@ -35,7 +35,7 @@ __SAGES_CSS__
 /* round bar buttons that are not the measures button: the measures kit opens its chart on any click on a .refbtn */
 .bar .barbtn{width:34px;height:34px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:0;display:grid;place-items:center;cursor:pointer;flex:none}
 .bar .barbtn:hover,.bar .barbtn[aria-expanded=true]{color:var(--blue);border-color:var(--blue)}
-/* the sages button: the author's icon (brand/sage-icon.png), drawn in the button's colour */
+/* the sages button: the author's icon (brand/sage-icon.png), drawn in the button's color */
 .sageico{display:block;width:22px;height:22px;background:currentColor;-webkit-mask:url(brand/sage-icon.png) center/contain no-repeat;mask:url(brand/sage-icon.png) center/contain no-repeat}
 .mu:hover,.mu:focus-visible{border-bottom-style:solid}
 #pwin{width:min(640px,calc(100vw - 32px));height:min(640px,calc(100% - 120px));inset-inline-end:72px;top:96px}
@@ -101,7 +101,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-o
 .item.ctx{opacity:.55}
 .item .lab,.quote .q-lab{display:none}
 .item .he{font:400 1.12rem/1.75 var(--hebrew);direction:rtl;text-align:right;margin:0}
-/* colour by speaker / role (voice_rules.py); the spans stay when it is off and just lose their colour */
+/* color by speaker / role (voice_rules.py); the spans stay when it is off and just lose their color */
 :root{--vc-mishnah:#6B2FA0;--vc-source:#9A6BC9;--vc-verse:#1F5FC4;--vc-question:#D9636E;--vc-challenge:#D01F1F;--vc-answer:#2E8B3A;--vc-statement:#B7791F;--vc-story:#5F7C8A;--vc-conclusion:#1E6B2A;--vc-ruling:#3A4352}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--vc-mishnah:#C9A2F5;--vc-source:#E0C8FA;--vc-verse:#8DB7FF;--vc-question:#FFA3A8;--vc-challenge:#FF6B6B;--vc-answer:#7FD08A;--vc-statement:#F0B85A;--vc-story:#A9C1CC;--vc-conclusion:#5FBF6E;--vc-ruling:#C3CAD6}}
 :root[data-theme="dark"]{--vc-mishnah:#C9A2F5;--vc-source:#E0C8FA;--vc-verse:#8DB7FF;--vc-question:#FFA3A8;--vc-challenge:#FF6B6B;--vc-answer:#7FD08A;--vc-statement:#F0B85A;--vc-story:#A9C1CC;--vc-conclusion:#5FBF6E;--vc-ruling:#C3CAD6}
@@ -443,7 +443,7 @@ body.dragging{cursor:col-resize;user-select:none}
 .tlg .row2{border-top:1px dashed var(--line)}
 .tlg button{font:500 11px/1.25 var(--sans);text-align:start;border:0;border-radius:4px;padding:1px 5px;background:var(--term);color:var(--ink);cursor:pointer;max-width:100%}
 .tlg button.moved{background:var(--amber-soft)}
-/* links in the text: the words keep their own colour, with a thin dashed underline (teal for sages, blue for terms) */
+/* links in the text: the words keep their own color, with a thin dashed underline (teal for sages, blue for terms) */
 #text .ado-sage,#shiur .ado-sage{font:inherit;color:inherit;background:none;border:0;border-bottom:1px dashed color-mix(in srgb,var(--teal) 70%,transparent);padding:0;cursor:pointer}
 #text .ado-sage:hover,#shiur .ado-sage:hover{border-bottom-style:solid}
 #text .ado-term,#shiur .ado-term{font:inherit;color:inherit;background:none;border:0;border-bottom:1px dashed color-mix(in srgb,var(--blue) 60%,transparent);padding:0;cursor:pointer}
@@ -497,7 +497,7 @@ body.dragging{cursor:col-resize;user-select:none}
 .quote.aud{border-inline-start-color:var(--teal);box-shadow:inset 3px 0 0 var(--teal)}
 .lay .g.aud{fill:rgba(44,106,110,.28)}
 .lay .audp{fill:none;stroke:#2C6A6E;stroke-width:1.5;stroke-linecap:square;vector-effect:non-scaling-stroke}
-/* a click on a box in an argument diagram marks the line it comes from, in that box's own colour (--dhl, set on the click) */
+/* a click on a box in an argument diagram marks the line it comes from, in that box's own color (--dhl, set on the click) */
 :root{--dhl:#B7791F}
 .item.dhl,.quote.dhl{background:color-mix(in srgb,var(--dhl) 13%,transparent);box-shadow:inset 4px 0 0 var(--dhl)}
 html[lang="he"] .item.dhl,html[lang="he"] .quote.dhl{box-shadow:inset -4px 0 0 var(--dhl)}
@@ -610,7 +610,7 @@ html[lang="he"] .outhead h1,html[lang="he"] .outhead p{font-family:var(--hebrew)
  .main[data-view="outline"] #outZoom{max-width:920px;margin:0 auto}
  .main[data-view="text"] .text,.main[data-view="text"] .shiur{max-width:1000px;margin:0 auto}
  /* the daf page alone: the same size as beside the outline (the text side's share of the page,
-    --gemw), centred, so the zoom steps read the same in both views (author, 2026-10-07) */
+    --gemw), centered, so the zoom steps read the same in both views (author, 2026-10-07) */
  .main[data-view="text"] .pagewrap{width:calc(var(--gemw) * var(--pz,1));margin:0 auto}
  body.oneside #sideBtn{display:none}
  body.outonly #paneSeg{display:none}
@@ -1237,7 +1237,7 @@ function crossDaf(s,amud,from){const nb=neighborDaf(s);if(!nb)return;
  goDaf(nb.t,nb.n)}
 function amudStep(s){if(!D||!amudShown)return;const t=adjAmud(amudShown,s);
  if(+t.slice(0,-1)===navAt.n&&D.images[t])showAmud(t,true);   // still this daf: just turn the page
- else crossDaf(s,t,'page')}                                   // past it: load the neighbouring daf there
+ else crossDaf(s,t,'page')}                                   // past it: load the neighboring daf there
 $('amudPrev').onclick=()=>amudStep(-1);$('amudNext').onclick=()=>amudStep(1);
 function drawDafSteps(){
  const lab=(s,nb)=>tr(s<0?'‹ Previous daf · {0}':'Next daf · {0} ›',dafName(nb.t,nb.n));
@@ -1582,7 +1582,7 @@ function setFocus(on){const was=document.body.classList.contains('focus');docume
 $('frail').onclick=e=>{const b=e.target.closest('[data-fw]');if(!b)return;const k=b.dataset.fw,w=FW[k];
  if(w&&!w.hidden&&b.getAttribute('aria-pressed')==='true')fwClose(k);else fwOpen(k)};
 addEventListener('resize',()=>{if(focusOn())fwLayoutDocks()});
-// ---------- colour by speaker / role (daf-processor/voice_rules.py: voices/<Tractate>_<amud>.json) ----------
+// ---------- color by speaker / role (daf-processor/voice_rules.py: voices/<Tractate>_<amud>.json) ----------
 // Each line's Hebrew is cut into spans [from_word, to_word, role]; words are counted by whitespace.
 const VOICE={},VLAB={mishnah:'Mishnah',source:'Baraita / tannaitic source',challenge:'Challenge',question:'Question',
  answer:'Answer',conclusion:'Conclusion',statement:'An amora’s statement',verse:'Verse',story:'Story'};
@@ -1811,7 +1811,7 @@ async function showWordLive(sp){const d=xrDlg.querySelector('.xsrc-dict'),word=s
  for(const h of hits){h.es=await Promise.all(h.es.map(e=>/Jastrow/.test(e.parent_lexicon)?followXref(e):e));
   // a cross-reference followed to an entry the form also found by itself (תקין finds תְּקֵין -> תְּקֵן and תְּקֵן) is shown once
   const seen=new Set();h.es=h.es.filter(e=>{const k=e.parent_lexicon+'|'+e.headword;if(seen.has(k))return false;seen.add(k);return true})}
-// "as preced.", "v. next w.": Jastrow defines the word under the neighbouring entry, so that entry is shown with it.
+// "as preced.", "v. next w.": Jastrow defines the word under the neighboring entry, so that entry is shown with it.
  // A bare "(preced.)" only names where the word comes from; that gets a button instead.
  for(const h of hits)for(const e of h.es){if(!/Jastrow/.test(e.parent_lexicon)||e.near)continue;
   const t=senseHtml((e.content||{}).senses).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').slice(0,110),m=t.match(/\b(as|v\.|=|same as|s\.)\s*(preced|next\s*w)/),b=!m&&t.match(/\((preced|next\s*w)[.)]/);
@@ -1928,7 +1928,7 @@ function tapPage(x,y){const h=hitAt(x,y);if(!h||$('pageLay').classList.contains(
  $('pageLay').querySelectorAll(hitSel(h)).forEach(e=>e.classList.add('sel'));
  const L=layOf(amudShown),pop=$('pagePop');let html='';
  const line=l=>D.items.find(it=>it.l===l);
- // Lines outside this daf's outline (the page shows the whole amud) belong to a neighbour's.
+ // Lines outside this daf's outline (the page shows the whole amud) belong to a neighbor's.
  const ranged=secs.filter(x=>x.a!=null),lo=Math.min(...ranged.map(x=>x.a)),hi=Math.max(...ranged.map(x=>x.b));
  const where=o=>o==null||!ranged.length?'':o<lo?tr("This line belongs to the previous daf's outline."):o>hi?tr("This line belongs to the next daf's outline."):'';
  const go=l=>{const s=sectionForOrder(D.order[l]);if(s){pageTapHold=Date.now()+1500;setCurrent(s.id,true)}return s};
@@ -2400,7 +2400,7 @@ $('pwinClose').onclick=()=>setPractice(false);
 function outlineSide(){if(narrow.matches)return null;const r=$('outCol').getBoundingClientRect();return r.width>200?r:null}
 function toOutlineSide(w){const r=outlineSide();if(!r||w.dataset.moved)return;const ww=w.offsetWidth||380;
  const x=r.left+r.width/2<innerWidth/2?r.left+24:r.right-ww-24;w.style.left=Math.max(8,Math.min(innerWidth-ww-8,x))+'px';w.style.right='auto'}
-new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{   // the measures popup (reference kit): centred on the outline
+new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{   // the measures popup (reference kit): centered on the outline
  if(!(n.classList&&n.classList.contains('mpop'))||n.classList.contains('inline'))return;const r=outlineSide();if(!r)return;
  const hw=n.offsetWidth/2;n.style.left=Math.max(hw+8,Math.min(innerWidth-hw-8,r.left+r.width/2))+'px'}))).observe(document.body,{childList:true});
 function openGloss(i){const w=$('gwin'),was=w.hidden;w.hidden=false;if(was)toOutlineSide(w);front(w,true);if(i!=null&&gloss)gloss.focus(i)}
@@ -2491,7 +2491,7 @@ function where(i,x){const ids=new Set();
  return secs.filter(s=>ids.has(s.id))}
 function openSage(i){const w=$('swin'),was=w.hidden;w.hidden=false;if(was)toOutlineSide(w);front(w,true);showSage(i)}
 // Jumping to a sage: the card goes to the top of the list, highlighted, and the timeline scrolls
-// to that sage's name and highlights it, so the neighbours in time and place are in view.
+// to that sage's name and highlights it, so the neighbors in time and place are in view.
 function markChip(i,smooth){const box=$('stl');box.querySelectorAll('button.on').forEach(b=>b.classList.remove('on'));
  const c=box.querySelector(`button[data-s="${i}"]`);if(!c)return;c.classList.add('on');
  const bb=box.getBoundingClientRect(),cb=c.getBoundingClientRect(),head=90;   // leave the row labels in view
@@ -3073,7 +3073,7 @@ $('dafNum').onchange=()=>goDaf(navAt.t,+$('dafNum').value);
 $('gTrac').innerHTML=$('tracPick').innerHTML;
 function fillAmudPick(a){const as=D?D.amudim.filter(x=>+x.slice(0,-1)===navAt.n&&(D.images[x]||Object.keys(D.order||{}).some(l=>l.startsWith(x+'.')))):[];
  $('gAmud').innerHTML=as.map(x=>`<option value="${x}">${RTL?(x.endsWith('a')?'עמוד א':'עמוד ב'):x.slice(-1)}</option>`).join('');
- // a page of the neighbouring daf (an outline can start on the previous amud) shows as this daf's nearest amud
+ // a page of the neighboring daf (an outline can start on the previous amud) shows as this daf's nearest amud
  if(a&&as.length)$('gAmud').value=as.includes(a)?a:+a.slice(0,-1)<navAt.n?as[0]:as[as.length-1]}
 function toAmud(a){if(!D)return;if(D.images[a])showAmud(a,true);
  const ls=Object.keys(D.order||{}).filter(l=>l.startsWith(a+'.'));if(!ls.length)return;
@@ -3334,7 +3334,7 @@ $('helpGrip').addEventListener('pointerdown',e=>{e.preventDefault();const mv=ev=
 // Front page: "How do I…?" questions, the chapters in groups, the tour and the walkthroughs. A chapter lists its
 // parts at the top and ends with its walkthrough and the chapters either side. Search lists the parts that match.
 const WALK_INFO={diagrams:{t:'Sugya diagrams',x:'How a diagram shows a sugya’s shape, and finding a box’s line'},
- layouts:{t:'Layouts and windows',x:'Tools on and off, the visuals panel, the daf at the centre'},
+ layouts:{t:'Layouts and windows',x:'Tools on and off, the visuals panel, the daf at the center'},
  links:{t:'Terms, sages and measures',x:'The links in the outline and in the Gemara'},
  gemara:{t:'Word lookup and margin sources',x:'Looking up a word, and the sources beside each line'},
  listen:{t:'Listening',x:'The shiur, with the text following along'},
@@ -3388,8 +3388,8 @@ res.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.s
 if(!RTL&&prefs.helpOpen)setHelp(true);
 // ---- the ? button opens a menu: the guide, the tour, the walkthroughs, What's new ----
 const WHATSNEW=[
- {id:'diagrams',d:'December 2026',t:'Sugya diagrams',x:'The shape of each sugya at a glance: positions, challenges and defences, and how it ends. Click a box to see its line in the Gemara.',walk:'diagrams'},
- {id:'layouts',d:'December 2026',t:'New ways to arrange the page',x:'Put the daf at the centre with the study tools as windows, or the visuals in a panel of their own.',walk:'layouts'},
+ {id:'diagrams',d:'December 2026',t:'Sugya diagrams',x:'The shape of each sugya at a glance: positions, challenges and defenses, and how it ends. Click a box to see its line in the Gemara.',walk:'diagrams'},
+ {id:'layouts',d:'December 2026',t:'New ways to arrange the page',x:'Put the daf at the center with the study tools as windows, or the visuals in a panel of their own.',walk:'layouts'},
  {id:'links',d:'December 2026',t:'Links in the Gemara',x:'Sages, measures and key terms linked in the Gemara itself and on the printed daf (Settings → Text).',walk:'links'},
  {id:'settings',d:'December 2026',t:'Settings in tabs',x:'Settings are now in five tabs, each choice with a line saying what it does.',walk:'settings'}];
 if(FIRST_VISIT){prefs.newSeen=Object.fromEntries(WHATSNEW.map(n=>[n.id,1]));savePrefs()}
@@ -3506,8 +3506,8 @@ const TOUR=[
  {t:'Open, fold, summarize',x:'Open every section at once, fold them back, or jump to the summary of the whole daf.',el:()=>document.querySelector('#outHead .ado-foldbar')},
  {t:'Charts',x:'Where the Gemara lays out several cases or opinions, a chart puts them side by side. The icons show each outcome.',el:()=>inOutline('.ado-chartw')},
  {t:'Illustrations',x:'Pictures of the cases the Gemara discusses.',el:()=>inOutline('.ado-ill')},
- {t:'Sugya diagrams',x:'A sugya diagram shows the shape of a sugya: the question, the answers tried, the challenges and defences, and how each one ends. Each box is coloured by what it does.',el:()=>inOutline('.ado-diagram')},
- {t:'From a box to the Gemara',x:'Click a box and the line it comes from is marked, in the box’s colour, on the daf page and in the text. The outline and the audio stay where they are.',
+ {t:'Sugya diagrams',x:'A sugya diagram shows the shape of a sugya: the question, the answers tried, the challenges and defenses, and how each one ends. Each box is colored by what it does.',el:()=>inOutline('.ado-diagram')},
+ {t:'From a box to the Gemara',x:'Click a box and the line it comes from is marked, in the box’s color, on the daf page and in the text. The outline and the audio stay where they are.',
   el:async()=>{const b=await dgBox();if(!b)return null;b.click();await sleep(400);return b},leave:()=>{if(typeof markDiagramLine==='function')markDiagramLine(null);if(typeof dgMark==='function')dgMark(null)}},
  {t:'Key terms',x:'Underlined terms open their definition. Settings can show every term on the daf, not only the key ones.',el:()=>inOutline('.ado-term')},
  {t:'Sages',x:'A sage’s name opens a card on who they were, when and where they lived, and their teachers and students.',
@@ -3540,7 +3540,7 @@ const TOUR=[
  {t:'The Sages of the Talmud',x:'All the sages, by generation and place, and how they are connected.',el:()=>$('sagesBtn')},
  {t:'Settings',x:'Five tabs: Layout, Study tools, Text, Reference and Feedback. Each choice has a line saying what it does, and every choice is remembered.',
   el:async()=>{setMore(true);setSTab('layout');await sleep(200);return $('more')},leave:()=>setMore(false)},
- {t:'The daf at the centre',x:'Layout → Text puts the daf (or the Gemara, or the shiur) in the middle of the page. The study tools open from this strip as windows you can move, resize or dock. The tour puts the page back as it was.',
+ {t:'The daf at the center',x:'Layout → Text puts the daf (or the Gemara, or the shiur) in the middle of the page. The study tools open from this strip as windows you can move, resize or dock. The tour puts the page back as it was.',
   el:async()=>{if(narrow.matches||RTL)return null;tourLayout=prefs.layout;setView('text');await sleep(400);const f=$('frail');if(!f||f.hidden)return null;
    const b=f.querySelector('[data-fw="visuals"]');if(b&&b.getAttribute('aria-pressed')!=='true')b.click();await sleep(300);return f},
   leave:()=>{if(tourLayout!=null){const fw=document.querySelector('#frail [data-fw="visuals"]');if(fw&&fw.getAttribute('aria-pressed')==='true')fw.click();setView(tourLayout);tourLayout=null}}},
@@ -3591,12 +3591,12 @@ const WALKS={
   {t:'Sugya diagrams',x:'A sugya diagram lays out the shape of one sugya, so you can see it whole at once: what is asked, what is tried, what is challenged and how it all comes out. This walkthrough takes you through one on Bava Metzia 3.',el:()=>null},
   {t:'A sugya diagram',x:'Each sugya diagram is numbered and sits in the outline at the section where its sugya begins. Its title is the question the sugya asks.',el:()=>diagN(0)},
   {t:'The context',x:'The tinted band at the top sets the scene: the case, and the earlier ruling or dispute the sugya builds on.',el:()=>diagN(0,'.ado-dk-context')},
-  {t:'Positions',x:'Here the Gemara weighs two positions side by side. A position takes the colour of who holds it: purple for a tanna, amber for an amora.',el:()=>diagN(0,'.ado-dk-position')},
-  {t:'Challenges and defences',x:'Under each position, what is raised against it (red) and the answer that defends it (green). Read each column down: green is always for its position, red against it.',el:()=>diagN(0,'.ado-dk-challenge')},
+  {t:'Positions',x:'Here the Gemara weighs two positions side by side. A position takes the color of who holds it: purple for a tanna, amber for an amora.',el:()=>diagN(0,'.ado-dk-position')},
+  {t:'Challenges and defenses',x:'Under each position, what is raised against it (red) and the answer that defends it (green). Read each column down: green is always for its position, red against it.',el:()=>diagN(0,'.ado-dk-challenge')},
   {t:'How it ends',x:'Each column ends with how it came out: Stands, or a red Refuted. Where the sugya rules, the halakha appears below the diagram in a navy pill.',el:()=>diagN(0,'.ado-dend')},
   {t:'The key point',x:'Under the diagram, the one idea the sugya turns on.',el:()=>diagN(0,'.ado-dkey')},
   {t:'Click a box',x:'Every box comes from a line of the Gemara. Click one and that line is found for you.',el:()=>dgClick('page')},
-  {t:'On the daf',x:'The line is outlined on the printed page, in the box’s colour, and the page scrolls to it. The outline and the audio stay where they were.',
+  {t:'On the daf',x:'The line is outlined on the printed page, in the box’s color, and the page scrolls to it. The outline and the audio stay where they were.',
    el:async()=>{await dgClick('page');return document.querySelector('#pageLay .dhlp')||firstIn('#pageLay rect.dhl')}},
   {t:'In the Gemara text',x:'The same click marks the line in the Gemara text and the written shiur, whichever is showing.',el:async()=>{await dgClick('text');return firstIn('#text .item.dhl')}},
   {t:'Other shapes',x:'Not every sugya is two positions. This one asks a question and tries answers in turn; each answer is challenged, and you see which one holds.',el:()=>diagN(1,'.ado-dk-question')},
@@ -3618,7 +3618,7 @@ const WALKS={
   {t:'Marks in the outline',x:'A small ▦ (chart), ◩ (illustration) or ⤳ (sugya diagram) in a heading tells you that section has a visual waiting in the other panel.',
    el:async()=>{await stage({visPanel:true});return firstIn('#outline .ado-vmk')}},
   {t:'The panel’s own switches',x:'The visuals panel has its own Charts, Illustrations and Sugya diagrams switches. Drag the divider between the panels to share the width.',el:async()=>{await stage({visPanel:true});const t=$('tools2');return t&&vis(t)?t:null}},
-  {t:'The daf at the centre',x:'Settings → Layout → Text puts the daf, Gemara or shiur in the middle of the page. The study tools wait in this strip.',
+  {t:'The daf at the center',x:'Settings → Layout → Text puts the daf, Gemara or shiur in the middle of the page. The study tools wait in this strip.',
    el:async()=>{await stage({layout:'text',visPanel:false,tools:{outline:true,charts:true,ills:true,diagrams:true}});const f=$('frail');return f&&!f.hidden?f:null}},
   {t:'Windows',x:'Each button opens a window over the text. Study tools: the outline with its visuals. Outline: the outline alone. Visuals: the charts, illustrations and sugya diagrams.',
    el:async()=>{await stage({layout:'text'});fwOpen('study');await sleep(400);return FW.study&&!FW.study.hidden?FW.study:null}},
@@ -3643,7 +3643,7 @@ const WALKS={
   {t:'Sages',x:'A sage’s name links the first time it appears in the outline.',el:()=>inOutline('.ado-sage')},
   {t:'A sage’s card',x:'Era, region, teachers and students, and where the sage appears in this outline, with the daf’s sages on a timeline above.',
    el:async()=>{const t=await inOutline('.ado-sage');if(!t)return null;t.click();return shown('#swin')},leave:()=>{$('swin').hidden=true}},
-  {t:'Relationships',x:'“Relationships” opens the sage’s map of teachers, students, colleagues and family; click anyone on it to re-centre the map on them.',
+  {t:'Relationships',x:'“Relationships” opens the sage’s map of teachers, students, colleagues and family; click anyone on it to re-center the map on them.',
    el:async()=>{const t=await inOutline('.ado-sage');if(!t)return null;t.click();await shown('#swin');return [...$('swin').querySelectorAll('button')].find(b=>/Relationships/.test(b.textContent)&&vis(b))},leave:()=>{$('swin').hidden=true}},
   {t:'Measures and money',x:'Amounts are underlined with dots. Tap one to see it on a scale beside things you know, or a coin with what it bought.',el:()=>inOutline('.mu')},
   {t:'Links in the text',x:'Turn this on to put the same links in the Gemara itself.',el:inSet('text',lbl('textLinksTog')),leave:()=>setMore(false)},
@@ -3692,7 +3692,7 @@ const WALKS={
 
  settings:Object.assign([
   {t:'Settings',x:'The gear opens Settings. Its choices are in five tabs, each with a line saying what it does, and every choice is remembered in this browser. Here is each one.',el:async()=>{setMore(true);await sleep(200);return $('more')}},
-  {t:'What the page shows',x:'Both: the study tools beside the text. Text: the daf or text in the centre, with the study tools as windows. Outline: the study tools alone.',el:inSet('layout','#showSeg')},
+  {t:'What the page shows',x:'Both: the study tools beside the text. Text: the daf or text in the center, with the study tools as windows. Outline: the study tools alone.',el:inSet('layout','#showSeg')},
   {t:'Contents',x:'A column listing the outline’s sections, to jump between them.',el:inSet('layout','#railBtn')},
   {t:'Two text panes',x:'A second text pane, for example the daf page beside the Gemara. A click in one moves the other to the same line. Wide screens.',el:inSet('layout','#splitOpt')},
   {t:'Visuals in their own panel',x:'The outline in one panel, its charts, illustrations and sugya diagrams in another beside it. Wide screens.',el:inSet('layout','#visPanelOpt')},

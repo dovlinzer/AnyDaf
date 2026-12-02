@@ -30,6 +30,7 @@ Usage:
     python -u outline_pass.py --dafim gittin_18 shabbat_21 --models claude-sonnet-5 claude-opus-5
     python -u outline_pass.py --dafim gittin_18 --dry-run     # print prompt sizes, no API call
 """
+from american_spelling import RULE as AMERICAN_RULE, british
 import argparse
 import json
 import os
@@ -135,6 +136,7 @@ Same voice as the summaries. Each bullet is one complete thought you would say t
 - A *shoteh* (שוטה) is "a person with psychosis" (plural "people with psychosis"; "developed psychosis" for one who becomes one), never "imbecile", "idiot" or "insane", even where the Sefaria translation you are shown says "imbecile". As a key term it is *shoteh* (a person with psychosis). An animal that is a *shoteh* is "disoriented". Where the Gemara hurls the word as an insult ("Shoteh, go to the end of the verse!"), write "Fool".
 - Rulings are "permitted" and "forbidden", never "prohibited": "Prohibited" and "Permitted" look alike at a glance. The same in charts and pictures.
 - Name the Gemara's moves precisely, not in the Sefaria translation's wording: a *kushya* or *meitivei* is a challenge or objection; a *ba'ya* is a question. Almost never write "dilemma": keep it for a real choice between two equally weighty options.
+{AMERICAN}
 
 ## Give the reason
 In every summary line and bullet (headers are exempt), give the reason. When a ruling, distinction or objection appears, state the principle or reasoning behind it, not just the conclusion: why the oath is imposed, why the firstborn is exempt but the gifts are owed. A ruling without its reason is the most common thing that makes an outline feel like a list. Not just "Rav Nachman concludes that every kohen is suspect," but "…since any kohen may talk himself into using the donkey before he redeems it."
@@ -204,7 +206,7 @@ How to draw it:
 - The people are the picture. The parties to a case are drawn the same size. A prop that only says who someone is (a counter for a storekeeper) is small and set off to the side, or left out; it never outweighs the person.
 - Put the outcome in the picture: a short caption under each figure or object saying what that party does, gets or swears.
 - When the Gemara has a term for the concept, use it as a label and pair it with a concrete instance (*derara de'mamona*: a cow and its calf, with ownership of the calf in doubt).
-- When a scene turns on what someone says or thinks, put it in a speech bubble (`#bubble`, `#bubble-r`) or a thought cloud (`#thought`, `#thought-r`), with the text inside it. Don't caption speech as floating quoted text under a figure. Most scenes with dialogue have at least one bubble. Keep bubble text to a line or two, in the speaker's own voice, and in the tense the speaker would use at that moment of the story ("I came for the festival, so I brought him," for what she already did).
+- When a scene turns on what someone says or thinks, put it in a speech bubble (`#bubble`, `#bubble-r`) or a thought cloud (`#thought`, `#thought-r`), with the text inside it. Don't caption speech as floating quoted text under a figure. Most scenes with dialog have at least one bubble. Keep bubble text to a line or two, in the speaker's own voice, and in the tense the speaker would use at that moment of the story ("I came for the festival, so I brought him," for what she already did).
 - A bubble belongs to its speaker: it sits just above the speaker's head and close to it, with the tail ending just above the head. `#bubble` (tail at its lower left) sits slightly to the right of the head; `#bubble-r` (tail at its lower right) slightly to the left. Pick the side away from lines and other figures. A bubble never floats in open space or seems to come out of a line or another object.
 - Center the text in the bubble, with equal space above and below. The bubble's body is the top four-fifths of the symbol (the tail is below it), so for a bubble drawn at y with height h the body's middle is at y + 0.42h: one line has its baseline about 5 below that point; two lines of 14px have theirs about 5 above and 14 below it.
 Weaker and stronger choices, from BM 2:
@@ -280,6 +282,7 @@ Before you finish, check every chart once more: parties (tanna'im, amora'im, sch
 ## Worked examples, approved by the author as the model
 Two dafim, outlined in full. Follow their method, voice and markup; their content is theirs alone.
 """
+SYSTEM_PROMPT = SYSTEM_PROMPT.replace("{AMERICAN}", AMERICAN_RULE)   # American spelling (american_spelling.py)
 
 
 def sefaria_english(path: Path) -> list[tuple[str, str]]:
@@ -402,9 +405,9 @@ def daf_scope(d: Path) -> tuple[str, str, str] | None:
 
 
 def textonly_scope(d: Path) -> tuple[str, str, str] | None:
-    """A daf with no shiur fills the gap between its neighbours' outlines: from the line after the
+    """A daf with no shiur fills the gap between its neighbors' outlines: from the line after the
     previous daf's end to the line before the next daf's start (each side falls back to this daf's
-    own first or last line when that neighbour has no shiur either)."""
+    own first or last line when that neighbor has no shiur either)."""
     labels = [lab for lab, _ in _pool(d)]
     own = [lab for lab, _ in sefaria_english(d / "sefaria.md")]
     if not own:
@@ -474,7 +477,7 @@ def build_user_prompt(d: Path, textonly: bool = False, withhold_prev: bool = Fal
     parts.append("## Sefaria English: start of the next daf (context)\n" + fmt(next_items))
     if scope:
         parts.append(f"## Lines to outline\nOutline from [{scope[0]}] through [{scope[1]}]. These boundaries meet "
-                     f"the neighbouring dafim's outlines exactly, so start and end there even mid-exchange.")
+                     f"the neighboring dafim's outlines exactly, so start and end there even mid-exchange.")
     else:
         parts.append("## Lines to outline\nOutline this daf's own two amudim, from its first line to its last.")
     parts.append(sage_candidates(d, scope))
@@ -631,9 +634,9 @@ def _drop_extra_closers(t: str) -> dict | None:
     return None
 
 def edge_items(d: Path) -> tuple[list, list]:
-    """The neighbours' lines shown with the daf: the last EDGE_ITEMS of the previous amud and the
+    """The neighbors' lines shown with the daf: the last EDGE_ITEMS of the previous amud and the
     first EDGE_ITEMS of the next daf, widened to reach this daf's scope (plus two lines of context
-    past its end), since a shiur may start or end on a neighbour's lines."""
+    past its end), since a shiur may start or end on a neighbor's lines."""
     scope = daf_scope(d)
     prev_all = sefaria_english(d / "sefaria_prev.md")
     next_all = sefaria_english(d / "sefaria_next.md")
@@ -645,7 +648,7 @@ def edge_items(d: Path) -> tuple[list, list]:
 
 
 def label_pool(d: Path) -> list[str]:
-    """The Sefaria labels the model was shown, in text order (edges of the neighbours included)."""
+    """The Sefaria labels the model was shown, in text order (edges of the neighbors included)."""
     prev_items, next_items = edge_items(d)
     return ([lab for lab, _ in prev_items] + [lab for lab, _ in sefaria_english(d / "sefaria.md")]
             + [lab for lab, _ in next_items])
@@ -683,7 +686,7 @@ def check_anchors(outline: dict, d: Path) -> list[str]:
     return problems
 
 
-# The closed list of chart outcome tags (the prompt's list; the site maps each to its word, colour and badge).
+# The closed list of chart outcome tags (the prompt's list; the site maps each to its word, color and badge).
 OUTCOME_TAGS = {"pays", "exempt", "oath", "no-oath", "divides", "takes", "no-claim", "keeps", "returns", "not-returned", "holds",
                 "acquires", "not-acquired", "permitted", "forbidden", "valid", "invalid", "effective", "not-effective",
                 "applies", "not-applies"}
@@ -928,6 +931,11 @@ def check_output(outline: dict, d: Path) -> list[str]:
     n_dil = len(re.findall(r"\bdilemma", text))
     if n_dil:
         probs.append(f"'dilemma' used {n_dil}x: check it isn't a question or challenge")
+    # American spelling everywhere in the outline: headings, bullets, charts, picture labels, key terms
+    br = british(text)
+    if br:
+        probs.append("British spelling: " + ", ".join(f"{w} x{n}" if n > 1 else w for w, n in br.items())
+                     + " (american_spelling.americanize fixes it)")
     return probs
 
 
