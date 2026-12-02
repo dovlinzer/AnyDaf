@@ -4,6 +4,7 @@ import { END_S, FPS, Key, SCENES, SRC, Scene, Seg, TITLE_S, VOICE_IN, XFADE, fit
 import VOICE from "../public/voice/durations.json";
 import VOICE_CALM90 from "../public/voice/calm90/durations.json";
 import VOICE_CALM120 from "../public/voice/calm120/durations.json";
+import VOICE_OVERVIEW from "../public/voice/overview/durations.json";
 import { SCENES90 } from "./cut90";
 import { CALM } from "./calm";
 import { FEAT_ADD, FEAT_VOICE_IN, layout } from "./pieces";
@@ -15,7 +16,7 @@ export const cardsOf = (edit: string) => (CALM[edit] ? { titleS: CALM[edit].titl
 // endBeats: when the recorded end line says each word (voice/import.py finds them), so the card shows each as it is said
 const vo = (dir: string, j: Record<string, unknown>) => { const { end_beats, ...dur } = j; return { dir, dur: dur as Record<string, number>, endBeats: end_beats as number[] | undefined }; };
 export const VOICES: Record<string, { dir: string; dur: Record<string, number>; endBeats?: number[]; file?: Record<string, string> }> = {
-  "90": vo("voice", VOICE), calm90: vo("voice/calm90", VOICE_CALM90) };
+  "90": vo("voice", VOICE), calm90: vo("voice/calm90", VOICE_CALM90), overview: vo("voice/overview", VOICE_OVERVIEW) };
 // the 2-minute cut's recordings, by the names they were recorded under (s1.., terms, measures, f1.., topic_..)
 const REC120 = vo("voice/calm120", VOICE_CALM120);
 // the shorter cuts reuse the 2-minute cut's recordings: scene i plays line ids[i] ("" = no line: the scene runs silent),

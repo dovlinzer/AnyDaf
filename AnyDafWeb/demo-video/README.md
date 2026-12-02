@@ -59,3 +59,8 @@ resources, help. All on Bava Metzia 3 (Example) except words.
 Feature clips (silent, one caption per beat, ending on *Illustrated. Interactive. In reach.*): `FEATURE_CLIPS` in
 `src/calm.ts` (f1study, f2diagrams, f3links, f4words, f5listen, f6layouts, f7practice). After re-recording, run
 `node capture/collect.mjs`, then `node tools/render.mjs --silent f1study f2diagrams ...` -> `out/italmud-<clip>-<fmt>.mp4`.
+
+The 90-second overview (`overview` in `src/calm.ts`) is narrated: script `voice/overview/SCRIPT.md` (lines in
+`voice/overview/lines.json`). The current track is a draft in the Mac's voice (Samantha). Record the real lines, then
+`python3 voice/import.py <folder> --edit overview` and `node tools/render.mjs overview`. The end card's word timing is
+set by hand in `public/voice/overview/durations.json` (`end_beats`); recheck it after a new recording.

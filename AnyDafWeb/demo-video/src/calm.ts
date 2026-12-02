@@ -49,6 +49,14 @@ export const BEATS: Record<string, Beat> = {
   r_quiz:   { kicker: "Quizzes & games", caption: "A quiz on every daf, with the reason behind each answer.", clip: "R_quiz" },
   r_fill:   { kicker: "Quizzes & games", caption: "Or rebuild a chart: drag each card to its place.", clip: "R_quiz" },
   r_res:    { kicker: "Resources", caption: "Articles, teshuvot and shiurim from the YCT Torah Library, for the daf you're on.", clip: "R_resources" },
+  // ---- round 2: the 90-second overview (narrated; each caption is its narration line) ----
+  o_open:   { kicker: "Study outline", caption: "Every daf opens with an outline: the sugya's logic, step by step, kept in step with the page.", clip: "R_opening" },
+  o_chart:  { kicker: "Charts", caption: "Charts lay out who holds what, case by case.", clip: "R_chart" },
+  o_ill:    { kicker: "Illustrations", caption: "Illustrations put the case in front of you.", clip: "R_illustration" },
+  o_dg1:    { kicker: "Sugya diagrams", caption: "And sugya diagrams show the shape of the argument: the question, the answers, what stands and what falls.", clip: "R_diagrams" },
+  o_dg2:    { kicker: "Sugya diagrams", caption: "Click any step, and the daf shows you where it's said.", clip: "R_diagrams" },
+  o_links:  { kicker: "Links in the Gemara", caption: "Tap a sage to learn who he was. Tap a coin to see what it was worth. Right in the text.", clip: "R_links" },
+  o_listen: { kicker: "Listen", caption: "Listen to the shiur, and the text follows along.", clip: "R_listen" },
   words:        { kicker: "Word Definitions", caption: "Right-click a line on the daf, then tap any word for its meaning and its entry in the dictionary: Jastrow for the Gemara, BDB for a verse.", rate: 1.2, hold: 0.8 },
 };
 
@@ -135,3 +143,5 @@ export const FEATURE_CLIPS: Record<string, Edit> = {
   f7practice:  clip(["r_quiz@0.3-14.3", "r_fill@14.3-25.4", "r_res@0.5-11.3"], "Quizzes, Games\nand Resources"),
 };
 Object.assign(CALM, FEATURE_CLIPS);
+// the overview: voice lines title, s1..s7, end (voice/overview/SCRIPT.md); public/voice/overview
+CALM.overview = { ...edit(["o_open@0.3-3.6,10.2-21.0", "o_chart@0.5-11.5", "o_ill@0.5-8.3", "o_dg1@0.3-10.9", "o_dg2@10.9-23.8", "o_links@11.4-20.6,23.2-29.0", "o_listen@4.5-20.2"], 1.15, 2.6, 5.6, false, 0.8), words: REACH };

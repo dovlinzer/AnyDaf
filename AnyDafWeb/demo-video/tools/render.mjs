@@ -10,7 +10,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const ALL = ["calm120", "calm60", "calm30study", "calm30reference", "calm30practice"];
+const ALL = ["overview", "calm120", "calm60", "calm30study", "calm30reference", "calm30practice"];
 // the round-2 feature clips (silent, captions only): node tools/render.mjs --silent f1study ...
 const CLIPS = ["f1study", "f2diagrams", "f3links", "f4words", "f5listen", "f6layouts", "f7practice"];
 const args = process.argv.slice(2), skip = [], pick = [];
