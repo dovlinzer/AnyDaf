@@ -48,6 +48,8 @@ Choose *Text* under Settings → Layout → *What the page shows*, and the daf, 
 
 Drag a window by its header to move it, drag its corner to resize it, or dock it to the left or right edge. Small marks in the Gemara's left margin open the Visuals window at that section. Windows and their places are remembered.
 
+![The daf at the centre, with the Outline and Visuals windows open from the strip](img/textlayout.png)
+
 ![The daf at the centre, with the outline and visuals open as windows](img/textlayout.png)
 
 **The outline.** It follows the Gemara's own order and nests each step of the argument under the question it answers. Every heading is a short statement or question that sums up its section.
@@ -89,6 +91,8 @@ Drag a window by its header to move it, drag its corner to resize it, or dock it
 - Each line of argument ends with how it came out: a ✓ for what stands, *Refuted* for what falls. The halakha, where the sugya rules, is a navy pill below.
 - **Click a box to see it in the Gemara.** The line it comes from is marked in the box's colour on the daf page, in the Gemara and in the shiur, and each one scrolls there. The outline and the audio stay where they are. A box from a sugya that runs on into the next daf opens that daf at its line. [[show:diagramline|Show me]]
 
+![A diagram of a sugya: a box clicked, and its line marked on the daf beside it](img/diagram.png)
+
 ![A diagram of a sugya, with a box clicked and its line marked on the daf](img/diagram.png)
 
 ## Key Terms, Sages and Measures
@@ -112,6 +116,8 @@ Key terms, sages' names and amounts are links in the outline, and can be in the 
 - Sages' names, weights and measures, and money in the Gemara's English and in the shiur.
 - The same names and amounts in the Hebrew and Aramaic, and the key terms the line turns on (found by their Hebrew, since the translation words them differently from line to line).
 - On the daf page, the printed words themselves, underlined in amber. Tap one there, or in the text, for the sage's card, the measure, or the term's definition. The outline and the audio stay put.
+
+![A sage's name linked in the Gemara, and his card](img/textlinks.png)
 
 ![Links in the Gemara text: a sage, a measure and a term, in the English and the Hebrew](img/textlinks.png)
 

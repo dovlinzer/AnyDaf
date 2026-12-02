@@ -128,6 +128,35 @@ const SHOTS = {
     await tap(p, "#sagesBtn"); await L.sleep(2500);
     await shot(s, "sageschart");
   },
+  // a diagram with a box clicked: its line marked on the daf page beside it
+  async diagram(s) {
+    const p = s.page;
+    await p.evaluate(() => { const d = document.querySelector("#outline .ado-diagram"); const n = d.closest(".ado-node"); view.open(n.dataset.id); setPane("page"); });
+    await L.sleep(900);
+    await p.evaluate(() => document.querySelector("#outline .ado-diagram").scrollIntoView({ block: "start" }));
+    await L.sleep(700);
+    await p.evaluate(() => document.querySelector("#outline .ado-diagram .ado-dbox[data-line]").click());
+    await L.sleep(1800);
+    await shot(s, "diagram", "#outline .ado-diagram");
+  },
+  // Settings → Text → Links in the text: sages, measures and terms linked in the Gemara
+  async textlinks(s) {
+    const p = s.page;
+    await p.evaluate(() => { prefs.textLinks = true; savePrefs(); renderDaf(D); setPane("text"); });
+    await L.sleep(1500);
+    await p.evaluate(() => { const a = [...document.querySelectorAll("#text .item .ado-sage")].find((x) => x.getClientRects().length && x.closest(".item").querySelector(".he .ado-sage,.he [data-hl]")) || [...document.querySelectorAll("#text .item .ado-sage")].find((x) => x.getClientRects().length);
+      const it = a.closest(".item"); it.id = "__tl"; it.scrollIntoView({ block: "center" }); a.click(); });
+    await L.sleep(1200);
+    await shot(s, "textlinks", "#__tl", { pad: 6 });
+  },
+  // Layout → Text: the daf in the middle, the outline and visuals as windows from the strip
+  async textlayout(s) {
+    const p = s.page;
+    await p.evaluate(() => { setView("text"); setPane("page"); });
+    await L.sleep(1200);
+    for (const k of ["outline", "visuals"]) { await p.evaluate((k) => document.querySelector(`#frail [data-fw="${k}"]`).click(), k); await L.sleep(900); }
+    await shot(s, "textlayout", "#frail", { pad: 4 });
+  },
   async hebrew(s) {
     const p = s.page;
     await p.goto(L.SITE + "/?lang=he#Bava_Metzia/3", { waitUntil: "networkidle" }); await L.sleep(4000);

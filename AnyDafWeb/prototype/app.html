@@ -3377,7 +3377,8 @@ async function dgBox(){const d=await inOutline('.ado-diagram');if(!d)return null
 // A step is skipped when its part isn't on this daf (no chart, no shiur ...). It starts on a daf with an outline.
 const inText=async sel=>{needText();if(mode!=='text')setPane('text');return until(()=>[...document.querySelectorAll(sel)].find(vis),3000)};
 // a Hebrew word in the Gemara, at its place on screen, for showing the dictionary
-function firstHebWord(){const he=[...document.querySelectorAll('#text .item .he')].find(vis);if(!he)return null;
+function firstHebWord(){const pr=textPane.getBoundingClientRect();   // a line in view in the text pane, not one scrolled out above it
+ const he=[...document.querySelectorAll('#text .item .he')].find(e=>{const r=e.getBoundingClientRect();return r.height&&r.top>=pr.top&&r.bottom<=pr.bottom});if(!he)return null;
  const tw=document.createTreeWalker(he,NodeFilter.SHOW_TEXT);let n;while((n=tw.nextNode())){const m=/[א-ת][^\s]*/.exec(n.data);if(m){const r=document.createRange();r.setStart(n,m.index);r.setEnd(n,m.index+m[0].length);return{he,r:r.getBoundingClientRect()}}}return null}
 const shown=sel=>until(()=>[...document.querySelectorAll(sel)].find(vis),3000);
 const TOUR=[
