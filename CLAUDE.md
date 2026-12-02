@@ -2262,6 +2262,8 @@ needs authorization).
 
 #### Outline preview site + reader feedback (2026-09-25) — https://anydaf-outlines.vercel.app
 
+**Deploying (author's standing instruction, 2026-12-02): once a change to the site is done and tested, commit it and deploy to production (`vercel deploy --prod` from AnyDafWeb/site) without asking.** Prune the oldest deployment by its explicit URL afterwards, and check the site loads.
+
 For readers outside YCT (the claude.ai prototype can't take their notes: a page's own store is
 org-only, and pages can't call Supabase). `build_prototype.py` takes `key@tag=MARK` entries
 (`kiddushin_3@opus55_medium=M` -> menu "Kiddushin 3 (M)", data file `kiddushin_3_M`; M and H
