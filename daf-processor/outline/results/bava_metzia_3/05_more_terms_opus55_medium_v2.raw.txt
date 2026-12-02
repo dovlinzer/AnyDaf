@@ -1,0 +1,134 @@
+```json
+{"daf": "bava_metzia_3", "terms": [
+  {
+    "term": "mamon ha'mutal be'safek",
+    "hebrew": "ממון המוטל בספק",
+    "sense": "property of uncertain ownership divided without an oath",
+    "definition": "A principle, associated with Sumkhos, that when ownership of property is genuinely in doubt between two claimants, the court simply splits it rather than awarding it to one side, without requiring an oath.",
+    "on_this_daf": "The Gemara reopens why Sumkhos, who normally applies this principle without an oath, would still require an oath for the garment, answering that the oath here is a separate rabbinic enactment.",
+    "aliases": [],
+    "sections": ["s1"],
+    "group": "legal"
+  },
+  {
+    "term": "drara de'mamona",
+    "hebrew": "דררא דממונא",
+    "sense": "a stake in the disputed item apart from the claim itself",
+    "definition": "A financial connection or interest that a litigant has in a disputed item independent of his claim to full ownership, such as a prior partial right in it.",
+    "on_this_daf": "The Gemara notes that in the calf case each side has such a stake, while over the garment the claimants have no such independent connection, making Sumkhos's no-oath division seem even more compelling there.",
+    "aliases": ["drara de'mamona"],
+    "sections": ["s1"],
+    "group": "legal"
+  },
+  {
+    "term": "takanat chakhamim",
+    "hebrew": "תקנת חכמים",
+    "sense": "rabbinic enactment imposing the garment oath",
+    "definition": "A law instituted by the Sages (rather than derived from Torah law) to address a practical concern, here to deter people from falsely seizing others' property.",
+    "on_this_daf": "R. Yochanan explains the garment oath as such an enactment, meant to stop people from grabbing another's garment and falsely claiming it, which lets even Sumkhos require it.",
+    "aliases": ["takanat chakhamim"],
+    "sections": ["s1"],
+    "group": "legal"
+  },
+  {
+    "term": "shevuah de'rabbanan",
+    "hebrew": "שבועה דרבנן",
+    "sense": "a rabbinically instituted oath, as opposed to a Torah-mandated one",
+    "definition": "An oath imposed by rabbinic enactment for policy reasons (such as deterrence), distinct from an oath the Torah itself requires to resolve or test a claim.",
+    "on_this_daf": "The Gemara frames the garment oath as this kind of oath (per R. Yochanan), but later floats an alternative that it is actually a Torah oath on partial admission, like R. Chiyya's case of witnesses to part of a debt.",
+    "aliases": [],
+    "sections": ["s1", "s11"],
+    "group": "legal"
+  },
+  {
+    "term": "chenvani al pinkaso",
+    "hebrew": "חנווני על פנקסו",
+    "sense": "storekeeper relying on his ledger against the employer",
+    "definition": "A recurring Talmudic case-type (from Mishnah Shevuot) in which a storekeeper who gave goods to a laborer on an employer's instruction, and the laborer who denies receiving them, both take an oath and collect from the employer rather than from each other.",
+    "on_this_daf": "The Gemara asks why this case doesn't result in the money being held back as *yehei munach*, and explains that each party deals only with the employer, who bears the loss for trusting them without witnesses.",
+    "aliases": [],
+    "sections": ["s2", "s8"],
+    "group": "legal"
+  },
+  {
+    "term": "heilakh",
+    "hebrew": "הילך",
+    "sense": "handing over the admitted portion of a claim",
+    "definition": "A case where a defendant who admits to part of a monetary claim physically hands over that admitted portion immediately, saying \"here it is,\" rather than merely acknowledging owing it.",
+    "on_this_daf": "R. Chiyya teaches that such a defendant still counts as a partial admitter obligated to swear on the rest, and the Gemara ultimately links the garment Mishnah's oath to this teaching rather than to the witnesses case.",
+    "aliases": ["heilakh"],
+    "sections": ["s22"],
+    "group": "legal"
+  },
+  {
+    "term": "kafran",
+    "hebrew": "כפרן",
+    "sense": "one known to falsely deny debts, disqualified from oaths",
+    "definition": "A person shown through contradicting evidence to have denied a true debt or obligation, whose credibility is thereby undermined for purposes of taking an oath or serving as a witness.",
+    "on_this_daf": "The Gemara asks whether a debtor contradicted by witnesses should be treated as such and thus untrusted to swear, answering (via Rav Chisda) that one who denies a loan may simply be stalling and is not disqualified, unlike one who denies holding a deposit.",
+    "aliases": ["kafran"],
+    "sections": ["s20"],
+    "group": "legal"
+  },
+  {
+    "term": "hakhchashah",
+    "hebrew": "הכחשה",
+    "sense": "contradiction of witnesses by other witnesses",
+    "definition": "A procedure in which a second set of witnesses testifies to facts that directly contradict the testimony of the first set, without accusing them of having been elsewhere (as *hazamah* does), thereby creating uncertainty about which testimony is true.",
+    "on_this_daf": "The Gemara notes that unlike a litigant's own admission, testimony of witnesses is subject to this kind of contradiction (and to *hazamah*), which it weighs in building and testing R. Chiyya's *kal va'chomer*.",
+    "aliases": ["hakhchashah"],
+    "sections": ["s17", "s21"],
+    "group": "legal"
+  },
+  {
+    "term": "chashud a'mamona lav chashud a'shevuata",
+    "hebrew": "חשוד אממונא לא חשוד אשבועתא",
+    "sense": "one suspected of taking money is not suspected of a false oath",
+    "definition": "A principle that a person's willingness to wrongfully keep or claim money does not imply he would also swear falsely, since lying under oath is treated as a distinct and graver transgression.",
+    "on_this_daf": "The Gemara invokes this idea as one possible explanation for why a debtor contradicted by witnesses can still be trusted to take the oath R. Chiyya imposes.",
+    "aliases": ["chashud a'mamona lav chashud a'shevuata"],
+    "sections": ["s12"],
+    "group": "legal"
+  },
+  {
+    "term": "kol de'alim gevar",
+    "hebrew": "כל דאלים גבר",
+    "sense": "whoever is stronger prevails, where no one holds the item",
+    "definition": "A principle applied when disputed property is in the possession of neither claimant (nor a bailee for both), under which the court does not intervene to assign or divide it, leaving the stronger or more assertive party to prevail.",
+    "on_this_daf": "Tosafot cites this rule to distinguish the daf's cases, where the item is held by the claimants or a bailee, from cases of no possession at all.",
+    "aliases": ["kol de'alim gevar"],
+    "sections": ["s4"],
+    "group": "legal"
+  },
+  {
+    "term": "chomesh",
+    "hebrew": "חומש",
+    "sense": "the added one-fifth payment for wrongfully held money",
+    "definition": "An additional payment of one-fifth of the value, which the Torah requires a person to add when he voluntarily admits and returns money he unlawfully withheld from another (such as a deposit or theft).",
+    "on_this_daf": "The Gemara raises this as a case where admission uniquely creates liability (unlike witnesses) and resolves it by attributing to R. Chiyya the view of R. Meir, who derives the fifth from witnesses as well.",
+    "aliases": ["chomesh"],
+    "sections": ["s16"],
+    "group": "legal"
+  },
+  {
+    "term": "shenayim she'hifkidu",
+    "hebrew": "שנים שהפקידו",
+    "sense": "two depositors whose sums the bailee cannot distinguish",
+    "definition": "The Mishnaic case (Bava Metzia 37a) of two people who deposited different sums, 100 and 200, with the same bailee, who then forgets which sum belongs to which depositor, prompting a dispute between the Rabbis and R. Yosi over how to divide the uncertain remainder.",
+    "on_this_daf": "The Gemara compares this case to the garment Mishnah to test whether the garment ruling could follow R. Yosi or the Rabbis, concluding the cases differ because only in the deposit is a swindler certain.",
+    "aliases": [],
+    "sections": ["s3", "s4", "s5"],
+    "group": "background"
+  },
+  {
+    "term": "akalta chelev",
+    "hebrew": "אכלת חלב",
+    "sense": "witnesses testify a person ate forbidden fat which he denies",
+    "definition": "The Mishnaic case (Keritot 11b) where two witnesses testify that a person ate forbidden fat (chelev) and he denies it, over which R. Meir and the Rabbis dispute whether the testimony alone obligates him to bring a sin-offering.",
+    "on_this_daf": "The Gemara cites this dispute to explain how R. Chiyya, following R. Meir's view that witnesses can obligate an offering, can derive that witnesses also obligate an oath despite admission's unique power to create offering-liability.",
+    "aliases": [],
+    "sections": ["s15"],
+    "group": "background"
+  }
+]}
+```

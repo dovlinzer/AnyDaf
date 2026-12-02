@@ -1,0 +1,89 @@
+```json
+{"sections": {
+"s1": {"box": "May food left on the stove be eaten?", "move": "question", "steps": [], "links": [], "rejected": false},
+
+"s2": {"box": "What does *R. Chiyya*'s ruling mean practically?", "move": "question", "steps": [
+  {"id": "s2.1", "move": "answer", "box": "Rabba/Rav Yosef: no act, so permitted", "rejected": true},
+  {"id": "s2.2", "move": "answer", "box": "Or: Rav Nachman—*kenas* even if genuine"}
+], "links": [], "rejected": false},
+
+"s3": {"box": "Does a baraita fit either reading?", "move": "challenge", "steps": [], "links": [{"to": "s2.1", "kind": "challenges"}], "rejected": false},
+
+"s4": {"box": "*R. Meir*: fully cooked food always permitted", "move": "baraita", "steps": [
+  {"id": "s4.1", "move": "dispute", "box": "*R. Yehuda*: water and food differ"}
+], "links": [], "rejected": false},
+
+"s5": {"box": "Can dating the baraita resolve the conflict?", "move": "answer", "steps": [
+  {"id": "s5.1", "move": "answer", "box": "Rav Nachman: baraita predates the *decree*", "links": [{"to": "s2.2", "kind": "supports"}]},
+  {"id": "s5.2", "move": "challenge", "box": "Rabba/Rav Yosef: difficulty remains either dating", "links": [{"to": "s2.1", "kind": "challenges"}]}
+], "links": [], "rejected": false},
+
+"s6": {"box": "Why forbid even genuine forgetting?", "move": "statement", "steps": [], "links": [{"to": "s2", "kind": "returns_to"}], "rejected": false},
+
+"s7": {"box": "Do *R. Meir*/*R. Yehuda* contradict earlier rulings?", "move": "question", "steps": [
+  {"id": "s7.1", "move": "answer", "box": "*R. Meir*: *lechatchilah* versus after the fact"},
+  {"id": "s7.2", "move": "answer", "box": "*R. Yehuda*: swept stove versus unswept"}
+], "links": [{"to": "s4", "kind": "returns_to"}], "rejected": false},
+
+"s8": {"box": "Is one who deliberately left a pot penalized?", "move": "question", "steps": [
+  {"id": "s8.1", "move": "proof", "box": "*R. Yosei* forbade shriveled eggs left out"},
+  {"id": "s8.2", "move": "challenge", "box": "Doesn't this forbid eating that Shabbat?"},
+  {"id": "s8.3", "move": "answer", "box": "No—forbids only leaving it next Shabbat"}
+], "links": [], "rejected": false},
+
+"s9": {"box": "Do shriveled eggs improve with cooking?", "move": "question", "steps": [
+  {"id": "s9.1", "move": "proof", "box": "Rav Chama bar Chanina: he and Rebbi ate them"}
+], "links": [], "rejected": false},
+
+"s10": {"box": "When is *chazarah* permitted?", "move": "question", "steps": [], "links": [], "rejected": false},
+
+"s11": {"box": "Is *chazarah* permitted even on Shabbat itself?", "move": "statement", "steps": [
+  {"id": "s11.1", "move": "proof", "box": "Rav Oshaya: returned kettle unobjected before *R. Chiyya*"}
+], "links": [], "rejected": false},
+
+"s12": {"box": "Must the pot still be in hand?", "move": "dispute", "steps": [
+  {"id": "s12.1", "move": "statement", "box": "*R. Tadai*: only while still in hand", "rejected": true},
+  {"id": "s12.2", "move": "challenge", "box": "*R. Ami*: *R. Tadai* spoke alone; *R. Yochanan* permits"},
+  {"id": "s12.3", "move": "dispute", "box": "Rav Dimi/Rav Shmuel disagree, citing *R. Elazar*"}
+], "links": [], "rejected": false},
+
+"s13": {"box": "Does original intent to return it matter?", "move": "dispute", "steps": [
+  {"id": "s13.1", "move": "statement", "box": "Version 1: in-hand needs intent; ground forbidden"},
+  {"id": "s13.2", "move": "statement", "box": "Or: ground permitted with intent; in-hand always"}
+], "links": [{"to": "s12", "kind": "continues"}], "rejected": false},
+
+"s14": {"box": "What about a stick, bed, or urn?", "move": "question", "steps": [], "links": [{"to": "s13", "kind": "continues"}], "rejected": false},
+
+"s15": {"box": "How do oven and *kupach* rules differ?", "move": "mishnah", "steps": [], "links": [], "rejected": false},
+
+"s16": {"box": "Oven always forbids; *kupach* follows its fuel", "move": "mishnah", "steps": [], "links": [], "rejected": false},
+
+"s17": {"box": "May one lean a pot against an oven?", "move": "dispute", "steps": [
+  {"id": "s17.1", "move": "statement", "box": "Rav Yosef: leaning against oven is permitted", "rejected": true},
+  {"id": "s17.2", "move": "challenge", "box": "Abaye: *kupach*-like-oven implies leaning forbidden"},
+  {"id": "s17.3", "move": "answer", "box": "Rav Adda: mishnah means swept ovens only", "rejected": true},
+  {"id": "s17.4", "move": "proof", "box": "Baraita supports Abaye: leaning also forbidden", "links": [{"to": "s17.2", "kind": "supports"}]}
+], "links": [], "rejected": false},
+
+"s18": {"box": "Why is *kupach*'s status fuel-dependent?", "move": "question", "steps": [
+  {"id": "s18.1", "move": "answer", "box": "Rav Ashi: heat intermediate between stove, oven"}
+], "links": [], "rejected": false},
+
+"s19": {"box": "What distinguishes a *kupach* from a stove?", "move": "statement", "steps": [
+  {"id": "s19.1", "move": "proof", "box": "Purity mishnah confirms one-pot vs two-pot split"}
+], "links": [], "rejected": false},
+
+"s20": {"box": "May heat without fire cook food?", "move": "mishnah", "steps": [], "links": [], "rejected": false},
+
+"s21": {"box": "May one warm an egg indirectly?", "move": "mishnah", "steps": [
+  {"id": "s21.1", "move": "dispute", "box": "*R. Yosei* permits wrapping egg in cloths"}
+], "links": [], "rejected": false},
+
+"s22": {"box": "Is Tiberias pipe-heated water usable on Shabbat?", "move": "ruling", "steps": [], "links": [], "rejected": false},
+
+"s23": {"box": "Is one liable for roasting an egg nearby?", "move": "question", "steps": [
+  {"id": "s23.1", "move": "answer", "box": "Rav Yosef: liable to a *chatat*"},
+  {"id": "s23.2", "move": "proof", "box": "Mar b. Ravina: supported by salted-fish mishnah"}
+], "links": [], "rejected": false}
+}}
+```

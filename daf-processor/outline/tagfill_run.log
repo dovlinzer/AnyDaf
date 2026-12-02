@@ -1,0 +1,25 @@
+39 requests, 49 charts, 60,245 prompt chars (+ 5,320 system) with claude-sonnet-5 (effort medium)
+Submitted batch msgbatch_01ErjRVqHrawKGZhkv9KPRbV
+  in_progress: succeeded=0 processing=39 errored=0
+  in_progress: succeeded=0 processing=39 errored=0
+  ended: succeeded=39 processing=0 errored=0
+usage: in 25,612 cache_write 1,874 cache_read 71,212 out 16,739  ~$0.18
+  bava_batra_84    opus55             0 cells filled, 2 questions left
+  bava_metzia_11   opus55             0 cells filled, 4 questions left
+Traceback (most recent call last):
+  File "/Users/dovlinzer/claudecode/AnyDaf/daf-processor/tag_pass.py", line 408, in <module>
+    main()
+    ~~~~^^
+  File "/Users/dovlinzer/claudecode/AnyDaf/daf-processor/tag_pass.py", line 302, in main
+    return run_fill(args)
+  File "/Users/dovlinzer/claudecode/AnyDaf/daf-processor/tag_pass.py", line 402, in run_fill
+    fill_merge(k, t)
+    ~~~~~~~~~~^^^^^^
+  File "/Users/dovlinzer/claudecode/AnyDaf/daf-processor/tag_pass.py", line 112, in fill_merge
+    data = json.loads(text[text.find("{"): text.rfind("}") + 1])
+  File "/opt/homebrew/Cellar/python@3.14/3.14.4_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.4_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/decoder.py", line 348, in decode
+    raise JSONDecodeError("Extra data", s, end)
+json.decoder.JSONDecodeError: Extra data: line 1 column 91 (char 90)

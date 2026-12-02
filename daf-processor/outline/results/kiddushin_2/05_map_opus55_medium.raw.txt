@@ -1,0 +1,120 @@
+```json
+{
+  "sections": {
+    "s1": {
+      "box": "Three ways a woman is acquired, two released",
+      "move": "mishnah",
+      "steps": [],
+      "links": [],
+      "rejected": false
+    },
+    "s2": {
+      "box": "What do *kesef*, *shtar*, *bi'ah* each require?",
+      "move": "explanation",
+      "steps": [],
+      "links": [],
+      "rejected": false
+    },
+    "s3": {
+      "box": "How much *kesef* is required: *dinar* or *perutah*?",
+      "move": "dispute",
+      "steps": [],
+      "links": [],
+      "rejected": false
+    },
+    "s4": {
+      "box": "How does a woman or *yevamah* leave?",
+      "move": "mishnah",
+      "steps": [],
+      "links": [],
+      "rejected": false
+    },
+    "s5": {
+      "box": "Why does the mishnah say *nikneit*, not *mekadesh*?",
+      "move": "question",
+      "steps": [],
+      "links": [],
+      "rejected": false
+    },
+    "s6": {
+      "box": "*Kesef* is derived from Efron's field by *gezerah shavah*",
+      "move": "answer",
+      "steps": [
+        {"id": "s6.1", "move": "explanation", "box": "Field purchase is called *kinyan* (Bereshit 25:10)"},
+        {"id": "s6.2", "move": "answer", "box": "Or: proven from Yirmeyahu's 'sadot bakesef yiknu'"}
+      ],
+      "links": [],
+      "rejected": false
+    },
+    "s7": {
+      "box": "Why does the next chapter not also say *koneh*?",
+      "move": "question",
+      "steps": [
+        {"id": "s7.1", "move": "answer", "box": "Mishnah first uses Torah's language, then Sages'"},
+        {"id": "s7.2", "move": "explanation", "box": "*Kiddushin*: forbidden to all, like *hekdesh*"}
+      ],
+      "links": [{"to": "s6", "kind": "continues"}],
+      "rejected": false
+    },
+    "s8": {
+      "box": "Why is the woman the subject, not the man?",
+      "move": "question",
+      "steps": [],
+      "links": [{"to": "s5", "kind": "returns_to"}],
+      "rejected": false
+    },
+    "s9": {
+      "box": "She's subject since the latter clause is about her",
+      "move": "answer",
+      "steps": [
+        {"id": "s9.1", "move": "challenge", "box": "Then say *ha'ish koneh u'makneh*"},
+        {"id": "s9.2", "move": "answer", "box": "At death, Heaven releases her, not he"}
+      ],
+      "links": [],
+      "rejected": false
+    },
+    "s10": {
+      "box": "Or: *nikneit* implies betrothal only with her consent",
+      "move": "answer",
+      "steps": [],
+      "links": [],
+      "rejected": false
+    },
+    "s11": {
+      "box": "Why does the mishnah say *shalosh*, feminine?",
+      "move": "question",
+      "steps": [],
+      "links": [],
+      "rejected": false
+    },
+    "s12": {
+      "box": "*Derekh* is feminine (Shemot 18:20)",
+      "move": "answer",
+      "steps": [],
+      "links": [],
+      "rejected": false
+    },
+    "s13": {
+      "box": "But *Nazir*'s *zav* passage uses masculine *derekh*",
+      "move": "challenge",
+      "steps": [
+        {"id": "s13.1", "move": "answer", "box": "*Derekh* is also masculine (Devarim 28:7)"},
+        {"id": "s13.2", "move": "challenge", "box": "Then verses and *mishnayot* contradict each other", "rejected": false},
+        {"id": "s13.3", "move": "answer", "box": "Verses differ: Torah feminine, war masculine"},
+        {"id": "s13.4", "move": "answer", "box": "*Mishnayot* differ: woman feminine, *zav* masculine"}
+      ],
+      "links": [{"to": "s12", "kind": "challenges"}],
+      "rejected": false
+    },
+    "s14": {
+      "box": "Why not say 'three matters' instead?",
+      "move": "question",
+      "steps": [
+        {"id": "s14.1", "move": "answer", "box": "Because *bi'ah* is itself called a *derekh*"}
+      ],
+      "links": [],
+      "rejected": false
+    }
+  }
+}
+```

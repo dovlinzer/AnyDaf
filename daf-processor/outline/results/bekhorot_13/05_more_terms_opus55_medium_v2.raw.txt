@@ -1,0 +1,114 @@
+```json
+{"daf": "bekhorot_13", "terms": [
+  {
+    "term": "yi'ud",
+    "hebrew": "יעוד",
+    "sense": "designation of a Hebrew maidservant as the master's wife",
+    "definition": "A master who purchased a Hebrew maidservant may designate her as his own wife (or his son's), which ends her servitude by making her a betrothed woman instead of a redemption candidate.",
+    "on_this_daf": "The Mishnah lists it among paired mitzvot that take precedence: designating her as a wife precedes redeeming her with money.",
+    "aliases": ["yi'ud"],
+    "sections": ["s13"],
+    "group": "legal"
+  },
+  {
+    "term": "yibum",
+    "hebrew": "ייבום",
+    "sense": "levirate marriage",
+    "definition": "The Torah obligation for a man to marry his brother's childless widow, perpetuating the deceased brother's name.",
+    "on_this_daf": "The Mishnah originally ranked yibum ahead of chalitzah, but the Gemara notes the Sages reversed this once people no longer performed it purely for the mitzvah's sake.",
+    "aliases": ["yibum", "yiibum"],
+    "sections": ["s13"],
+    "group": "legal"
+  },
+  {
+    "term": "chalitzah",
+    "hebrew": "חליצה",
+    "sense": "ceremony releasing a childless widow from levirate marriage",
+    "definition": "A ritual in which a widow removes her brother-in-law's shoe and declares his refusal to perform yibum, freeing both parties to marry others.",
+    "on_this_daf": "The Mishnah's precedence of yibum over chalitzah is noted as later reversed by the Sages once intentions changed.",
+    "aliases": ["chalitzah"],
+    "sections": ["s13"],
+    "group": "legal"
+  },
+  {
+    "term": "hekdesh",
+    "hebrew": "הקדש",
+    "sense": "property consecrated to the Temple treasury",
+    "definition": "An animal or object dedicated to the Temple, which thereby leaves private ownership and belongs to the sanctuary until redeemed according to its law.",
+    "on_this_daf": "The Mishnah gives the owner priority in redeeming his own non-kosher consecrated animal, and later the Gemara asks whether the law against overcharging (ona'ah) applies to transactions involving hekdesh.",
+    "aliases": ["hekdesh"],
+    "sections": ["s13", "s24"],
+    "group": "legal"
+  },
+  {
+    "term": "ma'aser sheni",
+    "hebrew": "מעשר שני",
+    "sense": "second tithe and its monetary redemption",
+    "definition": "Produce tithed for consumption in Jerusalem; it may be redeemed with money, after which the money takes on its sanctity and the produce becomes ordinary.",
+    "on_this_daf": "The Rabbis compare the redemption of a peter chamor to ma'aser sheni money: just as designating the redemption money frees the produce immediately, designating the lamb frees the donkey immediately, with no ongoing liability.",
+    "aliases": ["ma'aser sheni"],
+    "sections": ["s7"],
+    "group": "legal"
+  },
+  {
+    "term": "pidyon ha'ben",
+    "hebrew": "פדיון הבן",
+    "sense": "redemption of a firstborn son",
+    "definition": "The mitzvah of a father paying five sela'im to a kohen to redeem his firstborn son from the sanctity that would otherwise require him to serve, following the exchange of the Levites for Israel's firstborn.",
+    "on_this_daf": "R. Eliezer models the redemption of a peter chamor on pidyon ha'ben, holding the owner responsible for the lamb until it reaches the kohen as a father is for the 5 sela'im; Tosafot contrasts when the blessing is said for each.",
+    "aliases": ["pidyon ha'ben"],
+    "sections": ["s6", "s7", "s8", "s9", "s10", "s12"],
+    "group": "background"
+  },
+  {
+    "term": "kedushat haguf",
+    "hebrew": "קדושת הגוף",
+    "sense": "inherent sanctity of a sacrificial animal",
+    "definition": "A category of consecrated status in which the item itself becomes holy and fit for the altar or Temple service, as opposed to sanctity that resides only in its monetary worth.",
+    "on_this_daf": "The Gemara asks why the tractate opens with the peter chamor, whose sanctity is only monetary, before the kosher firstborn, which has kedushat haguf and is offered on the altar.",
+    "aliases": ["kedushat haguf"],
+    "sections": ["s15"],
+    "group": "legal"
+  },
+  {
+    "term": "kedushat damim",
+    "hebrew": "קדושת דמים",
+    "sense": "sanctity that resides only in an item's monetary value",
+    "definition": "A category of consecrated status in which the object itself is not holy for use in the Temple, but its value must be treated as sacred, typically requiring redemption.",
+    "on_this_daf": "The firstborn donkey's sanctity is of this kind, which the Gemara contrasts with the kosher firstborn's inherent sanctity when asking why the tractate opens with the donkey.",
+    "aliases": [],
+    "sections": ["s15"],
+    "group": "legal"
+  },
+  {
+    "term": "challah",
+    "hebrew": "חלה",
+    "sense": "the dough-gift given to a kohen",
+    "definition": "A portion of dough separated from bread-making and given to a kohen, which becomes sacred upon separation and is eaten by him in a state of purity.",
+    "on_this_daf": "The Gemara tests Rav Chisda's rule that shevi'it produce exempts a firstborn against a Mishnah obligating shevi'it dough in challah, resolving the tension via the verse 'throughout your generations.'",
+    "aliases": ["Challah", "challah"],
+    "sections": ["s4"],
+    "group": "legal"
+  },
+  {
+    "term": "heter mekhirah",
+    "hebrew": "היתר מכירה",
+    "sense": "selling land to a gentile to avoid Sabbatical-year restrictions",
+    "definition": "A later halachic mechanism in which Jewish-owned land in Eretz Yisrael is formally sold to a non-Jew before the Sabbatical year so that its produce is not governed by shevi'it laws.",
+    "on_this_daf": "The Gemara notes that the ruling on whether money alone transfers ownership from a Jew to a gentile has practical consequences for heter mekhirah.",
+    "aliases": ["heter mekhirah"],
+    "sections": ["s17"],
+    "group": "background"
+  },
+  {
+    "term": "nezirut",
+    "hebrew": "נזירות",
+    "sense": "the vow of a nazirite",
+    "definition": "A voluntary vow of abstention from wine, grape products, haircutting, and corpse-impurity for a fixed term, generally thirty days unless otherwise specified.",
+    "on_this_daf": "A baraita groups nezirut with valuations, a firstborn son, and a peter chamor as cases with a minimum of thirty days, which the Gemara uses in working out when a peter chamor's redemption obligation begins.",
+    "aliases": ["nezirut"],
+    "sections": ["s10"],
+    "group": "legal"
+  }
+]}
+```

@@ -1,0 +1,196 @@
+```json
+{
+  "sections": {
+    "s1": {
+      "box": "Why would Sumkhos require this oath?",
+      "move": "answer",
+      "steps": [
+        {"id": "s1.1", "move": "answer", "box": "A rabbinic *takanah*, not basic *din*"},
+        {"id": "s1.2", "move": "explanation", "box": "Deters seizing others' garments by force"}
+      ],
+      "links": [],
+      "rejected": false
+    },
+    "s2": {
+      "box": "Why divide here, not rule *yehei munach*?",
+      "move": "question",
+      "steps": [],
+      "links": [],
+      "rejected": false
+    },
+    "s3": {
+      "box": "What did the swindler lose?",
+      "move": "dispute",
+      "steps": [],
+      "links": [],
+      "rejected": false
+    },
+    "s4": {
+      "box": "Does the Rabbis' *yehei munach* apply here?",
+      "move": "question",
+      "steps": [
+        {"id": "s4.1", "move": "answer", "box": "Garment split may be true; deposit split can't"}
+      ],
+      "links": [{"to": "s3", "kind": "continues"}],
+      "rejected": false
+    },
+    "s5": {
+      "box": "Should R. Yosi hold back the garment?",
+      "move": "question",
+      "steps": [],
+      "links": [{"to": "s3", "kind": "returns_to"}],
+      "rejected": false
+    },
+    "s6": {
+      "box": "No one is surely lying here",
+      "move": "answer",
+      "steps": [],
+      "links": [],
+      "rejected": false
+    },
+    "s7": {
+      "box": "Second try: oath must cost the liar",
+      "move": "answer",
+      "steps": [
+        {"id": "s7.1", "move": "challenge", "box": "But paying buyers would lose money too"},
+        {"id": "s7.2", "move": "answer", "box": "First answer stands: no certain liar here", "links": [{"to": "s6", "kind": "returns_to"}]}
+      ],
+      "links": [],
+      "rejected": true
+    },
+    "s8": {
+      "box": "Why do storekeeper and laborer both collect?",
+      "move": "question",
+      "steps": [
+        {"id": "s8.1", "move": "answer", "box": "Each says: my dealings are with you"}
+      ],
+      "links": [],
+      "rejected": false
+    },
+    "s9": {
+      "box": "Witnesses proving part of a denied debt",
+      "move": "baraita",
+      "steps": [],
+      "links": [],
+      "rejected": false
+    },
+    "s10": {
+      "box": "Witnesses prove 50 of a denied 100",
+      "move": "baraita",
+      "steps": [
+        {"id": "s10.1", "move": "explanation", "box": "Derived via *kal vachomer* from *modeh be'miktzat*"}
+      ],
+      "links": [],
+      "rejected": false
+    },
+    "s11": {
+      "box": "Mishnah parallels witnesses testifying to part claims",
+      "move": "explanation",
+      "steps": [],
+      "links": [],
+      "rejected": true
+    },
+    "s12": {
+      "box": "Why is this *kal vachomer* needed?",
+      "move": "question",
+      "steps": [
+        {"id": "s12.1", "move": "answer", "box": "*Ein adam meiz panav*: he merely stalls"}
+      ],
+      "links": [],
+      "rejected": false
+    },
+    "s13": {
+      "box": "Where does R. Chiyya's oath come from?",
+      "move": "question",
+      "steps": [],
+      "links": [],
+      "rejected": false
+    },
+    "s14": {
+      "box": "Admission obligates an oath, despite no liability",
+      "move": "statement",
+      "steps": [
+        {"id": "s14.1", "move": "challenge", "box": "But admission is like 100 witnesses"},
+        {"id": "s14.2", "move": "answer", "box": "The money meant is a *kenas*"}
+      ],
+      "links": [],
+      "rejected": true
+    },
+    "s15": {
+      "box": "Admission obligates a *korban*; witnesses alone don't",
+      "move": "challenge",
+      "steps": [
+        {"id": "s15.1", "move": "answer", "box": "R. Chiyya follows R. Meir: witnesses too"}
+      ],
+      "links": [{"to": "s14", "kind": "challenges"}],
+      "rejected": false
+    },
+    "s16": {
+      "box": "Admission also obligates *asham* and added *chomesh*",
+      "move": "challenge",
+      "steps": [
+        {"id": "s16.1", "move": "answer", "box": "Both follow R. Meir's *kal vachomer* too"}
+      ],
+      "links": [{"to": "s14", "kind": "challenges"}],
+      "rejected": false
+    },
+    "s17": {
+      "box": "Admission resists contradiction; witnesses don't",
+      "move": "challenge",
+      "steps": [
+        {"id": "s17.1", "move": "answer", "box": "Derive instead from one witness's oath", "rejected": true},
+        {"id": "s17.2", "move": "challenge", "box": "Witness's oath covers only his testimony"}
+      ],
+      "links": [{"to": "s14", "kind": "challenges"}],
+      "rejected": false
+    },
+    "s18": {
+      "box": "Rav Pappa: derive oath via *gilgul shevuah*",
+      "move": "answer",
+      "steps": [
+        {"id": "s18.1", "move": "challenge", "box": "Liability to pay doesn't extend like oaths"}
+      ],
+      "links": [],
+      "rejected": true
+    },
+    "s19": {
+      "box": "Combine admission and witness via *mah hatzad*",
+      "move": "answer",
+      "steps": [],
+      "links": [
+        {"to": "s14", "kind": "supports"},
+        {"to": "s17", "kind": "supports"}
+      ],
+      "rejected": false
+    },
+    "s20": {
+      "box": "Is a witness-contradicted debtor a *kafran*?",
+      "move": "challenge",
+      "steps": [
+        {"id": "s20.1", "move": "answer", "box": "Rav Chisda: he may just be stalling"}
+      ],
+      "links": [],
+      "rejected": false
+    },
+    "s21": {
+      "box": "Does *hazamah* set witnesses apart from these?",
+      "move": "challenge",
+      "steps": [
+        {"id": "s21.1", "move": "answer", "box": "*Hazamah* applies to one witness too"}
+      ],
+      "links": [],
+      "rejected": false
+    },
+    "s22": {
+      "box": "*Heilakh*, not witnesses, is the true parallel",
+      "move": "answer",
+      "steps": [
+        {"id": "s22.1", "move": "challenge", "box": "Only creditor has witnesses; here both do"},
+        {"id": "s22.2", "move": "answer", "box": "Reattach to R. Chiyya's *heilakh* ruling instead"}
+      ],
+      "links": [{"to": "s11", "kind": "returns_to"}],
+      "rejected": false
+    }
+  }
+}
+```
