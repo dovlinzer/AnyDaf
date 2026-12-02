@@ -3430,7 +3430,166 @@ const TOUR=[
  {t:'Help',x:'Click the ? at any time to open the help panel: the full guide, with a “Show me” for each part, and this tour again.',el:()=>$('helpBtn')},
  {t:'The help panel',x:'Search the guide, or open any section; the ? closes it again. That’s the tour!',el:async()=>{setHelp(true);return shown('#helpPanel')},leave:()=>setHelp(false)},
 ];
-let tourLayout=null,tourAt=-1,tourEl=null,tourCard=null,tourRingEl=null,tourTok=0;
+// ---------- walkthroughs: one feature at a time, in more depth than the tour (Help → each section's "Walk me through it") ----------
+// Each is a list of steps like the tour's. A step may set up the page it needs (stage), so Back works too;
+// what a walkthrough changed is put back when it ends (its start saves, its end restores).
+let wtSaved=null;
+function wtSave(){wtSaved={layout:prefs.layout,tools:{...prefs.tools},visPanel:!!prefs.visPanel,textLinks:!!prefs.textLinks,xrMode:prefs.xrMode||'dots',pane:mode}}
+function wtRestore(){const s=wtSaved;wtSaved=null;if(!s)return;closeBoxes();setMore(false);
+ if(typeof markDiagramLine==='function')markDiagramLine(null);if(typeof dgMark==='function')dgMark(null);
+ prefs.tools={...s.tools};prefs.visPanel=s.visPanel;$('visPanelTog').checked=s.visPanel;
+ if(!!prefs.textLinks!==s.textLinks){prefs.textLinks=s.textLinks;$('textLinksTog').checked=s.textLinks;if(D)renderDaf(D)}
+ if((prefs.xrMode||'dots')!==s.xrMode)xrSetMode(s.xrMode);
+ savePrefs();if(curView()!==s.layout&&!narrow.matches)setView(s.layout);applyTools();if(s.pane&&s.pane!==mode)setPane(s.pane)}
+// the page as a step needs it: {layout, tools:{outline:true…}, visPanel, pane}
+async function stage(o={}){if(o.layout&&!narrow.matches&&prefs.layout!==o.layout)setView(o.layout);
+ let ch=false;if(o.tools)for(const[k,v]of Object.entries(o.tools))if(toolOn(k)!==v){prefs.tools[k]=v;ch=true}
+ if(o.visPanel!=null&&!!prefs.visPanel!==o.visPanel){prefs.visPanel=o.visPanel;$('visPanelTog').checked=o.visPanel;ch=true}
+ if(ch){savePrefs();applyTools()}
+ if(o.pane){needText();if(mode!==o.pane)setPane(o.pane)}await sleep(ch||o.pane?450:120)}
+function closeBoxes(){['gwin','swin'].forEach(i=>{$(i).hidden=true});if(typeof xrPopClose==='function')xrPopClose();
+ document.querySelectorAll('dialog.xsrc[open]').forEach(d=>{d.classList.remove('tourshow');d.close()});
+ const mp=document.querySelector('.mpop');if(mp&&window.openRef)mp.remove()}
+const inSet=(tab,el)=>async()=>{setMore(true);setSTab(tab);await sleep(200);const e=typeof el==='string'?(el.startsWith('#')?$(el.slice(1)):null):el();
+ return e&&e.tagName==='INPUT'?e.closest('label'):e};
+const lbl=id=>()=>$(id).closest('label');
+// diagram n (0-based) on this daf, opened and scrolled into view, or a part of it
+async function diagN(n,sel){await stage({layout:'both',tools:{outline:true,diagrams:true}});
+ const d=[...document.querySelectorAll('#outline .ado-diagram')][n];if(!d)return null;openTo(d);await sleep(250);
+ const el=sel?d.querySelector(sel):d;if(el)el.scrollIntoView({block:'center',behavior:'smooth'});await sleep(450);return el}
+// a box's line marked in a pane: click the box with that pane showing
+async function dgClick(pane){const b=await diagN(0,'.ado-dbox[data-line]');if(!b)return null;await stage({pane});dgMark(null);b.click();await sleep(1100);return b}
+// a word's window, opened from the Gemara text and left non-modal so the card stays usable
+async function wordWin(){await stage({pane:'text'});await shown('#text .item .he');const w=firstHebWord();if(!w)return null;
+ w.he.dispatchEvent(new MouseEvent('contextmenu',{bubbles:true,cancelable:true,clientX:w.r.left+w.r.width/2,clientY:w.r.top+w.r.height/2}));
+ const d=await shown('dialog.xsrc[open]');if(d){d.close();d.classList.add('tourshow');d.show()}return d}
+const firstIn=(sel,root=document)=>[...root.querySelectorAll(sel)].find(vis);
+async function linksOn(){if(!prefs.textLinks){prefs.textLinks=true;$('textLinksTog').checked=true;renderDaf(D);await sleep(900)}}
+
+const WALKS={
+ diagrams:Object.assign([
+  {t:'Diagrams',x:'A diagram maps the argument of one sugya, so you can see its whole shape at once: what is asked, what is tried, what is challenged and how it all comes out. This walkthrough takes you through one on Bava Metzia 3.',el:()=>null},
+  {t:'A diagram',x:'Each diagram is numbered and sits in the outline at the section where its sugya begins. Its title is the question the sugya asks.',el:()=>diagN(0)},
+  {t:'The context',x:'The tinted band at the top sets the scene: the case, and the earlier ruling or dispute the sugya builds on.',el:()=>diagN(0,'.ado-dk-context')},
+  {t:'Positions',x:'Here the Gemara weighs two positions side by side. A position takes the colour of who holds it: purple for a tanna, amber for an amora.',el:()=>diagN(0,'.ado-dk-position')},
+  {t:'Challenges and defences',x:'Under each position, what is raised against it (red) and the answer that defends it (green). Read each column down: green is always for its position, red against it.',el:()=>diagN(0,'.ado-dk-challenge')},
+  {t:'How it ends',x:'Each column ends with how it came out: Stands, or a red Refuted. Where the sugya rules, the halakha appears below the diagram in a navy pill.',el:()=>diagN(0,'.ado-dend')},
+  {t:'The key point',x:'Under the diagram, the one idea the sugya turns on.',el:()=>diagN(0,'.ado-dkey')},
+  {t:'Click a box',x:'Every box comes from a line of the Gemara. Click one and that line is found for you.',el:()=>dgClick('page')},
+  {t:'On the daf',x:'The line is outlined on the printed page, in the box’s colour, and the page scrolls to it. The outline and the audio stay where they were.',
+   el:async()=>{await dgClick('page');return document.querySelector('#pageLay .dhlp')||firstIn('#pageLay rect.dhl')}},
+  {t:'In the Gemara text',x:'The same click marks the line in the Gemara text and the written shiur, whichever is showing.',el:async()=>{await dgClick('text');return firstIn('#text .item.dhl')}},
+  {t:'Other shapes',x:'Not every sugya is two positions. This one asks a question and tries answers in turn; each answer is challenged, and you see which one holds.',el:()=>diagN(1,'.ado-dk-question')},
+  {t:'When the Gemara changes its mind',x:'Teal boxes mark an assumption the Gemara starts from, and the new understanding it moves to once that assumption falls.',el:async()=>(await diagN(2,'.ado-dk-shift'))||diagN(2,'.ado-dk-assumption')},
+  {t:'Diagrams on their own',x:'Turn the outline off and the diagrams (with the charts and illustrations) show on their own, each under its section’s heading. A click moves the text there.',
+   el:async()=>{await stage({layout:'both',tools:{outline:false,diagrams:true}});return firstIn('#vis .ado-diagram')||$('vis')}},
+  {t:'The Diagrams switch',x:'This switch turns diagrams on or off wherever they appear. That’s diagrams!',el:async()=>{await stage({layout:'both',tools:{outline:true}});return $('tools').querySelector('[data-tool="diagrams"]')}},
+ ],{name:'Diagrams'}),
+
+ layouts:Object.assign([
+  {t:'Arranging the page',x:'The page can be laid out several ways: the outline beside the text, the visuals in a panel of their own, or the daf in the middle with everything else in windows. Each choice is remembered; this walkthrough puts the page back as it was when it ends.',el:()=>null},
+  {t:'Four study tools',x:'Outline, Charts, Illustrations and Diagrams are separate tools. Each switch turns one on or off, in any combination.',el:async()=>{await stage({layout:'both',tools:{outline:true,charts:true,ills:true,diagrams:true},visPanel:false});return $('tools')}},
+  {t:'Visuals without the outline',x:'With the outline off, each chart, illustration and diagram shows under its section’s heading, so you can study the visuals alone. Click one and the text and audio move there.',
+   el:async()=>{await stage({layout:'both',tools:{outline:false},visPanel:false});return $('vis')}},
+  {t:'Only some visuals',x:'Turn a kind off and it leaves every view. Here only the charts are left.',
+   el:async()=>{await stage({layout:'both',tools:{outline:false,charts:true,ills:false,diagrams:false},visPanel:false});return $('vis')}},
+  {t:'Visuals in their own panel',x:'Settings → Layout → “Charts and illustrations in their own panel” splits the study side in two: the outline, and beside it the visuals of the section you are reading. On wide screens.',
+   el:async()=>{await stage({layout:'both',tools:{outline:true,charts:true,ills:true,diagrams:true},visPanel:true});const v=$('visPane');return v&&!v.hidden?v:null}},
+  {t:'Marks in the outline',x:'A small ▦ (chart), ◩ (illustration) or ⤳ (diagram) in a heading tells you that section has a visual waiting in the other panel.',
+   el:async()=>{await stage({visPanel:true});return firstIn('#outline .ado-vmk')}},
+  {t:'The panel’s own switches',x:'The visuals panel has its own Charts, Illustrations and Diagrams switches. Drag the divider between the panels to share the width.',el:async()=>{await stage({visPanel:true});const t=$('tools2');return t&&vis(t)?t:null}},
+  {t:'The daf at the centre',x:'Settings → Layout → Text puts the daf, Gemara or shiur in the middle of the page. The study tools wait in this strip.',
+   el:async()=>{await stage({layout:'text',visPanel:false,tools:{outline:true,charts:true,ills:true,diagrams:true}});const f=$('frail');return f&&!f.hidden?f:null}},
+  {t:'Windows',x:'Each button opens a window over the text. Study tools: the outline with its visuals. Outline: the outline alone. Visuals: the charts, illustrations and diagrams.',
+   el:async()=>{await stage({layout:'text'});fwOpen('study');await sleep(400);return FW.study&&!FW.study.hidden?FW.study:null}},
+  {t:'Move, resize, dock',x:'Drag a window by its header, resize it from its corner, or dock it to the left or right edge with these buttons. × closes it. Windows and their places are remembered.',
+   el:async()=>{await stage({layout:'text'});fwOpen('study');await sleep(300);return FW.study&&FW.study.querySelector('.fwh')}},
+  {t:'The Visuals window',x:'Open Visuals beside the outline: a visual shown here leaves the outline window, which keeps a mark in its place. Its switches choose which kinds it shows.',
+   el:async()=>{await stage({layout:'text'});fwOpen('visuals');await sleep(500);return FW.visuals&&!FW.visuals.hidden?FW.visuals:null}},
+  {t:'Summary, terms, sages, measures',x:'The rest of the strip opens the daf’s summary, its key terms, its sages, and the weights-and-measures reference, each in a window.',
+   el:async()=>{await stage({layout:'text'});const f=$('frail');return f&&!f.hidden?f:null}},
+  {t:'Marks beside the Gemara',x:'Small marks in the text’s left margin show where a section’s visuals are. A click opens the Visuals window there.',
+   el:async()=>{await stage({layout:'text',pane:'text'});return firstIn('.fmk')}},
+  {t:'Choosing the layout',x:'Switch between Both, Text and Outline here at any time. Below it: a Contents column, two text panes side by side, the visuals panel, and swapping sides. That’s the layouts!',
+   el:async()=>{await stage({layout:'both'});return inSet('layout','#showSeg')()}},
+ ],{name:'Layouts and windows'}),
+
+ links:Object.assign([
+  {t:'Links in the outline',x:'Key terms, sages and amounts are links. Tap one to learn more without losing your place.',el:()=>null},
+  {t:'Key terms',x:'The concepts the sugya turns on are highlighted where they first appear.',el:()=>inOutline('.ado-term')},
+  {t:'A term’s entry',x:'Its definition, its halakhic significance, and how it is used on this daf. Below it, every key term on the daf, as they appear or A–Z.',
+   el:async()=>{const t=await inOutline('.ado-term');if(!t)return null;t.click();return shown('#gwin')},leave:()=>{$('gwin').hidden=true}},
+  {t:'All terms',x:'Settings → Study tools → “All terms on the daf” also links the daf’s other legal, background and everyday terms.',el:inSet('outline','#termSeg'),leave:()=>setMore(false)},
+  {t:'Sages',x:'A sage’s name links the first time it appears in the outline.',el:()=>inOutline('.ado-sage')},
+  {t:'A sage’s card',x:'Era, region, teachers and students, and where the sage appears in this outline, with the daf’s sages on a timeline above.',
+   el:async()=>{const t=await inOutline('.ado-sage');if(!t)return null;t.click();return shown('#swin')},leave:()=>{$('swin').hidden=true}},
+  {t:'Relationships',x:'“Relationships” opens the sage’s map of teachers, students, colleagues and family; click anyone on it to re-centre the map on them.',
+   el:async()=>{const t=await inOutline('.ado-sage');if(!t)return null;t.click();await shown('#swin');return [...$('swin').querySelectorAll('button')].find(b=>/Relationships/.test(b.textContent)&&vis(b))},leave:()=>{$('swin').hidden=true}},
+  {t:'Measures and money',x:'Amounts are underlined with dots. Tap one to see it on a scale beside things you know, or a coin with what it bought.',el:()=>inOutline('.mu')},
+  {t:'Links in the text',x:'Turn this on to put the same links in the Gemara itself.',el:inSet('text',lbl('textLinksTog')),leave:()=>setMore(false)},
+  {t:'In the Gemara',x:'Now sages, amounts and key terms are underlined in the English, in the Hebrew and Aramaic, and in the shiur. Tap one for the same card or entry; the outline and audio stay put.',
+   el:async()=>{await stage({layout:'both',pane:'text'});await linksOn();const a=firstIn('#text .item .ado-sage,#text .item .mu,#text .item .ado-term');if(!a)return null;a.scrollIntoView({block:'center'});await sleep(300);return a.closest('.item')}},
+  {t:'On the daf',x:'The same links are underlined on the printed page, under the words themselves. Tap one there too. That’s the links!',
+   el:async()=>{await linksOn();await stage({pane:'page'});await sleep(500);return firstIn('#pageLay .plk')||$('gem')}},
+ ],{name:'Terms, sages and measures'}),
+
+ gemara:Object.assign([
+  {t:'From the Gemara',x:'Every word of the Gemara can be looked up, and every line shows where it is cited elsewhere. This walkthrough shows both.',el:()=>null},
+  {t:'Look up a word',x:'Right-click a Hebrew or Aramaic word (on a touch screen, press and hold). This works in the Gemara text, in the shiur and on the daf page.',
+   el:async()=>{await stage({layout:'both',pane:'text'});return firstHebWord()?.he||null}},
+  {t:'The word’s window',x:'The whole line opens, in Hebrew, English or both, with the word looked up: its meaning in this line where we have one, the dictionary entry (Jastrow, Klein, or BDB for a verse) opened at that sense, and a link to a sage’s card for a name.',
+   el:wordWin,leave:()=>closeBoxes()},
+  {t:'Every word',x:'Every other word in the window is clickable too. “More from the dictionaries” shows every entry that could fit, with prefixes and suffixes worked out. “Report a mistake” tells us about a wrong gloss.',el:wordWin,leave:()=>closeBoxes()},
+  {t:'On the printed page',x:'On the daf page, right-click or press and hold a printed word, in the Gemara, Rashi or Tosafot. A plain click moves the outline and audio instead.',
+   el:async()=>{await stage({pane:'page'});return firstIn('#pageLay rect.g')}},
+  {t:'Margin sources',x:'Lines with sources have a stack of dots beside them: blue for halakha (Rambam, Shulchan Arukh), amber for Shas (other Gemarot, Mishnah, Tosefta, Midrash), and the verses quoted.',
+   el:async()=>{await stage({pane:'text'});if(prefs.xrMode!=='dots')xrSetMode('dots');const tk=await shown('#text .xtick');if(tk){tk.scrollIntoView({block:'center'});await sleep(300)}return tk}},
+  {t:'A line’s sources',x:'Click the dots to see them. Halakhic sources are grouped by the words of the Gemara they rule on.',
+   el:async()=>{if(prefs.xrMode!=='dots')xrSetMode('dots');await stage({pane:'text'});const tk=await shown('#text .xtick');if(!tk)return null;tk.scrollIntoView({block:'center'});await sleep(300);xrPop(tk);return xrPopEl},leave:()=>xrPopClose()},
+  {t:'Read a source in place',x:'Click a source and it opens here, in its whole chapter with the cited passage marked. A Gemara source also offers “Go to this daf”. Ctrl/Cmd-click opens it on Sefaria.',
+   el:async()=>{if(prefs.xrMode!=='dots')xrSetMode('dots');await stage({pane:'text'});const tk=await shown('#text .xtick');if(!tk)return null;tk.scrollIntoView({block:'center'});await sleep(300);xrPop(tk);
+    const a=xrPopEl&&xrPopEl.querySelector('a[data-ref]');if(!a)return null;xrOpen(a.dataset.ref,a.href);xrPopClose();const d=await shown('dialog.xsrc[open]');if(d){d.close();d.classList.add('tourshow');d.show()}return d},leave:()=>closeBoxes()},
+  {t:'Other ways to show them',x:'Settings → Text → Margin sources: dots beside the line, pills under it, a column in the margin, or off.',el:inSet('text','#xrSeg'),leave:()=>setMore(false)},
+  {t:'Sources on the daf',x:'On the printed page the sources sit in the outer margin, level with their lines; dots between the Gemara and Rashi mark which lines have them. That’s the Gemara’s links!',
+   el:async()=>{if(prefs.xrMode==='off')xrSetMode('dots');await stage({pane:'page'});pgShut(false);await sleep(400);return firstIn('#pageMg .pgm')||$('pageMg')}},
+ ],{name:'Word lookup and margin sources'}),
+
+ listen:Object.assign([
+  {t:'Listening to the shiur',x:'Each daf has a recorded shiur. You can listen while the text follows along, and start from any line.',el:()=>null},
+  {t:'Listen',x:'Press Listen at the foot of the text side to open the audio panel.',el:async()=>{await stage({layout:'both'});const b=$('aListen');return b&&!b.hidden&&vis(b)?b:null}},
+  {t:'The audio panel',x:'Play and pause, back and ahead 15 seconds, the time, and the speed. × closes the panel and stops the shiur.',
+   el:async()=>{const b=$('aListen');if($('abar').hidden&&b&&!b.hidden)b.click();await sleep(400);return $('abar').hidden?null:$('abar')}},
+  {t:'The scrubber',x:'Drag along the strip at the top of the panel to move through the shiur.',el:async()=>{if($('abar').hidden)$('aListen').click();await sleep(300);return $('aSeek')}},
+  {t:'Speed',x:'Each click steps the speed up; it cycles back to normal.',el:async()=>{if($('abar').hidden)$('aListen').click();await sleep(200);return $('aRate')}},
+  {t:'The text follows',x:'While the shiur plays, the line being read is marked in teal in the Gemara, the shiur and on the daf page, and the text keeps it in view.',el:async()=>{await stage({pane:'text'});return $('gem')}},
+  {t:'Start at any line',x:'Click a Gemara line, a shiur quote or a line on the daf page. While playing, the shiur jumps there; while stopped, it is set to start there.',
+   el:async()=>{await stage({pane:'text'});return firstIn('#text .item')}},
+  {t:'Section pills',x:'Each pill is a section of the shiur: it moves the audio, the text and the outline together.',el:()=>{const g=$('gPills');return g&&!g.hidden&&vis(g)?g:null}},
+  {t:'Skimming',x:'Scroll the text while listening and that side stops following; “Back to the audio” brings you back to the line being read. Pressing play does too.',el:async()=>{await stage({pane:'text'});return $('gem')}},
+  {t:'Another daf',x:'The shiur keeps playing when you turn to another daf, and the panel offers to take you back to it. On a phone, the lock screen controls it. That’s listening!',
+   el:async()=>{if($('abar').hidden)$('aListen').click();await sleep(200);return $('abar')}},
+ ],{name:'Listening',end:()=>{if(!$('abar').hidden)$('aClose').click()}}),
+
+ settings:Object.assign([
+  {t:'Settings',x:'The gear opens Settings. Its choices are in five tabs, each with a line saying what it does, and every choice is remembered in this browser. Here is each one.',el:async()=>{setMore(true);await sleep(200);return $('more')}},
+  {t:'What the page shows',x:'Both: the study tools beside the text. Text: the daf or text in the centre, with the study tools as windows. Outline: the study tools alone.',el:inSet('layout','#showSeg')},
+  {t:'Contents',x:'A column listing the outline’s sections, to jump between them.',el:inSet('layout','#railBtn')},
+  {t:'Two text panes',x:'A second text pane, for example the daf page beside the Gemara. A click in one moves the other to the same line. Wide screens.',el:inSet('layout','#splitOpt')},
+  {t:'Visuals in their own panel',x:'The outline in one panel, its charts, illustrations and diagrams in another beside it. Wide screens.',el:inSet('layout','#visPanelOpt')},
+  {t:'Swap sides',x:'Puts the text on the other side of the page.',el:inSet('layout','#sideBtn')},
+  {t:'Detail level',x:'Headlines, Standard or Detailed: how much of each section shows. Shiur insights adds the points drawn from the shiur, marked as such.',el:inSet('outline',()=>$('levels').closest('.grp'))},
+  {t:'Folding',x:'Collapsible outline gives each heading an arrow that opens its section; off shows the whole outline with an At a glance list. Start with sections open opens every daf unfolded.',el:inSet('outline',()=>$('optCollapse').closest('.grp'))},
+  {t:'Terms',x:'Key terms links only the few the sugya turns on; All terms adds the rest. The list option shows the terms at the top of the outline.',el:inSet('outline',()=>$('termSeg').closest('.grp'))},
+  {t:'Icons in charts',x:'An icon for each outcome in a chart (permitted, forbidden, pays, divides…). The words show either way.',el:inSet('outline',lbl('optBadges'))},
+  {t:'Follow the outline',x:'The text moves to each section as you read the outline. Turn it off to keep the text where you leave it.',el:inSet('text',lbl('syncTog'))},
+  {t:'Links in the text',x:'Sages, measures and key terms linked in the Gemara, the shiur and on the daf page.',el:inSet('text',lbl('textLinksTog'))},
+  {t:'Margin sources',x:'Dots beside the line, pills under it, a column in the margin, or off. Rambam references can be named in English or in Hebrew transliteration.',el:inSet('text',()=>$('xrSeg').closest('.grp'))},
+  {t:'Measures',x:'U.S. or metric units for weights and measures. The reference also has a page of its own.',el:inSet('ref','#unitsGrp')},
+  {t:'Sages',x:'Show every sage in each box of the Sages chart, or only the best known. Illustrated sages shows a sage’s relationships as figures, with sayings from Pirkei Avot.',el:inSet('ref',()=>$('sagesAllTog').closest('.grp'))},
+  {t:'Feedback',x:'Flags on headings puts a flag beside each heading, to send us a note on that section; “Your notes on this daf” lists what you have sent. That’s Settings!',el:inSet('fb',()=>$('flagTog').closest('.grp'))},
+ ],{name:'Settings',end:()=>setMore(false)}),
+};
+let T=TOUR,tourLayout=null,tourAt=-1,tourEl=null,tourCard=null,tourRingEl=null,tourTok=0;
 function tourPlace(){if(tourAt<0)return;const c=tourCard,r=tourEl&&tourEl.isConnected?tourEl.getBoundingClientRect():null,W=innerWidth,H=innerHeight,cw=c.offsetWidth,ch=c.offsetHeight;
  if(r&&r.width){Object.assign(tourRingEl.style,{display:'',left:r.left-6+'px',top:r.top-6+'px',width:r.width+12+'px',height:r.height+12+'px'});
   let top=r.bottom+14,left=Math.min(Math.max(16,r.left),W-cw-16);
@@ -3439,32 +3598,33 @@ function tourPlace(){if(tourAt<0)return;const c=tourCard,r=tourEl&&tourEl.isConn
   Object.assign(c.style,{top:top+'px',left:left+'px'})}
  else{tourRingEl.style.display='none';Object.assign(c.style,{top:(H-ch)/2+'px',left:(W-cw)/2+'px'})}
  requestAnimationFrame(tourPlace)}
-async function tourGo(i,dir=1){const tok=++tourTok;const pv=TOUR[tourAt];if(pv&&pv.leave)try{pv.leave()}catch(e){}
- while(i>=0&&i<TOUR.length){const st=TOUR[i];let el=null;try{el=await Promise.race([st.el(),sleep(2500).then(()=>null)])}catch(e){}
+async function tourGo(i,dir=1){const tok=++tourTok;const pv=T[tourAt];if(pv&&pv.leave)try{pv.leave()}catch(e){}
+ while(i>=0&&i<T.length){const st=T[i];let el=null;try{el=await Promise.race([st.el(),sleep(2500).then(()=>null)])}catch(e){}
   if(tok!==tourTok)return;
-  if(el&&vis(el)||i===0||i===TOUR.length-1){tourAt=i;tourEl=el;break}i+=dir}
- if(i<0||i>=TOUR.length)return tourEnd();
- const st=TOUR[tourAt];if(tourEl)tourEl.scrollIntoView({block:'nearest',behavior:'smooth'});
- const shown=TOUR.length;
+  if(el&&vis(el)||i===0||i===T.length-1){tourAt=i;tourEl=el;break}i+=dir}
+ if(i<0||i>=T.length)return tourEnd();
+ const st=T[tourAt];if(tourEl)tourEl.scrollIntoView({block:'nearest',behavior:'smooth'});
+ const shown=T.length;
  tourCard.innerHTML=`<button class="tx" data-t="end" aria-label="End the tour">×</button><h3>${esc(st.t)}</h3><p>${esc(st.x)}</p>
-  <div class="tnav"><span class="n">${tourAt+1} of ${shown}</span>${tourAt>0?'<button data-t="back">Back</button>':''}<button class="next" data-t="next">${tourAt===TOUR.length-1?'Done':'Next'}</button></div>`;
+  <div class="tnav"><span class="n">${T.name?esc(T.name)+' · ':''}${tourAt+1} of ${shown}</span>${tourAt>0?'<button data-t="back">Back</button>':''}<button class="next" data-t="next">${tourAt===T.length-1?'Done':'Next'}</button></div>`;
  tourCard.querySelector('.next').focus({preventScroll:true})}
-async function tourStart(){tourEnd();setHelp(false);setMore(false);
+async function tourStart(name){tourEnd();setHelp(false);setMore(false);T=typeof name==='string'&&WALKS[name]||TOUR;
  // the tour needs a daf with an outline: the example (again if the page's own first load lands after it)
  for(let k=0;k<4&&!(D&&D.outline&&secs.length);k++){goDaf('Bava Metzia',3,'Example');await until(()=>D&&D.outline&&secs.length,4000);await sleep(700)}
  if(typeof curView==='function'&&curView()!=='both'&&!narrow.matches)setView('both');
  tourRingEl=document.createElement('div');tourRingEl.className='tourring';tourCard=document.createElement('div');tourCard.className='tourcard';
  tourCard.setAttribute('role','dialog');tourCard.setAttribute('aria-label','Tour of the page');document.body.append(tourRingEl,tourCard);
  tourCard.onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;const t=b.dataset.t;
-  if(t==='end'||(t==='next'&&tourAt===TOUR.length-1))tourEnd();else if(t==='next')tourGo(tourAt+1,1);else tourGo(tourAt-1,-1)};
- tourAt=0;prefs.tourSeen=true;savePrefs();await tourGo(0);requestAnimationFrame(tourPlace)}
-function tourEnd(){const pv=TOUR[tourAt];if(pv&&pv.leave)try{pv.leave()}catch(e){}tourTok++;tourAt=-1;tourEl=null;tourCard&&tourCard.remove();tourRingEl&&tourRingEl.remove();tourCard=tourRingEl=null}
+  if(t==='end'||(t==='next'&&tourAt===T.length-1))tourEnd();else if(t==='next')tourGo(tourAt+1,1);else tourGo(tourAt-1,-1)};
+ if(T!==TOUR)wtSave();else{prefs.tourSeen=true;savePrefs()}tourAt=0;await tourGo(0);requestAnimationFrame(tourPlace)}
+function tourEnd(){const was=tourAt>=0;const pv=T[tourAt];if(pv&&pv.leave)try{pv.leave()}catch(e){}tourTok++;if(was&&T!==TOUR){try{T.end&&T.end()}catch(e){}try{wtRestore()}catch(e){console.warn(e)}}tourAt=-1;tourEl=null;tourCard&&tourCard.remove();tourRingEl&&tourRingEl.remove();tourCard=tourRingEl=null}
 addEventListener('keydown',e=>{if(tourAt<0)return;if(e.key==='Escape'){tourEnd();e.stopPropagation()}
- else if(e.key==='ArrowRight'){e.preventDefault();e.stopImmediatePropagation();tourAt===TOUR.length-1?tourEnd():tourGo(tourAt+1,1)}
+ else if(e.key==='ArrowRight'){e.preventDefault();e.stopImmediatePropagation();tourAt===T.length-1?tourEnd():tourGo(tourAt+1,1)}
  else if(e.key==='ArrowLeft'){e.preventDefault();e.stopImmediatePropagation();if(tourAt>0)tourGo(tourAt-1,-1)}},true);
-$('helpTour').onclick=tourStart;HELP_SHOW.tour=tourStart;window.startTour=tourStart;
+$('helpTour').onclick=()=>tourStart();HELP_SHOW.tour=()=>tourStart();window.startTour=tourStart;
+Object.keys(WALKS).forEach(k=>{HELP_SHOW['walk_'+k]=()=>tourStart(k)});
 // offered once, on a first visit (English interface; ?tour in a link starts it)
-if(!RTL&&q.has('tour'))until(()=>D).then(()=>setTimeout(tourStart,2500));   // after the page's own first daf has settled
+if(!RTL&&q.has('tour'))until(()=>D).then(()=>setTimeout(()=>tourStart(q.get('tour')),2500));   // after the page's own first daf has settled
 else if(!RTL&&!prefs.tourSeen)until(()=>D,15000).then(ok=>{if(!ok||prefs.tourSeen||tourAt>=0)return;setTimeout(()=>{if(!prefs.tourSeen&&tourAt<0)tourStart()},2500)});   // a first visit opens on the tour
 function show(k){const f=HELP_SHOW[k];if(f)Promise.resolve(f()).catch(e=>console.warn('help',k,e))}
 window.helpShow=show;
