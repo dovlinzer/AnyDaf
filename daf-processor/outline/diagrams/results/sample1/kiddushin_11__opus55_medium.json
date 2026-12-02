@@ -1,0 +1,157 @@
+{
+ "daf": "kiddushin_11",
+ "spec": "kiddushin_11:opus55_medium",
+ "diagrams": [
+  {
+   "lines": {
+    "from": "11a.6",
+    "to": "11a.9"
+   },
+   "section": "s2",
+   "title": "Why do Beit Shammai require a dinar for betrothal?",
+   "shape": "answers",
+   "context": {
+    "kind": "mishnah",
+    "line": "11a.6",
+    "text": "A woman can be betrothed with money. Beit Shammai say the minimum is one dinar. Beit Hillel say one *perutah*, the smallest copper coin, or anything worth a *perutah*, is enough."
+   },
+   "question": {
+    "kind": "question",
+    "line": "11a.6",
+    "text": "What is Beit Shammai's reason for setting the minimum at a dinar, about 192 *perutot*, when Beit Hillel accept a single *perutah*?"
+   },
+   "tries": [
+    {
+     "outcome": "stands",
+     "answer": {
+      "kind": "answer",
+      "who": "R. Zeira",
+      "line": "11a.6",
+      "text": "A woman is particular about her dignity (*makpedet al atzmah*). She does not agree to be betrothed for less than a dinar."
+     },
+     "steps": [
+      {
+       "kind": "challenge",
+       "who": "Abaye",
+       "line": "11a.7",
+       "text": "R. Yannai's daughters insisted on three *kav* of dinars. On this reasoning, if one of them took a single dinar from a man, she would not be betrothed. That cannot be right."
+      },
+      {
+       "kind": "defense",
+       "who": "R. Zeira",
+       "line": "11a.8",
+       "text": "If she knowingly takes the money, she has given up her dignity, and the betrothal holds. The rule covers cases where she could not see the amount: he betrothed her at night, or she sent an agent without naming a sum."
+      }
+     ]
+    },
+    {
+     "outcome": "stands",
+     "answer": {
+      "kind": "answer",
+      "who": "Rav Yosef",
+      "line": "11a.9",
+      "text": "Rav Asi taught that money in the Torah is Tyrian coinage, while money set by the Rabbis is provincial coinage, worth an eighth as much. Betrothal money comes from the Torah, and the smallest Tyrian silver coin is a dinar."
+     },
+     "steps": []
+    }
+   ],
+   "key_point": "R. Zeira grounds the dinar in the woman's presumed wishes, so it applies only when she did not see what she received. Rav Yosef grounds it in an objective rule about Torah coinage, a rule the Gemara goes on to test. (A third reason, R. Shimon ben Lakish's, comes at 11b.9.)",
+   "id": "kiddushin_11-d1"
+  },
+  {
+   "lines": {
+    "from": "11a.10",
+    "to": "11b.8"
+   },
+   "section": "s3",
+   "title": "Is all money in the Torah Tyrian coinage?",
+   "shape": "search",
+   "context": {
+    "kind": "context",
+    "line": "11a.10",
+    "text": "Rav Yehuda quotes Rav Asi: every sum of money mentioned in the Torah is in Tyrian coinage, and every sum set by the Rabbis is in provincial coinage, worth an eighth of the Tyrian."
+   },
+   "question": {
+    "kind": "question",
+    "line": "11a.10",
+    "text": "Is it really a fixed principle that wherever the Torah says \"money,\" it means at least a Tyrian silver coin?"
+   },
+   "tries": [
+    {
+     "outcome": "rejected",
+     "answer": {
+      "kind": "assumption",
+      "line": "11a.10",
+      "text": "Every mention of money in the Torah means Tyrian silver."
+     },
+     "steps": [
+      {
+       "kind": "challenge",
+       "source": "mishnah",
+       "line": "11b.1",
+       "text": "The verse on deposits speaks of \"money.\" Yet the oath for partial admission needs only a claim of two silver *ma'ah* and an admission worth a *perutah*."
+      },
+      {
+       "kind": "defense",
+       "line": "11b.2",
+       "text": "That amount is learned from \"money\" being paired with \"vessels\": vessels means at least two, so money means two coins, and both must be of some value."
+      },
+      {
+       "kind": "challenge",
+       "source": "mishnah",
+       "line": "11b.3",
+       "text": "Second-tithe money (\"bind up the money\") may be copper coins. Hekdesh redeemed with \"money\" is redeemed even for something worth a *perutah* (Shmuel)."
+      },
+      {
+       "kind": "defense",
+       "line": "11b.4",
+       "text": "\"*The* money\" in the tithe verse widens it to any coin, and hekdesh learns from tithe through the shared word \"money.\""
+      },
+      {
+       "kind": "challenge",
+       "source": "mishnah",
+       "line": "11b.5",
+       "text": "Betrothal money is learned from \"taking\" at Ephron's field. Yet Beit Hillel accept a *perutah*, so Rav Asi would hold only like Beit Shammai."
+      }
+     ]
+    },
+    {
+     "outcome": "stands",
+     "answer": {
+      "kind": "shift",
+      "line": "11b.6",
+      "text": "Rav Asi actually said that only a set amount of money in the Torah is Tyrian. Unspecified \"money,\" as in betrothal, can be any coin."
+     },
+     "steps": [
+      {
+       "kind": "challenge",
+       "source": "mishnah",
+       "line": "11b.7",
+       "text": "The Torah's set sums are already taught in Bekhorot: 5 *sela* for a firstborn, 30 for a slave, 50 for rape or seduction, 100 for a defamer, all in Tyrian coin. So Rav Asi adds nothing."
+      },
+      {
+       "kind": "defense",
+       "source": "baraita",
+       "line": "11b.8",
+       "text": "His point is the rabbinic half. The fine of one *sela* for striking someone is a provincial *sela* (*isteira*), worth half a dinar, not a Tyrian *sela* of four dinars."
+      }
+     ]
+    }
+   ],
+   "key_point": "Only fixed sums in the Torah are Tyrian; fixed sums of the Rabbis are provincial coinage at an eighth of the value. Unspecified Torah \"money\" can be as little as a *perutah*, so this rule no longer explains Beit Shammai's dinar.",
+   "id": "kiddushin_11-d2"
+  }
+ ],
+ "skipped": [
+  {
+   "title": "R. Shimon ben Lakish: the dinar learned from the Hebrew maidservant",
+   "lines": {
+    "from": "11b.9",
+    "to": "11b.10"
+   },
+   "section": "s8",
+   "reason": "A single derivation (the Hebrew maidservant deducts from her price, which a *perutah* cannot allow) with one rejoinder. The discussion continues past this text."
+  }
+ ],
+ "problems": []
+}

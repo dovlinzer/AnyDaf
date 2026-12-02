@@ -1,0 +1,72 @@
+```json
+{"sugyot": [
+ {
+  "lines": {"from": "4a.15", "to": "4a.18"},
+  "section": "s1",
+  "title": "Does handing over the admitted part cancel the oath?",
+  "shape": "contest",
+  "context": {
+   "kind": "context",
+   "text": "A lender claims 100. The borrower admits 50, hands it over on the spot with \"*heilakh*\" (here you are), and denies the other 50. By Torah law one who admits part of a claim (*modeh be'miktzat*) swears on the rest, but one who denies all of it (*kofer ha'kol*) does not swear. In the garment Mishnah, two people each hold half a garment, and each swears before they split it."
+  },
+  "positions": [
+   {
+    "position": {"kind": "position", "who": "R. Chiya", "era": "amora", "line": "4a.15", "text": "*Heilakh* is still a partial admission, so the borrower must swear on the 50 he denies."},
+    "steps": [
+     {"kind": "proof", "source": "mishnah", "line": "4a.15", "text": "In the garment Mishnah, the half each person holds is plainly his, as if the other had said \"here you are.\" Yet the Mishnah still has him swear on the other half."}
+    ],
+    "outcome": "stands"
+   },
+   {
+    "position": {"kind": "position", "who": "Rav Sheshet", "era": "amora", "line": "4a.16", "text": "*Heilakh* is exempt. The 50 handed over count as already in the lender's hands. On the remaining 50 the borrower admits nothing, so he is a full denier and does not swear."},
+    "steps": [
+     {"kind": "challenge", "source": "mishnah", "line": "4a.17", "text": "In the garment Mishnah each side already holds his half, which is like *heilakh*, yet each swears."},
+     {"kind": "defense", "line": "4a.17", "text": "The garment oath is a rabbinic enactment for that case alone. It says nothing about the Torah oath."},
+     {"kind": "challenge", "who": "R. Chiya", "line": "4a.18", "text": "Granted that it is rabbinic, the Sages model their oaths on Torah oaths. If *heilakh* were exempt by Torah law, the garment oath would have no Torah counterpart at all."}
+    ],
+    "outcome": "open"
+   }
+  ],
+  "key_point": "Both sides agree the garment oath is rabbinic. They disagree on whether it needs a Torah model, which exists only if *heilakh* obligates an oath by Torah law."
+ },
+ {
+  "lines": {"from": "4a.19", "to": "4b.10"},
+  "section": "s5",
+  "title": "Does the note with no amount decide the heilakh dispute?",
+  "shape": "contest",
+  "context": {
+   "kind": "context",
+   "text": "R. Chiya holds that a borrower who hands over the part he admits (\"*heilakh*\", here you are) must still swear on the rest. Rav Sheshet exempts him. A promissory note that names no amount proves at least the minimum it implies, 2 dinars, so admitting those 2 is treated like *heilakh*."
+  },
+  "source": {
+   "kind": "baraita",
+   "line": "4b.1",
+   "text": "A note records a loan of \"dinars\" with no number. The lender claims 5 and the borrower admits 3. R. Shimon b. Elazar: he admitted part of the claim, so he swears. R. Akiva: he is like one returning a lost item, since the note binds him only for 2, so he is exempt."
+  },
+  "positions": [
+   {
+    "position": {"kind": "position", "who": "R. Chiya", "era": "amora", "line": "4a.19", "text": "*Heilakh* obligates an oath."},
+    "steps": [
+     {"kind": "challenge", "source": "baraita", "line": "4b.2", "text": "R. Shimon b. Elazar requires an oath because the borrower said 3. So admitting only the note's 2 would be exempt, and those 2 are like *heilakh*."},
+     {"kind": "defense", "line": "4b.3", "text": "Perhaps admitting 2 also obligates. The baraita speaks of 3 only to reject R. Akiva's exemption."},
+     {"kind": "challenge", "line": "4b.4", "text": "If admitting 2 obligated too, R. Shimon b. Elazar would have said \"even this one swears,\" not give the reason that he admitted part."},
+     {"kind": "defense", "line": "4b.5", "text": "Admitting 2 is exempt, but not because it is *heilakh*. Here the note supports the borrower. Alternatively, a note creates a *shibud karka'ot* (lien on land), and there is no oath over denying a debt secured on land."},
+     {"kind": "challenge", "line": "4b.10", "text": "Once R. Akiva is read as exempting one who admits 2, R. Chiya seems refuted again."},
+     {"kind": "defense", "line": "4b.10", "text": "The same two answers apply: the note supports him, or the debt is a lien on land."}
+    ],
+    "outcome": "stands"
+   },
+   {
+    "position": {"kind": "position", "who": "Rav Sheshet", "era": "amora", "line": "4b.7", "text": "*Heilakh* is exempt from an oath."},
+    "steps": [
+     {"kind": "challenge", "source": "baraita", "line": "4b.7", "text": "Some argue from R. Akiva, who exempts the borrower because he said 3. So admitting only the note's 2, which is like *heilakh*, would obligate an oath."},
+     {"kind": "defense", "line": "4b.8", "text": "Admitting 2 is also exempt. R. Akiva speaks of 3 only to reject R. Shimon b. Elazar's view that this is a partial admission."},
+     {"kind": "defense", "line": "4b.9", "text": "This reading is the reasonable one. If admitting 2 obligated an oath, any borrower would say 3 to count as returning a lost item and escape the oath, so R. Akiva could not exempt 3."}
+    ],
+    "outcome": "stands"
+   }
+  ],
+  "key_point": "Admitting the 2 dinars a note already proves is exempt for reasons of its own (the note's support or the land lien), so the baraita decides nothing about *heilakh* either way."
+ }
+]}
+```

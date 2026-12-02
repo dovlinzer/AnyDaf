@@ -1,0 +1,161 @@
+```json
+{"sugyot": [
+ {
+  "lines": {"from": "10b.15", "to": "10b.16"},
+  "section": "s1",
+  "title": "Where do Ravina's and Rav Samma's reasons part ways?",
+  "shape": "dispute",
+  "context": {
+   "kind": "context",
+   "text": "A *chatzer* (courtyard) can steal for its owner, even though normally an agent cannot act for someone in a sin (*ein shaliach li-dvar aveirah*). Ravina explains that the rule applies only when the agent is himself bound by the prohibition, and a courtyard is not. Rav Samma explains that it applies only when the agent could choose to refuse, and a courtyard cannot."
+  },
+  "source": {
+   "kind": "statement",
+   "line": "10b.15",
+   "text": "There is no agency for a sin: when an agent sins at another's instruction, the agent is liable and the one who sent him is not. The two amoraim read this rule's reason differently."
+  },
+  "positions": [
+   {"who": "Ravina", "line": "10b.16", "kind": "position", "text": "The sender escapes liability only when the agent is himself subject to the prohibition. An agent not bound by it acts fully for the sender."},
+   {"who": "Rav Samma", "line": "10b.16", "kind": "position", "text": "The sender escapes liability whenever the agent was free to do it or refuse, whether or not the prohibition binds the agent."}
+  ],
+  "cases": [
+   {
+    "label": "A kohen sends an Israelite to betroth a divorcée for him",
+    "outcomes": [
+     {"text": "The kohen is **liable**: the Israelite is not bound by the kohen's prohibition", "tag": "applies", "line": "10b.16"},
+     {"text": "The kohen is **not liable**: the Israelite could have refused", "tag": "not-applies", "line": "10b.16"}
+    ]
+   },
+   {
+    "label": "A man tells a woman to round the corners of a minor boy's head",
+    "outcomes": [
+     {"text": "The man is **liable**: women are not bound by this prohibition", "tag": "applies", "line": "10b.16"},
+     {"text": "The man is **not liable**: she could have refused", "tag": "not-applies", "line": "10b.16"}
+    ]
+   }
+  ],
+  "key_point": "The two reasons differ when the agent is not bound by the prohibition but still has the choice to refuse."
+ },
+ {
+  "lines": {"from": "10b.17", "to": "11a.4"},
+  "section": "s2",
+  "title": "What do R. Yannai and Abba Kohen Bardela really dispute?",
+  "shape": "answers",
+  "context": {
+   "kind": "context",
+   "text": "Abba Kohen Bardela says a minor girl has no courtyard and no four cubits that acquire for her; R. Yannai says she has. The Gemara explained the dispute as whether a courtyard works as an extension of one's hand (a minor has a hand) or as an agent (a minor cannot appoint one)."
+  },
+  "question": {
+   "kind": "question",
+   "line": "10b.17",
+   "text": "A baraita derives from \"and he gives it in her hand\" that a bill of divorce placed on a woman's roof, courtyard or enclosure also divorces her. So the courtyard comes from \"hand\", and no one can hold otherwise. What, then, is the dispute?",
+   "source": "baraita"
+  },
+  "tries": [
+   {
+    "outcome": "stands",
+    "answer": {"kind": "answer", "line": "10b.18", "text": "For a bill of divorce, all agree the courtyard is her hand. They dispute a found item: R. Yannai derives found items from divorce, and Abba Kohen Bardela does not."},
+    "steps": []
+   },
+   {
+    "outcome": "stands",
+    "answer": {"kind": "answer", "line": "11a.2", "text": "All agree a minor girl acquires a found item through her courtyard, derived from divorce. They dispute a minor boy: R. Yannai derives the boy from the girl, and Abba Kohen Bardela does not."},
+    "steps": []
+   },
+   {
+    "outcome": "stands",
+    "answer": {"kind": "answer", "line": "11a.4", "text": "There is no dispute. Each made a separate statement about a different matter, one about a bill of divorce and one about a found item, and the two statements do not conflict."},
+    "steps": []
+   }
+  ],
+  "key_point": "Since a courtyard surely counts as a woman's hand for a bill of divorce, the only open question is whether that carries over to found items or to a minor boy."
+ },
+ {
+  "lines": {"from": "11a.5", "to": "11a.5"},
+  "section": "s5",
+  "title": "Mishnah: a field acquires an animal that cannot escape",
+  "shape": "none",
+  "reason": "The Mishnah states its rulings directly, with no argument."
+ },
+ {
+  "lines": {"from": "11a.6", "to": "11a.8"},
+  "section": "s7",
+  "title": "Why must the owner stand beside his field?",
+  "shape": "none",
+  "reason": "This is a short clarification. A secured courtyard acquires without the owner's knowledge; an unsecured field acquires only while he stands beside it."
+ },
+ {
+  "lines": {"from": "11a.9", "to": "11a.20"},
+  "section": "s8",
+  "title": "Which word shows the town case is not a Torah edict?",
+  "shape": "search",
+  "context": {
+   "kind": "baraita",
+   "line": "11a.12",
+   "text": "To prove that an open field acquires only while the owner stands beside it, the Gemara reads a baraita on the forgotten sheaf (*shikhchah*). A sheaf the owner remembered and later forgot is not *shikhchah* if he is in the field, because his field acquires it for him. If he is in town, it is *shikhchah*."
+  },
+  "question": {
+   "kind": "challenge",
+   "line": "11a.14",
+   "text": "Perhaps field and town differ only by a Torah edict, and not because of courtyard acquisition. To exclude this, some word in the verse must include a sheaf forgotten in town as *shikhchah*."
+  },
+  "tries": [
+   {
+    "outcome": "rejected",
+    "answer": {"kind": "answer", "line": "11a.15", "he": "לֹא תָּשׁוּב לְקַחְתּוֹ", "ref": "Deuteronomy 24:19", "text": "\"You shall not go back to take it\" includes a sheaf forgotten in town."},
+    "steps": [
+     {"kind": "challenge", "line": "11a.16", "text": "That phrase is needed to make taking the forgotten sheaf a prohibition."},
+     {"kind": "defense", "line": "11a.17", "text": "For the prohibition, \"you shall not take it\" would have been enough. The extra words \"go back\" include the town."},
+     {"kind": "challenge", "line": "11a.18", "source": "mishnah", "text": "\"Go back\" is needed for the Mishnah in Pe'ah: a sheaf behind the reaper is *shikhchah* and one ahead of him is not, since only the first requires going back."}
+    ]
+   },
+   {
+    "outcome": "stands",
+    "answer": {"kind": "answer", "who": "Rav Ashi", "line": "11a.20", "he": "יִהְיֶה", "ref": "Deuteronomy 24:19", "text": "\"It shall be\" for the stranger includes a sheaf forgotten in town. So the field rule comes from courtyard acquisition, as Shmuel said."},
+    "steps": []
+   }
+  ],
+  "key_point": "The town is not excluded from *shikhchah* by verse, so the field–town difference must come from the field acquiring only while the owner stands there."
+ },
+ {
+  "lines": {"from": "11a.21", "to": "11a.21"},
+  "section": "s11",
+  "title": "Ulla and Rabba bar bar Chana agree with Shmuel",
+  "shape": "none",
+  "reason": "These are two parallel statements with no argument."
+ },
+ {
+  "lines": {"from": "11a.22", "to": "11b.7"},
+  "section": "s12",
+  "title": "How did Rabban Gamliel's tithes pass to sages on a ship?",
+  "shape": "answers",
+  "context": {
+   "kind": "context",
+   "text": "Ulla holds that a field acquires for a person only while he stands beside it. On a ship, Rabban Gamliel gave the tithe he would measure out to R. Yehoshua, and the poor tithe to R. Akiva for the poor, renting each of them its place. Ulla brushed off R. Abba's challenge from this story without answering it."
+  },
+  "question": {
+   "kind": "challenge",
+   "who": "R. Abba",
+   "line": "11b.2",
+   "source": "mishnah",
+   "text": "R. Yehoshua and R. Akiva were on the ship, far from the field, yet the rented place acquired the tithes for them. This contradicts Ulla's requirement."
+  },
+  "tries": [
+   {
+    "outcome": "stands",
+    "answer": {"kind": "answer", "who": "A sage in Sura", "line": "11b.4", "text": "The tithes did not pass through a courtyard. Rabban Gamliel transferred them as movables along with the rented land (*kinyan agav*), which needs no one standing nearby. R. Zeira accepted this; R. Abba did not."},
+    "steps": [
+     {"kind": "challenge", "who": "Rava", "line": "11b.5", "text": "Had the tithes been his to transfer, a cloth exchange (*chalifin*) would have done. He owned only the right to choose the recipient (*tovat hana'ah*), which is not property. That right cannot pass by exchange, so it cannot pass with land either. It must have been a courtyard."},
+     {"kind": "defense", "line": "11b.6", "text": "The Torah requires tithes to be given. Exchange is a form of sale, so it was unfit; movables passing with land are a strong form of giving. So it was *agav*, and Ulla stands."}
+    ]
+   },
+   {
+    "outcome": "stands",
+    "answer": {"kind": "answer", "who": "Rav Pappa", "line": "11b.7", "text": "Even if a courtyard acquired the tithes, here another person was actively transferring them (*da'at acheret makneh*). This differs from a found item, so the recipients need not stand beside the field."},
+    "steps": []
+   }
+  ],
+  "key_point": "Standing beside the field is required for ownerless finds; a deliberate gift, by *agav* or by a giver's intent, does not need it."
+ }
+]}
+```

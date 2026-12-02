@@ -1,0 +1,162 @@
+```json
+{"sugyot": [
+ {
+  "lines": {"from": "12a.1", "to": "12a.1"},
+  "section": "s1",
+  "title": "Which animals may not redeem a firstborn donkey",
+  "shape": "none",
+  "reason": "The Mishnah gives a list of rulings and R. Eliezer's short disagreement. The Gemara examines these rulings in the sugyot that follow."
+ },
+ {
+  "lines": {"from": "12a.2", "to": "12a.4"},
+  "section": "s2",
+  "title": "Source of the Mishnah's exclusions",
+  "shape": "none",
+  "reason": "A short attribution to ben Bag Bag with one clarification. The same two derivations, \"lamb\"–\"lamb\" and the doubled \"you shall redeem,\" are drawn in full in the next sugya, where they become the ground of the ben pekua dispute."
+ },
+ {
+  "lines": {"from": "12a.5", "to": "12a.9"},
+  "section": "s4",
+  "title": "May a ben pekua redeem a firstborn donkey?",
+  "shape": "dispute",
+  "context": {
+    "kind": "context",
+    "line": "12a.5",
+    "text": "A *ben pekua* is a fetus taken alive from its mother after she was ritually slaughtered. R. Meir requires it to be slaughtered on its own, so for him it is a full lamb. The question is for the Rabbis, who hold that its mother's slaughter permits it. Is it like slaughtered meat in a pot, which the Mishnah excludes, or a lamb, since it runs about?"
+  },
+  "source": {
+    "kind": "verse",
+    "ref": "Exodus 13:13; 34:20",
+    "line": "12a.8",
+    "text": "\"A lamb\" is learned from the Pesach offering by a *gezeirah shavah* (a verbal analogy), which excludes the types listed in the Mishnah. The doubled \"you shall redeem\" includes female, blemished and older lambs. The question is which derivation governs a *ben pekua*."
+  },
+  "positions": [
+    {
+      "who": "Mar Zutra",
+      "line": "12a.9",
+      "text": "The doubled \"you shall redeem\" cannot include everything the Pesach excludes. If it did, the \"lamb\"–\"lamb\" analogy would serve no purpose. A *ben pekua* is unfit for the Pesach, so it stays excluded.",
+      "era": "amora"
+    },
+    {
+      "who": "Rav Ashi",
+      "line": "12a.9",
+      "text": "The comparison to the Pesach has already been limited, since male, unblemished and first-year are not required. The doubled \"you shall redeem\" includes a *ben pekua* as well.",
+      "era": "amora"
+    }
+  ],
+  "cases": [
+    {
+      "label": "Redeeming a firstborn donkey with a ben pekua",
+      "outcomes": [
+        {"text": "**Not a valid redemption**", "tag": "invalid", "line": "12a.7"},
+        {"text": "**Valid redemption**", "tag": "valid", "line": "12a.7"}
+      ]
+    }
+  ],
+  "key_point": "Both agree the Pesach analogy is partly overridden by \"you shall redeem.\" They disagree on whether it is overridden far enough to admit a ben pekua."
+ },
+ {
+  "lines": {"from": "12a.10", "to": "12a.19"},
+  "section": "s5",
+  "title": "Is a lookalike lamb like a hybrid for the Rabbis?",
+  "shape": "search",
+  "context": {
+    "kind": "context",
+    "line": "12a.10",
+    "text": "A *nidmeh* is a lamb born to two sheep that looks like another species, such as a goat. R. Eliezer allows even a sheep-goat hybrid to redeem a firstborn donkey, so for him a *nidmeh* is surely allowed. The Rabbis forbid a hybrid."
+  },
+  "question": {
+    "kind": "question",
+    "line": "12a.11",
+    "text": "According to the Rabbis, may a *nidmeh* be used to redeem a firstborn donkey, or is it treated like a hybrid?"
+  },
+  "tries": [
+    {
+      "outcome": "rejected",
+      "answer": {
+        "kind": "proof",
+        "source": "baraita",
+        "line": "12a.12",
+        "text": "A baraita says that a cow's goat-like offspring may not be used to redeem, which implies that a ewe's goat-like offspring may. For R. Eliezer this would be obvious, so the baraita must follow the Rabbis, who would then allow a *nidmeh*."
+      },
+      "steps": [
+        {
+          "kind": "deflection",
+          "line": "12a.13",
+          "text": "The baraita follows R. Eliezer. Its point is the cow case itself: we go by the mother, so the offspring counts as a calf and not as a goat."
+        }
+      ]
+    },
+    {
+      "outcome": "rejected",
+      "answer": {
+        "kind": "proof",
+        "source": "baraita",
+        "who": "Rabba bar Shmuel",
+        "line": "12a.17",
+        "text": "A baraita says the Rabbis treated a ewe's goat-like offspring as a hybrid. Offerings, firstborn status and tithe are each already covered by their own verses, so the baraita must be about redeeming a firstborn donkey."
+      },
+      "steps": [
+        {
+          "kind": "deflection",
+          "line": "12a.18",
+          "text": "The baraita is about tithe, where the offspring has some of its mother's features. One might have thought it is tithed by the \"passing\"–\"passing\" analogy to the firstborn. It teaches that tithe follows the \"under\"–\"under\" analogy to offerings, which excludes it."
+        }
+      ]
+    }
+  ],
+  "key_point": "Neither baraita settles the Rabbis' view of a lookalike lamb: one is about following the mother, the other about tithe."
+ },
+ {
+  "lines": {"from": "12a.20", "to": "12b.1"},
+  "section": "s8",
+  "title": "May a redeemed disqualified offering redeem a firstborn donkey?",
+  "shape": "search",
+  "context": {
+    "kind": "context",
+    "line": "12a.22",
+    "text": "Consecrated animals that became unfit and were redeemed (*pesulei ha'mukdashin*) may be eaten, but they may not be shorn or worked. For R. Yehuda the firstborn donkey is forbidden for benefit. One might say its forbidden status must pass to the lamb, and a prohibition cannot take effect on one already there. Or the redemption may only remove the donkey's prohibition without passing anything on."
+  },
+  "question": {
+    "kind": "question",
+    "line": "12a.20",
+    "text": "May a firstborn donkey be redeemed with a redeemed disqualified consecrated lamb?"
+  },
+  "tries": [
+    {
+      "outcome": "rejected",
+      "answer": {
+        "kind": "assumption",
+        "line": "12a.21",
+        "text": "For R. Shimon there is no question. He permits benefit from the firstborn donkey, so nothing forbidden passes to the lamb, and such a lamb may be used. The doubt arises only for R. Yehuda."
+      },
+      "steps": [
+        {
+          "kind": "challenge",
+          "line": "12b.1",
+          "text": "The verse comparing these animals to a gazelle and a hart applies to them under every view, so R. Shimon must exclude them too."
+        }
+      ]
+    },
+    {
+      "outcome": "stands",
+      "answer": {
+        "kind": "shift",
+        "who": "Rav Mari b. Rav Kahana",
+        "ref": "Deuteronomy 12:15",
+        "he": "כַּצְּבִי וְכָאַיָּל",
+        "line": "12a.24",
+        "text": "The Torah says such animals are \"like the gazelle and like the hart.\" A gazelle or a hart cannot redeem a firstborn donkey, so neither can these. This holds for R. Yehuda and R. Shimon alike."
+      },
+      "steps": []
+    }
+  ],
+  "rule": {
+    "kind": "rule",
+    "line": "12b.1",
+    "text": "One may not redeem a firstborn donkey with redeemed disqualified consecrated animals, according to both R. Yehuda and R. Shimon."
+  },
+  "key_point": "The question does not need the principle that one prohibition cannot take effect on another: the verse makes such animals like wild animals, which never redeem a firstborn donkey."
+ }
+]}
+```

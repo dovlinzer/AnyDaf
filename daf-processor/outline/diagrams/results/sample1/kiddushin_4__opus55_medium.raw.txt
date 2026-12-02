@@ -1,0 +1,140 @@
+```json
+{"sugyot": [
+{
+ "lines": {"from": "3b.8", "to": "4a.2"},
+ "section": "s1",
+ "title": "Why does a na'arah's betrothal money go to her father?",
+ "shape": "search",
+ "context": {"kind": "context", "text": "A father receives the betrothal money of his daughter while she is a minor. A *na'arah* (a girl between twelve and twelve and a half) can accept betrothal herself, so perhaps she should betroth herself and keep the money. The Gemara looks for a source that the money still goes to her father."},
+ "question": {"kind": "question", "text": "What source shows that a *na'arah*'s betrothal money belongs to her father, even though she can accept betrothal herself?"},
+ "tries": [
+  {"outcome": "rejected",
+   "answer": {"kind": "assumption", "line": "3b.8", "ref": "Numbers 30:17", "he": "בִּנְעֻרֶיהָ בֵּית אָבִיהָ", "text": "The verse calls her \"in her youth, in her father's house.\" This would mean every benefit of her youth belongs to her father."},
+   "steps": [
+    {"kind": "challenge", "who": "Rav Huna", "line": "3b.8", "text": "Rav Huna, citing Rav, learns that a daughter's earnings go to her father from a different verse, \"if a man sells his daughter as a maidservant.\" He would not need that verse if \"in her youth\" covered all her benefits."},
+    {"kind": "challenge", "line": "3b.9", "text": "So \"in her youth\" speaks only of annulling her vows. It says nothing about betrothal money, and money matters are not learned from ritual matters."}
+   ]},
+  {"outcome": "rejected",
+   "answer": {"kind": "answer", "line": "3b.10", "text": "Learn it from the fine paid for raping a *na'arah*, which the Torah gives to her father."},
+   "steps": [
+    {"kind": "challenge", "line": "3b.10", "text": "A fine is a special penalty. Ordinary money matters are not learned from fines."}
+   ]},
+  {"outcome": "rejected",
+   "answer": {"kind": "answer", "line": "3b.11", "text": "Learn it from the payments for her humiliation and degradation after a rape. These also go to her father, and they are real compensation, not a fine."},
+   "steps": [
+    {"kind": "challenge", "line": "3b.11", "text": "Those payments are a special case, because the father has his own stake in them. He himself could marry her to a man afflicted with boils, humiliating her and lowering her value."}
+   ]},
+  {"outcome": "stands",
+   "answer": {"kind": "shift", "line": "3b.12", "ref": "Exodus 21:11", "he": "אֵין כָּסֶף", "text": "The source is \"without money.\" No money goes to this master when the maidservant goes free, which implies that money goes to another master. The departure this contrasts must be like hers: leaving the person who has authority over her. That is her father, when she is betrothed."},
+   "steps": [
+    {"kind": "challenge", "line": "4a.2", "text": "The two departures are not alike. A freed maidservant leaves her master entirely. A betrothed girl stays under her father's authority until she is handed over to the *chuppah* (wedding canopy)."},
+    {"kind": "defense", "line": "4a.2", "source": "mishnah", "text": "She does leave his authority with regard to vows. The Mishnah rules that a betrothed *na'arah*'s vows are annulled by her father and her husband together, not by her father alone."}
+   ]}
+ ],
+ "key_point": "Vows, fines and the rape payments each fail as a source for ordinary money; \"without money\" works because betrothal is a departure from the father's authority, like the maidservant's departure from her master."
+},
+{
+ "lines": {"from": "4a.3", "to": "4a.8"},
+ "section": "s6",
+ "title": "How can \"ein kesef\" teach two laws?",
+ "shape": "other",
+ "proposed": {"name": "method chain", "description": "An answer rests on an interpretive method, and the Gemara then asks where that method comes from, brings a precedent, defends the precedent against a challenge, and traces the method further back to its textual basis. It is drawn as one vertical chain in which each question hangs from the answer it probes, so the reader sees how far back the justification goes."},
+ "context": {"kind": "context", "text": "The Gemara has just learned the father's right to his daughter's betrothal money from \"without money\" (*ein kesef*): no money goes to this master, but money goes to another master."},
+ "tree": [
+  {"box": {"kind": "question", "line": "4a.3", "source": "baraita", "text": "A baraita already uses this verse. \"She shall go out for nothing\" frees the maidservant at adulthood, and \"without money\" frees her when she becomes a *na'arah*. How can \"without money\" also teach the father's right?"},
+   "then": [
+    {"box": {"kind": "answer", "who": "Ravina", "line": "4a.4", "he": "אֵין כָּסֶף", "text": "For the baraita's law alone, the verse could have written *en* without a *yod*. The full spelling *ein* adds a second teaching: no money to this master, but money to another master, her father."},
+     "then": [
+      {"box": {"kind": "question", "line": "4a.5", "text": "Where else is the *yod* in *ein* expounded this way?"},
+       "then": [
+        {"box": {"kind": "proof", "source": "baraita", "line": "4a.6", "ref": "Leviticus 22:13", "he": "וְזֶרַע אֵין לָהּ", "text": "A kohen's daughter who was widowed or divorced and \"has no child\" may eat *terumah* again. *Ein* is read *ayein lah*, \"examine her\": this includes grandchildren, and again includes children of flawed lineage such as *mamzerim*."},
+         "then": [
+          {"box": {"kind": "challenge", "line": "4a.7", "text": "One reading cannot teach two cases, and it was already used for grandchildren."},
+           "then": [
+            {"box": {"kind": "defense", "line": "4a.7", "text": "Grandchildren need no verse, since children's children count as children. The reading teaches only the case of children of flawed lineage."},
+             "then": [
+              {"box": {"kind": "question", "line": "4a.8", "text": "How does the tanna know that the *yod* in *ein* is extra and may be expounded?"},
+               "then": [
+                {"box": {"kind": "answer", "line": "4a.8", "text": "The word *me'en* (\"refuses\") is written without a *yod* both for Balaam (Numbers 22:14) and for the *yavam* (Deuteronomy 25:7). Here *ein* has a *yod*, so the letter is extra and comes to be expounded."},
+                 "then": []}
+               ]}
+             ]}
+           ]}
+         ]}
+       ]}
+     ]}
+   ]}
+ ],
+ "key_point": "An extra letter in a word can carry a second teaching alongside the word's plain meaning, and the Gemara traces that method back to how the same word is spelled elsewhere."
+},
+{
+ "lines": {"from": "4a.9", "to": "4a.10"},
+ "section": "s9",
+ "title": "Why the father's two rights each need a verse",
+ "shape": "none",
+ "reason": "A short note that neither right follows from the other: betrothal money is not toiled for, while earnings repay the father's support. It has no argument to draw."
+},
+{
+ "lines": {"from": "4a.11", "to": "4b.2"},
+ "section": "s10",
+ "title": "Why free the maidservant at adulthood as well?",
+ "shape": "search",
+ "context": {"kind": "baraita", "line": "4a.11", "text": "\"She shall go out for nothing\" refers to adulthood, and \"without money\" refers to youth. A Hebrew maidservant goes free when she becomes a *na'arah* or when she becomes an adult."},
+ "question": {"kind": "question", "line": "4a.11", "text": "She already goes free when she becomes a *na'arah*, before she is an adult. Why does the verse need to free her at adulthood?"},
+ "tries": [
+  {"outcome": "rejected",
+   "answer": {"kind": "answer", "who": "Rabba", "line": "4a.12", "text": "Each phrase fixes the other's meaning. With one phrase we would apply it to the smaller novelty, adulthood, so the second phrase is needed for youth. Likewise with *terumah*: \"hired worker\" shows that \"tenant\" (Leviticus 22:10) means the slave whose ear was pierced and who stays until the Jubilee, not the slave who serves six years."},
+   "steps": [
+    {"kind": "challenge", "who": "Abaye", "line": "4a.16", "text": "The tenant and the hired worker are two different people, and the Torah sometimes spells out what a *kal va'chomer* (a fortiori inference) would teach. The maidservant is one person. Once she has gone free as a *na'arah*, she is no longer with her master as an adult, so the adulthood phrase has nothing to teach."}
+   ]},
+  {"outcome": "rejected",
+   "answer": {"kind": "answer", "who": "Abaye", "line": "4a.18", "text": "The adulthood phrase is for an *aylonit*, a woman who never shows signs of puberty and passes straight from minor to adult at twenty. Without it we might think she goes free only on reaching youth, which she never does."},
+   "steps": [
+    {"kind": "challenge", "who": "Mar bar Rav Ashi", "line": "4a.20", "text": "That follows by *kal va'chomer*. The signs of puberty do not release her from her father, yet they release her from her master. Adulthood releases her from her father completely, so it surely releases her from her master."}
+   ]},
+  {"outcome": "stands",
+   "answer": {"kind": "answer", "who": "Mar bar Rav Ashi", "line": "4a.21", "text": "The phrase teaches that an *aylonit* may be sold as a maidservant at all. We might have thought a sale is valid only for a girl who will reach youth and be freed by it."},
+   "steps": [
+    {"kind": "challenge", "line": "4b.2", "text": "The Torah sometimes spells out what a *kal va'chomer* would teach, so Abaye's reading should not be set aside for that reason."},
+    {"kind": "defense", "line": "4b.2", "text": "That explanation is used only when there is no better way to account for the verse. Here there is a better one: the law of selling an *aylonit*."}
+   ]}
+ ],
+ "key_point": "A phrase that seems redundant is given the most substantial new law it can teach; \"the verse spells out a kal va'chomer\" is a last resort."
+},
+{
+ "lines": {"from": "4b.3", "to": "4b.7"},
+ "section": "s14",
+ "title": "Why betrothal by money needs \"when a man takes\"",
+ "shape": "search",
+ "context": {"kind": "context", "text": "The Gemara learned betrothal by money from the maidservant verse \"without money.\" A baraita gives a different source and then asks whether a verse is needed at all."},
+ "question": {"kind": "question", "line": "4b.4", "text": "Does betrothal by money need a verse, or would a *kal va'chomer* from the Hebrew maidservant be enough?"},
+ "tries": [
+  {"outcome": "rejected",
+   "answer": {"kind": "answer", "line": "4b.4", "text": "A Hebrew maidservant cannot be acquired through intercourse, yet she is acquired with money. A wife can be acquired through intercourse, so she should surely be acquired with money too."},
+   "steps": [
+    {"kind": "challenge", "line": "4b.5", "text": "A *yevamah* (a widow bound to her late husband's brother) is acquired through intercourse, yet she cannot be acquired with money."},
+    {"kind": "defense", "line": "4b.5", "text": "A *yevamah* cannot be acquired with a document either. A wife can be acquired with a document, so the *yevamah* is no counterexample."},
+    {"kind": "challenge", "who": "Rav Ashi", "line": "4b.7", "text": "The comparison fails from the start. A maidservant can go free by paying money, so money can also acquire her. A wife cannot be released with money."}
+   ]},
+  {"outcome": "stands",
+   "answer": {"kind": "answer", "line": "4b.3", "source": "baraita", "ref": "Deuteronomy 24:1; Genesis 23:13", "he": "כִּי יִקַּח אִישׁ אִשָּׁה", "text": "\"When a man takes a woman\": taking means with money, as Avraham said of Ephron's field, \"I will give money for the field; take it from me.\""},
+   "steps": []}
+ ],
+ "key_point": "A maidservant is both acquired and released with money, but a wife cannot be released with money, so betrothal by money must come from a verse."
+},
+{
+ "lines": {"from": "4b.8", "to": "4b.9"},
+ "section": "s17",
+ "title": "Why both \"without money\" and \"when a man takes\"?",
+ "shape": "sources",
+ "context": {"kind": "context", "text": "Betrothal by money has now been learned from two verses: \"she shall go out without money\" and \"when a man takes a woman.\" The Gemara explains why each is needed."},
+ "sources": [
+  {"kind": "verse", "ref": "Exodus 21:11", "he": "וְיָצְאָה חִנָּם", "line": "4b.8", "text": "\"She shall go out for nothing\" teaches that while she is not yet an adult, her father receives the betrothal money. Alone, it does not say who gives the money to whom, so a woman might give money and betroth a man."},
+  {"kind": "verse", "ref": "Deuteronomy 24:1", "he": "כִּי יִקַּח אִישׁ", "line": "4b.9", "text": "\"When a man takes,\" not \"when she takes\": only the man gives money and betroths. Alone, it would suggest the money the husband gives always belongs to her."}
+ ],
+ "rule": {"kind": "rule", "text": "In betrothal by money the man gives the money, and until she is an adult her father receives it."},
+ "why_all": "\"When a man takes\" alone would give the money to the woman. \"Without money\" alone would allow a woman to give money and betroth a man. Each verse closes the gap the other leaves.",
+ "key_point": "One verse fixes who gives the betrothal money, the other who receives it."
+}
+]}
+```

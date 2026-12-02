@@ -1,0 +1,435 @@
+{
+ "daf": "shabbat_21",
+ "spec": "shabbat_21:opus55",
+ "diagrams": [
+  {
+   "lines": {
+    "from": "21a.5",
+    "to": "21a.8"
+   },
+   "section": "s6",
+   "title": "Does a little good oil make unfit oil usable?",
+   "shape": "other",
+   "proposed": {
+    "name": "ruling under challenges",
+    "description": "A question receives a ruling, and the Gemara then raises several independent sources against that ruling, each answered in turn. Some answers draw a further challenge. The question and ruling sit at the top, each challenge forms its own branch below, and its defenses and any follow-up challenges chain downward within that branch."
+   },
+   "tree": [
+    {
+     "box": {
+      "kind": "question",
+      "who": "Abaye",
+      "line": "21a.5",
+      "text": "May one add a small amount of good oil to an oil that is unfit for the Shabbat lamp, and light with the mixture? Or do we forbid it, for fear he will come to light the unfit oil by itself?"
+     },
+     "then": [
+      {
+       "box": {
+        "kind": "answer",
+        "who": "Rabba",
+        "line": "21a.5",
+        "text": "One may not light the mixture. Since the unfit oil may not be lit, no distinction is made for a mixture."
+       },
+       "then": [
+        {
+         "box": {
+          "kind": "challenge",
+          "source": "baraita",
+          "who": "Abaye",
+          "line": "21a.6",
+          "text": "A Tosefta forbids a fit wick wrapped around unfit material. Yet Rabban Shimon b. Gamliel reports that his father's house wrapped a wick around a nut and lit it. A real practice outweighs a bare ruling, so mixing fit with unfit seems permitted."
+         },
+         "then": [
+          {
+           "box": {
+            "kind": "defense",
+            "line": "21a.7",
+            "text": "The nut served only to float the wick, not as fuel. The whole Tosefta is Rabban Shimon b. Gamliel's: wrapping the two together in order to burn them is forbidden, but using the unfit material as a float is permitted."
+           },
+           "then": []
+          }
+         ]
+        },
+        {
+         "box": {
+          "kind": "challenge",
+          "source": "statement",
+          "who": "Rav",
+          "line": "21a.8",
+          "text": "Rav Beruna, citing Rav, rules that one may add any amount of good oil to melted fat or dissolved fish innards and light with the mixture."
+         },
+         "then": [
+          {
+           "box": {
+            "kind": "defense",
+            "line": "21a.8",
+            "text": "Melted fat and dissolved innards are drawn up by the wick on their own. They were banned only by decree, lest they be confused with fat and innards that are not melted. The decree did not cover them once good oil is added."
+           },
+           "then": [
+            {
+             "box": {
+              "kind": "challenge",
+              "line": "21a.8",
+              "text": "Then let the Sages also forbid the mixture, lest one light melted fat with no oil added."
+             },
+             "then": [
+              {
+               "box": {
+                "kind": "defense",
+                "line": "21a.8",
+                "text": "The ban on melted fat is itself a decree, and the Sages do not add one decree to protect another."
+               },
+               "then": []
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "context": {
+    "kind": "context",
+    "text": "The Mishnah lists oils that may not be used in the Shabbat lamp, among them tar, wax and kik oil. Rabba explains that the wick does not draw these oils up properly, so the flame burns poorly and a person may come to adjust it on Shabbat."
+   },
+   "key_point": "An oil that cannot draw by its nature is not made usable by mixing in good oil. Material banned only by a protective decree may be mixed, because no second decree is added on top of the first.",
+   "id": "shabbat_21-d1"
+  },
+  {
+   "lines": {
+    "from": "21a.12",
+    "to": "21b.1"
+   },
+   "section": "s15",
+   "title": "May Shabbat-unfit wicks and oils be used for Hanukkah?",
+   "shape": "dispute",
+   "context": {
+    "kind": "context",
+    "text": "The wicks and oils banned for the Shabbat lamp burn poorly, and one may come to adjust the flame. The question is whether the same ban applies to Hanukkah lights. Each amora's view follows from two premises: must a light that goes out be relit, and may one use its light?"
+   },
+   "source": {
+    "kind": "context",
+    "text": "The wicks and oils the Sages forbade for the Shabbat lamp, used for the Hanukkah light on a weekday and on Shabbat."
+   },
+   "positions": [
+    {
+     "who": "Rav Huna",
+     "line": "21a.12",
+     "era": "amora",
+     "text": "(Explained by Rava) If it goes out, one **must relight** it, so it must burn well from the start. One **may use** its light, so on Shabbat one might adjust it."
+    },
+    {
+     "who": "Rav Chisda",
+     "line": "21a.12",
+     "era": "amora",
+     "text": "If it goes out, one **need not relight** it. But one **may use** its light, so on Shabbat one might adjust it in order to use the light."
+    },
+    {
+     "who": "Rav",
+     "line": "21b.1",
+     "era": "amora",
+     "text": "(Explained by R. Yirmeya, also reported in R. Yochanan's name) One **need not relight** it, and one **may not use** its light, so there is no reason to adjust it."
+    }
+   ],
+   "cases": [
+    {
+     "label": "Weekday nights of Hanukkah",
+     "outcomes": [
+      {
+       "text": "**Forbidden**",
+       "tag": "forbidden",
+       "line": "21a.12"
+      },
+      {
+       "text": "**Permitted**",
+       "tag": "permitted",
+       "line": "21a.12"
+      },
+      {
+       "text": "**Permitted**",
+       "tag": "permitted",
+       "line": "21b.1"
+      }
+     ]
+    },
+    {
+     "label": "Hanukkah on Shabbat",
+     "outcomes": [
+      {
+       "text": "**Forbidden**",
+       "tag": "forbidden",
+       "line": "21a.12"
+      },
+      {
+       "text": "**Forbidden**",
+       "tag": "forbidden",
+       "line": "21a.12"
+      },
+      {
+       "text": "**Permitted**",
+       "tag": "permitted",
+       "line": "21b.1"
+      }
+     ]
+    }
+   ],
+   "key_point": "The ban follows two separate concerns: relighting makes a poor wick a weekday problem, and permission to use the light makes it a Shabbat problem.",
+   "id": "shabbat_21-d2"
+  },
+  {
+   "lines": {
+    "from": "21b.3",
+    "to": "21b.4"
+   },
+   "section": "s17",
+   "title": "Must an extinguished Hanukkah light be relit?",
+   "shape": "answers",
+   "context": {
+    "kind": "context",
+    "text": "Rav Chisda and Rav hold that if a Hanukkah light goes out, one need not relight it."
+   },
+   "question": {
+    "kind": "question",
+    "source": "baraita",
+    "line": "21b.3",
+    "text": "A baraita says the mitzva of the Hanukkah light runs from sunset until traffic leaves the market. That seems to mean the light must burn the whole time, so one who sees it go out must relight it."
+   },
+   "tries": [
+    {
+     "outcome": "stands",
+     "answer": {
+      "kind": "answer",
+      "line": "21b.3",
+      "text": "The baraita gives the window for lighting. One who did not light at sunset may still light until traffic ends."
+     },
+     "steps": []
+    },
+    {
+     "outcome": "stands",
+     "answer": {
+      "kind": "answer",
+      "line": "21b.3",
+      "text": "The baraita gives the measure of oil. One must put in enough to burn until traffic ends, but if the light goes out sooner, he need not relight it."
+     },
+     "steps": [
+      {
+       "kind": "note",
+       "who": "R. Yochanan",
+       "line": "21b.4",
+       "text": "Traffic ends when the Tadmor merchants leave. They sold kindling wood and were the last to leave the market."
+      }
+     ]
+    }
+   ],
+   "key_point": "The time span in the baraita sets when to light or how much oil to use, not a duty to keep the light burning.",
+   "id": "shabbat_21-d3"
+  },
+  {
+   "lines": {
+    "from": "21b.5",
+    "to": "21b.7"
+   },
+   "section": "s20",
+   "title": "How many lights on each night of Hanukkah?",
+   "shape": "dispute",
+   "context": {
+    "kind": "context",
+    "text": "The basic mitzva is one light for each household. The mehadrin, those who beautify the mitzva, light one for each person in the house. The mehadrin min hamehadrin, the most meticulous, change the number each night."
+   },
+   "source": {
+    "kind": "baraita",
+    "line": "21b.5",
+    "text": "For the mehadrin min hamehadrin, the number of lights changes each night. Beit Shammai and Beit Hillel disagree on which way it changes."
+   },
+   "positions": [
+    {
+     "who": "Beit Shammai",
+     "line": "21b.5",
+     "era": "tanna",
+     "text": "Count **down** from eight. One explanation: the lights match the days still to come. The other: they follow the Sukkot bulls, which decrease each day. An elder in Sidon who followed Beit Shammai gave this second reason."
+    },
+    {
+     "who": "Beit Hillel",
+     "line": "21b.5",
+     "era": "tanna",
+     "text": "Count **up** from one. One explanation: the lights match the days already passed. The other: in holiness one rises and does not descend. The Sidon elder who followed Beit Hillel gave this second reason."
+    }
+   ],
+   "cases": [
+    {
+     "label": "First night",
+     "outcomes": [
+      {
+       "text": "8 lights",
+       "line": "21b.5"
+      },
+      {
+       "text": "1 light",
+       "line": "21b.5"
+      }
+     ]
+    },
+    {
+     "label": "Eighth night",
+     "outcomes": [
+      {
+       "text": "1 light",
+       "line": "21b.5"
+      },
+      {
+       "text": "8 lights",
+       "line": "21b.5"
+      }
+     ]
+    }
+   ],
+   "key_point": "Both schools tie the number of lights to the days. The two explanations (reported by Ulla from Eretz Yisrael) differ on whether each count rests on simple counting or on a principle: the Sukkot bulls or rising in holiness.",
+   "id": "shabbat_21-d4"
+  },
+  {
+   "lines": {
+    "from": "21b.11",
+    "to": "21b.12"
+   },
+   "section": "s26",
+   "title": "Why is the storekeeper exempt for a Hanukkah lamp?",
+   "shape": "search",
+   "context": {
+    "kind": "mishnah",
+    "line": "21b.11",
+    "text": "A camel loaded with flax passes in the street. The flax enters a shop, catches fire from the storekeeper's lamp, and burns the building. The camel owner is liable. If the storekeeper had placed his lamp outside, he is liable. R. Yehuda: if it was a Hanukkah lamp, the storekeeper is exempt."
+   },
+   "question": {
+    "kind": "question",
+    "line": "21b.12",
+    "text": "The camel owner could argue that the storekeeper should have placed the lamp higher than a camel and its rider. Why then is the storekeeper exempt?"
+   },
+   "tries": [
+    {
+     "outcome": "rejected",
+     "answer": {
+      "kind": "answer",
+      "who": "Ravina",
+      "line": "21b.12",
+      "text": "(Citing Rabba) The mitzva is to place the Hanukkah lamp within ten handbreadths of the ground, so the storekeeper could not have placed it higher."
+     },
+     "steps": [
+      {
+       "kind": "challenge",
+       "line": "21b.12",
+       "text": "The exemption does not prove this. It can be explained without any height requirement, so no rule about ten handbreadths can be learned from it."
+      }
+     ]
+    },
+    {
+     "outcome": "stands",
+     "answer": {
+      "kind": "answer",
+      "line": "21b.12",
+      "text": "The lamp may be placed higher. But R. Yehuda did not want to require that, since too great a burden would lead people to give up the mitzva."
+     },
+     "steps": []
+    }
+   ],
+   "key_point": "R. Yehuda's exemption may rest on not overburdening those who keep the mitzva, so it does not establish a height limit for the lamp.",
+   "id": "shabbat_21-d5"
+  }
+ ],
+ "skipped": [
+  {
+   "title": "What are tar and wax?",
+   "lines": {
+    "from": "20b.15",
+    "to": "21a.1"
+   },
+   "section": "s1",
+   "reason": "Two definitions by Rami bar Avin and a one-line note on why they matter for buying and selling."
+  },
+  {
+   "title": "Unfit materials may fuel a bonfire",
+   "lines": {
+    "from": "21a.2",
+    "to": "21a.2"
+   },
+   "section": "s3",
+   "reason": "A single Tosefta ruling with no argument."
+  },
+  {
+   "title": "What is kik oil?",
+   "lines": {
+    "from": "21a.3",
+    "to": "21a.3"
+   },
+   "section": "s4",
+   "reason": "Three identifications of a plant or bird and a description of the plant. It is a lexical clarification, not an argument."
+  },
+  {
+   "title": "Why the wicks and oils are unfit",
+   "lines": {
+    "from": "21a.4",
+    "to": "21a.4"
+   },
+   "section": "s5",
+   "reason": "One statement by Rabba giving the reason for each half of the Mishnah's list."
+  },
+  {
+   "title": "Unfit wicks and oils in the Temple menorah",
+   "lines": {
+    "from": "21a.9",
+    "to": "21a.11"
+   },
+   "section": "s10",
+   "reason": "Rami bar Chama's teaching followed by two short challenges, each turned aside in a line (special lanterns at the water-drawing celebration; linen garments only). Too slight to need a picture."
+  },
+  {
+   "title": "Abaye and learning absorbed in youth",
+   "lines": {
+    "from": "21b.2",
+    "to": "21b.2"
+   },
+   "section": "s16",
+   "reason": "A short story about how Abaye received the teaching, with no argument."
+  },
+  {
+   "title": "Where to place the Hanukkah lamp",
+   "lines": {
+    "from": "21b.8",
+    "to": "21b.8"
+   },
+   "section": "s23",
+   "reason": "A baraita listing placements (outside the doorway, at a window, on the table in danger) with no argument."
+  },
+  {
+   "title": "An additional light for use",
+   "lines": {
+    "from": "21b.9",
+    "to": "21b.9"
+   },
+   "section": "s24",
+   "reason": "A single ruling by Rava with its exceptions."
+  },
+  {
+   "title": "What is Hanukkah?",
+   "lines": {
+    "from": "21b.10",
+    "to": "21b.10"
+   },
+   "section": "s25",
+   "reason": "A narrative from Megillat Ta'anit told straight through."
+  },
+  {
+   "title": "Twenty cubits, and the empty pit",
+   "lines": {
+    "from": "21b.13",
+    "to": "22a.1"
+   },
+   "section": "s26",
+   "reason": "Two statements in one chain of transmission: a Hanukkah lamp above twenty cubits is invalid, and an aggadic reading of the pit Joseph was thrown into. Neither has an argument."
+  }
+ ],
+ "problems": []
+}

@@ -1,0 +1,230 @@
+{
+ "daf": "kiddushin_2",
+ "spec": "kiddushin_2:opus55_medium",
+ "diagrams": [
+  {
+   "lines": {
+    "from": "2a.3",
+    "to": "2b.2"
+   },
+   "section": "s5",
+   "title": "Why 'acquired' here but 'betroths' in chapter two?",
+   "shape": "other",
+   "proposed": {
+    "name": "question chain",
+    "description": "A question gets an answer, and the answer then raises a follow-up question, which gets its own answer. The proofs for an answer can sit beside the follow-up. It is drawn as a vertical chain of question and answer pairs, with the proofs supporting an answer branching off to the side."
+   },
+   "context": {
+    "kind": "context",
+    "text": "Our Mishnah says \"a woman is acquired (*nikneit*),\" using the language of buying. The Mishnah that opens the next chapter (42a) says \"a man betroths (*mekadesh*).\""
+   },
+   "tree": [
+    {
+     "box": {
+      "kind": "question",
+      "line": "2a.3",
+      "text": "Why does this Mishnah speak of acquiring, while the next chapter speaks of betrothing?"
+     },
+     "then": [
+      {
+       "box": {
+        "kind": "answer",
+        "line": "2a.3",
+        "text": "This Mishnah teaches betrothal with money (*kesef*). Money is learned from a purchase that the Torah calls an acquisition, so it uses the language of acquisition."
+       },
+       "then": [
+        {
+         "box": {
+          "kind": "proof",
+          "source": "verse",
+          "line": "2a.4",
+          "ref": "Deuteronomy 24:1; Genesis 23:13",
+          "he": "כִּי יִקַּח אִישׁ אִשָּׁה",
+          "text": "Money is learned by a *gezerah shavah* (verbal analogy) on \"taking.\" A man \"takes\" a wife, and Avraham says \"take\" the money for Efron's field. Since the field was bought with money, a woman can be betrothed with money."
+         },
+         "then": [
+          {
+           "box": {
+            "kind": "proof",
+            "source": "verse",
+            "line": "2a.5",
+            "ref": "Genesis 25:10",
+            "he": "הַשָּׂדֶה אֲשֶׁר קָנָה אַבְרָהָם",
+            "text": "That taking of the field is called an acquisition: \"the field which Avraham acquired.\""
+           },
+           "then": []
+          },
+          {
+           "box": {
+            "kind": "proof",
+            "source": "verse",
+            "line": "2b.1",
+            "ref": "Jeremiah 32:44",
+            "he": "שָׂדוֹת בַּכֶּסֶף יִקְנוּ",
+            "text": "Alternatively, \"they shall acquire fields with money\" shows that buying a field with money is called an acquisition."
+           },
+           "then": []
+          }
+         ]
+        },
+        {
+         "box": {
+          "kind": "question",
+          "line": "2b.2",
+          "text": "If so, the next chapter should also say \"a man acquires.\""
+         },
+         "then": [
+          {
+           "box": {
+            "kind": "answer",
+            "line": "2b.2",
+            "text": "The tractate opens in the Torah's language of acquiring and then moves to the Sages' language. The Sages call it *kiddushin* (consecration) because the husband forbids her to everyone else, like consecrated property (*hekdesh*)."
+           },
+           "then": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "key_point": "Betrothal by money is modeled on Avraham's purchase of a field, which is why the Mishnah begins with the Torah's language of acquisition before turning to the Sages' term, *kiddushin*.",
+   "id": "kiddushin_2-d1"
+  },
+  {
+   "lines": {
+    "from": "2b.3",
+    "to": "2b.5"
+   },
+   "section": "s8",
+   "title": "Why is the woman the subject: 'is acquired'?",
+   "shape": "answers",
+   "context": {
+    "kind": "context",
+    "text": "Our Mishnah makes the woman the subject: \"a woman is acquired… and she acquires herself.\" The next chapter makes the man the subject: \"a man betroths.\""
+   },
+   "question": {
+    "kind": "question",
+    "line": "2b.3",
+    "text": "Why doesn't this Mishnah also say \"a man acquires,\" with the man as the subject?"
+   },
+   "tries": [
+    {
+     "outcome": "stands",
+     "answer": {
+      "kind": "answer",
+      "line": "2b.3",
+      "text": "The second clause, \"she acquires herself\" (is freed), is about her, so the first clause is also phrased about her."
+     },
+     "steps": [
+      {
+       "kind": "challenge",
+       "line": "2b.4",
+       "text": "The Mishnah could keep the man as the subject of both clauses: \"the man acquires her and releases her.\""
+      },
+      {
+       "kind": "defense",
+       "line": "2b.4",
+       "text": "That wording fails when the husband dies. He does not release her; Heaven does. So the release cannot be described as his act."
+      }
+     ]
+    },
+    {
+     "outcome": "stands",
+     "answer": {
+      "kind": "answer",
+      "line": "2b.5",
+      "text": "\"The man acquires\" could suggest he can betroth her even against her will. \"The woman is acquired\" teaches that betrothal works only with her consent (*mida'atah*)."
+     },
+     "steps": []
+    }
+   ],
+   "key_point": "The woman is the subject either because she is the one who is later freed, or to teach that betrothal requires her consent.",
+   "id": "kiddushin_2-d2"
+  },
+  {
+   "lines": {
+    "from": "2b.6",
+    "to": "2b.9"
+   },
+   "section": "s11",
+   "title": "Is 'derekh' (way) feminine or masculine?",
+   "shape": "contradiction",
+   "context": {
+    "kind": "context",
+    "line": "2b.6",
+    "text": "The Mishnah says \"three (*shalosh*) ways,\" in the feminine. The Gemara explains that *derekh*, \"way,\" is a feminine noun."
+   },
+   "sides": [
+    {
+     "kind": "verse",
+     "line": "2b.6",
+     "ref": "Exodus 18:20",
+     "he": "אֶת הַדֶּרֶךְ יֵלְכוּ בָהּ",
+     "text": "\"The way in which (*bah*, feminine) they must walk\" treats *derekh* as feminine, and so does our Mishnah's *shalosh derakhim*."
+    },
+    {
+     "kind": "verse",
+     "line": "2b.7",
+     "ref": "Deuteronomy 28:7",
+     "he": "וּבְשִׁבְעָה דְרָכִים יָנוּסוּ לְפָנֶיךָ",
+     "text": "\"They shall flee before you seven (*shiv'ah*, masculine) ways\" treats *derekh* as masculine, and so does the Mishnah \"a *zav* (a man with a genital discharge) is examined in seven (*shiv'ah*) ways.\""
+    }
+   ],
+   "clash": "One verse treats *derekh* as feminine and another as masculine, and one Mishnah does the same against the other.",
+   "clash_line": "2b.7",
+   "tries": [
+    {
+     "outcome": "stands",
+     "answer": {
+      "kind": "answer",
+      "line": "2b.8",
+      "text": "The verses do not contradict. Exodus speaks of the way of Torah, and Torah is feminine (\"the Torah of the Lord is perfect,\" *temimah*). Deuteronomy speaks of war, which is a man's way, so it uses the masculine."
+     },
+     "assign": [
+      "The way of Torah, which is feminine",
+      "War, which is men's business"
+     ],
+     "steps": []
+    },
+    {
+     "outcome": "stands",
+     "answer": {
+      "kind": "answer",
+      "line": "2b.9",
+      "text": "The Mishnahs do not contradict either. Ours speaks of a woman, so it uses the feminine. The *zav* Mishnah speaks of a man: only men are examined, because a woman becomes impure even when the flow has an outside cause."
+     },
+     "assign": [
+      "A woman being betrothed",
+      "The examination of a man"
+     ],
+     "steps": []
+    }
+   ],
+   "key_point": "The gender of *derekh* follows the subject it describes: Torah and a woman take the feminine, war and the *zav*'s examination take the masculine.",
+   "id": "kiddushin_2-d3"
+  }
+ ],
+ "skipped": [
+  {
+   "title": "How a woman is betrothed and freed",
+   "lines": {
+    "from": "2a.1",
+    "to": "2a.2"
+   },
+   "section": "s1",
+   "reason": "The Mishnah gives a list of rulings: three ways in, two ways out, the dinar/perutah dispute, and the parallel rules for a yevamah. The Gemara's discussion follows in the next sugyot."
+  },
+  {
+   "title": "Why 'ways' and not 'matters'?",
+   "lines": {
+    "from": "2b.10",
+    "to": "2b.10"
+   },
+   "section": "s14",
+   "reason": "A short clarification: the Mishnah says \"ways\" rather than the masculine \"matters\" because it includes intercourse, which Proverbs 30:19 calls a \"way.\""
+  }
+ ],
+ "problems": []
+}

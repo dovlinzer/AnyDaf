@@ -405,19 +405,25 @@ def pages_index(pages: dict) -> dict:
 # Argument diagrams (daf-processor/diagram_pass.py), for now the reviewed pilot: one file per outline version
 # (results/pilot/<key>__<tag>.json), plus the hand-written worked examples for a daf's default outline.
 DIAGRAMS = DP / "outline" / "diagrams"
-WITH_DIAGRAMS = "pilot2"  # --diagrams RUN: the results folder whose diagrams go on the site ("none": leave them out)
+WITH_DIAGRAMS = "sample1"  # --diagrams RUN: the results folder whose diagrams go on the site ("none": leave them out)
 
 
 def attach_diagrams(key, tag, outline, order):
     """Put each diagram on its section: the one it names, else the deepest section whose lines hold its first line."""
-    files = [DIAGRAMS / "results" / WITH_DIAGRAMS / f"{key}__{tag or 'opus55'}.json"]
-    if not tag:
-        files.append(DIAGRAMS / "examples" / f"{key}.json")
+    # Diagrams belong to the Gemara, not to an outline version: whichever outline a run read, every English version
+    # of the daf shows them, each in the section that holds its first line. The section a run named is used only in
+    # the version it read (section ids differ between versions). Hebrew outlines get none (the diagrams are English).
+    if tag == "he":
+        return 0
     ds = []
-    for f in files:
+    for f in sorted((DIAGRAMS / "results" / WITH_DIAGRAMS).glob(f"{key}__*.json")):
+        own = f.stem.split("__", 1)[1] == (tag or "opus55")
+        j = json.loads(f.read_text(encoding="utf-8"))
+        ds += [dg if own else {k: v for k, v in dg.items() if k != "section"} for dg in j.get("diagrams") or []]
+    if not tag and not ds:
+        f = DIAGRAMS / "examples" / f"{key}.json"
         if f.exists():
-            j = json.loads(f.read_text(encoding="utf-8"))
-            ds += j["diagrams"] if "diagrams" in j else [j]
+            ds.append(json.loads(f.read_text(encoding="utf-8")))
     if not ds:
         return 0
     nodes = []

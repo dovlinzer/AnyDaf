@@ -1,0 +1,181 @@
+```json
+{"sugyot": [
+ {
+  "lines": {"from": "10b.31", "to": "11a.3"},
+  "section": "s2",
+  "title": "Must the redemption lamb be worth a shekel?",
+  "shape": "dispute",
+  "context": {
+   "kind": "context",
+   "line": "10b.31",
+   "text": "The baraita reads the repeated \"you shall redeem\" as two teachings: a firstborn donkey may be redeemed at once, and with a lamb of any value. R. Yosei bar Yehuda says no redemption may be for less than a shekel. The Gemara asks where his shekel comes from. If he compares the donkey to a firstborn son, he should require five *sela*. If he does not compare them, nothing points to a shekel."
+  },
+  "source": {
+   "kind": "verse",
+   "ref": "Leviticus 27:25",
+   "he": "וְכׇל עֶרְכְּךָ יִהְיֶה בְּשֶׁקֶל הַקֹּדֶשׁ",
+   "line": "10b.32",
+   "text": "\"And all your valuations shall be with the shekel of the Sanctuary.\" Rava gives this verse as R. Yosei bar Yehuda's source; the Rabbis limit its scope."
+  },
+  "positions": [
+   {"who": "R. Yosei bar Yehuda", "line": "10b.32", "kind": "position", "text": "The verse sets a floor for every valuation: no assessed redemption may be less than a shekel, including the lamb for a firstborn donkey."},
+   {"who": "The Rabbis", "line": "11a.1", "kind": "position", "text": "The verse speaks only of a poor man who vowed a person's valuation and cannot afford it. He pays at least a shekel, and the floor applies nowhere else."}
+  ],
+  "cases": [
+   {
+    "label": "Redeeming a firstborn donkey with a lamb worth less than a shekel",
+    "outcomes": [
+     {"text": "**Not a valid redemption**", "tag": "invalid", "line": "10b.31"},
+     {"text": "**Valid**, since any value suffices", "tag": "valid", "line": "11a.1"}
+    ]
+   }
+  ],
+  "rule": {
+   "kind": "rule",
+   "who": "Rav Nachman",
+   "line": "11a.2",
+   "text": "The *halakha* follows the Rabbis. Rav Yosef adds that even a lean lamb worth a *ma'ah* will do. This needed saying, since one might have thought so little value, or so poor an animal, would not count."
+  },
+  "key_point": "The shekel floor in the valuations passage is read either as a general rule for all redemptions or as a rule only for the poor man's vow, and the law follows the narrow reading."
+ },
+ {
+  "lines": {"from": "11a.4", "to": "11a.6"},
+  "section": "s4",
+  "title": "Any value, or a ragya worth three dinars?",
+  "shape": "contradiction",
+  "context": {
+   "kind": "context",
+   "line": "11a.4",
+   "text": "R. Yehuda Nesia sent his firstborn donkey to R. Tarfon and asked how much he must give the priest. R. Tarfon cited the Sages: a generous person gives a lamb worth a *sela* (4 dinars), a miserly person one worth a shekel (2 dinars), and an average person one worth a *ragya* (3 dinars, \"close to here and close to there\")."
+  },
+  "sides": [
+   {"kind": "rule", "who": "Rav Nachman", "line": "11a.2", "text": "The *halakha* follows the Rabbis: the lamb may be of any value, even a lean lamb worth a *ma'ah*."},
+   {"kind": "rule", "who": "Rava", "line": "11a.5", "text": "The *halakha* is a *ragya*: the lamb must be worth three dinars."}
+  ],
+  "clash": "One ruling allows a lamb of any value, while the other sets the standard at three dinars.",
+  "clash_line": "11a.6",
+  "tries": [
+   {
+    "outcome": "stands",
+    "answer": {"kind": "answer", "line": "11a.6", "text": "Rava's *ragya* is the instruction given to someone who comes to ask what to give. Rav Nachman's ruling covers someone who already redeemed on his own: his redemption is valid even with a lamb worth a *ma'ah*."},
+    "assign": ["One who acted on his own (after the fact)", "One who comes to consult (from the outset)"],
+    "steps": []
+   }
+  ],
+  "key_point": "Any lamb is valid after the fact, but the recommended standard when one asks is a lamb worth three dinars."
+ },
+ {
+  "lines": {"from": "11a.7", "to": "11a.10"},
+  "section": "s5",
+  "title": "Can redeeming with the donkey's value fit R. Yehuda?",
+  "shape": "search",
+  "context": {
+   "kind": "context",
+   "line": "11a.7",
+   "text": "Reish Lakish: someone who has a firstborn donkey but no lamb may redeem it with something worth the donkey's value. Earlier (9a), R. Yehuda held that the Torah insists on a lamb and that the donkey is forbidden in benefit until redeemed. R. Shimon disagreed."
+  },
+  "question": {"kind": "question", "line": "11a.7", "text": "Since R. Yehuda insists that the redemption be done with a lamb, whose view does Reish Lakish's ruling follow?"},
+  "tries": [
+   {
+    "outcome": "rejected",
+    "answer": {"kind": "assumption", "who": "Rav Acha", "line": "11a.8", "text": "The ruling follows R. Shimon alone."},
+    "steps": [
+     {"kind": "challenge", "who": "Ravina", "line": "11a.9", "text": "The *halakha* follows R. Yehuda against R. Shimon. The unattributed Mishnah also follows R. Yehuda: it has a doubtful firstborn donkey redeemed and the lamb kept. Reish Lakish would then be ruling against both."}
+    ]
+   },
+   {
+    "outcome": "stands",
+    "answer": {"kind": "shift", "who": "Ravina", "line": "11a.10", "text": "Even R. Yehuda agrees. A firstborn donkey should not be stricter than *hekdesh* (consecrated property), which is redeemed with anything of equal value. The Torah gave the lamb as a leniency, so that the owner can pay less than the donkey is worth. It is not an exclusive requirement."},
+    "steps": [
+     {"kind": "note", "who": "Rav Nachman son of Rav Yosef", "line": "11a.10", "text": "In practice he redeemed a firstborn donkey with boiled vegetables worth its value."}
+    ]
+   }
+  ],
+  "rule": {"kind": "rule", "line": "11a.10", "text": "A firstborn donkey may be redeemed with a lamb of any value, or with any goods worth the donkey's full value."},
+  "key_point": "The lamb is a leniency added on top of the basic redemption by value, so value works even for R. Yehuda."
+ },
+ {
+  "lines": {"from": "11a.11", "to": "11a.16"},
+  "section": "s8",
+  "title": "Who keeps a donkey that a stranger redeemed?",
+  "shape": "search",
+  "context": {
+   "kind": "context",
+   "line": "11a.12",
+   "text": "Rav Huna: if someone redeems another person's firstborn donkey, the redemption is valid. For R. Shimon the donkey is permitted in benefit even before redemption, so it plainly stays the owner's. The question arises for R. Yehuda, who holds it is forbidden in benefit until it is redeemed."
+  },
+  "question": {"kind": "question", "line": "11a.11", "text": "According to R. Yehuda, once a stranger has redeemed the donkey, does it belong to the redeemer or to the original owner?"},
+  "tries": [
+   {
+    "outcome": "rejected",
+    "answer": {"kind": "answer", "line": "11a.13", "text": "It is like *hekdesh*, where \"he will give the money and it will be assured to him\": whoever pays the redemption acquires the item. So the redeemer takes the donkey."},
+    "steps": [
+     {"kind": "challenge", "source": "baraita", "who": "Rav Nachman", "line": "11a.14", "text": "A baraita: one who steals an unredeemed firstborn donkey pays double to the owner, since the owner will have it after redemption. This must be R. Yehuda's view, because for R. Shimon the owner has it even now. Double payment applies to theft \"from the man's house,\" never to theft from *hekdesh*. So the donkey is not like *hekdesh*."}
+    ]
+   },
+   {
+    "outcome": "stands",
+    "answer": {"kind": "answer", "line": "11a.13", "text": "The owner may redeem a valuable donkey with a cheap lamb and keep the difference, so he holds a stake in it. That makes it unlike *hekdesh*, and the donkey stays the owner's."},
+    "steps": []
+   }
+  ],
+  "key_point": "Because the thief owes double to the owner, the unredeemed donkey is the owner's property and not *hekdesh*, so a stranger's redemption frees it but does not make it his."
+ },
+ {
+  "lines": {"from": "11a.17", "to": "11a.19"},
+  "section": "s12",
+  "title": "Which lamb enters the pen to be tithed?",
+  "shape": "none",
+  "reason": "A short clarification. The lamb cannot be the priest's, since a gift is exempt from the animal tithe. The case is an Israelite who redeems ten doubtful donkeys, and the baraita supports Rav Nachman."
+ },
+ {
+  "lines": {"from": "11a.20", "to": "11a.25"},
+  "section": "s13",
+  "title": "Inherited through a priest grandfather: separate but keep",
+  "shape": "none",
+  "reason": "Two parallel rulings of Rav Nachman, one on donkeys and one on untithed produce, with a brief explanation of why both are needed. There is no argument to diagram."
+ },
+ {
+  "lines": {"from": "11a.26", "to": "11b.3"},
+  "section": "s16",
+  "title": "Buying smoothed untithed produce from a gentile",
+  "shape": "none",
+  "reason": "A single ruling with a short clarification. A Jew must have done the smoothing, because a gentile's own grain is exempt as not \"your grain.\" The buyer tithes because the land stays obligated, and keeps the tithes because the priest had no claim against the gentile."
+ },
+ {
+  "lines": {"from": "11b.4", "to": "11b.9"},
+  "section": "s17",
+  "title": "Produce from a gentile: give the terumah or keep it?",
+  "shape": "contradiction",
+  "context": {
+   "kind": "mishnah",
+   "line": "11b.6",
+   "text": "Mishnah *Demai*: produce deposited with a gentile is treated as the gentile's own produce when returned; R. Shimon says it is *demai* (doubtfully tithed). R. Elazar explains that all agree one must separate the gifts. The dispute is over giving them to the priest. The first *tanna* holds the gentile surely exchanged the produce, so the priest must get the *terumah*. R. Shimon treats it as doubtful, so the owner keeps it."
+  },
+  "sides": [
+   {"kind": "statement", "who": "R. Elazar", "line": "11b.7", "text": "As Abaye infers from R. Elazar: when the gentile certainly exchanged the produce, everyone agrees the *terumah* must be given to a priest."},
+   {"kind": "statement", "who": "R. Chanina", "line": "11b.7", "text": "One who buys smoothed untithed produce from a gentile separates the tithes but keeps them himself."}
+  ],
+  "clash": "Produce that certainly came from a gentile is given to the priest in one teaching and kept by the owner in the other.",
+  "clash_line": "11b.7",
+  "tries": [
+   {
+    "outcome": "stands",
+    "answer": {"kind": "answer", "who": "Rav Dimi", "line": "11b.8", "text": "The Mishnah's *terumah* that goes to the priest is *terumah gedolah*. R. Chanina's portion that the owner keeps is *terumat ma'aser*, the tithe taken from the tithe."},
+    "assign": ["*Terumah gedolah*: given to the priest", "*Terumat ma'aser*: kept by the buyer"],
+    "steps": [
+     {"kind": "proof", "source": "verse", "who": "Abaye (citing R. Yehoshua b. Levi)", "ref": "Numbers 18:26", "he": "כִּי תִקְחוּ מֵאֵת בְּנֵי יִשְׂרָאֵל", "line": "11b.9", "text": "\"When you take from the children of Israel\": *terumat ma'aser* is given to a priest only from produce bought from Jews. From produce bought from a gentile it is not given."}
+    ]
+   }
+  ],
+  "key_point": "Produce from a gentile still owes *terumah gedolah* to the priest, but the verse exempts its *terumat ma'aser* from being given."
+ },
+ {
+  "lines": {"from": "11b.10", "to": "11b.11"},
+  "section": "s18",
+  "title": "The redemption lamb that died before delivery",
+  "shape": "none",
+  "reason": "A short clarification of a Mishnah clause. Even if the lamb dies in the owner's house the priest benefits from it, because it became the priest's once it was separated."
+ }
+]}
+```

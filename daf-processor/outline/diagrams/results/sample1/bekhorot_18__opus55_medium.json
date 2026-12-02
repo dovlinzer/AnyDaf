@@ -1,0 +1,257 @@
+{
+ "daf": "bekhorot_18",
+ "spec": "bekhorot_18:opus55_medium",
+ "diagrams": [
+  {
+   "lines": {
+    "from": "18a.7",
+    "to": "18a.9"
+   },
+   "section": "s3",
+   "title": "What does R. Akiva's \"meshamenin\" mean?",
+   "shape": "dispute",
+   "context": {
+    "kind": "context",
+    "line": "18a.7",
+    "text": "A ewe giving birth for the first time bore two males whose heads came out together. One of them is a firstborn, but no one knows which. R. Tarfon says the priest chooses the better lamb, because the healthier one presumably came out first. R. Akiva says \"they assess between them.\""
+   },
+   "source": {
+    "kind": "mishnah",
+    "who": "R. Akiva",
+    "line": "18a.8",
+    "he": "מְשַׁמְּנִין בֵּינֵיהֶן",
+    "text": "\"They assess (*meshamenin*) between them.\" R. Chiyya bar Abba and R. Yochanan read the phrase differently."
+   },
+   "positions": [
+    {
+     "who": "R. Chiyya bar Abba",
+     "line": "18a.8",
+     "kind": "position",
+     "text": "Read plainly: both lambs are valued, and the priest and the owner split the value between them."
+    },
+    {
+     "who": "R. Yochanan",
+     "line": "18a.9",
+     "kind": "position",
+     "text": "The better lamb's extra fat (*shumman*) is what lies \"between them.\" The owner tells the priest to prove the better lamb is the firstborn, so the priest takes the leaner one."
+    }
+   ],
+   "cases": [
+    {
+     "label": "Both lambs alive",
+     "outcomes": [
+      {
+       "text": "Priest and owner **divide** the value",
+       "tag": "divides",
+       "line": "18a.8"
+      },
+      {
+       "text": "The owner **keeps** the better lamb; the priest gets the leaner",
+       "tag": "keeps",
+       "line": "18a.8"
+      }
+     ]
+    },
+    {
+     "label": "One lamb died (the Mishnah's latter clause)",
+     "outcomes": [
+      {
+       "text": "They should **divide** the survivor too",
+       "tag": "divides",
+       "line": "18a.9"
+      },
+      {
+       "text": "The owner **keeps** the survivor unless the priest brings proof",
+       "tag": "keeps",
+       "line": "18a.9"
+      }
+     ]
+    }
+   ],
+   "key_point": "In the latter clause R. Akiva leaves the surviving lamb with the owner, so he never gave the priest a share of the better lamb's value. *Meshamenin* therefore means the priest gets the leaner lamb.",
+   "id": "bekhorot_18-d1"
+  },
+  {
+   "lines": {
+    "from": "18a.10",
+    "to": "18b.6"
+   },
+   "section": "s4",
+   "title": "Why must, or needn't, the owner give gifts from his lamb?",
+   "shape": "dispute",
+   "context": {
+    "kind": "context",
+    "line": "18a.10",
+    "text": "Of the two males, the priest gets one, and the owner keeps the other. It must graze until it is blemished, and then the owner may slaughter and eat it. When he does, must he give the priestly gifts (*matanot*: foreleg, jaws, maw) from it?"
+   },
+   "source": {
+    "kind": "mishnah",
+    "line": "18a.10",
+    "he": "וְחַיָּיב בְּמַתָּנוֹת, וְרַבִּי יוֹסֵי פּוֹטֵר",
+    "text": "The owner must give the priestly gifts from the lamb he keeps. R. Yosei exempts him."
+   },
+   "positions": [
+    {
+     "who": "R. Meir (per R. Yochanan)",
+     "line": "18a.10",
+     "kind": "position",
+     "era": "tanna",
+     "text": "Obligated, because the priest has a claim either way. If the kept lamb is the firstborn, all of it is his. If it is not, he is owed its gifts."
+    },
+    {
+     "who": "R. Yosei (per Rava)",
+     "line": "18a.11",
+     "kind": "position",
+     "era": "tanna",
+     "text": "Exempt. The priest took the other lamb as a replacement, so the Sages treat the kept lamb as if the priest had acquired it and sold it back blemished (*asu she'eino zokheh ke'zokheh*). The owner can then say it may be a firstborn that already passed through the priest's hands."
+    }
+   ],
+   "cases": [
+    {
+     "label": "No replacement: a male and a female were born, so the priest got nothing (R. Elazar)",
+     "outcomes": [
+      {
+       "text": "**Must give** the gifts",
+       "tag": "applies",
+       "line": "18a.12"
+      },
+      {
+       "text": "**Must give** the gifts: his exemption rests on the exchange, not on a decree against shearing and work",
+       "tag": "applies",
+       "line": "18a.12"
+      }
+     ]
+    },
+    {
+     "label": "An animal that may be the tithe animal (Rav Pappa)",
+     "outcomes": [
+      {
+       "text": "**Exempt**: the priest has no either-way claim, and R. Meir does not obligate merely so the gifts are not forgotten",
+       "tag": "not-applies",
+       "line": "18b.3"
+      },
+      {
+       "text": "**Exempt**",
+       "tag": "not-applies",
+       "line": "18b.3"
+      }
+     ]
+    }
+   ],
+   "key_point": "The two cases everyone agrees on show that both sides argue from the law itself. R. Meir rests on the priest's either-way claim, and R. Yosei on the implied exchange. Neither rests on a protective decree.",
+   "id": "bekhorot_18-d2"
+  },
+  {
+   "lines": {
+    "from": "18b.8",
+    "to": "18b.12"
+   },
+   "section": "s8",
+   "title": "Where do R. Tarfon and R. Akiva really disagree?",
+   "shape": "dispute",
+   "context": {
+    "kind": "context",
+    "line": "18b.8",
+    "text": "One of the two lambs died, and no one knows whether the survivor is the firstborn. R. Tarfon says they divide it. R. Akiva says the claimant must bring proof. R. Chiyya compares R. Tarfon to a shepherd holding two people's sheep, and R. Akiva to a homeowner holding one deposited sheep among his own. Rava (or Rav Pappa) says both parables are agreed by all."
+   },
+   "source": {
+    "kind": "mishnah",
+    "line": "18b.8",
+    "he": "הַמּוֹצִיא מֵחֲבֵירוֹ עָלָיו הָרְאָיָה",
+    "text": "One lamb died. R. Tarfon: they divide the survivor. R. Akiva: the burden of proof is on the one who claims from another."
+   },
+   "positions": [
+    {
+     "who": "R. Tarfon",
+     "line": "18b.11",
+     "kind": "position",
+     "era": "tanna",
+     "text": "The owner quietly transfers part of his courtyard to the priest who shepherds there, so the priest can acquire the firstborn, because the owner wants the mitzva done with his property. Both sides then hold the lamb, as with a shepherd between two owners."
+    },
+    {
+     "who": "R. Akiva",
+     "line": "18b.12",
+     "kind": "position",
+     "era": "tanna",
+     "text": "The owner stands to lose in a case of doubt, so he transfers nothing. The lamb stays in his possession alone, as with a homeowner holding a deposit among his own sheep."
+    }
+   ],
+   "cases": [
+    {
+     "label": "Two people left sheep with a shepherd, and one sheep died",
+     "outcomes": [
+      {
+       "text": "They **divide** the survivor",
+       "tag": "divides",
+       "line": "18b.10"
+      },
+      {
+       "text": "They **divide** the survivor",
+       "tag": "divides",
+       "line": "18b.10"
+      }
+     ]
+    },
+    {
+     "label": "The lambs were born in the owner's courtyard, with a priest as shepherd",
+     "outcomes": [
+      {
+       "text": "Priest and owner **divide** the survivor",
+       "tag": "divides",
+       "line": "18b.11"
+      },
+      {
+       "text": "The owner **keeps** it unless the priest proves it is the firstborn",
+       "tag": "keeps",
+       "line": "18b.12"
+      }
+     ]
+    }
+   ],
+   "key_point": "Everyone accepts both parables. The dispute is only whether an owner gives a priest who shepherds for him a share in his courtyard, and that decides who holds the surviving lamb.",
+   "id": "bekhorot_18-d3"
+  }
+ ],
+ "skipped": [
+  {
+   "title": "The Rabbis: even measured matters cannot coincide exactly",
+   "lines": {
+    "from": "18a.6",
+    "to": "18a.6"
+   },
+   "section": "s1",
+   "reason": "This is only the closing inference of a sugya that began on the previous daf (the heifer for a body found between two towns). Taken alone it is one conclusion and has no argument to draw."
+  },
+  {
+   "title": "Why does R. Tarfon divide the surviving lamb?",
+   "lines": {
+    "from": "18b.7",
+    "to": "18b.7"
+   },
+   "section": "s9",
+   "reason": "A short clarification. If the better lamb is presumed to be the firstborn, a surviving lamb should be assigned to one side, not divided. R. Ami answers that R. Tarfon retracted his first view."
+  },
+  {
+   "title": "Mishnah: the same rulings for two ewes",
+   "lines": {
+    "from": "18b.13",
+    "to": "18b.16"
+   },
+   "section": "s12",
+   "reason": "A Mishnah listing rulings case by case. It repeats the disputes already drawn above and has no argument of its own."
+  },
+  {
+   "title": "Why all three cases of R. Akiva are needed",
+   "lines": {
+    "from": "18b.17",
+    "to": "19a.1"
+   },
+   "section": "s15",
+   "reason": "A short explanation of why each case is needed (*tzerikha*). In each case the better lamb's strength might have seemed to prove which one is the firstborn, and R. Akiva still does not concede. It is a list of reasons, not an argument with a shape."
+  }
+ ],
+ "problems": [
+  "#2 What does R. Akiva's \"meshamenin\" mean? position 1: era None",
+  "#2 What does R. Akiva's \"meshamenin\" mean? position 2: era None"
+ ]
+}

@@ -1,0 +1,68 @@
+```json
+{"sugyot": [
+{"lines": {"from": "9b.17", "to": "9b.19"}, "section": "s1", "title": "How Rebbi and Rava draw extra laws from u'be'alah", "shape": "none", "reason": "Two short derivations. The verse could have said \"ba'al\" or \"o be'alah\", so the extra wording yields further laws. No argument develops."},
+{"lines": {"from": "9b.20", "to": "10a.2"}, "section": "s4", "title": "Does Rebbi hold only a husband makes her be'ulah?", "shape": "other",
+ "proposed": {"name": "challenge chain", "description": "A single claim is tested by one source, defended, and the defense raises a follow-up question that is answered in turn. The boxes run down in one column (claim, challenge, defense, follow-up question, answer) so the reader sees each step responding to the one before it."},
+ "context": {"kind": "context", "text": "R. Yochanan learns betrothal by intercourse (*kiddushei bi'ah*) from \"*be'ulat ba'al*\", a woman who had intercourse with a husband (Deuteronomy 22:22). Rebbi learns it from a different verse, \"and he has intercourse with her\". Rebbi must therefore use \"*be'ulat ba'al*\" for something else."},
+ "tree": [
+  {"box": {"kind": "question", "line": "9b.20", "text": "Rebbi does not need \"*be'ulat ba'al*\" for betrothal by intercourse. What does he learn from it?"},
+   "then": [
+    {"box": {"kind": "answer", "line": "9b.20", "he": "בְּעֻלַת בַּעַל", "text": "Only a husband who has atypical (anal) intercourse with her makes her a non-virgin (*be'ulah*). Atypical intercourse by any other man leaves her a virgin."},
+     "then": [
+      {"box": {"kind": "challenge", "source": "baraita", "line": "9b.21", "text": "Ten men had intercourse with a betrothed girl, and she is still a virgin. The Rabbis rule that all ten are stoned. Rebbi rules that the first is stoned and the other nine are strangled. That suggests the first man, who is not her husband, made her a non-virgin."},
+       "then": [
+        {"box": {"kind": "defense", "who": "R. Zeira", "line": "10a.1", "he": "לְבַדּוֹ", "text": "Rebbi agrees that all ten pay the fine owed for a virgin, so to him she stays a virgin. Only the first is stoned because the verse says \"the man who lay with her **alone** shall die\": stoning is limited to one man."},
+         "then": [
+          {"box": {"kind": "question", "line": "10a.2", "text": "The Rabbis have all ten stoned. What do they learn from \"alone\"?"},
+           "then": [
+            {"box": {"kind": "answer", "line": "10a.2", "who": "R. Oshaya and R. Yonatan", "text": "They need it for a baraita. R. Oshaya reads \"both of them shall die\" to mean both must be equally liable, so if one is a minor the other is not executed either. R. Yonatan reads \"alone\" to teach that sometimes only one of them dies."},
+             "then": []}
+           ]}
+         ]}
+       ]}
+     ]}
+   ]}
+ ],
+ "key_point": "In Rebbi's view the nine are strangled because of the word \"alone\", not because the first man's act ended her status as a virgin."},
+{"lines": {"from": "10a.3", "to": "10a.3"}, "section": "s7", "title": "R. Yochanan learns two laws from be'ulat ba'al", "shape": "none", "reason": "A single short derivation. The verse could have said \"*be'ulat ish*\", so \"*be'ulat ba'al*\" teaches two laws."},
+{"lines": {"from": "10a.4", "to": "10a.5"}, "section": "s8", "title": "Does the beginning or end of intercourse acquire?", "shape": "none", "reason": "A question, its two practical differences, and Ameimar's ruling in Rava's name. No competing attempts or challenges."},
+{"lines": {"from": "10a.6", "to": "10b.12"}, "section": "s9", "title": "Does betrothal by intercourse make her fully married?", "shape": "search",
+ "context": {"kind": "context", "text": "When a woman is betrothed with money or a document, she is only betrothed (*erusin*). She becomes fully married (*nisuin*) later, at the chuppah. A woman can also be betrothed by intercourse."},
+ "question": {"kind": "question", "line": "10a.6", "text": "Does intercourse make her fully married at once, or only betrothed? If fully married, her husband inherits her, may become impure (if he is a kohen) to bury her, and annuls her vows alone. If only betrothed, he does none of these."},
+ "tries": [
+  {"outcome": "rejected",
+   "answer": {"kind": "proof", "source": "mishnah", "who": "Abaye", "line": "10a.8", "text": "A Mishnah (Ketubot) gives a father rights over his daughter's betrothal by money, document or intercourse. It then says that \"if she married\", the husband gains the produce of her property. Marriage comes after the intercourse, so intercourse is only betrothal."},
+   "steps": [
+    {"kind": "deflection", "line": "10a.9", "text": "\"If she married\" refers only to betrothal by money or document. Intercourse may already be full marriage."}
+   ]},
+  {"outcome": "rejected",
+   "answer": {"kind": "proof", "source": "baraita", "who": "Rava", "line": "10a.10", "text": "A girl of 3 years and a day can be betrothed by intercourse. The baraita then adds \"if she marries a kohen, she eats terumah\" as a later step. So the intercourse was only betrothal."},
+   "steps": [
+    {"kind": "deflection", "line": "10b.3", "text": "The clause means: if this intercourse, which is itself the marriage, was with a kohen, she eats terumah. It is not a second stage."}
+   ]},
+  {"outcome": "rejected",
+   "answer": {"kind": "proof", "source": "baraita", "line": "10b.8", "text": "R. Yehuda b. Beteira reasoned: a Canaanite maidservant's purchase money lets her eat terumah, though intercourse does not; so betrothal money should too, since intercourse does. Both sides must be without chuppah: with chuppah on both there is no question, and chuppah on one side only is unequal. Intercourse alone is clearly stronger than money only if it makes her fully married."},
+   "steps": [
+    {"kind": "deflection", "who": "Rav Nachman bar Yitzchak", "line": "10b.9", "text": "The argument compares intercourse with chuppah to money without chuppah, and it still holds. A maidservant's intercourse never permits terumah, even with chuppah, yet her purchase money does without one. A wife's intercourse permits it with chuppah, so her money should without one. Only the Sages' ban, for Ulla's reason, stops her."},
+    {"kind": "note", "who": "Ben Bag Bag", "line": "10b.12", "text": "He rejects the comparison: a maidservant's purchase is complete, while betrothal leaves the marriage still to come."}
+   ]}
+ ],
+ "key_point": "Each proof is read so that it fits both views, so the question of whether intercourse makes her fully married at once is left unresolved."},
+{"lines": {"from": "10b.13", "to": "11a.5"}, "section": "s17", "title": "Why the betrothed woman waits: simfon or Ulla's concern?", "shape": "dispute",
+ "context": {"kind": "context", "line": "10b.13", "who": "Ravina", "text": "By Torah law, betrothal money from a kohen plainly lets her eat terumah. The exchange was about rabbinic law: may she eat without fearing *simfon*, a blemish found later that would void the betrothal retroactively? Both sages accept that the Sages forbade her until chuppah."},
+ "source": {"kind": "statement", "line": "10b.15", "he": "עַד שֶׁתִּכָּנֵס לַחוּפָּה", "text": "The Sages' rule: an Israelite woman betrothed to a kohen does not eat terumah **until she enters the chuppah**. The two sages give different reasons for it."},
+ "positions": [
+  {"who": "R. Yehuda b. Beteira", "line": "11a.1", "era": "tanna", "text": "*Simfon* is no worry, just as with a maidservant bought for money. The reason is Ulla's: in her father's house she may share the terumah with her non-kohen family."},
+  {"who": "Yochanan b. Bag Bag", "line": "11a.2", "era": "tanna", "text": "The reason is *simfon*. A slave purchase is never voided: an exposed blemish was seen, a hidden one does not matter for labor, theft or gambling is expected, and banditry or a death sentence is public knowledge."}
+ ],
+ "cases": [
+  {"label": "The husband accepted any blemishes in advance", "outcomes": [
+   {"text": "**Forbidden**: she is still in her father's house", "tag": "forbidden", "line": "11a.5"},
+   {"text": "**May eat**: no *simfon* is possible", "tag": "permitted", "line": "11a.5"}]},
+  {"label": "Her father handed her to the husband's agents, or his agents travel with them", "outcomes": [
+   {"text": "**May eat**: she has left her family", "tag": "permitted", "line": "11a.5"},
+   {"text": "**Forbidden**: a blemish may still be found", "tag": "forbidden", "line": "11a.5"}]}
+ ],
+ "key_point": "Both sages forbid her terumah before chuppah, but for different reasons, so each case that removes one reason permits her under one view only."}
+]}
+```

@@ -1,0 +1,96 @@
+```json
+{"sugyot": [
+{"lines": {"from": "6a.2", "to": "6a.2"}, "section": "s2", "title": "Six betrothal formulas taught as two sets of three", "shape": "none", "reason": "A baraita listing valid formulas, with one short question about its arrangement and a one-line answer. There is no argument to draw."},
+{"lines": {"from": "6a.3", "to": "6a.4"}, "section": "s3", "title": "Phrases drawn from verses: do they betroth?", "shape": "none", "reason": "A list of open questions. Only \"my taken one\" is resolved, by a single baraita, so there is no structure beyond the list."},
+{"lines": {"from": "6a.5", "to": "6a.6"}, "section": "s4", "title": "Why does \"my espoused one\" betroth?", "shape": "search",
+ "context": {"kind": "context", "text": "A man gives a woman betrothal money and says, \"You are my *charufah*\" (espoused one). A baraita rules that she is betrothed. The Gemara tries to pin down the baraita's reason."},
+ "question": {"kind": "question", "line": "6a.5", "he": "״חֲרוּפָתִי״ מַהוּ", "text": "Does saying \"my espoused one\" effect betrothal, and on what basis?"},
+ "tries": [
+  {"outcome": "rejected",
+   "answer": {"kind": "assumption", "kind_note": null, "line": "6a.5", "source": "baraita", "text": "She is betrothed because in Judea a betrothed woman is called a *charufah*."},
+   "steps": [
+    {"kind": "challenge", "line": "6a.5", "text": "Judea is not most of the world. A rule that applies everywhere cannot rest on the way people speak in one region."}
+   ]},
+  {"outcome": "rejected",
+   "answer": {"kind": "shift", "line": "6a.6", "ref": "Leviticus 19:20", "he": "וְהִיא שִׁפְחָה נֶחֱרֶפֶת לְאִישׁ", "text": "She is betrothed because the Torah calls a betrothed maidservant \"espoused to a man.\" Judean usage is added only as further support."},
+   "steps": [
+    {"kind": "challenge", "line": "6a.6", "text": "If a verse establishes the rule, the usage of one region adds nothing as support."}
+   ]},
+  {"outcome": "stands",
+   "answer": {"kind": "shift", "line": "6a.6", "text": "The baraita refers to someone who says \"espoused\" in Judea. She is betrothed there, because in Judea that is the ordinary word for a betrothed woman."},
+   "steps": []}
+ ],
+ "key_point": "An unusual word betroths only where people actually use it to mean betrothal, so \"espoused\" works in Judea alone."},
+{"lines": {"from": "6a.7", "to": "6a.10"}, "section": "s5", "title": "In what situation are these odd phrases in question?", "shape": "search",
+ "context": {"kind": "context", "text": "The Gemara has asked whether a man betroths a woman by giving her money and saying phrases such as \"my helper,\" \"my rib\" or \"beneath me.\" It now asks what situation those questions assume."},
+ "question": {"kind": "question", "line": "6a.7", "text": "In what situation is the man using these phrases? Either way, the question seems to have no point."},
+ "tries": [
+  {"outcome": "rejected",
+   "answer": {"kind": "answer", "line": "6a.7", "text": "He was not talking with her about betrothal or divorce at all."},
+   "steps": [
+    {"kind": "challenge", "line": "6a.7", "text": "Then she has no way of knowing that these vague phrases mean betrothal."}
+   ]},
+  {"outcome": "rejected",
+   "answer": {"kind": "answer", "line": "6a.7", "text": "He was talking with her about her betrothal or divorce."},
+   "steps": [
+    {"kind": "challenge", "line": "6a.8", "source": "mishnah", "who": "R. Yosi", "text": "A Mishnah teaches that if he was discussing it with her and handed her the money without saying anything, that is enough, and Shmuel rules like R. Yosi. If silence works, a phrase should certainly work."}
+   ]},
+  {"outcome": "stands",
+   "answer": {"kind": "answer", "line": "6a.9", "text": "They were discussing betrothal, and silence would indeed work. The question concerns a man who handed her money and said one of these odd phrases."},
+   "steps": [
+    {"kind": "note", "line": "6a.10", "text": "An odd phrase may signal that he changed the subject and meant to hire her for work, so it is less clear than silence. Whether these phrases betroth is left unresolved (*teiku*)."}
+   ]}
+ ],
+ "key_point": "Within a conversation about betrothal, silence is clear, but an odd phrase can make it unclear by suggesting that he changed the subject."},
+{"lines": {"from": "6a.11", "to": "6a.13"}, "section": "s7", "title": "Must they still be on the same topic?", "shape": "dispute",
+ "context": {"kind": "mishnah", "line": "6a.11", "text": "A man was talking with a woman about her betrothal or divorce, and then handed her betrothal money or a bill of divorce without saying what it was. R. Yosi: that is enough. R. Yehuda: he must state what it is for."},
+ "source": {"kind": "mishnah", "line": "6a.11", "he": "רַבִּי יוֹסֵי אוֹמֵר: דַּיּוֹ", "text": "R. Yosi rules that handing it over **without explanation is enough**. The sages below disagree on how closely the act must follow the conversation."},
+ "positions": [
+  {"who": "Rabbi (so too Shmuel and R. Oshaya)", "line": "6a.12", "era": "tanna", "text": "This holds only if they are **still discussing that same issue** when he hands it over."},
+  {"who": "R. Elazar b. R. Shimon", "line": "6a.13", "era": "tanna", "text": "It holds **even if they are no longer discussing that issue**. Abaye explains that they have moved to a related topic within the same subject, so she still understands what he means."}
+ ],
+ "cases": [
+  {"label": "They have moved off the issue itself when he hands it over",
+   "outcomes": [
+    {"text": "**Not effective**", "tag": "not-effective", "line": "6a.12"},
+    {"text": "**Effective**, as long as the new topic is related", "tag": "effective", "line": "6a.13"}
+   ]}
+ ],
+ "key_point": "A silent act betroths because the conversation gives it meaning, so it works only while that meaning is still clear: on the same issue, or according to R. Elazar b. R. Shimon, on a related one."},
+{"lines": {"from": "6a.14", "to": "6a.14"}, "section": "s8", "title": "Halakha follows R. Yosi; who may judge such cases", "shape": "none", "reason": "A ruling followed by one short question and answer: even someone who does not know this ruling is unfit to judge cases of divorce and betrothal."},
+{"lines": {"from": "6a.15", "to": "6b.1"}, "section": "s10", "title": "Divorce formulas, and formulas crossed with a slave's", "shape": "none", "reason": "A list of valid divorce formulas and two obvious rulings that formulas crossed between a wife and a slave do nothing."},
+{"lines": {"from": "6b.2", "to": "6b.3"}, "section": "s11", "title": "Does \"You are for yourself\" divorce a wife?", "shape": "none", "reason": "One question answered directly by a single *kal va-chomer* from the wording of a slave's bill of manumission."},
+{"lines": {"from": "6b.4", "to": "6b.6"}, "section": "s12", "title": "Does \"I have no business with you\" free a slave?", "shape": "none", "reason": "One question resolved by a single source, the wording of the *ono* document as Rav Sheshet explains it."},
+{"lines": {"from": "6b.7", "to": "6b.9"}, "section": "s13", "title": "What is \"the benefit of a loan\" that betroths?", "shape": "search",
+ "context": {"kind": "statement", "who": "Abaye", "line": "6b.7", "text": "A man cannot betroth a woman with a loan he gave her earlier, since that money is already hers and he gives her nothing now. If he betroths her with the benefit of the loan, she is betrothed, but this is forbidden as a way of getting around the ban on interest."},
+ "question": {"kind": "question", "line": "6b.8", "text": "What is the \"benefit of the loan\" that betroths her?"},
+ "tries": [
+  {"outcome": "rejected",
+   "answer": {"kind": "answer", "line": "6b.8", "text": "He lent her 4 to be repaid as 5, and betroths her by waiving the extra 1."},
+   "steps": [
+    {"kind": "challenge", "line": "6b.8", "text": "That is outright interest, not a way around it. Waiving the extra coin also only cancels a debt she owes, just like betrothing with the loan itself, which does not work."}
+   ]},
+  {"outcome": "stands",
+   "answer": {"kind": "answer", "line": "6b.9", "text": "When the loan came due, he extended her deadline and betrothed her with the value of the extra time. He gives her something new now, but it resembles paying a lender for more time."},
+   "steps": []}
+ ],
+ "key_point": "Betrothal needs something of value given at that moment. A new extension of the loan provides it, while cancelling an existing debt does not."},
+{"lines": {"from": "6b.10", "to": "6b.14"}, "section": "s14", "title": "Does money given \"to be returned\" count as giving?", "shape": "search",
+ "context": {"kind": "context", "text": "A *matanah al menat le'hachzir* is a gift made on condition that it be returned: \"Here are 100, on condition you give them back to me.\" Rava rules on its effect in four cases."},
+ "question": {"kind": "question", "line": "6b.10", "text": "When 100 is handed over on condition it be returned, does it work as payment for a sale, as betrothal money, for redeeming a firstborn, and as giving *terumah* to a kohen?"},
+ "tries": [
+  {"outcome": "rejected",
+   "answer": {"kind": "assumption", "who": "Rava", "line": "6b.10", "text": "The sale is not completed, the woman is not betrothed, and the son is not redeemed. *Terumah* given this way fulfills the obligation, but doing so is forbidden, since the kohen looks as if he helped at the threshing floor to get it."},
+   "steps": [
+    {"kind": "challenge", "line": "6b.12", "text": "Either a gift that must be returned counts as a gift or it does not. Then all four cases should work, or none should."},
+    {"kind": "challenge", "line": "6b.13", "source": "statement", "who": "Rava", "text": "Rava himself ruled that a man who receives an *etrog* on condition he return it fulfills the mitzva if he returns it. So in Rava's view such a gift is a real gift."}
+   ]},
+  {"outcome": "stands",
+   "answer": {"kind": "shift", "who": "Rav Ashi", "line": "6b.14", "text": "It works in every case except betrothal. Money handed over to be returned is a form of *chalifin* (acquisition by exchange), and a woman cannot be acquired by *chalifin*."},
+   "steps": [
+    {"kind": "note", "who": "Rav Huna Mar b. Rav Nechemya", "line": "6b.14", "text": "This is how Rava's ruling was reported in his name: like Rav Ashi, not like the first version."}
+   ]}
+ ],
+ "key_point": "A gift made on condition of return is a real gift, but it fails for betrothal, because a woman cannot be acquired by *chalifin*."}
+]}
+```

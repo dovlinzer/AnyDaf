@@ -1,0 +1,406 @@
+{
+ "daf": "kiddushin_7",
+ "spec": "kiddushin_7:opus55_medium",
+ "diagrams": [
+  {
+   "lines": {
+    "from": "6b.15",
+    "to": "7a.5"
+   },
+   "section": "s1",
+   "shape": "sources",
+   "title": "Money goes to Ploni, she marries Ploni: why valid?",
+   "context": {
+    "kind": "context",
+    "who": "Rava",
+    "text": "Rava rules on two unusual betrothals. A woman who tells a man \"Give 100 to Ploni and I will be betrothed to you\" is betrothed, as a guarantor binds himself though the loan goes to someone else. A man who gives a woman 100 and says \"Be betrothed to Ploni\" betroths her to Ploni, as a Canaanite slave goes free with money someone else pays his master. In the third case she says: \"Give 100 to Ploni and I will be betrothed to him.\""
+   },
+   "sources": [
+    {
+     "kind": "proof",
+     "source": "statement",
+     "line": "7a.3",
+     "text": "The guarantor: he binds himself even though he gets nothing from the loan. So too the woman binds herself to Ploni even though the 100 never reaches her."
+    },
+    {
+     "kind": "proof",
+     "source": "statement",
+     "line": "7a.4",
+     "text": "The Canaanite slave: he acquires himself even though the money is not his own. So too Ploni acquires the woman even though he spends nothing."
+    }
+   ],
+   "rule": {
+    "kind": "rule",
+    "line": "7a.3",
+    "text": "She is betrothed to Ploni, on the strength of both laws together."
+   },
+   "why_all": "The guarantor alone is not enough: there the one who gains the guarantor's commitment, the lender, does lose money, while here Ploni loses nothing. The slave covers that gap. The slave alone is not enough either: there the master who hands over the slave gets the money, while here the woman hands herself over and gets nothing. The guarantor covers that gap.",
+   "key_point": "Each model answers the other's weak point: the guarantor shows one can bind oneself without gaining anything, and the slave shows one can acquire without paying anything.",
+   "id": "kiddushin_7-d1"
+  },
+  {
+   "lines": {
+    "from": "7a.6",
+    "to": "7a.7"
+   },
+   "section": "s5",
+   "shape": "search",
+   "title": "Can a woman betroth herself by paying the man?",
+   "context": null,
+   "question": {
+    "kind": "question",
+    "who": "Rava",
+    "line": "7a.6",
+    "text": "A woman gives a man 100 and says, \"I will be betrothed to you.\" The money goes the wrong way, from her to him. Is she betrothed?"
+   },
+   "tries": [
+    {
+     "outcome": "rejected",
+     "answer": {
+      "kind": "assumption",
+      "line": "7a.6",
+      "text": "Mar Zutra rules in Rav Pappa's name that she is betrothed. This seems to mean she transfers herself along with the money he acquires from her, by *kinyan agav* (acquiring one thing along with another)."
+     },
+     "steps": [
+      {
+       "kind": "challenge",
+       "who": "Rav Ashi",
+       "source": "mishnah",
+       "line": "7a.7",
+       "text": "The Mishnah (26a) allows movable property to be acquired along with land, but not land along with movables. A person counts like land, so she cannot pass to him along with mere money."
+      }
+     ]
+    },
+    {
+     "outcome": "stands",
+     "answer": {
+      "kind": "shift",
+      "who": "Mar Zutra",
+      "line": "7a.7",
+      "text": "No *agav* is involved. The man is an *adam chashuv* (an important man) who normally refuses gifts. The benefit she gets from his accepting her gift is worth something to her, and for it she transfers herself to him."
+     },
+     "steps": []
+    }
+   ],
+   "key_point": "Betrothal can be paid in benefit as well as money: being honored by an important man's acceptance of her gift counts as something she receives.",
+   "id": "kiddushin_7-d2"
+  },
+  {
+   "lines": {
+    "from": "7a.11",
+    "to": "7b.2"
+   },
+   "section": "s7",
+   "shape": "other",
+   "title": "Why does \"half of you\" fail but \"half of me\" work?",
+   "proposed": {
+    "name": "ruling under fire",
+    "description": "One amora's ruling sits at the top, and independent challenges hang below it as side-by-side branches. Each branch runs down to the defense that answers it, and sometimes to a further point the defense leads into. This shows that a single ruling withstood several separate attacks, each on its own line."
+   },
+   "context": null,
+   "tree": [
+    {
+     "box": {
+      "kind": "statement",
+      "who": "Rava",
+      "line": "7a.11",
+      "text": "\"Be betrothed to half of me\": she is betrothed. \"Half of you is betrothed to me\": she is not betrothed."
+     },
+     "then": [
+      {
+       "box": {
+        "kind": "challenge",
+        "who": "Abaye",
+        "line": "7a.11",
+        "text": "If \"half of you\" fails because the Torah says \"a woman,\" not half a woman, then \"half of me\" should fail too, because the Torah says \"a man,\" not half a man.",
+        "he": "״אִשָּׁה״ אָמַר רַחֲמָנָא וְלֹא חֲצִי אִשָּׁה"
+       },
+       "then": [
+        {
+         "box": {
+          "kind": "defense",
+          "who": "Rava",
+          "line": "7a.12",
+          "text": "The difference is in reasoning, not in the verse. A woman cannot be married to two men, so leaving her other half free makes no sense. A man may have two wives, so \"half of me\" only means he keeps the right to marry another."
+         },
+         "then": []
+        }
+       ]
+      },
+      {
+       "box": {
+        "kind": "challenge",
+        "who": "Mar Zutra son of Rav Mari",
+        "source": "baraita",
+        "line": "7a.13",
+        "text": "Saying \"the leg of this animal is a burnt-offering\" makes the whole animal a burnt-offering. Even the view that disagrees agrees when the part is one the animal cannot live without. So the betrothal of half of her should spread to all of her."
+       },
+       "then": [
+        {
+         "box": {
+          "kind": "defense",
+          "line": "7a.15",
+          "text": "An animal has no mind of its own. A woman does, and her consent covers only the half she agreed to."
+         },
+         "then": [
+          {
+           "box": {
+            "kind": "note",
+            "who": "R. Yochanan",
+            "line": "7a.16",
+            "text": "She is like an animal of two partners where one consecrated his half, then bought and consecrated the other half: it is holy but can never be offered, and an animal exchanged for it becomes holy like it, also not to be offered."
+           },
+           "then": [
+            {
+             "box": {
+              "kind": "note",
+              "line": "7b.1",
+              "text": "Three lessons: a living animal can be permanently set aside from the altar; an animal unfit from the start is also set aside; and this applies even to holiness that rests only on its value."
+             },
+             "then": []
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "key_point": "\"Half of you\" fails because a woman cannot be shared by two men, and it does not spread to all of her because her own consent limits the betrothal to what was said.",
+   "id": "kiddushin_7-d3"
+  },
+  {
+   "lines": {
+    "from": "7b.3",
+    "to": "7b.6"
+   },
+   "section": "s12",
+   "shape": "other",
+   "title": "Can a woman be betrothed in two halves?",
+   "proposed": {
+    "name": "ladder of questions",
+    "description": "A chain of questions, each asked only on the assumption that the one before it is answered in favor. Each rung pushes the case one step further, and the chain shows where the questioner draws the line and whether any rung is resolved. Drawn as a vertical chain with each rung's condition and its two possible answers."
+   },
+   "context": {
+    "kind": "context",
+    "text": "Betrothal needs at least a *perutah* (the smallest coin). Rava asks how far a betrothal split into two halves can still add up to one."
+   },
+   "tree": [
+    {
+     "box": {
+      "kind": "question",
+      "who": "Rava",
+      "line": "7b.3",
+      "text": "\"Half of you for half a *perutah*, and half of you for half a *perutah*.\" Did he split it into two invalid half-*perutah* betrothals, or was he counting up to one *perutah*?"
+     },
+     "then": [
+      {
+       "box": {
+        "kind": "question",
+        "line": "7b.4",
+        "text": "If he was counting: \"half of you for a *perutah* and half of you for a *perutah*.\" Does naming a full *perutah* for each half split it, or does everything on one day still count up?"
+       },
+       "then": [
+        {
+         "box": {
+          "kind": "question",
+          "line": "7b.5",
+          "text": "If one day counts up: \"half today for a *perutah*, half tomorrow for a *perutah*.\" Does \"tomorrow\" split it, or does the betrothal begin today and finish tomorrow?"
+         },
+         "then": [
+          {
+           "box": {
+            "kind": "question",
+            "line": "7b.6",
+            "text": "\"Your two halves for one *perutah*.\" He said it all at once, but perhaps a woman cannot be betrothed in halves at all."
+           },
+           "then": [
+            {
+             "box": {
+              "kind": "note",
+              "line": "7b.6",
+              "text": "All left unresolved (*teiku*)."
+             },
+             "then": []
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "key_point": "The questions turn on whether dividing the woman or the money splits one betrothal into two invalid halves, or whether he is only counting toward one whole.",
+   "id": "kiddushin_7-d4"
+  },
+  {
+   "lines": {
+    "from": "7b.10",
+    "to": "7b.11"
+   },
+   "section": "s16",
+   "shape": "dispute",
+   "title": "Must silk be appraised before betrothal?",
+   "context": {
+    "kind": "context",
+    "line": "7b.11",
+    "text": "All agree that if he said the silk is worth 50 and it is not, she is not betrothed."
+   },
+   "source": {
+    "kind": "context",
+    "line": "7b.10",
+    "text": "A man betrothed a woman with silk garments without having them appraised first. Silk is clearly worth more than a *perutah*, but its exact value is hard to judge."
+   },
+   "positions": [
+    {
+     "who": "Rabba",
+     "line": "7b.11",
+     "era": "amora",
+     "text": "No appraisal is needed: what matters is that the silk is really worth what he said."
+    },
+    {
+     "who": "Rav Yosef",
+     "line": "7b.11",
+     "era": "amora",
+     "text": "Appraisal is needed: a woman cannot judge silk, so she does not rely on his word about its value."
+    }
+   ],
+   "cases": [
+    {
+     "label": "He said \"for whatever it is worth\"",
+     "outcomes": [
+      {
+       "text": "**Betrothed**, no appraisal needed",
+       "tag": "effective",
+       "line": "7b.10"
+      },
+      {
+       "text": "**Betrothed**, no appraisal needed",
+       "tag": "effective",
+       "line": "7b.10"
+      }
+     ]
+    },
+    {
+     "label": "He said it is worth 50, and it is worth 50",
+     "outcomes": [
+      {
+       "text": "**Betrothed**",
+       "tag": "effective",
+       "line": "7b.11"
+      },
+      {
+       "text": "**Not betrothed** without appraisal",
+       "tag": "not-effective",
+       "line": "7b.11"
+      }
+     ]
+    }
+   ],
+   "key_point": "In this version the dispute is only about the woman's reliance: is a true statement of value enough when she cannot check it herself?",
+   "id": "kiddushin_7-d5"
+  },
+  {
+   "lines": {
+    "from": "7b.12",
+    "to": "8a.9"
+   },
+   "section": "s17",
+   "shape": "contest",
+   "title": "Must an item used as money have a set value?",
+   "context": {
+    "kind": "context",
+    "line": "7b.12",
+    "text": "Another version: Rabba and Rav Yosef disagree even when he betroths her with the silk \"for whatever it is worth,\" with no value claimed at all."
+   },
+   "source": {
+    "kind": "context",
+    "line": "7b.12",
+    "text": "Silk given \"for whatever it is worth,\" certainly worth more than a *perutah* but not appraised."
+   },
+   "positions": [
+    {
+     "position": {
+      "kind": "position",
+      "who": "Rav Yosef",
+      "era": "amora",
+      "line": "8a.1",
+      "text": "Something worth money counts as money only if it is like money, which has a set value. Unappraised silk has no set value, so it needs appraisal."
+     },
+     "steps": [
+      {
+       "kind": "proof",
+       "source": "baraita",
+       "line": "8a.4",
+       "text": "A Hebrew slave is bought \"with money,\" not with grain or vessels. Things worth money do count, and something worth less than a *perutah* fails even as coin, so the baraita must mean grain and vessels worth a *perutah* that fail because their value is not set."
+      },
+      {
+       "kind": "deflection",
+       "who": "Rabba",
+       "line": "8a.6",
+       "text": "The baraita speaks of grain and vessels worth less than a *perutah*. It names them because one might think that, being usable at once, they could buy the slave for less; it teaches that they cannot. (Reading it as excluding acquisition by symbolic exchange fails, since Rav Nachman holds produce cannot be used for that.)"
+      },
+      {
+       "kind": "proof",
+       "source": "baraita",
+       "line": "8a.9",
+       "text": "\"This calf\" or \"this cloak for my son's redemption\" does nothing, but \"this calf worth five *sela'im*\" redeems him. If the item were worth less, stating a value could not help, so in both cases it is worth five; the first fails only because no set value was stated."
+      }
+     ],
+     "outcome": "open"
+    },
+    {
+     "position": {
+      "kind": "position",
+      "who": "Rabba",
+      "era": "amora",
+      "line": "7b.12",
+      "text": "An item worth more than a *perutah* betroths as it is; it does not need a set value, so the silk needs no appraisal."
+     },
+     "steps": [],
+     "outcome": "open"
+    }
+   ],
+   "key_point": "Rav Yosef treats an item given as money as a stand-in for coin, which must have a fixed value; Rabba holds that it is enough for the item to be worth the amount.",
+   "id": "kiddushin_7-d6"
+  }
+ ],
+ "skipped": [
+  {
+   "title": "Guarantor and slave models also work in monetary acquisitions",
+   "lines": {
+    "from": "7a.8",
+    "to": "7a.10"
+   },
+   "section": "s6",
+   "reason": "A short addition by Rava with a standard explanation of why both betrothal and monetary acquisitions had to be stated; no argument to draw."
+  },
+  {
+   "title": "Two daughters to two sons with one perutah",
+   "lines": {
+    "from": "7b.7",
+    "to": "7b.7"
+   },
+   "section": "s13",
+   "reason": "A single unresolved question by Rava with its two sides; too small for a diagram."
+  },
+  {
+   "title": "Daughter with a cow or land for one perutah",
+   "lines": {
+    "from": "7b.8",
+    "to": "7b.9"
+   },
+   "section": "s14",
+   "reason": "Two parallel unresolved questions by Rav Pappa and Rav Ashi, each stated with its two sides; no argument to draw."
+  }
+ ],
+ "problems": [
+  "#1 Money goes to Ploni, she marries Ploni:  context: long box (429 chars)",
+  "#2 Can a woman betroth herself by paying th: no context box",
+  "#4 Why does \"half of you\" fail but \"half of: no context box"
+ ]
+}

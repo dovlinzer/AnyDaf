@@ -1,0 +1,195 @@
+```json
+{"sugyot": [
+{
+ "lines": {"from": "17b.13", "to": "18a.3"},
+ "section": "s1",
+ "title": "Does the dated get help when delivery is delayed?",
+ "shape": "none",
+ "reason": "Two short questions to the ordinance requiring a date. Each gets a one-line answer: a man does not write a get he may never use, and a get from overseas is publicly known to take effect only on arrival. There is no argument structure to draw."
+},
+{
+ "lines": {"from": "18a.4", "to": "18a.8"},
+ "section": "s4",
+ "title": "Is the three-month wait counted from writing or delivery?",
+ "shape": "contest",
+ "context": {
+  "kind": "context",
+  "text": "A divorced woman must wait three months before remarrying, so that the paternity of a child is not in doubt. A get may be written well before it reaches her hand. From which moment do the three months run?"
+ },
+ "source": null,
+ "positions": [
+  {
+   "position": {"kind": "position", "who": "Rav", "era": "amora", "line": "18a.4", "text": "The three months are counted from when the get is given to her."},
+   "steps": [
+    {"kind": "proof", "source": "baraita", "line": "18a.6", "text": "A husband sent a get, and the agent was delayed three months on the way. Once it reaches her she must still wait three months. The time it spent on the road does not count."}
+   ],
+   "outcome": "stands"
+  },
+  {
+   "position": {"kind": "position", "who": "Shmuel", "era": "amora", "line": "18a.4", "text": "The three months are counted from when the get is written."},
+   "steps": [
+    {"kind": "challenge", "who": "Rav Natan bar Hoshaya", "line": "18a.5", "text": "Two women in one courtyard receive their gittin on the same day, but one get was written earlier. People will see that one is permitted to remarry and the other forbidden, which looks unreasonable."},
+    {"kind": "defense", "who": "Abaye", "line": "18a.5", "text": "Each get bears its own date, and the date shows when each woman may remarry."},
+    {"kind": "proof", "source": "baraita", "line": "18a.7", "text": "A husband left a get with a trustee and told him to give it only after three months. Once it is given, she may marry at once. The months it waited are already counted."}
+   ],
+   "outcome": "stands"
+  }
+ ],
+ "rule": {"kind": "rule", "line": "18a.8", "text": "Rav Kahana, Rav Pappi and Rav Ashi counted from the writing; Rav Pappa and Rav Huna son of Rav Yehoshua counted from the giving. The *halakha* is that the count runs from the writing."},
+ "key_point": "Shmuel's count from the writing is upheld because the date written on each get shows its own count, even when two women receive their gittin on the same day."
+},
+{
+ "lines": {"from": "18a.9", "to": "18a.12"},
+ "section": "s8",
+ "title": "When does the Sabbatical Year cancel a ketubah?",
+ "shape": "dispute",
+ "context": {
+  "kind": "context",
+  "line": "18a.9",
+  "text": "The Sabbatical Year cancels outstanding debts. A widow or divorcee need not collect her ketubah at once. At what point does her ketubah become an ordinary debt that the Sabbatical Year cancels?"
+ },
+ "source": {
+  "kind": "question",
+  "line": "18a.9",
+  "he": "מֵאֵימָתַי כְּתוּבָּה מְשַׁמֶּטֶת",
+  "text": "From when is a ketubah cancelled by the Sabbatical Year? Two steps are in play: collecting part of it, and having the rest established as a debt in court."
+ },
+ "positions": [
+  {"who": "Rav", "line": "18a.10", "text": "Only once she has done **both**: collected part and established the rest as a debt. A baraita says this in so many words.", "era": "amora"},
+  {"who": "Shmuel", "line": "18a.10", "text": "**Either** step alone is enough. A baraita supports him: rape, defamation and seduction payments and a ketubah are cancelled once a court ruling establishes them as a loan.", "era": "amora"}
+ ],
+ "cases": [
+  {
+   "label": "She collected part of the ketubah but did not have the rest established in court",
+   "outcomes": [
+    {"text": "Not cancelled", "line": "18a.10"},
+    {"text": "Cancelled", "line": "18a.10"}
+   ]
+  },
+  {
+   "label": "She had it established as a debt in court but collected nothing",
+   "outcomes": [
+    {"text": "Not cancelled", "line": "18a.10"},
+    {"text": "Cancelled", "line": "18a.10"}
+   ]
+  }
+ ],
+ "key_point": "A ketubah is not an ordinary loan until the woman turns it into one; Rav requires two acts to make that change, Shmuel only one."
+},
+{
+ "lines": {"from": "18a.13", "to": "18a.14"},
+ "section": "s11",
+ "title": "A ketubah written by day and signed at night",
+ "shape": "none",
+ "reason": "Shmuel's single statement, with one proof that Rav agrees (R. Chiya bar Rav's ketubah) turned aside at once by the rule of continuous engagement. It is too small to need a picture."
+},
+{
+ "lines": {"from": "18a.15", "to": "18b.1"},
+ "section": "s12",
+ "title": "How long may signing lag behind the writing for R. Shimon?",
+ "shape": "dispute",
+ "context": {
+  "kind": "mishnah",
+  "text": "The first Tanna invalidates a get written by day and signed at night. R. Shimon validates it. Rava explains his reason: once the husband has decided to divorce her, which the writing shows, he no longer has the produce of her property, so dating the get from the writing misleads no one."
+ },
+ "source": {
+  "kind": "mishnah",
+  "line": "18a.15",
+  "he": "רַבִּי שִׁמְעוֹן מַכְשִׁיר",
+  "text": "R. Shimon validates a get written by day and signed at night. How far does this reach?"
+ },
+ "positions": [
+  {"who": "Reish Lakish", "line": "18a.16", "text": "Only when signed **immediately**, that same night. Over a longer delay he may have reconciled with her and been intimate, which would void the get.", "era": "amora"},
+  {"who": "R. Yochanan", "line": "18b.1", "text": "Even a delay of up to **ten days**. Had he reconciled with her, it would be publicly known.", "era": "amora"}
+ ],
+ "cases": [
+  {
+   "label": "Signed the night after it was written",
+   "outcomes": [
+    {"text": "**Valid**", "tag": "valid", "line": "18a.16"},
+    {"text": "**Valid**", "tag": "valid", "line": "18b.1"}
+   ]
+  },
+  {
+   "label": "Signed up to ten days after it was written",
+   "outcomes": [
+    {"text": "**Invalid**", "tag": "invalid", "line": "18a.16"},
+    {"text": "**Valid**", "tag": "valid", "line": "18b.1"}
+   ]
+  }
+ ],
+ "key_point": "The two amoraim agree on R. Shimon's reason; they differ on whether a hidden reconciliation during the delay is a real concern or would become known."
+},
+{
+ "lines": {"from": "18b.2", "to": "18b.6"},
+ "section": "s15",
+ "title": "Ten men told \"all of you\": are all ten witnesses?",
+ "shape": "dispute",
+ "context": {
+  "kind": "context",
+  "line": "18b.3",
+  "text": "A Mishnah (66b) teaches that if a husband tells ten men to write a get, one writes and two sign. The dispute here must therefore be where he said \"all of you\" write it, so that all ten must sign."
+ },
+ "source": {
+  "kind": "statement",
+  "line": "18b.2",
+  "text": "The husband told ten men, \"All of you, write a get for my wife.\" In what capacity do the ten sign?"
+ },
+ "positions": [
+  {"who": "R. Yochanan", "line": "18b.2", "text": "Two sign as **witnesses**; the rest sign only to fulfill the husband's **stipulation** that all of them sign.", "era": "amora"},
+  {"who": "Reish Lakish", "line": "18b.2", "text": "All ten sign as **witnesses**.", "era": "amora"}
+ ],
+ "cases": [
+  {
+   "label": "Two signed on the day it was written, the other eight over the next ten days",
+   "outcomes": [
+    {"text": "**Valid**: two witnesses signed that day, and the stipulation was fulfilled later", "tag": "valid", "line": "18b.4"},
+    {"text": "**Invalid**: not all the witnesses signed on the day it was written", "tag": "invalid", "line": "18b.4"}
+   ]
+  },
+  {
+   "label": "One of the ten turns out to be a relative or otherwise disqualified",
+   "outcomes": [
+    {"text": "**Valid**: he signed only for the stipulation, and two valid witnesses remain", "tag": "valid", "line": "18b.5"},
+    {"text": "**Invalid**: one disqualified member voids a group of witnesses", "tag": "invalid", "line": "18b.5"}
+   ]
+  }
+ ],
+ "key_point": "A signature given only to fulfill a stipulation is not testimony, so the rules on timing and on disqualified witnesses do not apply to it. Within R. Yochanan's view, some still invalidate the get when a disqualified man signs first, lest it be confused with ordinary documents."
+},
+{
+ "lines": {"from": "18b.7", "to": "19a.3"},
+ "section": "s18",
+ "title": "R. Yehoshua b. Levi's ruling on the ten signers",
+ "shape": "other",
+ "proposed": {
+  "name": "combined ruling",
+  "description": "A single ruling that takes one side in each of two separate disputes. At the top is the ruling. Below it are two side-by-side branches, one per dispute: each shows the challenge that the ruling contradicts one sage, and the answer naming which sage's view the ruling follows on that dispute. The reader sees at a glance which side the ruling takes in each dispute."
+ },
+ "context": {
+  "kind": "context",
+  "text": "A husband told ten men to write a get for his wife. Two signed that day, and the rest over the next ten days. Two earlier disputes bear on this. Does R. Shimon's leniency for a late signing reach ten days (R. Yochanan) or only that night (Reish Lakish)? And are the extra signers mere stipulation signers (R. Yochanan) or witnesses (Reish Lakish)?"
+ },
+ "tree": [
+  {
+   "box": {"kind": "answer", "who": "R. Yehoshua b. Levi", "line": "19a.1", "text": "R. Shimon, who validates a get signed after it was written, may be relied on in exigent circumstances, so the woman is divorced."},
+   "then": [
+    {
+     "box": {"kind": "challenge", "line": "19a.2", "text": "Reish Lakish limits R. Shimon's leniency to signing that same night, not up to ten days later."},
+     "then": [
+      {"box": {"kind": "answer", "line": "19a.2", "text": "On how long the delay may be, he follows R. Yochanan, who allows up to ten days."}, "then": []}
+     ]
+    },
+    {
+     "box": {"kind": "challenge", "line": "19a.3", "text": "R. Yochanan says only two are witnesses and the rest sign by stipulation, so R. Shimon's leniency would not even be needed."},
+     "then": [
+      {"box": {"kind": "answer", "line": "19a.3", "text": "On why the others sign, he follows Reish Lakish: all ten are witnesses, so the late signers matter."}, "then": []}
+     ]
+    }
+   ]
+  }
+ ],
+ "key_point": "R. Yehoshua b. Levi needs R. Shimon only because he takes Reish Lakish's view of the signers and R. Yochanan's view of the delay; that is why he relies on it only in exigent circumstances."
+}
+]}
+```

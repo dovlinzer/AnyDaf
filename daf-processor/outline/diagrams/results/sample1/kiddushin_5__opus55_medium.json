@@ -1,0 +1,521 @@
+{
+ "daf": "kiddushin_5",
+ "spec": "kiddushin_5:opus55_medium",
+ "diagrams": [
+  {
+   "lines": {
+    "from": "4b.10",
+    "to": "4b.13"
+   },
+   "section": "s1",
+   "title": "Why is a verse needed for betrothal by intercourse?",
+   "shape": "search",
+   "context": {
+    "kind": "baraita",
+    "line": "4b.10",
+    "text": "The baraita has derived that a woman is betrothed with money. It now reads \"and engages in intercourse with her\" (Deuteronomy 24:1) as teaching that she can also be betrothed through intercourse."
+   },
+   "question": {
+    "kind": "question",
+    "line": "4b.10",
+    "text": "Why does the Torah need to state this? It seems it could be derived by logic alone."
+   },
+   "tries": [
+    {
+     "outcome": "rejected",
+     "answer": {
+      "kind": "answer",
+      "line": "4b.10",
+      "text": "A *kal va'chomer* (an inference from a lesser case to a greater one): a *yevamah* (a childless widow bound to her husband's brother) cannot be acquired with money, yet she is acquired through intercourse. An ordinary woman, who can be acquired with money, should then certainly be acquired through intercourse."
+     },
+     "steps": [
+      {
+       "kind": "challenge",
+       "line": "4b.11",
+       "text": "A Hebrew maidservant is acquired with money but not through intercourse. So being acquirable with money does not imply being acquirable through intercourse."
+      },
+      {
+       "kind": "defense",
+       "line": "4b.11",
+       "text": "The maidservant is acquired as a servant, not for marriage. An ordinary woman is acquired for marriage, so the inference still holds for her."
+      },
+      {
+       "kind": "challenge",
+       "who": "Rav Ashi",
+       "line": "4b.13",
+       "text": "The inference fails at its source. The *yevamah* is already bound to the brother-in-law and waiting for him, so intercourse only completes a bond that exists. An ordinary woman has no such bond, so intercourse might not be enough for her."
+      }
+     ]
+    },
+    {
+     "outcome": "stands",
+     "answer": {
+      "kind": "answer",
+      "line": "4b.13",
+      "text": "Since the inference from the *yevamah* can be refuted, the verse \"and engages in intercourse with her\" is needed to teach that intercourse betroths.",
+      "he": "וּבְעָלָהּ"
+     },
+     "steps": []
+    }
+   ],
+   "key_point": "The *yevamah* is a poor model for ordinary betrothal because her bond to the brother-in-law exists before any act, so intercourse as a mode of betrothal needs its own verse.",
+   "id": "kiddushin_5-d1"
+  },
+  {
+   "lines": {
+    "from": "5a.1",
+    "to": "5a.5"
+   },
+   "section": "s4",
+   "title": "Where do we learn that a document betroths?",
+   "shape": "search",
+   "context": {
+    "kind": "context",
+    "text": "Money and intercourse have been established as modes of betrothal. The baraita now asks for the source that a woman can also be betrothed with a document."
+   },
+   "question": {
+    "kind": "question",
+    "line": "5a.1",
+    "text": "What is the source that a document can betroth a woman?"
+   },
+   "tries": [
+    {
+     "outcome": "rejected",
+     "answer": {
+      "kind": "answer",
+      "line": "5a.1",
+      "text": "A *kal va'chomer*: money cannot divorce a woman, yet it betroths her. A document can divorce her, so it should certainly be able to betroth her."
+     },
+     "steps": [
+      {
+       "kind": "challenge",
+       "line": "5a.2",
+       "text": "Money has a special power that a document lacks: consecrated property and second tithe are redeemed only with money (\"he will give the money and it will be assured to him\"). So the power to betroth may be special to money."
+      }
+     ]
+    },
+    {
+     "outcome": "stands",
+     "answer": {
+      "kind": "answer",
+      "line": "5a.3",
+      "he": "וְיָצְאָה וְהָיְתָה",
+      "text": "\"She leaves and becomes another man's wife\" (Deuteronomy 24:2) compares entering marriage to leaving it. Since leaving is done with a document, entering can be done with a document too."
+     },
+     "steps": [
+      {
+       "kind": "challenge",
+       "line": "5a.3",
+       "text": "Compare in the other direction as well: since entering marriage is done with money, leaving should also be possible with money."
+      },
+      {
+       "kind": "defense",
+       "who": "Abaye",
+       "line": "5a.4",
+       "text": "People would say that the same money binds and releases, as if the advocate became the prosecutor. The medium that brings them together should not also separate them."
+      },
+      {
+       "kind": "challenge",
+       "line": "5a.4",
+       "text": "The same objection applies to a document: a document would then both release and bind."
+      },
+      {
+       "kind": "defense",
+       "line": "5a.5",
+       "text": "A betrothal document and a bill of divorce have different wording, so they are visibly different instruments. Separate coins are not visibly different: a coin is a coin, so money cannot serve both purposes."
+      }
+     ]
+    }
+   ],
+   "key_point": "Betrothal is compared to divorce only where the instrument can be told apart: two documents differ in their wording, but coins are all alike.",
+   "id": "kiddushin_5-d2"
+  },
+  {
+   "lines": {
+    "from": "5a.6",
+    "to": "5a.11"
+   },
+   "section": "s4",
+   "title": "Where do we learn that money cannot divorce?",
+   "shape": "answers",
+   "context": {
+    "kind": "context",
+    "text": "Abaye explained why the comparison of entering marriage to leaving it does not let money divorce. Other sources are now given for the rule that a woman cannot be divorced with money."
+   },
+   "question": {
+    "kind": "question",
+    "line": "5a.6",
+    "text": "What verse teaches that a woman is divorced only with a document and not with money?"
+   },
+   "tries": [
+    {
+     "outcome": "stands",
+     "answer": {
+      "kind": "answer",
+      "who": "Rava",
+      "line": "5a.6",
+      "he": "וְכָתַב לָהּ",
+      "text": "\"And he writes her a scroll of severance\" (Deuteronomy 24:3): she is divorced through writing, and not through money."
+     },
+     "steps": [
+      {
+       "kind": "challenge",
+       "line": "5a.6",
+       "text": "The verse could instead mean that she is divorced through writing but not betrothed through writing."
+      },
+      {
+       "kind": "defense",
+       "line": "5a.7",
+       "text": "\"She leaves and becomes\" already teaches betrothal by document. And a verse that speaks of divorce should exclude another way of divorcing, not a way of betrothing."
+      }
+     ]
+    },
+    {
+     "outcome": "stands",
+     "answer": {
+      "kind": "answer",
+      "who": "R. Yosei HaGelili",
+      "line": "5a.8",
+      "he": "סֵפֶר כְּרִיתֻת",
+      "text": "He uses \"and he writes her\" for another teaching, so his source is \"a scroll of severance\": a scroll severs her from her husband, and nothing else does."
+     },
+     "steps": [
+      {
+       "kind": "note",
+       "who": "The Rabbis",
+       "line": "5a.10",
+       "text": "The Rabbis use \"severance\" to require a *get* that cuts the tie completely. \"On condition that you never drink wine\" is not a severance; a condition lasting thirty days is."
+      },
+      {
+       "kind": "note",
+       "line": "5a.11",
+       "text": "R. Yosei HaGelili learns the requirement of complete severance from the longer form *keritut* instead of *karet*. The Rabbis do not read anything into that difference."
+      }
+     ]
+    }
+   ],
+   "key_point": "Both sources agree that only a written document divorces; they differ on which words of the verse teach it.",
+   "id": "kiddushin_5-d3"
+  },
+  {
+   "lines": {
+    "from": "5a.12",
+    "to": "5a.15"
+   },
+   "section": "s9",
+   "title": "Can one mode of betrothal be derived from two?",
+   "shape": "search",
+   "context": {
+    "kind": "context",
+    "text": "The baraita showed that none of the three modes of betrothal (money, document, intercourse) can be derived from any single one of the others. The Gemara asks whether one could be derived from the other two together."
+   },
+   "question": {
+    "kind": "question",
+    "line": "5a.12",
+    "text": "Why does the Torah write all three modes, instead of leaving one to be derived from what the other two share?"
+   },
+   "tries": [
+    {
+     "outcome": "rejected",
+     "answer": {
+      "kind": "answer",
+      "line": "5a.12",
+      "text": "Leave out the document and derive it from money and intercourse."
+     },
+     "steps": [
+      {
+       "kind": "challenge",
+       "line": "5a.12",
+       "text": "Money and intercourse both give her great benefit. A document gives her none."
+      }
+     ]
+    },
+    {
+     "outcome": "rejected",
+     "answer": {
+      "kind": "answer",
+      "line": "5a.13",
+      "text": "Leave out intercourse and derive it from money and a document."
+     },
+     "steps": [
+      {
+       "kind": "challenge",
+       "line": "5a.13",
+       "text": "Money and documents acquire in many areas of law. Intercourse acquires nothing outside marriage."
+      }
+     ]
+    },
+    {
+     "outcome": "rejected",
+     "answer": {
+      "kind": "answer",
+      "line": "5a.14",
+      "text": "Leave out money and derive it from intercourse and a document."
+     },
+     "steps": [
+      {
+       "kind": "challenge",
+       "line": "5a.14",
+       "text": "Intercourse and documents both work against her will: the brother-in-law acquires a *yevamah* by intercourse, and a *get* divorces without her consent."
+      },
+      {
+       "kind": "defense",
+       "line": "5a.15",
+       "text": "Money also works against her will: a father sells his daughter as a Hebrew maidservant without her consent."
+      },
+      {
+       "kind": "challenge",
+       "line": "5a.15",
+       "text": "In marriage, money never works against her will, so the difference remains."
+      }
+     ]
+    }
+   ],
+   "key_point": "Each mode of betrothal has a feature the other two share and it lacks, so each needs its own source in the Torah.",
+   "id": "kiddushin_5-d4"
+  },
+  {
+   "lines": {
+    "from": "5a.16",
+    "to": "5b.9"
+   },
+   "section": "s10",
+   "title": "Does chuppah alone betroth by a kal va'chomer?",
+   "shape": "search",
+   "context": {
+    "kind": "context",
+    "text": "*Chuppah* (the wedding canopy, entry into full marriage) normally follows betrothal. Rav Huna argues by *kal va'chomer* that *chuppah* by itself can also effect betrothal."
+   },
+   "question": {
+    "kind": "question",
+    "who": "Rav Huna",
+    "line": "5a.16",
+    "text": "Can *chuppah*, which is stronger than money in some respect, betroth a woman on its own, as money does?"
+   },
+   "tries": [
+    {
+     "outcome": "rejected",
+     "answer": {
+      "kind": "assumption",
+      "who": "Rav Huna",
+      "line": "5a.16",
+      "text": "Money does not let a non-priest's daughter betrothed to a priest eat *terumah*, yet it betroths. *Chuppah* lets her eat *terumah*, so it should certainly betroth."
+     },
+     "steps": [
+      {
+       "kind": "challenge",
+       "who": "Ulla",
+       "line": "5a.17",
+       "text": "By Torah law a betrothed woman does eat *terumah*: she is the priest's \"acquisition of his money.\" The Sages forbade it only so she would not share *terumah* wine with her siblings in her father's house."
+      }
+     ]
+    },
+    {
+     "outcome": "stands",
+     "answer": {
+      "kind": "shift",
+      "line": "5a.19",
+      "text": "Money does not complete the marriage, yet it betroths. *Chuppah* completes the marriage, so it should certainly betroth."
+     },
+     "steps": [
+      {
+       "kind": "challenge",
+       "line": "5b.1",
+       "text": "Money has a special power: it redeems consecrated property and second tithe."
+      },
+      {
+       "kind": "defense",
+       "line": "5b.2",
+       "text": "Intercourse has no such power and still betroths. Intercourse is special in acquiring a *yevamah*, but money cannot acquire her and still betroths. What both share is that they acquire elsewhere and betroth here, and *chuppah* also acquires elsewhere (it completes marriage)."
+      },
+      {
+       "kind": "challenge",
+       "line": "5b.3",
+       "text": "Money and intercourse both give her great benefit, which *chuppah* does not."
+      },
+      {
+       "kind": "defense",
+       "line": "5b.4",
+       "text": "A document gives no benefit and still betroths. A document is special in divorcing, but money and intercourse do not divorce and still betroth. So the shared feature again comes down to acquiring elsewhere."
+      },
+      {
+       "kind": "challenge",
+       "line": "5b.5",
+       "text": "All three modes work against her will somewhere, and *chuppah* does not."
+      },
+      {
+       "kind": "defense",
+       "who": "Rav Huna",
+       "line": "5b.5",
+       "text": "In marriage, money never works against her will, and it still betroths."
+      },
+      {
+       "kind": "challenge",
+       "who": "Rava",
+       "line": "5b.6",
+       "text": "The Mishnah lists three ways a woman is acquired, not four."
+      },
+      {
+       "kind": "defense",
+       "who": "Abaye",
+       "line": "5b.8",
+       "text": "The Mishnah lists only modes stated explicitly in the Torah; *chuppah* is derived by reasoning."
+      },
+      {
+       "kind": "challenge",
+       "who": "Rava",
+       "line": "5b.7",
+       "text": "*Chuppah* completes a marriage only after a betrothal. That cannot teach what *chuppah* does without a betrothal."
+      },
+      {
+       "kind": "defense",
+       "who": "Abaye",
+       "line": "5b.9",
+       "text": "Rav Huna's argument already assumes this: a second gift of money after betrothal by money completes nothing, yet money betroths. *Chuppah* does complete the marriage after money, so it should betroth."
+      }
+     ]
+    }
+   ],
+   "key_point": "Rav Huna's inference rests on *chuppah*'s power to complete a marriage; the only feature the three modes share that *chuppah* lacks is answered, and Abaye defends it against Rava's two objections.",
+   "id": "kiddushin_5-d5"
+  },
+  {
+   "lines": {
+    "from": "5b.10",
+    "to": "5b.13"
+   },
+   "section": "s17",
+   "title": "He gives the money, she says the words?",
+   "shape": "contradiction",
+   "context": {
+    "kind": "baraita",
+    "line": "5b.10",
+    "text": "If he gives her money or something worth money and says \"you are betrothed to me,\" she is betrothed. If she gives him money and says \"I am betrothed to you,\" she is not betrothed."
+   },
+   "sides": [
+    {
+     "kind": "baraita",
+     "who": "Rav Pappa",
+     "line": "5b.11",
+     "text": "The first clause gives the reason as \"he gave and he said.\" So if he gave and she said, she is not betrothed."
+    },
+    {
+     "kind": "baraita",
+     "who": "Rav Pappa",
+     "line": "5b.11",
+     "text": "The last clause gives the failure as \"she gave and she said.\" So if he gave and she said, she is betrothed."
+    }
+   ],
+   "clash": "The two clauses of the baraita imply opposite rulings when he gives the money and she says the words.",
+   "clash_line": "5b.11",
+   "tries": [
+    {
+     "outcome": "rejected",
+     "answer": {
+      "kind": "answer",
+      "line": "5b.12",
+      "text": "The first clause is precise; the last clause was phrased only as its mirror image, and nothing should be inferred from it.",
+      "assign": [
+       "the precise ruling",
+       "a loose mirror of the first clause"
+      ]
+     },
+     "steps": [
+      {
+       "kind": "challenge",
+       "line": "5b.12",
+       "text": "A baraita would not teach a last clause whose implication contradicts its first clause."
+      }
+     ]
+    },
+    {
+     "outcome": "stands",
+     "answer": {
+      "kind": "answer",
+      "line": "5b.13",
+      "text": "The last clause means: when he gives and she speaks, it counts as if she gave and spoke, so she is not betrothed."
+     },
+     "steps": []
+    },
+    {
+     "outcome": "stands",
+     "answer": {
+      "kind": "answer",
+      "line": "5b.13",
+      "text": "The baraita has three cases: he gives and speaks, betrothed; she gives and speaks, not betrothed; he gives and she speaks, it is uncertain, and by rabbinic law we treat it as a possible betrothal."
+     },
+     "steps": []
+    }
+   ],
+   "key_point": "The man must both give and speak; when only the words are hers, the betrothal is either void or doubtful.",
+   "id": "kiddushin_5-d6"
+  },
+  {
+   "lines": {
+    "from": "5b.14",
+    "to": "6a.1"
+   },
+   "section": "s20",
+   "title": "Why does \"you are betrothed\" work without \"to me\"?",
+   "shape": "search",
+   "context": {
+    "kind": "statement",
+    "who": "Shmuel",
+    "line": "5b.14",
+    "text": "If he gives money and says \"you are betrothed\" or \"you are as a wife,\" she is betrothed. If he says \"I am your husband\" or \"I am your betrothed,\" there is no concern at all. The same holds for divorce: \"you are divorced\" works, \"I am not your husband\" does not."
+   },
+   "question": {
+    "kind": "question",
+    "who": "Rav Pappa",
+    "line": "5b.16",
+    "text": "Shmuel's valid formulas do not say \"to me,\" so they do not state who she is betrothed to. Why are they effective?"
+   },
+   "tries": [
+    {
+     "outcome": "rejected",
+     "answer": {
+      "kind": "assumption",
+      "who": "Rav Pappa",
+      "line": "5b.16",
+      "text": "Shmuel holds that *yadayim she'einan mochiot* (incomplete expressions, clear only from context) are valid."
+     },
+     "steps": [
+      {
+       "kind": "challenge",
+       "source": "mishnah",
+       "line": "5b.17",
+       "text": "One who says \"I shall be\" is a nazirite, and Shmuel limited this to a case where a nazirite was passing in front of him. Without that, \"I shall be\" might mean a fast, so Shmuel does not accept incomplete expressions."
+      }
+     ]
+    },
+    {
+     "outcome": "stands",
+     "answer": {
+      "kind": "shift",
+      "line": "5b.18",
+      "text": "Shmuel's case is one where he did say \"to me\": \"you are betrothed to me.\""
+     },
+     "steps": [
+      {
+       "kind": "challenge",
+       "line": "5b.18",
+       "text": "Then the first formulas are obvious, and Shmuel teaches nothing new."
+      },
+      {
+       "kind": "defense",
+       "line": "6a.1",
+       "text": "His point is the last formulas, about the man. The Torah says \"when a man takes\" a woman, not that he gives himself, and \"he sends her,\" not that he sends himself away, so those formulas mean nothing."
+      }
+     ]
+    }
+   ],
+   "key_point": "Betrothal and divorce change the woman's status, so the formula must describe her as taken or sent away, not the man as becoming or ceasing to be her husband.",
+   "id": "kiddushin_5-d7"
+  }
+ ],
+ "skipped": [],
+ "problems": [
+  "#5 Does chuppah alone betroth by a kal va'c: 15 boxes",
+  "#7 Why does \"you are betrothed\" work withou context: kind 'statement'"
+ ]
+}

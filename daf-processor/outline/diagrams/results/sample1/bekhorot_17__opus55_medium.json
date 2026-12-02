@@ -1,0 +1,452 @@
+{
+ "daf": "bekhorot_17",
+ "spec": "bekhorot_17:opus55_medium",
+ "diagrams": [
+  {
+   "lines": {
+    "from": "16b.9",
+    "to": "17a.3"
+   },
+   "section": "s1",
+   "title": "How many generations of an iron-flock are exempt?",
+   "shape": "contest",
+   "context": {
+    "kind": "mishnah",
+    "line": "16b.9",
+    "text": "A Jew takes a gentile's flock as *tzon barzel* (an \"iron flock\": he guarantees the flock's full value to the gentile, who may seize animals if he is not paid). The offspring are exempt from the firstborn law. If he set the offspring in place of their mothers as the gentile's security, the offspring's offspring are exempt too. Rabban Shimon b. Gamliel: even ten generations are exempt."
+   },
+   "positions": [
+    {
+     "position": {
+      "kind": "position",
+      "who": "Rav Huna",
+      "era": "amora",
+      "line": "16b.9",
+      "text": "In the ordinary case only the first generation of offspring is exempt. Their own young, the grandchildren of the flock, are obligated."
+     },
+     "steps": [
+      {
+       "kind": "challenge",
+       "source": "mishnah",
+       "line": "17a.1",
+       "text": "Rabban Shimon b. Gamliel says \"even ten generations,\" so the first tanna must already be counting generations. On Rav Huna's view the first tanna exempts only one generation, so \"even\" has nothing to build on."
+      },
+      {
+       "kind": "defense",
+       "line": "17a.1",
+       "text": "Rabban Shimon b. Gamliel is answering the clause where the offspring were set in place of their mothers. There the first tanna does exempt a second generation."
+      },
+      {
+       "kind": "challenge",
+       "source": "mishnah",
+       "line": "17a.3",
+       "text": "In another version the Mishnah reads \"they and their offspring are exempt,\" which sounds like two generations of young."
+      },
+      {
+       "kind": "defense",
+       "line": "17a.3",
+       "text": "\"They\" are the original animals and \"their offspring\" the first generation. The grandchildren remain obligated."
+      }
+     ],
+     "outcome": "stands"
+    },
+    {
+     "position": {
+      "kind": "position",
+      "who": "Rav Yehuda",
+      "era": "amora",
+      "line": "16b.9",
+      "text": "Even in the ordinary case the grandchildren of the flock are exempt as well. Only the great-grandchildren are obligated."
+     },
+     "steps": [
+      {
+       "kind": "challenge",
+       "source": "mishnah",
+       "line": "16b.10",
+       "text": "The Mishnah exempts the grandchildren when he set the offspring in place of their mothers. That implies that without this they are obligated."
+      },
+      {
+       "kind": "defense",
+       "line": "16b.12",
+       "text": "The grandchildren are exempt even without it. The clause sets a ceiling: one might think that once the offspring stand in place of the mothers, the gentile would seize young of any generation. The Mishnah teaches that still only two generations are exempt."
+      },
+      {
+       "kind": "challenge",
+       "source": "mishnah",
+       "line": "17a.2",
+       "text": "The Mishnah says \"the offspring are exempt, and the offspring of the offspring are not.\""
+      },
+      {
+       "kind": "defense",
+       "line": "17a.2",
+       "text": "Read it as \"they and their offspring\": the first generation and its young are both exempt."
+      }
+     ],
+     "outcome": "stands"
+    }
+   ],
+   "key_point": "Each amora can read every clause of the Mishnah to fit his count, so the texts do not decide between one exempt generation and two.",
+   "id": "bekhorot_17-d1"
+  },
+  {
+   "lines": {
+    "from": "17a.4",
+    "to": "17a.12"
+   },
+   "section": "s5",
+   "title": "What does R. Meir obligate in a ewe born to a goat?",
+   "shape": "search",
+   "context": {
+    "kind": "context",
+    "line": "17a.4",
+    "text": "The Mishnah exempts from the firstborn law a young that resembles another species (*nidmeh*), such as a goat-like young born to a ewe. Rav Oshaya brought a baraita from Neharde'a: for a ewe born to a goat, or a goat born to a ewe, R. Meir obligates and the Rabbis exempt."
+   },
+   "question": {
+    "kind": "question",
+    "who": "Rav Hoshaya",
+    "line": "17a.5",
+    "text": "What obligation can R. Meir mean, when such an animal does not resemble its mother?"
+   },
+   "tries": [
+    {
+     "answer": {
+      "kind": "answer",
+      "line": "17a.5",
+      "text": "The firstborn law."
+     },
+     "steps": [
+      {
+       "kind": "challenge",
+       "source": "verse",
+       "ref": "Numbers 18:17",
+       "he": "אַךְ בְּכוֹר שׁוֹר",
+       "line": "17a.5",
+       "text": "R. Meir also reads \"the firstborn of an ox\" as requiring that both the mother and the firstborn be oxen, so the young must resemble its mother."
+      }
+     ],
+     "outcome": "rejected"
+    },
+    {
+     "answer": {
+      "kind": "answer",
+      "line": "17a.6",
+      "text": "Giving the first shearing of the wool to the priest."
+     },
+     "steps": [
+      {
+       "kind": "challenge",
+       "source": "baraita",
+       "ref": "Job 31:20",
+       "line": "17a.6",
+       "text": "The school of R. Yishmael taught that sheep with tough fleece are exempt from the first shearing, since the verse speaks of fleece that warms. A goat-like young has tough hair."
+      }
+     ],
+     "outcome": "rejected"
+    },
+    {
+     "answer": {
+      "kind": "answer",
+      "who": "Rabba",
+      "line": "17a.7",
+      "text": "A ewe bore a goat-like young and the father was a goat. They disagree whether the father counts for the ban on slaughtering an animal and its young on one day: R. Meir counts him, the Rabbis do not."
+     },
+     "steps": [
+      {
+       "kind": "challenge",
+       "line": "17a.8",
+       "text": "Then the baraita should simply have stated the known general dispute between Chananya and the Rabbis on whether the father counts, not this unusual case."
+      }
+     ],
+     "outcome": "rejected"
+    },
+    {
+     "answer": {
+      "kind": "answer",
+      "line": "17a.9",
+      "text": "It is the firstborn law after all, in a three-generation case. A ewe born to a ewe born to a goat: R. Meir follows the mother, which it resembles, so it is obligated. The Rabbis follow the grandmother, so it is a *nidmeh*. Or (17a.11) a ewe born to a goat born to a ewe: R. Meir holds its sheep nature has returned, the Rabbis hold it has not."
+     },
+     "steps": [],
+     "outcome": "stands"
+    },
+    {
+     "answer": {
+      "kind": "answer",
+      "who": "Rav Ashi",
+      "line": "17a.12",
+      "text": "The young has only some of its mother's features. R. Meir, as in our Mishnah, obligates it. The \"Rabbis\" are R. Shimon, who requires that its head and most of its body resemble the mother."
+     },
+     "steps": [],
+     "outcome": "stands"
+    }
+   ],
+   "key_point": "R. Meir cannot be obligating a young that plainly does not resemble its mother, so the baraita must speak of a lineage that changed over generations or of partial resemblance.",
+   "id": "bekhorot_17-d2"
+  },
+  {
+   "lines": {
+    "from": "17a.13",
+    "to": "17a.15"
+   },
+   "section": "s11",
+   "title": "Why the offering goat needs an unbroken goat line",
+   "shape": "sources",
+   "context": {
+    "kind": "context",
+    "line": "17a.13",
+    "text": "On the second reading, R. Meir counts a ewe born to a goat born to a ewe as a firstborn. R. Yochanan says R. Meir still agrees that the New Moon goat offering must be born of a goat."
+   },
+   "sources": [
+    {
+     "kind": "verse",
+     "who": "R. Yochanan",
+     "ref": "Numbers 28:15",
+     "he": "אֶחָד",
+     "line": "17a.13",
+     "text": "\"And one male goat\": the extra word \"one\" means a distinct goat, as goats have been since the six days of Creation."
+    },
+    {
+     "kind": "verse",
+     "ref": "Leviticus 22:27",
+     "he": "שׁוֹר אוֹ כֶשֶׂב... אוֹ עֵז",
+     "line": "17a.14",
+     "text": "\"A bull or a sheep\" excludes a crossbreed, and \"or a goat\" excludes an animal that resembles another species."
+    }
+   ],
+   "rule": {
+    "kind": "rule",
+    "line": "17a.15",
+    "text": "An offering must come from an animal whose kind has not changed, even in an earlier generation."
+   },
+   "why_all": "From Leviticus alone one might exclude only an animal whose odd look does not trace back to earlier generations. From Numbers alone one might apply the rule only to obligatory offerings, not gift offerings. So both are needed.",
+   "key_point": "For offerings, even a change of kind generations back disqualifies the animal, whatever R. Meir holds for the firstborn.",
+   "id": "bekhorot_17-d3"
+  },
+  {
+   "lines": {
+    "from": "17a.16",
+    "to": "17a.20"
+   },
+   "section": "s12",
+   "title": "Wool and wine must come from an unchanged source",
+   "shape": "other",
+   "proposed": {
+    "name": "Principle and applications",
+    "description": "One principle or analogy stands at the top, with the parallel cases that apply it branching side by side beneath it. Where an application is extended or challenged, the challenge and its reply hang below that branch as a chain, so the reader sees which applications are simple and which were contested."
+   },
+   "context": {
+    "kind": "context",
+    "text": "Although R. Meir counts some animals of changed appearance as ordinary, several amoraim say that \"everyone concedes\" on wool from a *nidmeh* (an animal resembling another species)."
+   },
+   "tree": [
+    {
+     "box": {
+      "kind": "note",
+      "line": "17a.16",
+      "text": "The Torah pairs wool with linen. Linen never changes, so only wool from an animal that has not changed counts."
+     },
+     "then": [
+      {
+       "box": {
+        "kind": "statement",
+        "who": "R. Acha bar Yaakov",
+        "ref": "Deuteronomy 22:11",
+        "he": "לֹא תִלְבַּשׁ שַׁעַטְנֵז",
+        "line": "17a.16",
+        "text": "One is not flogged for wearing its wool together with linen as forbidden mixtures (*kilayim*)."
+       },
+       "then": []
+      },
+      {
+       "box": {
+        "kind": "statement",
+        "who": "Rav Pappa",
+        "ref": "Deuteronomy 22:11-12",
+        "line": "17a.17",
+        "text": "Its wool is unfit for the sky-blue thread (*tekhelet*) of ritual fringes."
+       },
+       "then": []
+      },
+      {
+       "box": {
+        "kind": "statement",
+        "who": "Rav Nachman b. Yitzchak",
+        "ref": "Leviticus 13:47",
+        "he": "בְּבֶגֶד צֶמֶר אוֹ בְּבֶגֶד פִּשְׁתִּים",
+        "line": "17a.18",
+        "text": "A garment of its wool does not become impure with leprous marks."
+       },
+       "then": []
+      },
+      {
+       "box": {
+        "kind": "statement",
+        "who": "Rav Ashi",
+        "ref": "Leviticus 23:37",
+        "he": "זֶבַח וּנְסָכִים",
+        "line": "17a.19",
+        "text": "Wine from a grapevine trained over a fig tree is unfit for libations: libations are paired with the offering, which must be unchanged."
+       },
+       "then": [
+        {
+         "box": {
+          "kind": "challenge",
+          "who": "Ravina",
+          "line": "17a.20",
+          "text": "Then flax trained over a shrub would also count as changed, and linen could no longer serve as the example of a material that never changes."
+         },
+         "then": [
+          {
+           "box": {
+            "kind": "defense",
+            "who": "Rav Ashi",
+            "line": "17a.20",
+            "text": "The wine's scent changes, while the flax's scent does not, so the flax is not considered changed."
+           },
+           "then": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "key_point": "Linen, which never changes, sets the standard: wool and wine count only if their source has not changed.",
+   "id": "bekhorot_17-d4"
+  },
+  {
+   "lines": {
+    "from": "17b.2",
+    "to": "18a.5"
+   },
+   "section": "s15",
+   "title": "Do the Rabbis allow exactness in human measurement?",
+   "shape": "search",
+   "context": {
+    "kind": "context",
+    "line": "17b.1",
+    "text": "Twin males emerged at once. R. Yosei HaGelili gives both to the priest: events in Heaven's hands can coincide exactly, and all the more so what people do. The Rabbis hold that natural events cannot coincide exactly, so only one twin is a firstborn."
+   },
+   "question": {
+    "kind": "question",
+    "who": "School of R. Yannai",
+    "line": "17b.2",
+    "text": "The Rabbis deny exactness in natural events. Do they also deny that people can measure exactly?"
+   },
+   "tries": [
+    {
+     "answer": {
+      "kind": "proof",
+      "source": "mishnah",
+      "line": "17b.3",
+      "text": "A red line circled the altar at its middle, dividing blood for the upper half from blood for the lower half. If people could not mark the exact middle, priests would sometimes put blood on the wrong half."
+     },
+     "steps": [
+      {
+       "kind": "deflection",
+       "line": "17b.3",
+       "text": "The line was drawn a little wide, so it surely covered the middle."
+      }
+     ],
+     "outcome": "rejected"
+    },
+    {
+     "answer": {
+      "kind": "proof",
+      "source": "verse",
+      "line": "17b.4",
+      "text": "The Torah gives exact measurements for the Temple vessels and the altar, which assumes they can be met."
+     },
+     "steps": [
+      {
+       "kind": "deflection",
+       "ref": "I Chronicles 28:19",
+       "line": "17b.4",
+       "text": "There the Torah said \"make it,\" and a best effort is accepted."
+      }
+     ],
+     "outcome": "rejected"
+    },
+    {
+     "answer": {
+      "kind": "proof",
+      "source": "baraita",
+      "who": "Rav Ketina",
+      "line": "17b.5",
+      "text": "An impure earthenware oven broken into two equal halves leaves both halves impure, because exact halves are impossible. So people cannot measure exactly."
+     },
+     "steps": [
+      {
+       "kind": "deflection",
+       "who": "Rav Kahana",
+       "line": "17b.5",
+       "text": "Earthenware is different: it breaks jaggedly, so its halves cannot be measured."
+      }
+     ],
+     "outcome": "rejected"
+    },
+    {
+     "answer": {
+      "kind": "proof",
+      "source": "mishnah",
+      "line": "17b.7",
+      "text": "R. Eliezer: a corpse found exactly between two towns makes each town bring a heifer whose neck is broken (*eglah arufah*). Measured equal distance is trusted."
+     },
+     "steps": [
+      {
+       "kind": "deflection",
+       "line": "18a.1",
+       "text": "R. Eliezer holds like R. Yosei HaGelili, so this shows nothing about the Rabbis."
+      }
+     ],
+     "outcome": "rejected"
+    },
+    {
+     "answer": {
+      "kind": "proof",
+      "source": "baraita",
+      "line": "18a.2",
+      "text": "In a baraita the first tanna has no heifer brought at all for such a corpse, while R. Eliezer has two brought. Perhaps the first tanna denies exact measurement."
+     },
+     "steps": [
+      {
+       "kind": "deflection",
+       "he": "קְרוֹבָה",
+       "line": "18a.4",
+       "text": "If he doubted the measurement, the towns would bring one heifer jointly with a stipulation. Rather, both tannaim trust the measurement. They disagree whether \"the nearest town\" (singular) excludes two equally near towns."
+      }
+     ],
+     "outcome": "rejected"
+    },
+    {
+     "answer": {
+      "kind": "proof",
+      "source": "baraita",
+      "who": "Rav Chiyya b. Avin citing Rav Amram",
+      "line": "18a.5",
+      "text": "A baraita: for a corpse exactly between two towns, the Rabbis have the towns bring one heifer jointly, stipulating that it is for whichever town is truly nearer. They do not trust even a measured equal distance."
+     },
+     "steps": [],
+     "outcome": "stands"
+    }
+   ],
+   "key_point": "Each proof is turned aside until a baraita shows the Rabbis' own view: even when people measure, exact equality is not assumed.",
+   "id": "bekhorot_17-d5"
+  }
+ ],
+ "skipped": [
+  {
+   "title": "Mishnah: twin males born to a ewe's first birth",
+   "lines": {
+    "from": "17a.21",
+    "to": "17b.1"
+   },
+   "section": "s14",
+   "reason": "A Mishnah setting out rulings. The Gemara that follows discusses only its premise about exact timing."
+  }
+ ],
+ "problems": [
+  "#6 Do the Rabbis allow exactness in human m context: Gemara idiom or banned word: 'all the more'",
+  "#6 Do the Rabbis allow exactness in human m: 13 boxes"
+ ]
+}

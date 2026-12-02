@@ -1,0 +1,145 @@
+```json
+{"sugyot": [
+ {
+  "lines": {"from": "5b.24", "to": "6a.2"},
+  "section": "s1",
+  "title": "How did the child reach Jerusalem?",
+  "shape": "none",
+  "reason": "A single objection from R. Zeira and Abaye's one-line answer: the mother, who is obligated to rejoice, brought him to Jerusalem. It is too small to need a picture."
+ },
+ {
+  "lines": {"from": "6a.3", "to": "6a.4"},
+  "section": "s1",
+  "title": "Does Chana's delay prove Beit Hillel right?",
+  "shape": "none",
+  "reason": "A single proof, from Chana waiting until Shmuel was weaned, and his father's reply that she stayed home to protect a delicate child. It is a short exchange with no structure worth drawing."
+ },
+ {
+  "lines": {"from": "6a.5", "to": "6a.7"},
+  "section": "s1",
+  "title": "Must a lame or blind child who may heal appear?",
+  "shape": "none",
+  "reason": "One question, narrowed to a child who can be healed, and Abaye's single answer: a child is trained only where an adult in his condition would be obligated. It is a short clarification."
+ },
+ {
+  "lines": {"from": "6a.8", "to": "6a.15"},
+  "section": "s3",
+  "title": "Which festival offering needs the higher minimum?",
+  "shape": "contest",
+  "context": {
+   "kind": "mishnah",
+   "line": "6a.8",
+   "text": "A pilgrim brings two offerings on the festival: the *re'iyah* (\"appearance\"), a burnt-offering, and the *chagigah*, a peace-offering. Beit Shammai require at least two silver coins for the *re'iyah* and one *ma'ah* for the *chagigah*. Beit Hillel reverse the amounts."
+  },
+  "positions": [
+   {
+    "position": {"kind": "position", "who": "Beit Shammai", "era": "tanna", "line": "6a.9", "text": "The *re'iyah* burnt-offering must be worth at least two silver coins. The *chagigah* peace-offering needs only one *ma'ah*."},
+    "steps": [
+     {"kind": "proof", "line": "6a.9", "text": "The *re'iyah* is burned entirely for God. The *chagigah* is partly eaten by its owner and the kohanim."},
+     {"kind": "proof", "source": "verse", "line": "6a.9", "text": "On Shavuot the Torah requires more burnt-offerings (a bull, two rams, seven sheep) than peace-offerings (two sheep)."},
+     {"kind": "challenge", "who": "Beit Hillel", "line": "6a.11", "text": "The *chagigah* is the greater offering, because it is consumed twice: by the altar and by people."},
+     {"kind": "challenge", "who": "Beit Hillel", "line": "6a.11", "text": "The Shavuot offerings are communal. An individual's offering should be learned from another individual's offering, not from a communal one."}
+    ],
+    "outcome": "open"
+   },
+   {
+    "position": {"kind": "position", "who": "Beit Hillel", "era": "tanna", "line": "6a.10", "text": "The *re'iyah* needs only one *ma'ah*. The *chagigah* must be worth at least two silver coins."},
+    "steps": [
+     {"kind": "proof", "source": "verse", "line": "6a.10", "text": "The *chagigah* existed before the Torah was given, since peace-offerings were brought at Sinai. The *re'iyah* did not exist then."},
+     {"kind": "proof", "source": "verse", "line": "6a.10", "text": "At the Mishkan's dedication each prince brought more peace-offerings than burnt-offerings."},
+     {"kind": "challenge", "who": "Beit Shammai", "line": "6a.12", "text": "The *re'iyah* also existed before the Torah. The same verse at Sinai says they brought burnt-offerings."},
+     {"kind": "challenge", "who": "Beit Shammai", "line": "6a.13", "text": "The princes' offerings were a one-time event. A law for all generations should be learned from another law for all generations, such as Shavuot."},
+     {"kind": "defense", "line": "6a.15", "text": "Beit Hillel hold that the burnt-offerings at Sinai were the daily *tamid*, a communal offering, so no individual burnt-offering came before the Torah. Beit Shammai hold they were *re'iyah* offerings."}
+    ],
+    "outcome": "open"
+   }
+  ],
+  "key_point": "Each school weighs the offering given wholly to God against the one shared with people, and the dispute comes down to what kind of burnt-offering was brought at Sinai."
+ },
+ {
+  "lines": {"from": "6a.16", "to": "6b.11"},
+  "section": "s4",
+  "title": "Who holds the Sinai burnt-offering was a re'iyah?",
+  "shape": "other",
+  "proposed": {
+   "name": "camps",
+   "description": "An amora groups several sages into two camps on one question. Each sage gets his own source or reason beneath his camp, and the Gemara may then test one placement. Two columns, one per camp, hold the members side by side, each with a short chain below it; a member whose placement is refuted ends in a struck-out box."
+  },
+  "tree": [
+   {
+    "box": {"kind": "statement", "who": "Abaye", "line": "6a.16", "text": "Beit Shammai, R. Elazar and R. Yishmael hold that the burnt-offering brought at Sinai was a *re'iyah*. Beit Hillel, R. Akiva and R. Yosi HaGlili hold that it was the daily *tamid*."},
+    "then": [
+     {
+      "box": {"kind": "note", "line": "6a.16", "text": "Camp 1: a *re'iyah*, an individual's offering."},
+      "then": [
+       {"box": {"kind": "position", "who": "Beit Shammai", "era": "tanna", "line": "6a.17", "text": "Their reason was given above: the *re'iyah* also existed before the Torah."}, "then": []},
+       {
+        "box": {"kind": "position", "who": "R. Yishmael", "era": "tanna", "line": "6b.2", "text": "General rules were given at Sinai and details, such as skinning and cutting the animal into pieces, only at the Tent of Meeting. It is implausible that the *tamid* was first brought without skinning and cutting and later required them, so the Sinai offering was not a *tamid*."},
+        "then": [
+         {
+          "box": {"kind": "challenge", "source": "baraita", "line": "6b.11", "text": "R. Yosi HaGlili holds that the Sinai offering was a *tamid*, and teaches that it needed no skinning or cutting, since that began only at the Tent of Meeting. So an offering can change in this way."},
+          "then": [
+           {"box": {"kind": "refuted", "line": "6b.11", "text": "R. Yishmael is struck from Abaye's list."}, "then": []}
+          ]
+         }
+        ]
+       },
+       {"box": {"kind": "position", "who": "R. Elazar", "era": "tanna", "line": "6b.3", "text": "\"The *tamid* made at Mount Sinai\" means its laws were given at Sinai. It was not actually offered until the Mishkan."}, "then": []}
+      ]
+     },
+     {
+      "box": {"kind": "note", "line": "6a.16", "text": "Camp 2: the *tamid*, a communal offering."},
+      "then": [
+       {"box": {"kind": "position", "who": "Beit Hillel", "era": "tanna", "line": "6b.6", "text": "Their reason was given above: only the *chagigah* existed before the Torah."}, "then": []},
+       {
+        "box": {"kind": "position", "who": "R. Akiva", "era": "tanna", "line": "6b.4", "text": "The *tamid* was offered at Sinai and never stopped."},
+        "then": [
+         {
+          "box": {"kind": "question", "ref": "Amos 5:25", "line": "6b.4", "text": "Amos implies that Israel did not bring offerings during the forty years in the wilderness."},
+          "then": [
+           {"box": {"kind": "answer", "line": "6b.5", "text": "Only the tribe of Levi, which did not worship the golden calf, brought the *tamid*. The rest of the nation did not."}, "then": []}
+          ]
+         }
+        ]
+       },
+       {"box": {"kind": "position", "who": "R. Yosi HaGlili", "era": "tanna", "line": "6b.8", "text": "Of the three festival offerings (*re'iyah*, *chagigah*, rejoicing), only the *chagigah* existed before the Torah. So the burnt-offering at Sinai was not a *re'iyah* but the *tamid*."}, "then": []}
+      ]
+     }
+    ]
+   }
+  ],
+  "context": {"kind": "context", "text": "Beit Shammai and Beit Hillel disagree whether the burnt-offerings brought at Sinai before the Torah was given were individual *re'iyah* offerings or the communal daily *tamid*. Abaye finds the same split among other *tanna'im*."},
+  "key_point": "R. Yishmael was placed in the first camp only because the *tamid* could not have changed its procedure, and R. Yosi HaGlili's teaching that it did change removes that reason."
+ },
+ {
+  "lines": {"from": "6b.12", "to": "6b.14"},
+  "section": "s9",
+  "title": "Were the Sinai burnt-offerings bulls or sheep?",
+  "shape": "dispute",
+  "context": {"kind": "context", "text": "At Sinai, young men of Israel brought burnt-offerings and peace-offerings. Rav Chisda asks whether the word \"bulls\" at the end of the verse describes both kinds of offering or only the peace-offerings."},
+  "source": {"kind": "verse", "ref": "Exodus 24:5", "he": "וַיַּעֲלוּ עוֹלוֹת וַיִּזְבְּחוּ זְבָחִים שְׁלָמִים לַה׳ פָּרִים", "line": "6b.12", "text": "\"They offered burnt-offerings, and sacrificed peace-offerings to the Lord, **bulls**.\""},
+  "positions": [
+   {"who": "First reading", "line": "6b.12", "text": "\"Bulls\" describes only the peace-offerings. The burnt-offerings were sheep."},
+   {"who": "Second reading", "line": "6b.12", "text": "\"Bulls\" describes both the burnt-offerings and the peace-offerings."}
+  ],
+  "cases": [
+   {"label": "Cantillation of the verse (Mar Zutra)", "outcomes": [
+    {"text": "A break in the chant after \"they offered burnt-offerings\"", "line": "6b.13"},
+    {"text": "No break: the whole verse is read as one clause", "line": "6b.13"}
+   ]},
+   {"label": "One who vows \"a burnt-offering like the one brought at Sinai\" (Rav Acha b. Rava)", "outcomes": [
+    {"text": "Brings a sheep", "line": "6b.14"},
+    {"text": "Brings a bull", "line": "6b.14"}
+   ]}
+  ],
+  "key_point": "The reading of the verse affects both how it is chanted and what a vow modeled on Sinai requires, and the question is left unresolved (*teiku*)."
+ },
+ {
+  "lines": {"from": "6b.15", "to": "6b.15"},
+  "section": "s10",
+  "title": "The Mishnah's list of mitzvot without a measure",
+  "shape": "none",
+  "reason": "Only the opening citation of the Mishnah in Pe'ah. The discussion of it continues on 7a, beyond the text given."
+ }
+]}
+```

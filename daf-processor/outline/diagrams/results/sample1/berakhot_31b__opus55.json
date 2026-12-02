@@ -1,0 +1,205 @@
+{
+ "daf": "berakhot_31b",
+ "spec": "berakhot_31b:opus55",
+ "diagrams": [
+  {
+   "lines": {
+    "from": "31b.9",
+    "to": "31b.13"
+   },
+   "section": "s11",
+   "title": "Does Hannah's sotah threat fit R. Akiva's view?",
+   "shape": "dispute",
+   "context": {
+    "kind": "context",
+    "line": "31b.11",
+    "text": "R. Elazar reads Hannah's doubled \"*im ra'o tireh*\" as a threat. If God does not look on her now, she will be secluded with another man and made to drink the *sotah* water (the test of a woman suspected of adultery). Found innocent, she would have to be granted a child, as the Torah promises. That reading works only if the promise means a barren innocent woman conceives."
+   },
+   "source": {
+    "kind": "verse",
+    "ref": "Numbers 5:28",
+    "he": "וְנִקְּתָה וְנִזְרְעָה זָרַע",
+    "line": "31b.12",
+    "text": "A suspected woman found innocent \"shall be acquitted and shall conceive.\" A baraita records two readings of this promise."
+   },
+   "positions": [
+    {
+     "who": "R. Yishmael",
+     "line": "31b.12",
+     "era": "tanna",
+     "text": "If she was barren, she will now conceive."
+    },
+    {
+     "who": "R. Akiva",
+     "line": "31b.12",
+     "era": "tanna",
+     "text": "The verse cannot promise a child to a barren woman, or every barren woman would seclude herself to be tested. It promises better births instead: easy rather than painful, tall rather than short, fair rather than dark, twins rather than one."
+    }
+   ],
+   "cases": [
+    {
+     "label": "A barren woman found innocent by the sotah water",
+     "outcomes": [
+      {
+       "text": "She conceives",
+       "line": "31b.12"
+      },
+      {
+       "text": "She is not promised a child",
+       "line": "31b.12"
+      }
+     ]
+    },
+    {
+     "label": "What Hannah's doubled \"im ra'o tireh\" teaches",
+     "outcomes": [
+      {
+       "text": "Her threat to force a child through the sotah test, as R. Elazar says",
+       "line": "31b.9"
+      },
+      {
+       "text": "Nothing: the Torah speaks in ordinary human language, and doubled verbs are normal",
+       "line": "31b.13"
+      }
+     ]
+    }
+   ],
+   "key_point": "R. Elazar's reading of Hannah's threat depends on R. Yishmael's view that the sotah blessing cures barrenness. R. Akiva, who rejects that view, treats the doubled verb as ordinary speech.",
+   "id": "berakhot_31b-d1"
+  },
+  {
+   "lines": {
+    "from": "31b.16",
+    "to": "31b.18"
+   },
+   "section": "s15",
+   "title": "What son did Hannah ask for with \"zera anashim\"?",
+   "shape": "dispute",
+   "context": {
+    "kind": "context",
+    "line": "31b.16",
+    "text": "In her vow Hannah asks God to give her \"*zera anashim*,\" literally \"an offspring of men.\" The amoraim disagree on what kind of son this describes."
+   },
+   "source": {
+    "kind": "verse",
+    "ref": "I Samuel 1:11",
+    "he": "וְנָתַתָּה לַאֲמָתְךָ זֶרַע אֲנָשִׁים",
+    "line": "31b.16",
+    "text": "\"And You will give Your maidservant an offspring of **men**.\""
+   },
+   "positions": [
+    {
+     "who": "Rav",
+     "line": "31b.17",
+     "era": "amora",
+     "text": "A man among men: a son who stands out above others."
+    },
+    {
+     "who": "Shmuel",
+     "line": "31b.17",
+     "era": "amora",
+     "text": "A son who will anoint two men as kings, Saul and David."
+    },
+    {
+     "who": "R. Yochanan",
+     "line": "31b.17",
+     "era": "amora",
+     "text": "A son equal to two men, Moses and Aaron. Psalms 99:6 lists Samuel alongside them: \"Moses and Aaron among His priests, and Samuel among those who call His name.\""
+    },
+    {
+     "who": "The Rabbis",
+     "line": "31b.17",
+     "era": "amora",
+     "text": "A son who blends in among men. Rav Dimi explains: neither too tall nor too short, too thin nor too fat, too pale nor too red, too clever nor too foolish."
+    }
+   ],
+   "cases": [],
+   "key_point": "Three readings have Hannah ask for an exceptional son, while the Rabbis read the same words as a request for a son who does not stand out at all.",
+   "id": "berakhot_31b-d2"
+  }
+ ],
+ "skipped": [
+  {
+   "title": "Four laws of prayer from Hannah's verse",
+   "lines": {
+    "from": "31a.27",
+    "to": "31a.27"
+   },
+   "section": "s2",
+   "reason": "A list of four rulings Rav Hamnuna draws from one verse, with no argument around them."
+  },
+  {
+   "title": "Eli's rebuke and Hannah's reply",
+   "lines": {
+    "from": "31a.28",
+    "to": "31b.5"
+   },
+   "section": "s1",
+   "reason": "R. Elazar reads the exchange phrase by phrase and draws a separate teaching from each one. These are the duty to reprimand, the duty to clear oneself, that praying drunk is like idol worship, and the duty to appease and bless. The two readings of \"No, my master\" are a short aside, not a dispute that changes any ruling."
+  },
+  {
+   "title": "Hannah first called God Lord of Hosts",
+   "lines": {
+    "from": "31b.6",
+    "to": "31b.8"
+   },
+   "section": "s10",
+   "reason": "A single aggadic statement explained with a parable."
+  },
+  {
+   "title": "Why Hannah says \"Your maidservant\" three times",
+   "lines": {
+    "from": "31b.14",
+    "to": "31b.15"
+   },
+   "section": "s14",
+   "reason": "A single aggadic explanation from R. Yosei b. R. Chanina, with an alternate wording."
+  },
+  {
+   "title": "No sitting within four cubits of one praying",
+   "lines": {
+    "from": "31b.19",
+    "to": "31b.19"
+   },
+   "section": "s17",
+   "reason": "A single derivation by R. Yehoshua b. Levi."
+  },
+  {
+   "title": "Samuel rules in front of Eli",
+   "lines": {
+    "from": "31b.20",
+    "to": "31b.22"
+   },
+   "section": "s18",
+   "reason": "A story told straight through to explain Hannah's words \"for this youth I prayed.\""
+  },
+  {
+   "title": "Hannah's argument from her own body",
+   "lines": {
+    "from": "31b.23",
+    "to": "31b.23"
+   },
+   "section": "s20",
+   "reason": "A single aggadic reading of \"*al libah*\" (\"on her heart\")."
+  },
+  {
+   "title": "Fasting on Shabbat and its remedy",
+   "lines": {
+    "from": "31b.24",
+    "to": "31b.25"
+   },
+   "section": "s21",
+   "reason": "A statement and a one-line question about the remedy. It is a digression with no argument."
+  },
+  {
+   "title": "Hannah and Elijah spoke boldly toward Heaven",
+   "lines": {
+    "from": "31b.26",
+    "to": "32a.1"
+   },
+   "section": "s22",
+   "reason": "Two parallel aggadic statements and a supporting verse, with no argument."
+  }
+ ],
+ "problems": []
+}

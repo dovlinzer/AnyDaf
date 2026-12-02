@@ -1,0 +1,281 @@
+{
+ "daf": "bekhorot_10",
+ "spec": "bekhorot_10:opus55_medium",
+ "diagrams": [
+  {
+   "lines": {
+    "from": "10a.4",
+    "to": "10b.8"
+   },
+   "section": "s2",
+   "title": "If no one meant to eat it, why do the Rabbis call it food?",
+   "shape": "search",
+   "context": {
+    "kind": "context",
+    "line": "10a.5",
+    "text": "R. Shimon says that things forbidden in benefit are not food for impurity, except meat in milk. Rava argues that if R. Shimon permitted the *peter chamor* (firstborn donkey) after *arifah* (breaking its neck), he would list it as a second exception. The Gemara answers that the donkey is not food because no one meant it to be eaten. Yet the Rabbis still count it as food."
+   },
+   "question": {
+    "kind": "question",
+    "line": "10a.6",
+    "text": "If no one intended the donkey to be eaten, why do the Rabbis say it can become impure as food?"
+   },
+   "tries": [
+    {
+     "outcome": "rejected",
+     "answer": {
+      "kind": "answer",
+      "who": "The Sages before Rav Sheshet",
+      "line": "10a.6",
+      "he": "הוֹאִיל וְאִיסּוּרוֹ חִישּׁוּבוֹ",
+      "text": "*Issuro chishuvo*: the fact that it is forbidden to eat counts as intent to treat it as food."
+     },
+     "steps": [
+      {
+       "kind": "challenge",
+       "source": "mishnah",
+       "line": "10a.7",
+       "text": "Teharot 1:1 says the carcass of a kosher bird needs intent before it counts as food, even though it is forbidden to eat."
+      },
+      {
+       "kind": "defense",
+       "line": "10a.8",
+       "text": "That Mishnah follows R. Shimon, who does not hold this principle."
+      },
+      {
+       "kind": "challenge",
+       "source": "mishnah",
+       "line": "10a.10",
+       "text": "Okatzin 3:3 says the carcass of a kosher animal needs no intent anywhere, which implies that a non-kosher animal's carcass does need it, though it is forbidden."
+      },
+      {
+       "kind": "challenge",
+       "source": "mishnah",
+       "line": "10a.11",
+       "text": "This one cannot be assigned to R. Shimon. Its closing clause quotes him separately: the camel, hare, rock badger and pig need no intent because they have some kosher signs. So its opening clause is the Rabbis."
+      }
+     ]
+    },
+    {
+     "outcome": "open",
+     "answer": {
+      "kind": "shift",
+      "who": "Rava",
+      "line": "10a.12",
+      "text": "No one holds *issuro chishuvo*. Even the Rabbis agree that a donkey killed by breaking its neck is not food."
+     },
+     "steps": [
+      {
+       "kind": "answer",
+       "line": "10b.1",
+       "text": "The baraita speaks of a donkey slaughtered only to practice slaughtering. R. Shimon and the Rabbis differ as Nimos and R. Eliezer differ over a crow slaughtered for practice."
+      },
+      {
+       "kind": "proof",
+       "source": "baraita",
+       "line": "10b.3",
+       "text": "Nimos and R. Eliezer both say the blood of such a slaughter is a *hekhsher* (renders other foods susceptible to impurity). They must differ over the crow itself: Nimos requires intent for it, and R. Eliezer does not."
+      },
+      {
+       "kind": "challenge",
+       "line": "10b.6",
+       "text": "R. Eliezer may count the crow as food because it has some kosher signs, which R. Shimon treats as significant. A donkey has none."
+      },
+      {
+       "kind": "note",
+       "line": "10b.8",
+       "text": "Then R. Eliezer would say the same even if the crow was killed without intending to slaughter it. That is so; the practice slaughter is mentioned only because of Nimos."
+      }
+     ]
+    }
+   ],
+   "key_point": "No one holds that a prohibition makes something food, so the Rabbis' view needs another basis. The parallel to the crow slaughtered for practice is left uncertain, since R. Eliezer may rely on the crow's kosher signs.",
+   "id": "bekhorot_10-d1"
+  },
+  {
+   "lines": {
+    "from": "10b.9",
+    "to": "10b.14"
+   },
+   "section": "s12",
+   "title": "Does the cleaver baraita have R. Shimon permit after arifah?",
+   "shape": "search",
+   "context": {
+    "kind": "context",
+    "text": "Rabba holds that even R. Shimon forbids benefit from a *peter chamor* once its neck has been broken."
+   },
+   "question": {
+    "kind": "challenge",
+    "source": "baraita",
+    "line": "10b.9",
+    "text": "A baraita says that if the owner does not redeem it, he breaks its neck with a cleaver and buries it, and it is forbidden in benefit according to R. Yehuda. R. Shimon permits it, apparently even after the neck is broken."
+   },
+   "tries": [
+    {
+     "outcome": "rejected",
+     "answer": {
+      "kind": "answer",
+      "line": "10b.10",
+      "text": "The baraita means the living donkey: R. Yehuda forbids benefit from it while it is alive, and R. Shimon permits it."
+     },
+     "steps": [
+      {
+       "kind": "challenge",
+       "line": "10b.12",
+       "text": "The later clause speaks of the living donkey: it may not be killed with a reed, sickle, ax or saw, and shearing it or working it is forbidden, with R. Shimon permitting. So the first clause must be about after death."
+      }
+     ]
+    },
+    {
+     "outcome": "stands",
+     "answer": {
+      "kind": "answer",
+      "line": "10b.13",
+      "text": "Both clauses speak of the living donkey. The first is about benefit from its value (selling or renting it), the second about benefit from its body (shearing it or working it)."
+     },
+     "steps": [
+      {
+       "kind": "defense",
+       "line": "10b.14",
+       "text": "Both are needed. From value alone, R. Shimon might be thought to forbid using the body. From the body alone, R. Yehuda might be thought to permit benefit from its value."
+      }
+     ]
+    }
+   ],
+   "key_point": "Read as benefit from value and benefit from the body, both clauses concern the living donkey, so the baraita says nothing about R. Shimon after *arifah*.",
+   "id": "bekhorot_10-d2"
+  },
+  {
+   "lines": {
+    "from": "10b.15",
+    "to": "10b.24"
+   },
+   "section": "s13",
+   "title": "Does R. Shimon forbid the donkey after its neck is broken?",
+   "shape": "contest",
+   "context": {
+    "kind": "context",
+    "text": "R. Yehuda forbids benefit from a living *peter chamor*, and R. Shimon permits it. The question is whether R. Shimon agrees that it becomes forbidden once its neck is broken (*arifah*)."
+   },
+   "positions": [
+    {
+     "position": {
+      "kind": "position",
+      "who": "Rav Nachman (citing Rabba bar Avuh); Reish Lakish agrees",
+      "era": "amora",
+      "line": "10b.15",
+      "text": "R. Shimon concedes that after the neck is broken, benefit from the donkey is forbidden."
+     },
+     "steps": [
+      {
+       "kind": "proof",
+       "source": "baraita",
+       "line": "10b.17",
+       "he": "וַעֲרַפְתּוֹ",
+       "text": "A baraita forbids the donkey after *arifah* by a *gezerah shavah* (verbal analogy) from the *eglah arufah*, the heifer whose neck is broken. R. Yehuda already forbids it while alive, so only R. Shimon needs this derivation."
+      },
+      {
+       "kind": "deflection",
+       "who": "Safra (cited by Rav Sheshet)",
+       "line": "10b.18",
+       "text": "It can be R. Yehuda. Without it, one might think breaking the neck replaces redemption and so permits the donkey as redemption does."
+      },
+      {
+       "kind": "proof",
+       "source": "baraita",
+       "line": "10b.20",
+       "text": "Levi teaches that the owner made the kohen lose money, so his own money is lost. For R. Yehuda the donkey was already worthless, so this must be R. Shimon, and the loss must be that the carcass is forbidden."
+      },
+      {
+       "kind": "deflection",
+       "line": "10b.22",
+       "text": "For R. Yehuda, the loss is the difference he could have kept by redeeming the donkey with a cheaper lamb."
+      },
+      {
+       "kind": "deflection",
+       "line": "10b.23",
+       "text": "For R. Shimon, the loss is only that a dead donkey is worth less than a living one."
+      }
+     ],
+     "outcome": "open"
+    },
+    {
+     "position": {
+      "kind": "position",
+      "who": "R. Yochanan (some say R. Elazar)",
+      "era": "amora",
+      "line": "10b.24",
+      "text": "The dispute continues after the neck is broken: R. Shimon permits benefit from the donkey even then."
+     },
+     "steps": [],
+     "outcome": "open"
+    }
+   ],
+   "key_point": "Both of Rav Nachman's proofs can be read for R. Yehuda as well, so whether R. Shimon forbids the donkey after *arifah* stays an open dispute among the amoraim.",
+   "id": "bekhorot_10-d3"
+  },
+  {
+   "lines": {
+    "from": "10b.25",
+    "to": "10b.27"
+   },
+   "section": "s17",
+   "title": "Whose view is the betrothal-with-a-peter-chamor Mishnah?",
+   "shape": "answers",
+   "context": {
+    "kind": "context",
+    "text": "R. Shimon permits benefit from a living *peter chamor*. R. Yehuda forbids it, but the owner can still redeem it with a cheaper lamb and keep the difference in value."
+   },
+   "question": {
+    "kind": "question",
+    "line": "10b.25",
+    "text": "The Mishnah in Kiddushin says a woman betrothed with a *peter chamor* is not betrothed. For R. Shimon it has its full value, and for R. Yehuda it is worth the difference, so either way she should be betrothed."
+   },
+   "tries": [
+    {
+     "outcome": "stands",
+     "answer": {
+      "kind": "answer",
+      "who": "Rav Nachman (citing Rabba bar Avuh)",
+      "line": "10b.25",
+      "text": "The Mishnah speaks of a donkey after its neck was broken, which everyone, R. Shimon included, forbids."
+     },
+     "steps": []
+    },
+    {
+     "outcome": "stands",
+     "answer": {
+      "kind": "answer",
+      "who": "Rav (cited by Rabba bar Avuh)",
+      "line": "10b.27",
+      "text": "The Mishnah follows R. Yehuda, with a donkey worth only a shekel. He holds with R. Yosei bar Yehuda that the redemption lamb must be worth at least a shekel, so no difference is left over for the owner."
+     },
+     "steps": []
+    }
+   ],
+   "key_point": "A betrothal fails when the item is worth nothing to the man, either because it is forbidden outright or because redeeming it uses up its whole value.",
+   "id": "bekhorot_10-d4"
+  }
+ ],
+ "skipped": [
+  {
+   "title": "Why meat cooked in milk counts as food for R. Shimon",
+   "lines": {
+    "from": "10a.2",
+    "to": "10a.3"
+   },
+   "section": "s1",
+   "reason": "A short clarification: the baraita gives R. Shimon's source that meat in milk is permitted in benefit, and the Gemara notes he has two reasons to call it food. It closes the previous daf's discussion and has no argument of its own to draw."
+  },
+  {
+   "title": "Why the verse teaches redeeming immediately and for any amount",
+   "lines": {
+    "from": "10b.28",
+    "to": "10b.30"
+   },
+   "section": "s20",
+   "reason": "A short clarification: the verse is needed because the *peter chamor* is placed beside the firstborn son, who is redeemed at thirty days for five *sela*."
+  }
+ ],
+ "problems": []
+}

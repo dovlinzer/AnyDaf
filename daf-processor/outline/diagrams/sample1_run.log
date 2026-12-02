@@ -1,0 +1,182 @@
+  bava_batra_84:opus55                        52,250 input tokens
+  bava_metzia_10:opus55_medium                34,650 input tokens
+  bava_metzia_11:opus55_medium                47,202 input tokens
+  bava_metzia_2:opus55_medium                 42,518 input tokens
+  bava_metzia_3:example                       50,275 input tokens
+  bava_metzia_4:opus55_medium                 27,096 input tokens
+  bava_metzia_5:opus55_medium                 39,213 input tokens
+  bava_metzia_6:opus55_medium                 56,245 input tokens
+  bava_metzia_7:opus55_medium                 44,982 input tokens
+  bava_metzia_8:opus55_medium                 31,884 input tokens
+  bava_metzia_9:opus55_medium                 56,881 input tokens
+  bekhorot_10:opus55_medium                   38,343 input tokens
+  bekhorot_11:opus55_medium                   51,843 input tokens
+  bekhorot_12:opus55_medium                   18,200 input tokens
+  bekhorot_13:example                         47,821 input tokens
+  bekhorot_14:opus55_medium                   50,646 input tokens
+  bekhorot_15:opus55_medium                   52,927 input tokens
+  bekhorot_16:opus55_medium                   45,640 input tokens
+  bekhorot_17:opus55_medium                   61,412 input tokens
+  bekhorot_18:opus55_medium                   35,752 input tokens
+  bekhorot_19:opus55_medium                   13,857 input tokens
+  berakhot_31b:opus55                         39,132 input tokens
+  gittin_18:opus55                            52,115 input tokens
+  hullin_88:opus55                            61,918 input tokens
+  kiddushin_10:opus55_medium                  60,005 input tokens
+  kiddushin_11:opus55_medium                  26,478 input tokens
+  kiddushin_12:opus55_medium                  34,321 input tokens
+  kiddushin_2:opus55_medium                   31,224 input tokens
+  kiddushin_3:opus55_medium                   43,787 input tokens
+  kiddushin_4:opus55_medium                   47,339 input tokens
+  kiddushin_5:opus55_medium                   63,469 input tokens
+  kiddushin_6:opus55_medium                   30,737 input tokens
+  kiddushin_7:opus55_medium                   54,946 input tokens
+  kiddushin_8:opus55_medium                   31,830 input tokens
+  kiddushin_9:opus55_medium                   44,771 input tokens
+  niddah_60:opus55                            58,128 input tokens
+  sanhedrin_6b:opus55                         40,600 input tokens
+  shabbat_21:opus55                           69,715 input tokens
+  shabbat_38:opus55                           51,491 input tokens
+  yevamot_33:opus55                           37,656 input tokens
+  bava_metzia_21:span=21a.19-22b.10           41,413 input tokens
+  chagigah_6:example                          32,329 input tokens
+42 requests, 1,853,041 input tokens (system 8,093 each), ~1,050,000 output: ~$17.76 with claude-opus-5-5 batch (effort medium); less if the system prompt is cache-read
+Submitted batch msgbatch_01BsaDqzKc2peAH3gFbxuZEP
+  in_progress: succeeded=0 processing=42 errored=0
+  in_progress: succeeded=0 processing=42 errored=0
+  in_progress: succeeded=0 processing=42 errored=0
+  in_progress: succeeded=0 processing=42 errored=0
+  in_progress: succeeded=0 processing=42 errored=0
+  in_progress: succeeded=0 processing=42 errored=0
+  ended: succeeded=42 processing=0 errored=0
+  kiddushin_5__opus55_medium: out 9,847 stop end_turn
+  bekhorot_19__opus55_medium: out 2,700 stop end_turn
+  yevamot_33__opus55: out 6,793 stop end_turn
+  bava_metzia_6__opus55_medium: out 8,949 stop end_turn
+  kiddushin_12__opus55_medium: out 9,431 stop end_turn
+  bava_metzia_10__opus55_medium: out 6,410 stop end_turn
+  bekhorot_17__opus55_medium: out 11,460 stop end_turn
+  chagigah_6__example: out 7,404 stop end_turn
+  sanhedrin_6b__opus55: out 6,397 stop end_turn
+  bava_metzia_3__example: out 6,043 stop end_turn
+  bava_metzia_2__opus55_medium: out 4,377 stop end_turn
+  bava_metzia_9__opus55_medium: out 7,677 stop end_turn
+  bekhorot_15__opus55_medium: out 9,740 stop end_turn
+  shabbat_21__opus55: out 9,114 stop end_turn
+  hullin_88__opus55: out 8,498 stop end_turn
+  bava_metzia_11__opus55_medium: out 5,571 stop end_turn
+  bekhorot_14__opus55_medium: out 5,065 stop end_turn
+  kiddushin_3__opus55_medium: out 5,355 stop end_turn
+  bekhorot_18__opus55_medium: out 8,207 stop end_turn
+  bekhorot_13__example: out 13,123 stop end_turn
+  kiddushin_4__opus55_medium: out 10,507 stop end_turn
+  bava_batra_84__opus55: out 5,933 stop end_turn
+  gittin_18__opus55: out 7,488 stop end_turn
+  bekhorot_10__opus55_medium: out 7,540 stop end_turn
+  kiddushin_7__opus55_medium: out 9,929 stop end_turn
+  kiddushin_11__opus55_medium: out 4,312 stop end_turn
+  shabbat_38__opus55: out 8,689 stop end_turn
+  bava_metzia_5__opus55_medium: out 7,002 stop end_turn
+  bekhorot_16__opus55_medium: out 7,528 stop end_turn
+  bekhorot_12__opus55_medium: out 4,846 stop end_turn
+  niddah_60__opus55: out 9,853 stop end_turn
+  bava_metzia_7__opus55_medium: out 8,441 stop end_turn
+  bava_metzia_8__opus55_medium: out 6,327 stop end_turn
+  berakhot_31b__opus55: out 3,891 stop end_turn
+  bava_metzia_4__opus55_medium: out 4,421 stop end_turn
+  kiddushin_10__opus55_medium: out 8,261 stop end_turn
+  bekhorot_11__opus55_medium: out 10,070 stop end_turn
+  kiddushin_2__opus55_medium: out 5,525 stop end_turn
+  kiddushin_8__opus55_medium: out 4,585 stop end_turn
+  bava_metzia_21__span: out 4,233 stop end_turn
+  kiddushin_9__opus55_medium: out 7,112 stop end_turn
+  kiddushin_6__opus55_medium: out 7,608 stop end_turn
+usage: in 1,513,429 cache_write 8,086 cache_read 331,526 out 306,262  ~$7.72
+  bava_batra_84:opus55                       2 diagrams (search, search), 4 without
+  bava_metzia_10:opus55_medium               4 diagrams (contest, other, dispute, answers), 2 without
+  bava_metzia_11:opus55_medium               4 diagrams (dispute, answers, search, answers), 3 without
+      ! #1 Where do Ravina's and Rav Samma's reason position 1: era None
+      ! #1 Where do Ravina's and Rav Samma's reason position 2: era None
+  bava_metzia_2:opus55_medium                2 diagrams (search, search), 2 without
+      ! #4 Can the Mishnah's oath fit Sumakhos? question: Gemara idiom or banned word: 'all the more'
+      ! #4 Can the Mishnah's oath fit Sumakhos? try 2 step: Gemara idiom or banned word: 'all the more'
+  bava_metzia_3:example                      3 diagrams (contest, search, search), 3 without
+      ! #5 Where does R. Chiyya's oath come from?: 17 boxes
+  bava_metzia_4:opus55_medium                2 diagrams (contest, contest), 0 without
+  bava_metzia_5:opus55_medium                5 diagrams (search, answers, dispute, other, search), 1 without
+      ! #1 Does the vessels-and-land Mishnah imply  context: long box (422 chars)
+      ! #5 The shepherd who denied: who swears on t: no context box
+  bava_metzia_6:opus55_medium                4 diagrams (other, search, search, contest), 1 without
+      ! #2 Is one suspect about money suspect about: 15 boxes
+  bava_metzia_7:opus55_medium                4 diagrams (dispute, contradiction, search, other), 7 without
+  bava_metzia_8:opus55_medium                4 diagrams (contest, search, search, other), 0 without
+      ! #1 Does lifting a find for another acquire  column 2 step: proof source None
+  bava_metzia_9:opus55_medium                5 diagrams (answers, search, search, other, contest), 1 without
+  bekhorot_10:opus55_medium                  4 diagrams (search, search, contest, answers), 2 without
+  bekhorot_11:opus55_medium                  5 diagrams (dispute, contradiction, search, search, contradiction), 4 without
+      ! #1 Must the redemption lamb be worth a shek position 1: era None
+      ! #1 Must the redemption lamb be worth a shek position 2: era None
+      ! #8 Produce from a gentile: give the terumah context: long box (424 chars)
+  bekhorot_12:opus55_medium                  3 diagrams (dispute, search, search), 2 without
+  bekhorot_13:example                        6 diagrams (other, dispute, search, contradiction, search, search), 5 without
+      ! #10 Why does payment alone acquire from a ge try 1: Gemara idiom or banned word: 'all the more'
+  bekhorot_14:opus55_medium                  2 diagrams (answers, other), 4 without
+  bekhorot_15:opus55_medium                  4 diagrams (answers, search, dispute, answers), 3 without
+      ! #2 Why did Rav name only R. Shimon? context: long box (554 chars)
+  bekhorot_16:opus55_medium                  4 diagrams (dispute, other, search, contradiction), 4 without
+      ! #2 Does the baraita's wording give the offs position 1: era None
+      ! #2 Does the baraita's wording give the offs position 2: era None
+  bekhorot_17:opus55_medium                  5 diagrams (contest, search, sources, other, search), 1 without
+      ! #6 Do the Rabbis allow exactness in human m context: Gemara idiom or banned word: 'all the more'
+      ! #6 Do the Rabbis allow exactness in human m: 13 boxes
+  bekhorot_18:opus55_medium                  3 diagrams (dispute, dispute, dispute), 4 without
+      ! #2 What does R. Akiva's "meshamenin" mean? position 1: era None
+      ! #2 What does R. Akiva's "meshamenin" mean? position 2: era None
+  bekhorot_19:opus55_medium                  2 diagrams (dispute, contradiction), 1 without
+  berakhot_31b:opus55                        2 diagrams (dispute, dispute), 9 without
+  gittin_18:opus55                           5 diagrams (contest, dispute, dispute, dispute, other), 2 without
+  hullin_88:opus55                           4 diagrams (contradiction, dispute, other, other), 7 without
+      ! #3 How much of the blood must be covered? position 1: era None
+      ! #3 How much of the blood must be covered? position 2: era None
+      ! #3 How much of the blood must be covered? position 3: era None
+  kiddushin_10:opus55_medium                 3 diagrams (other, search, dispute), 3 without
+  kiddushin_11:opus55_medium                 2 diagrams (answers, search), 1 without
+  kiddushin_12:opus55_medium                 5 diagrams (answers, contest, contradiction, other, dispute), 2 without
+      ! #4 How can a date betroth if it's worth und: no context box
+      ! #5 Do absent witnesses to the stone's value context: long box (434 chars)
+      ! #5 Do absent witnesses to the stone's value position 1: era None
+      ! #5 Do absent witnesses to the stone's value position 2: era None
+  kiddushin_2:opus55_medium                  3 diagrams (other, answers, contradiction), 2 without
+  kiddushin_3:opus55_medium                  3 diagrams (search, answers, other), 1 without
+  kiddushin_4:opus55_medium                  5 diagrams (search, other, search, search, sources), 1 without
+  kiddushin_5:opus55_medium                  7 diagrams (search, search, answers, search, search, contradiction, search), 0 without
+      ! #5 Does chuppah alone betroth by a kal va'c: 15 boxes
+      ! #7 Why does "you are betrothed" work withou context: kind 'statement'
+  kiddushin_6:opus55_medium                  5 diagrams (search, search, dispute, search, search), 6 without
+      ! #10 What is "the benefit of a loan" that bet context: kind 'statement'
+  kiddushin_7:opus55_medium                  6 diagrams (sources, search, other, other, dispute, contest), 3 without
+      ! #1 Money goes to Ploni, she marries Ploni:  context: long box (429 chars)
+      ! #2 Can a woman betroth herself by paying th: no context box
+      ! #4 Why does "half of you" fail but "half of: no context box
+  kiddushin_8:opus55_medium                  2 diagrams (answers, other), 5 without
+      ! #2 Why does the counting baraita not refute try 1 step: proof source None
+      ! #6 Why teach both the father cases and the : no context box
+  kiddushin_9:opus55_medium                  3 diagrams (search, contest, other), 8 without
+  niddah_60:opus55                           5 diagrams (search, dispute, contest, other, dispute), 5 without
+  sanhedrin_6b:opus55                        2 diagrams (search, dispute), 8 without
+  shabbat_21:opus55                          5 diagrams (other, dispute, answers, dispute, search), 10 without
+  shabbat_38:opus55                          4 diagrams (contest, contradiction, dispute, contest), 7 without
+      ! #5 When may a removed pot be returned to th position 1: era None
+      ! #5 When may a removed pot be returned to th position 2: era None
+      ! #5 When may a removed pot be returned to th position 3: era None
+      ! #5 When may a removed pot be returned to th position 4: era None
+  yevamot_33:opus55                          4 diagrams (search, answers, other, answers), 1 without
+      ! #1 What do R. Chiyya and bar Kappara disagr context: long box (458 chars)
+      ! #1 What do R. Chiyya and bar Kappara disagr: 13 boxes
+  bava_metzia_21:span=21a.19-22b.10          1 diagrams (contest), 1 without
+      ! #1 Does despair the owner is unaware of cou context: long box (467 chars)
+  chagigah_6:example                         3 diagrams (contest, other, dispute), 4 without
+      ! #4 Which festival offering needs the higher column 1 step: proof source None
+      ! #5 Who holds the Sinai burnt-offering was a: 14 boxes
+      ! #6 Were the Sinai burnt-offerings bulls or  position 1: era None
+      ! #6 Were the Sinai burnt-offerings bulls or  position 2: era None

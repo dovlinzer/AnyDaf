@@ -1,0 +1,118 @@
+```json
+{"sugyot": [
+{"lines": {"from": "59b.19", "to": "59b.21"}, "section": "s1", "title": "Mishnah: lent garments, shared garments, stone benches", "shape": "none", "reason": "A Mishnah stating rulings; the Gemara's discussions of it follow as separate sugyot."},
+
+{"lines": {"from": "59b.22", "to": "60a.5"}, "section": "s3", "title": "Which gentile woman may the stain be blamed on?", "shape": "search",
+ "context": {"kind": "context", "line": "60a.2", "who": "Rav", "text": "The Mishnah lets a woman blame a stain on her garment on a gentile woman who borrowed it. Rav limits this to a gentile who has already menstruated, like the menstruating woman the Mishnah lists beside her."},
+ "question": {"kind": "question", "who": "Rav Sheshet", "line": "60a.3", "text": "A baraita reads: the first tanna lets her blame a gentile, and R. Meir requires a gentile fit to menstruate. Does any tanna require, as Rav does, that the gentile has actually menstruated?"},
+ "tries": [
+  {"outcome": "rejected",
+   "answer": {"kind": "assumption", "who": "Rav Sheshet", "line": "60a.3", "text": "R. Meir is the stricter view. The first tanna allows blaming any gentile, and even R. Meir asks only that she be old enough to menstruate. Then no one holds like Rav, and Rav must have said it while dozing."},
+   "steps": [
+    {"kind": "challenge", "source": "baraita", "who": "Rava", "line": "60a.5", "text": "Another baraita says the first tanna does not allow blaming a gentile, while R. Meir does. So R. Meir is the lenient view, not the strict one."}
+   ]},
+  {"outcome": "stands",
+   "answer": {"kind": "shift", "who": "Rava", "line": "60a.5", "text": "The first tanna allows blaming only a gentile who has already menstruated. R. Meir allows it for any gentile old enough to menstruate, even if she has not yet done so. Rav follows the first tanna."},
+   "steps": [
+    {"kind": "challenge", "line": "60a.5", "text": "The first baraita has the first tanna allow blaming a gentile with no condition at all."},
+    {"kind": "defense", "line": "60a.5", "text": "Read the first tanna there as \"provided she has menstruated,\" and R. Meir as \"fit to menstruate, even though she has not.\""}
+   ]}
+ ],
+ "key_point": "Blaming a stain on another woman requires that bleeding be plausible for her; the tanna'im disagree whether she must have bled before or need only be old enough to bleed."},
+
+{"lines": {"from": "60a.6", "to": "60a.11"}, "section": "s4", "title": "May she blame a borrower who would lose less?", "shape": "dispute",
+ "context": {"kind": "context", "text": "A woman lent her garment to another woman and later found a stain on it. Blaming the stain on the borrower frees the lender, but it may cost the borrower something."},
+ "source": {"kind": "baraita", "line": "60a.6", "text": "A baraita on borrowers whose status would be hurt by the stain, but less than the lender's would be: she would lose one more day or restart a count, while the lender would become a full niddah."},
+ "positions": [
+  {"who": "Rabban Shimon b. Gamliel", "line": "60a.7", "era": "tanna", "text": "She may blame the borrower. \"Therefore\" the lender stays pure and the borrower is impure."},
+  {"who": "R. Yehuda HaNasi", "line": "60a.7", "era": "tanna", "text": "She may not blame her. \"Therefore\" both are impure, not only the one wearing the garment when the stain was found (60a.11)."}
+ ],
+ "cases": [
+  {"label": "Borrower watching a clean day after a discharge, on her second day; or one who counted seven clean days but has not immersed",
+   "outcomes": [
+    {"text": "**May blame her**: only the borrower is impure", "tag": "permitted", "line": "60a.7"},
+    {"text": "**May not blame her**: both are impure", "tag": "forbidden", "line": "60a.7"}
+   ]},
+  {"label": "Borrower who loses nothing: on the first day of her discharge, in her days of pure blood after childbirth, or a virgin after first intercourse",
+   "outcomes": [
+    {"text": "**May blame her**", "tag": "permitted", "line": "60a.8"},
+    {"text": "**May blame her**", "tag": "permitted", "line": "60a.9"}
+   ]}
+ ],
+ "key_point": "Both allow blaming a woman who loses nothing by it; they disagree whether she may be blamed when she loses something, even if less than the lender would."},
+
+{"lines": {"from": "60a.12", "to": "60a.15"}, "section": "s8", "title": "Does the dispute extend to two travelers on two paths?", "shape": "contest",
+ "context": {"kind": "context", "text": "Rabban Shimon b. Gamliel lets a woman blame a stain on a borrower who loses less than she would; R. Yehuda HaNasi forbids it, even when the borrower is on her second clean day and needs only immersion."},
+ "source": {"kind": "statement", "line": "60a.12", "text": "One impure and one pure person walked on two paths, one of them over a buried corpse, and neither knows which path he took. May the impure path be assigned to the one already impure?"},
+ "positions": [
+  {"position": {"kind": "position", "who": "Rav Chisda", "era": "amora", "line": "60a.12", "text": "This is the same dispute: Rabban Shimon b. Gamliel assigns the impure path to the impure man, and R. Yehuda HaNasi holds both impure."},
+   "steps": [
+    {"kind": "challenge", "who": "Rav Adda", "line": "60a.13", "text": "R. Yehuda HaNasi refused only because the two women were alike, both presumed pure. The impure traveler loses nothing new by staying impure, so here R. Yehuda HaNasi would agree."},
+    {"kind": "defense", "line": "60a.14", "text": "The woman on her second clean day still needs immersion, so she is not fully pure either, and still R. Yehuda HaNasi refused to blame her."}
+   ],
+   "outcome": "open"},
+  {"position": {"kind": "position", "who": "Rav Adda", "era": "amora", "line": "60a.13", "text": "Here everyone agrees the impure path may be assigned to the impure man, since the two travelers are not alike."},
+   "steps": [
+    {"kind": "proof", "source": "statement", "who": "R. Yosei b. R. Chanina", "line": "60a.15", "text": "With an impure and a pure traveler, or even one only doubtfully impure and one pure, all agree to assign the impure path to the impure or doubtful one and the pure path to the pure one."}
+   ],
+   "outcome": "stands"}
+ ],
+ "key_point": "The question is whether R. Yehuda HaNasi forbids any attribution that costs the other party, or only one between two people of equal standing."},
+
+{"lines": {"from": "60a.16", "to": "60b.3"}, "section": "s11", "title": "May a stain be blamed on a woman impure from a stain?", "shape": "other",
+ "proposed": {"name": "Challenge with an inner reconciliation", "description": "A question and its answer are challenged from a source that first contradicts itself. The diagram shows the source's internal resolutions as a side branch, then returns to the main line: the challenge that holds on every resolution, and the rereading of the source that answers it."},
+ "context": {"kind": "context", "text": "A woman found a stain on a garment she had lent to another woman. That borrower is herself impure only because she found a stain (*ketem*) of her own, which may have come from outside her body."},
+ "tree": [
+  {"box": {"kind": "question", "who": "R. Yochanan", "line": "60a.16", "text": "May the lender blame the stain on her? R. Yehuda HaNasi forbids blaming even a woman who bled from her own body, so he certainly forbids this. The question is for Rabban Shimon b. Gamliel: does he allow it only for real bleeding, or for a stain too?"},
+   "then": [
+    {"box": {"kind": "answer", "who": "R. Yehuda bar Livai", "line": "60a.19", "text": "She may not blame her, since the other woman's stain may itself have come from outside."},
+     "then": [
+      {"box": {"kind": "challenge", "source": "baraita", "who": "R. Yochanan", "line": "60a.20", "text": "A baraita says a stain may not be blamed on a woman impure from a stain, and then says she may blame a gentile or a woman sitting out impurity from a stain."},
+       "then": [
+        {"box": {"kind": "note", "line": "60a.21", "text": "The baraita contradicts itself, and it is resolved three ways."},
+         "then": [
+          {"box": {"kind": "answer", "line": "60a.21", "text": "The first clause follows R. Yehuda HaNasi and the second follows Rabban Shimon b. Gamliel."}, "then": []},
+          {"box": {"kind": "answer", "line": "60a.22", "text": "Both clauses follow R. Yehuda HaNasi: she may be blamed on her first day, when she is impure anyway, but not on her second."}, "then": []},
+          {"box": {"kind": "answer", "who": "Rav Ashi", "line": "60b.1", "text": "Both follow Rabban Shimon b. Gamliel: she may be blamed for items she already touched, but not so as to ruin her count from now on."}, "then": []}
+         ]},
+        {"box": {"kind": "challenge", "line": "60b.2", "text": "On every resolution, Rabban Shimon b. Gamliel allows blaming a woman impure from a stain in some case, against R. Yehuda bar Livai."},
+         "then": [
+          {"box": {"kind": "defense", "who": "Ravina", "line": "60b.2", "text": "The second clause speaks of the lender, who now has a stain: she may blame it on the gentile borrower. It says nothing about a borrower impure from a stain."},
+           "then": [
+            {"box": {"kind": "challenge", "line": "60b.3", "text": "But the clause names a borrower \"sitting out impurity from a stain.\""},
+             "then": [
+              {"box": {"kind": "defense", "who": "Ravina", "line": "60b.3", "text": "Read it as a borrower sitting out her days of pure blood after childbirth. The lender with the stain may blame her or the gentile."}, "then": []}
+             ]}
+           ]}
+         ]}
+       ]}
+     ]}
+   ]}
+ ],
+ "key_point": "A stain can be blamed only on a woman whose own bleeding is plausible, so a woman impure only from a stain, which may not be her own blood, cannot take the blame."},
+
+{"lines": {"from": "60b.4", "to": "60b.7"}, "section": "s16", "title": "Source and reach of R. Nechemia's rule", "shape": "none", "reason": "A verse for R. Nechemia's rule and two short statements of its scope, with no argument between them."},
+
+{"lines": {"from": "60b.8", "to": "60b.11"}, "section": "s17", "title": "Is the halakha like R. Nechemia?", "shape": "none", "reason": "A single challenge from an incident and a one-line answer that tanna'im disputed it; too small to need a picture."},
+
+{"lines": {"from": "60b.12", "to": "60b.12"}, "section": "s19", "title": "Mishnah: blood under one of three sleepers", "shape": "none", "reason": "A Mishnah stating rulings."},
+
+{"lines": {"from": "60b.13", "to": "60b.18"}, "section": "s20", "title": "Are her pure items impure if she bled at once?", "shape": "dispute",
+ "context": {"kind": "context", "who": "Rav", "line": "60b.14", "text": "Three women share a bed and blood is found. One checks and finds herself impure, which frees the other two only if she checked within the short time it takes bleeding to begin. Rav holds this because he follows Bar Padda."},
+ "source": {"kind": "context", "line": "60b.14", "text": "A woman finds blood after some interval. Had she just had intercourse, the interval would decide her husband's offering: a sin offering, a provisional guilt offering, or none. What if she was handling pure items instead?"},
+ "positions": [
+  {"who": "Bar Padda", "line": "60b.14", "era": "amora", "text": "Her pure items follow her husband's offering: sin offering means impure, provisional guilt offering means suspended, no offering means pure."},
+  {"who": "R. Oshaya", "line": "60b.16", "era": "amora", "text": "There is no link. During intercourse the organ held the blood back, so it was there already. While she handles food nothing holds it back, so it may only now have begun."}
+ ],
+ "cases": [
+  {"label": "Blood found within the time it takes bleeding to begin (her husband would owe a sin offering)",
+   "outcomes": [
+    {"text": "Her pure items are impure", "line": "60b.14"},
+    {"text": "Her pure items are only suspended", "line": "60b.16"}
+   ]}
+ ],
+ "key_point": "R. Oshaya ties the presumption that the blood was already there to intercourse holding it back (a child slowed by an old man, tears held back by a finger), so it does not carry over to handling pure food."},
+
+{"lines": {"from": "60b.19", "to": "61a.1"}, "section": "s23", "title": "How the women blame each other", "shape": "none", "reason": "A baraita listing which woman may blame which (pregnant, nursing, old, young); a list of rulings."}
+]}
+```

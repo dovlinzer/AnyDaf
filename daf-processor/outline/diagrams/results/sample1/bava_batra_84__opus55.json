@@ -1,0 +1,194 @@
+{
+ "daf": "bava_batra_84",
+ "spec": "bava_batra_84:opus55",
+ "diagrams": [
+  {
+   "lines": {
+    "from": "84a.8",
+    "to": "84b.4"
+   },
+   "section": "s9",
+   "title": "Does the wine-and-vinegar clause follow only Rebbi?",
+   "shape": "search",
+   "context": {
+    "kind": "mishnah",
+    "line": "84a.8",
+    "text": "If someone sold wine and it turned out to be vinegar, both seller and buyer may cancel the sale. The Mishnah treats the two as different items, not as better and worse of one item."
+   },
+   "question": {
+    "kind": "question",
+    "line": "84a.8",
+    "text": "A baraita records a dispute over whether wine and vinegar are one type or two. Does the Mishnah then follow only one side of that dispute?"
+   },
+   "tries": [
+    {
+     "outcome": "rejected",
+     "answer": {
+      "kind": "assumption",
+      "line": "84a.8",
+      "text": "The Mishnah follows Rebbi alone, since only he counts wine and vinegar as two types."
+     },
+     "steps": [
+      {
+       "kind": "proof",
+       "source": "baraita",
+       "line": "84b.1",
+       "text": "The Rabbis say wine and vinegar are one type, so *terumah* (the priestly portion) taken from one counts for the other. Rebbi says they are two types."
+      }
+     ]
+    },
+    {
+     "outcome": "stands",
+     "answer": {
+      "kind": "shift",
+      "line": "84b.1",
+      "text": "The Mishnah can follow the Rabbis too. They call wine and vinegar one type only for *terumah* and tithes."
+     },
+     "steps": [
+      {
+       "kind": "statement",
+       "who": "R. Ela",
+       "ref": "Numbers 18:32",
+       "he": "וְלֹא תִשְׂאוּ עָלָיו חֵטְא",
+       "line": "84b.3",
+       "text": "*Terumah* taken from inferior produce for superior produce is a sin, but it is valid; otherwise there would be no sin. So the Rabbis let vinegar serve as *terumah* for wine, despite the gap in quality."
+      },
+      {
+       "kind": "answer",
+       "line": "84b.4",
+       "text": "In buying and selling, everyone agrees they are two items. Some people want wine and not vinegar, and others want vinegar and not wine."
+      }
+     ]
+    }
+   ],
+   "key_point": "Whether two things are one type for *terumah* does not decide commerce, where what matters is that buyers want one or the other.",
+   "id": "bava_batra_84-d1"
+  },
+  {
+   "lines": {
+    "from": "84b.7",
+    "to": "84b.13"
+   },
+   "section": "s14",
+   "title": "What did R. Yochanan rule about measuring into a simta?",
+   "shape": "search",
+   "context": {
+    "kind": "context",
+    "line": "84b.7",
+    "text": "R. Asi reports in R. Yochanan's name: if the seller measured produce and set it down in a *simta* (a side alley, neither public nor private), the buyer acquires it even though he did not pull it."
+   },
+   "question": {
+    "kind": "question",
+    "line": "84b.8",
+    "text": "Did R. Yochanan mean produce set on the floor of the alley, or only produce measured into the buyer's own basket standing there?"
+   },
+   "tries": [
+    {
+     "outcome": "rejected",
+     "answer": {
+      "kind": "answer",
+      "who": "R. Asi",
+      "line": "84b.7",
+      "text": "The buyer acquires even produce set on the ground of the alley."
+     },
+     "steps": [
+      {
+       "kind": "defense",
+       "who": "R. Asi",
+       "line": "84b.8",
+       "text": "Produce measured into the buyer's basket is obviously his, wherever the basket is. R. Yochanan would not need to say so, so his ruling must be about the ground."
+      },
+      {
+       "kind": "proof",
+       "source": "statement",
+       "who": "R. Yannai citing Rebbi",
+       "line": "84b.9",
+       "text": "Partners acquire from each other in their shared courtyard, a place like an alley. This seems to include produce set on the ground."
+      },
+      {
+       "kind": "deflection",
+       "line": "84b.9",
+       "text": "No: that ruling may speak of produce measured into the partner's basket."
+      },
+      {
+       "kind": "challenge",
+       "source": "statement",
+       "who": "R. Ya'akov",
+       "line": "84b.10",
+       "text": "R. Ya'akov reports that R. Yochanan said the opposite: produce measured and set down in an alley is not acquired. The two reports fit together only if one speaks of the basket and the other of the ground."
+      }
+     ]
+    },
+    {
+     "outcome": "stands",
+     "answer": {
+      "kind": "answer",
+      "who": "R. Zeira",
+      "line": "84b.8",
+      "text": "R. Yochanan meant only produce measured into the buyer's basket. On the alley floor it is not acquired."
+     },
+     "steps": [
+      {
+       "kind": "proof",
+       "source": "statement",
+       "line": "84b.10",
+       "text": "The two reports of R. Yochanan match this: in the basket the buyer acquires, and on the ground he does not."
+      },
+      {
+       "kind": "proof",
+       "source": "mishnah",
+       "line": "84b.11",
+       "text": "The Mishnah says produce that was measured but not pulled is not acquired. This seems to speak of an alley."
+      },
+      {
+       "kind": "deflection",
+       "line": "84b.13",
+       "text": "The clause may speak of the public domain. Since Abaye and Rava hold that pulling does not acquire there, \"pulled\" must mean pulled from the public domain into an alley. The renting clause is a separate case, in a place that has an owner."
+      }
+     ]
+    }
+   ],
+   "key_point": "In an alley the buyer's basket acquires produce measured into it, but produce set on the alley's floor is not acquired without pulling.",
+   "id": "bava_batra_84-d2"
+  }
+ ],
+ "skipped": [
+  {
+   "title": "Only the exploited party may cancel the sale",
+   "lines": {
+    "from": "83b.8",
+    "to": "84a.4"
+   },
+   "section": "s1",
+   "reason": "Rav Chisda states two mirror rulings, each with a parallel clause in the Mishnah. The Gemara then briefly clarifies why he still needed to state them. There is no argument with a shape to draw."
+  },
+  {
+   "title": "Is the sun red?",
+   "lines": {
+    "from": "84a.5",
+    "to": "84a.7"
+   },
+   "section": "s5",
+   "reason": "An aggadic aside on the Mishnah's word *shechamtit*: one inference, one objection with its answer, and a short explanation on the other view. It is too small to need a picture."
+  },
+  {
+   "title": "How produce and flax are acquired",
+   "lines": {
+    "from": "84b.5",
+    "to": "84b.6"
+   },
+   "section": "s13",
+   "reason": "A Mishnah listing rulings on *meshikhah*, measuring, renting the place, lifting flax and detaching attached flax. It is a list, with no argument."
+  },
+  {
+   "title": "Where do a person's vessels acquire for him?",
+   "lines": {
+    "from": "84b.14",
+    "to": "85a.1"
+   },
+   "section": "s21",
+   "reason": "Only the opening statements of a dispute (Rav and Shmuel against R. Yochanan and Resh Lakish) appear here. The discussion continues on the next daf, beyond the text given."
+  }
+ ],
+ "problems": []
+}

@@ -1,0 +1,41 @@
+```json
+{"sugyot": [
+{"lines": {"from": "8a.10", "to": "8a.11"}, "section": "s1", "title": "The priest's own valuation of a calf or cloak", "shape": "none", "reason": "This is the tail of the Rabba and Rav Yosef sugya, which began before this text. It is one deflection, illustrated by Rav Kahana, and Rav Ashi's limit on it, illustrated by Mar bar Rav Ashi. There are no tries to draw on their own."},
+{"lines": {"from": "8a.12", "to": "8a.20"}, "section": "s4", "title": "Why does the counting baraita not refute R. Elazar?", "shape": "answers",
+ "context": {"kind": "context", "who": "R. Elazar", "line": "8a.12", "text": "A man said \"Be betrothed to me with 100 dinars\" and gave her 1 dinar. She is betrothed at once, and he must pay the other 99. The promised 100 works as a condition (*al menat*), and Rav Huna says in Rav's name that \"on condition\" takes effect from now."},
+ "question": {"kind": "challenge", "source": "baraita", "line": "8a.14", "text": "A baraita: he said \"with 100\" and was counting out the coins. Either side may retract even when only the last dinar is left. So the betrothal does not take effect until the whole 100 is given."},
+ "tries": [
+  {"outcome": "stands",
+   "answer": {"kind": "answer", "line": "8a.15", "text": "The baraita speaks of one who said \"with **this** 100.\" The specific coins together are the betrothal money, so nothing takes effect until all of them are given."},
+   "steps": [
+    {"kind": "challenge", "source": "baraita", "line": "8a.15", "text": "The baraita's latter clause says \"this 100\" outright: if the sum was a dinar short or held a copper dinar, she is not betrothed. That implies the first clause speaks of an unspecified 100."},
+    {"kind": "defense", "line": "8a.17", "text": "Both clauses speak of \"this 100.\" The latter clause only explains the first: the case where either may retract is one where he said \"this 100.\""},
+    {"kind": "proof", "line": "8a.18", "text": "This reading makes sense. If an unspecified 100 already failed to betroth before it was all given, \"this 100\" would obviously fail too, and the latter clause would teach nothing new."},
+    {"kind": "deflection", "line": "8a.19", "text": "That does not prove it. The latter clause could be there to show that the first clause speaks of an unspecified 100, and even so there is no betrothal."}
+   ]},
+  {"outcome": "stands",
+   "answer": {"kind": "answer", "who": "Rav Ashi", "line": "8a.20", "text": "Counting out the coins is different. While he counts, she has the whole 100 in mind and will not settle for part, so both may retract until he finishes. Handing her a single dinar, as in R. Elazar's case, is not like that."},
+   "steps": []}
+ ],
+ "key_point": "Promising 100 and handing over one dinar makes the 100 a condition, and the dinar betroths her now. This does not hold where the specific coins are the betrothal money, or where counting them out shows she expects the full sum."},
+{"lines": {"from": "8a.21", "to": "8a.22"}, "section": "s9", "title": "What are the copper dinar and the flawed dinar?", "shape": "none", "reason": "These are two short clarifications of the baraita's cases. The copper dinar is one she did not notice, given at night or mixed among the other coins. The flawed dinar is one that can still be spent, with difficulty (Rav Pappa)."},
+{"lines": {"from": "8a.23", "to": "8b.3"}, "section": "s10", "title": "Collateral given for a promised 100 does not betroth", "shape": "none", "reason": "Rav Nachman's ruling meets a single objection from Rava. It is answered at once: the baraita speaks of another person's collateral, which a creditor acquires, as R. Yitzchak derives from \"it shall be righteousness to you.\" A parallel ruling by R. Ami follows. The sugya is short and has no branching shape."},
+{"lines": {"from": "8b.4", "to": "8b.5"}, "section": "s15", "title": "Why does the baraita speak of destroying the money?", "shape": "none", "reason": "A single question with a single answer. The baraita teaches the case that is not obvious: one might have thought she accepted the money and destroyed it to test his temper, since she owes him for it."},
+{"lines": {"from": "8b.6", "to": "8b.10"}, "section": "s16", "title": "Why teach both the father cases and the stranger case?", "shape": "other",
+ "proposed": {"name": "necessity (tzricha)", "description": "Two or more parallel rulings that seem to repeat each other, and the Gemara's explanation of why each is needed. For each ruling, a branch shows the wrong conclusion one would have drawn if only the other ruling had been taught. The rulings sit side by side across the top, with a 'had we only learned this one...' branch under each, and the conclusion that all are needed at the bottom."},
+ "tree": [
+  {"box": {"kind": "baraita", "line": "8b.6", "text": "He said \"Be betrothed to me with 100,\" and she answered \"Give it to my father\" or \"to your father\": she is **not betrothed**. If she added \"on condition that he accepts it for me,\" she is **betrothed**."},
+   "then": [
+    {"box": {"kind": "note", "line": "8b.7", "text": "\"My father\" shows how far the first ruling reaches: even sending it to her own father, whom she would want to benefit, is not acceptance. \"Your father\" shows how far the second reaches: even his father can serve as her agent."}, "then": []}
+   ]},
+  {"box": {"kind": "baraita", "line": "8b.8", "text": "The same two rulings when she says \"Give it to so-and-so,\" a stranger: without the condition she is not betrothed; with \"on condition that he accepts it for me\" she is betrothed."},
+   "then": [
+    {"box": {"kind": "note", "line": "8b.9", "text": "Had only the father cases been taught, one would say agency works with relatives because she trusts them to do her bidding, but not with a stranger."}, "then": []},
+    {"box": {"kind": "note", "line": "8b.10", "text": "Had only the stranger case been taught, one would say she is not betrothed there because she would not give a stranger a gift. With either father, whom she is close to, one might think she accepted the money and passed it on as a gift. So both cases are needed."}, "then": []}
+   ]}
+ ],
+ "context": null,
+ "key_point": "Telling him to give the money to someone else is a refusal, whoever that person is. Making that person her agent to receive it for her is acceptance, whoever that person is."},
+{"lines": {"from": "8b.11", "to": "8b.13"}, "section": "s19", "title": "Her rock, her dog: two unresolved questions", "shape": "none", "reason": "Two parallel baraita rulings, each followed by a question left unresolved (teiku): Rav Beivai on a rock they own together, and Rav Mari on a dog chasing her. They form a list of rulings with no argument to draw."}
+]}
+```

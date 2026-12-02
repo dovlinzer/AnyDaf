@@ -1,0 +1,247 @@
+```json
+{"sugyot": [
+ {
+  "lines": {"from": "14b.14", "to": "14b.14"},
+  "section": "s2",
+  "title": "Why an animal blemished first makes no substitute sacred",
+  "shape": "none",
+  "reason": "A single derivation: the superfluous \"good for bad\" in Leviticus 27:10 teaches that only an animal unblemished at the outset makes a substitute sacred. There is no back-and-forth to draw."
+ },
+ {
+  "lines": {"from": "14b.15", "to": "15a.4"},
+  "section": "s3",
+  "title": "Why did Rav name only R. Shimon?",
+  "shape": "answers",
+  "context": {
+   "kind": "context",
+   "line": "14b.16",
+   "text": "The Mishnah rules that an animal blemished before it was consecrated may be redeemed even after it dies. If an altar animal that was consecrated before its blemish dies, it must be buried. Rav says this follows R. Shimon. He limits *ha'amadah ve'ha'arakhah* (standing the animal before the kohen to be valued, so it must be alive) to altar animals. He also excludes an animal blemished before consecration, through the word \"it\" in Leviticus 27:12. The school of Levi applies the requirement to everything, even birds, and is left unable to explain \"it\"."
+  },
+  "question": {
+   "kind": "question",
+   "line": "14b.19",
+   "text": "The Rabbis who disagree with R. Shimon in Temurah presumably also read \"it\" as excluding an animal blemished before consecration. They too would then let it be redeemed after death. If so, Rav should have said the Mishnah follows \"R. Shimon and his disputants,\" not R. Shimon alone."
+  },
+  "tries": [
+   {
+    "outcome": "stands",
+    "answer": {
+     "kind": "answer",
+     "who": "Rav (following Reish Lakish)",
+     "line": "15a.2",
+     "text": "Reish Lakish reports the Rabbis as reversing R. Shimon. In his version, Temple-maintenance animals must be stood and valued, and altar animals need not be. The Rabbis would then let a dead altar animal be redeemed. That contradicts the Mishnah's last clause, which says such animals are buried, so the Mishnah is R. Shimon's alone."
+    },
+    "steps": [
+     {
+      "kind": "challenge",
+      "line": "15a.3",
+      "text": "Perhaps the Mishnah buries dead altar animals for a different reason: consecrated animals may not be redeemed to feed dogs. That reason does not depend on standing, so the Mishnah could also fit the Rabbis."
+     },
+     {
+      "kind": "defense",
+      "line": "15a.3",
+      "text": "If that were the reason, the Mishnah would have taught a *tereifah* (an animal with a fatal wound). A *tereifah* can still be stood before the kohen, yet it too would go to the dogs. The Mishnah chose a dead animal, which shows the reason is the need for standing."
+     }
+    ]
+   },
+   {
+    "outcome": "stands",
+    "answer": {
+     "kind": "answer",
+     "who": "Rav (following R. Yochanan)",
+     "line": "15a.4",
+     "text": "R. Yochanan reports the Rabbis as also requiring standing for altar animals. On that version the Mishnah fits both sides, and Rav's statement is amended to read \"R. Shimon and his disputants.\""
+    },
+    "steps": []
+   }
+  ],
+  "key_point": "Whether the Mishnah is R. Shimon's alone depends on which report of the Rabbis' view on standing and valuation Rav accepts."
+ },
+ {
+  "lines": {"from": "15a.5", "to": "15a.19"},
+  "section": "s11",
+  "title": "Does the gazelle comparison cancel \"mother and young\"?",
+  "shape": "search",
+  "context": {
+   "kind": "baraita",
+   "line": "15a.7",
+   "ref": "Deuteronomy 12:22",
+   "he": "אַךְ כַּאֲשֶׁר יֵאָכֵל אֶת הַצְּבִי וְאֶת הָאַיָּל",
+   "text": "Disqualified consecrated animals (*pesulei hamukdashin*) are eaten \"as the gazelle and the hart.\" The \"gazelle\" exempts them from the firstborn. The \"hart\" adds the priestly gifts, which apply to every animal, not only males. \"However\" (*ach*) keeps their fat forbidden."
+  },
+  "question": {
+   "kind": "question",
+   "who": "Rav Pappa",
+   "line": "15a.9",
+   "text": "The ban on slaughtering an animal and its young on the same day (*oto ve'et beno*) does not apply to a gazelle or a hart. By the same comparison, it should not apply to disqualified consecrated animals either."
+  },
+  "tries": [
+   {
+    "outcome": "rejected",
+    "answer": {
+     "kind": "answer",
+     "who": "Abaye",
+     "line": "15a.10",
+     "text": "Whether these animals are classed as non-sacred or as consecrated, *oto ve'et beno* applies to both groups. So the comparison cannot exempt them from it."
+    },
+    "steps": [
+     {
+      "kind": "challenge",
+      "who": "Rav Pappa",
+      "line": "15a.11",
+      "text": "Fat is also forbidden in both non-sacred and consecrated animals. Yet the baraita still needed \"ach\" to keep the fat forbidden, so this argument cannot be enough."
+     }
+    ]
+   },
+   {
+    "outcome": "stands",
+    "answer": {
+     "kind": "answer",
+     "who": "Rav Pappa",
+     "line": "15a.12",
+     "text": "\"Ach\" limits the comparison for both laws: the fat stays forbidden, and *oto ve'et beno* still applies."
+    },
+    "steps": []
+   },
+   {
+    "outcome": "stands",
+    "answer": {
+     "kind": "answer",
+     "who": "Rava",
+     "line": "15a.13",
+     "ref": "Deuteronomy 15:23",
+     "he": "רַק אֶת דָּמוֹ לֹא תֹאכֵל",
+     "text": "\"Ach\" teaches only *oto ve'et beno*. The fat comes from \"only you shall not eat its blood.\" A gazelle's blood is forbidden anyway, so \"its blood\" must mean its fat, and like blood it carries *karet* (excision). Writing \"fat\" would have suggested a mere prohibition, since the *karet* verse speaks of fat \"of the domesticated animal.\""
+    },
+    "steps": [
+     {
+      "kind": "challenge",
+      "line": "15a.18",
+      "text": "The baraita explicitly uses \"ach\" to keep the fat forbidden."
+     },
+     {
+      "kind": "defense",
+      "line": "15a.19",
+      "text": "The baraita means that had \"its blood\" not been written, \"ach\" would teach the fat. Since it is written, \"ach\" teaches *oto ve'et beno*."
+     }
+    ]
+   }
+  ],
+  "key_point": "The comparison to wild animals exempts disqualified consecrated animals from the firstborn and the gifts, but the Torah's limiting words keep the domestic-animal prohibitions in force."
+ },
+ {
+  "lines": {"from": "15a.20", "to": "15b.1"},
+  "section": "s15",
+  "title": "Does \"slaughter and eat\" forbid redeeming for dog food?",
+  "shape": "dispute",
+  "context": {
+   "kind": "mishnah",
+   "line": "15a.20",
+   "text": "An animal consecrated before its blemish does not become fully non-sacred when it is redeemed: it may not be shorn or put to work."
+  },
+  "source": {
+   "kind": "verse",
+   "ref": "Deuteronomy 12:15",
+   "he": "תִּזְבַּח וְאָכַלְתָּ בָשָׂר",
+   "text": "\"You may slaughter and eat meat,\" said of consecrated animals that were blemished and redeemed. The two readings parse it differently."
+  },
+  "positions": [
+   {
+    "who": "The baraita",
+    "line": "15a.20",
+    "era": "tanna",
+    "text": "Each word limits: \"slaughter,\" not shearing; \"meat,\" not milk; \"eat,\" not feeding your dogs."
+   },
+   {
+    "who": "Some say",
+    "line": "15b.1",
+    "era": "tanna",
+    "text": "\"Slaughter and eat\" read together: eating is permitted only from the time of slaughter onward."
+   }
+  ],
+  "cases": [
+   {
+    "label": "Redeeming consecrated animals to feed them to dogs",
+    "outcomes": [
+     {"text": "**Forbidden**", "tag": "forbidden", "line": "15a.20"},
+     {"text": "**Permitted**", "tag": "permitted", "line": "15b.1"}
+    ]
+   }
+  ],
+  "key_point": "The ban on redeeming consecrated animals for dog food rests on reading \"and eat\" as a separate limit; the other reading uses the words only to set when eating begins."
+ },
+ {
+  "lines": {"from": "15b.2", "to": "15b.4"},
+  "section": "s16",
+  "title": "Which offspring are forbidden, and why earlier ones are sacred",
+  "shape": "none",
+  "reason": "A short clarification: the Mishnah means offspring conceived before the mother's redemption and born after it. This is followed by a single derivation (\"male or female,\" Leviticus 3:1) that offspring and substitutes, even of blemished animals, are sacred."
+ },
+ {
+  "lines": {"from": "15b.5", "to": "15b.8"},
+  "section": "s19",
+  "title": "What is done with offspring born after redemption?",
+  "shape": "answers",
+  "context": {
+   "kind": "context",
+   "line": "15b.5",
+   "text": "An animal was consecrated, then blemished and redeemed. Offspring born before the redemption are sacred, though the Sages disagree whether they are offered or graze until they are blemished. Offspring conceived before the redemption but born after it are forbidden."
+  },
+  "question": {
+   "kind": "question",
+   "line": "15b.5",
+   "text": "What is to be done with the offspring born after the mother's redemption, which are neither usable nor clearly sacred?"
+  },
+  "tries": [
+   {
+    "outcome": "stands",
+    "answer": {
+     "kind": "answer",
+     "who": "Rav Huna",
+     "line": "15b.6",
+     "text": "They are shut in a chamber to die. They cannot be offered, because their sanctity comes from the mother's deferred sanctity (*kedushah dechuyah*). They cannot be redeemed, because their sanctity is too weak to pass onto money."
+    },
+    "steps": []
+   },
+   {
+    "outcome": "stands",
+    "answer": {
+     "kind": "answer",
+     "who": "The West, in the name of R. Chanina",
+     "line": "15b.7",
+     "text": "Just before the mother is redeemed, the fetus is dedicated to the same offering as hers. The text is read as \"before the mother's redemption,\" since the offspring themselves cannot be redeemed."
+    },
+    "steps": [
+     {
+      "kind": "note",
+      "who": "R. Levi",
+      "line": "15b.7",
+      "text": "They are not simply left alive because of a rabbinic decree: otherwise one might raise whole flocks of them."
+     },
+     {
+      "kind": "question",
+      "who": "Ravina",
+      "line": "15b.8",
+      "text": "May the fetus be dedicated to any offering the owner chooses?"
+     },
+     {
+      "kind": "statement",
+      "who": "Rav Sheshet",
+      "line": "15b.8",
+      "ref": "Leviticus 27:26",
+      "text": "No. A *gezerah shavah* on \"within your gates\" links it to the firstborn, and no one may dedicate a firstborn as a different offering."
+     }
+    ]
+   }
+  ],
+  "key_point": "Such offspring can be neither offered nor redeemed, so either they are left to die or the problem is prevented by dedicating the fetus beforehand to the mother's own offering."
+ },
+ {
+  "lines": {"from": "15b.9", "to": "15b.12"},
+  "section": "s23",
+  "title": "Baraita contrasting blemish-first and consecration-first animals",
+  "shape": "none",
+  "reason": "A baraita listing parallel rulings for the two categories (firstborn, gifts, shearing, *temurah*, *me'ilah*, offspring), brought as support for Rav Sheshet. It is a list of rulings, not an argument."
+ }
+]}
+```
