@@ -150,11 +150,11 @@ const TitleCard: React.FC<{ fmt: Format }> = ({ fmt }) => {
 // (END_BEATS, seconds into the card; the draft narration speaks each word as it appears).
 export const END_BEATS = [0.45, 1.3, 2.1, 2.9, 3.8];
 const END_VOICE_IN = 0.4;   // the end line starts this far into the card
-const EndCard: React.FC<{ fmt: Format; beats?: number[] }> = ({ fmt, beats = END_BEATS }) => {
+const EndCard: React.FC<{ fmt: Format; beats?: number[]; words?: string[] }> = ({ fmt, beats = END_BEATS, words = ["Explicated.", "Annotated.", "Illustrated."] }) => {
   const f = useCurrentFrame(), tall = fmt === "tall";
   const fade = (t: number) => interpolate(f, [t * FPS, t * FPS + 12], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) });
   const a = interpolate(f, [XFADE, XFADE + 16], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) });
-  const [t0, ...tw] = beats, words = ["Explicated.", "Annotated.", "Illustrated."];
+  const [t0, ...tw] = beats;
   const rise = (t: number) => ({ opacity: fade(t), transform: `translateY(${(1 - fade(t)) * 14}px)` });
   return (
     <AbsoluteFill style={{ background: NAVY, alignItems: "center", justifyContent: "center", color: "white", fontFamily: SANS, textAlign: "center" }}>
@@ -223,7 +223,7 @@ export const Demo: React.FC<{ fmt: Format; W: number; H: number; edit?: string; 
   const dur: Record<string, number> = voice ? VOICES[edit].dur : {};
   const el = (p: (typeof pieces)[number]) =>
     p.kind === "title" ? <TitleCard fmt={fmt} /> :
-    p.kind === "end" ? <EndCard fmt={fmt} beats={voice && VOICES[edit].endBeats ? VOICES[edit].endBeats!.map((b) => END_VOICE_IN - 0.1 + b) : undefined} /> :
+    p.kind === "end" ? <EndCard fmt={fmt} words={CALM[edit]?.words} beats={voice && VOICES[edit].endBeats ? VOICES[edit].endBeats!.map((b) => END_VOICE_IN - 0.1 + b) : undefined} /> :
     p.kind === "topic" ? <TopicCard fmt={fmt} text={p.topic!} /> :
     p.kind === "features" ? <FeaturesCard fmt={fmt} items={p.features!} shown={p.shown!} adding={!!p.adding} /> :
     <SceneView scene={p.scene!} fmt={fmt} W={W} H={H} contIn={p.contIn} contOut={p.contOut} />;

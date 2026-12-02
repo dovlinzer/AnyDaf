@@ -28,6 +28,27 @@ export const BEATS: Record<string, Beat> = {
   xrefs:        { kicker: "Links to Tanakh, Shas and Halakha", caption: "Every line links to its sources: the verse in Tanakh, the parallels in Shas, the Rambam and Shulchan Arukh." },
   dafpage:      { kicker: "Links to Tanakh, Shas and Halakha", caption: "On the daf page too, the sources in the margin. Tap a passage, and the outline goes there." },
   // a Gemara word (Jastrow), then a word from the verse the baraita quotes (BDB); a little slower than the rest
+  // ---- round 2 (R_ takes, capture/round2.mjs): the feature clips ----
+  r_open:   { kicker: "Study outline", caption: "Beside the daf, an outline of its sugyot. Open any section for its steps and the shiur's insights.", clip: "R_opening" },
+  r_chart:  { kicker: "Charts", caption: "Charts set the cases side by side, with an icon for each ruling. Tap a heading and the Gemara goes there.", clip: "R_chart" },
+  r_ill:    { kicker: "Illustrations", caption: "Illustrations draw each case, and how each opinion rules on it.", clip: "R_illustration" },
+  r_dg1:    { kicker: "Sugya diagrams", caption: "A sugya diagram shows the shape of the argument: the positions, the challenges and defenses, and what stands.", clip: "R_diagrams" },
+  r_dg2:    { kicker: "Sugya diagrams", caption: "Click any box, and its line lights up in the Gemara, or on the printed daf.", clip: "R_diagrams" },
+  r_dg3:    { kicker: "Sugya diagrams", caption: "Each sugya gets the shape that fits it. Here, a question and the answers tried in turn.", clip: "R_diagrams" },
+  r_lk1:    { kicker: "Links in the Gemara", caption: "Turn on Links in the text, and the Gemara itself links its sages, measures and terms.", clip: "R_links" },
+  r_lk2:    { kicker: "Links in the Gemara", caption: "Tap a sage for his card, his teachers and his students.", clip: "R_links" },
+  r_lk3:    { kicker: "Links in the Gemara", caption: "Tap a coin or a measure to see what it was worth, or how big it was.", clip: "R_links" },
+  r_lk4:    { kicker: "Links in the Gemara", caption: "The links are on the printed daf too. Tap a term for its definition.", clip: "R_links" },
+  r_words:  { kicker: "Every word", caption: "Right-click any word on the daf for its meaning and its dictionary entry: here, BDB at the verse being quoted.", clip: "R_words", hold: 0.8 },
+  r_src1:   { kicker: "Every source", caption: "Dots beside a line show its sources. Each opens in place: here, the Rambam in its chapter.", clip: "R_sources" },
+  r_src2:   { kicker: "Every source", caption: "A source in Shas opens too, with a link to go to that daf.", clip: "R_sources" },
+  r_listen: { kicker: "Listen", caption: "Listen to the shiur, and the Gemara follows the line being read. A section pill jumps ahead.", clip: "R_listen" },
+  r_ly1:    { kicker: "Arrange the page", caption: "The outline, charts, illustrations and diagrams are separate tools. Switch each on or off.", clip: "R_layouts" },
+  r_ly2:    { kicker: "Arrange the page", caption: "Or put the visuals in a panel of their own, beside the outline.", clip: "R_layouts" },
+  r_ly3:    { kicker: "Arrange the page", caption: "Or put the daf at the center, with the study tools as windows to move and dock.", clip: "R_layouts" },
+  r_quiz:   { kicker: "Quizzes & games", caption: "A quiz on every daf, with the reason behind each answer.", clip: "R_quiz" },
+  r_fill:   { kicker: "Quizzes & games", caption: "Or rebuild a chart: drag each card to its place.", clip: "R_quiz" },
+  r_res:    { kicker: "Resources", caption: "Articles, teshuvot and shiurim from the YCT Torah Library, for the daf you're on.", clip: "R_resources" },
   words:        { kicker: "Word Definitions", caption: "Right-click a line on the daf, then tap any word for its meaning and its entry in the dictionary: Jastrow for the Gemara, BDB for a verse.", rate: 1.2, hold: 0.8 },
 };
 
@@ -85,7 +106,8 @@ export const beatScene = (spec0: string, rate: number): Scene => {
 
 // features: a Features card before each feature; endPad: with narration, the end card holds this long after the end line
 // topic: a card after the title naming what this cut shows (the 30-second cuts each show one part of the whole)
-export type Edit = { scenes: Scene[]; titleS: number; endS: number; features?: boolean; endPad?: number; topic?: string };
+// words: the end card's three words (default: Explicated. Annotated. Illustrated.)
+export type Edit = { scenes: Scene[]; titleS: number; endS: number; features?: boolean; endPad?: number; topic?: string; words?: string[] };
 const edit = (names: string[], rate: number, titleS = 2.6, endS = 5.6, features = false, endPad?: number, topic?: string): Edit => ({ scenes: names.map((n) => beatScene(n, rate)), titleS, endS, features, endPad, topic });
 
 export const CALM: Record<string, Edit> = {
@@ -99,3 +121,17 @@ export const CALM: Record<string, Edit> = {
   calm30reference: edit(["terms@1.5-8.6,11.2-16.9", "measures", "sages@1.5-9.6", "words@0.6-7.4,9.6-14.4|wide"], 1.25, 2.2, 5.0, false, 0.8, "Terms, Measures,\nSages, Definitions"),
   calm30practice: edit(["quiz@1.2-13.6", "fillchart@0.3-5.6", "memory@2.2-14.0"], 1.3, 2.2, 5.0, false, 0.8, "Quizzes and Games"),
 };
+
+// ---- round 2: the feature clips (30–60 s each), ending on "Illustrated. Interactive. In reach." ----
+export const REACH = ["Illustrated.", "Interactive.", "In reach."];
+const clip = (names: string[], topic: string, rate = 1.15): Edit => ({ ...edit(names, rate, 2.2, 5.0, false, 0.8, topic), words: REACH });
+export const FEATURE_CLIPS: Record<string, Edit> = {
+  f1study:     clip(["r_open@0.3-3.6,10.2-24.6", "r_chart@0.5-16.0", "r_ill@0.5-8.3"], "Study Outlines,\nCharts and Illustrations"),
+  f2diagrams:  clip(["r_dg1@0.3-10.9", "r_dg2@10.9-23.8", "r_dg3@23.8-33.0"], "Sugya Diagrams"),
+  f3links:     clip(["r_lk1@0.3-11.4", "r_lk2@11.4-23.2", "r_lk3@23.2-29.0", "r_lk4@29.0-40.1"], "Sages, Measures and Terms,\nRight in the Gemara"),
+  f4words:     clip(["r_words@0.5-13.7", "r_src1@0.3-12.4", "r_src2@12.4-23.1"], "Every Word,\nEvery Source"),
+  f5listen:    clip(["r_listen@0.5-20.2"], "Learn Along\nwith the Shiur"),
+  f6layouts:   clip(["r_ly1@0.3-17.8", "r_ly2@17.8-32.5", "r_ly3@32.5-60.4"], "Arrange the Page\nYour Way", 1.3),
+  f7practice:  clip(["r_quiz@0.3-14.3", "r_fill@14.3-25.4", "r_res@0.5-11.3"], "Quizzes, Games\nand Resources"),
+};
+Object.assign(CALM, FEATURE_CLIPS);

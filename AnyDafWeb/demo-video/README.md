@@ -54,4 +54,8 @@ chapters, all ending on *Illustrated. Interactive. In reach.*
     node capture/round2.mjs diagrams links  # just these
 
 Takes: opening, chart, illustration, diagrams, links, words (Hullin 88a), sources, listen, layouts, quiz,
-resources, help. All on Bava Metzia 3 (Example) except words. The edits for round 2 are not built yet.
+resources, help. All on Bava Metzia 3 (Example) except words.
+
+Feature clips (silent, one caption per beat, ending on *Illustrated. Interactive. In reach.*): `FEATURE_CLIPS` in
+`src/calm.ts` (f1study, f2diagrams, f3links, f4words, f5listen, f6layouts, f7practice). After re-recording, run
+`node capture/collect.mjs`, then `node tools/render.mjs --silent f1study f2diagrams ...` -> `out/italmud-<clip>-<fmt>.mp4`.
