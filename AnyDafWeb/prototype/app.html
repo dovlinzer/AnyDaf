@@ -757,7 +757,7 @@ __SPRITE__
  </div>
  <button class="refbtn" id="refBtn" type="button" aria-label="Reference: weights, measures and money" title="Reference: weights, measures and money"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="2.5" y="8" width="19" height="8" rx="1.5" fill="currentColor"/><path d="M6 8v4M9 8v3M12 8v4M15 8v3M18 8v4" stroke="var(--panel)" stroke-width="1.4"/></svg></button>
  <button class="barbtn" id="sagesBtn" type="button" aria-label="Sages of the Talmud" title="Sages of the Talmud"><span class="sageico" aria-hidden="true"></span></button>
- <button class="barbtn helpbtn" id="helpBtn" type="button" aria-label="Help" title="Help: how to use the site" aria-expanded="false" hidden>?</button>
+ <button class="barbtn helpbtn" id="helpBtn" type="button" aria-label="Help" title="Help: the user’s guide, the tour and walkthroughs" aria-haspopup="menu" aria-expanded="false" hidden>?</button>
  <button class="iconbtn gear" id="moreBtn" type="button" aria-expanded="false" aria-controls="more" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6a.5.5 0 0 0 .1-.6l-2-3.5a.5.5 0 0 0-.6-.2l-2.5 1a7.4 7.4 0 0 0-1.7-1l-.4-2.6a.5.5 0 0 0-.5-.4h-4a.5.5 0 0 0-.5.4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1a.5.5 0 0 0-.6.2l-2 3.5a.5.5 0 0 0 .1.6L4.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6a.5.5 0 0 0-.1.6l2 3.5a.5.5 0 0 0 .6.2l2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.6a.5.5 0 0 0 .5.4h4a.5.5 0 0 0 .5-.4l.4-2.6a7.4 7.4 0 0 0 1.7-1l2.5 1a.5.5 0 0 0 .6-.2l2-3.5a.5.5 0 0 0-.1-.6zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg></button>
  <div class="more opts" id="more" role="dialog" aria-label="Settings">
   <div class="morehead"><span class="mt">Settings</span><button class="iconbtn" id="moreClose" type="button" aria-label="Close settings">×</button></div>
@@ -1013,6 +1013,7 @@ function heLinks(he,en){
   html+=esc(x);if(open&&ti===open[1]){html+=open[2]==='m'?'</span>':'</button>';open=null}});
  return{html,marks}}   // the Reference is English only so far
 const muOut=(html,seen)=>RTL?html:AnyDafMeasures.tag(html,'',seen);
+const FIRST_VISIT=(()=>{try{return !localStorage.getItem('adw')}catch(e){return false}})();
 const prefs=(()=>{try{return JSON.parse(localStorage.getItem('adw')||'{}')}catch(e){return {}}})();
 function savePrefs(){try{localStorage.setItem('adw',JSON.stringify(prefs))}catch(e){}}
 
@@ -3210,13 +3211,55 @@ body.helpleft #helpGrip{left:auto;right:-4px}
 #helpPanel .hhead input{flex:0 1 150px;min-width:0;font:13px var(--sans);padding:5px 9px;border:1px solid var(--line);border-radius:999px;background:var(--ground);color:var(--ink)}
 #helpPanel .hx{border:1px solid var(--line);background:var(--panel);color:var(--muted);width:28px;height:28px;border-radius:999px;cursor:pointer;font-size:15px}
 #helpBody{flex:1;overflow:auto;padding:4px 16px 40px}
-#helpPanel .htoc{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px 9px;border-bottom:1px solid var(--line);background:var(--panel)}
-#helpPanel .htoc[hidden]{display:none}
-#helpPanel .hx[aria-pressed=true]{color:var(--blue);border-color:var(--blue)}
-#helpPanel .htoc a.on{background:var(--blue);color:var(--panel);border-color:var(--blue)}
-#helpPanel .htoc a{font-size:12.5px;padding:3px 9px;border:1px solid var(--line);border-radius:999px;color:var(--blue);text-decoration:none}
-#helpBody h2{font:600 17px var(--serif,Georgia);color:var(--blue);margin:22px 0 6px;padding-top:12px;border-top:1px solid var(--line)}
-#helpBody .hsec:first-child h2{border-top:0;margin-top:8px;padding-top:0}
+#helpPanel .hfind{padding:8px 12px;border-bottom:1px solid var(--line)}
+#helpPanel .hfind input{width:100%;box-sizing:border-box;font:13.5px var(--sans);padding:6px 11px;border:1px solid var(--line);border-radius:999px;background:var(--ground);color:var(--ink)}
+#helpPanel .hx.back{width:auto;padding:0 10px;font:600 12.5px var(--sans);color:var(--blue);border-color:var(--blue)}
+/* the guide's front page: questions, chapters by group, and learning by doing */
+#helpHome h3,#helpResults h3{font:600 11.5px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:18px 0 6px}
+.hhow{display:flex;flex-wrap:wrap;gap:6px}
+.hhow button{font:500 13px var(--sans);color:var(--blue);background:var(--range,#eef3fb);border:1px solid color-mix(in srgb,var(--blue) 30%,transparent);border-radius:999px;padding:5px 12px;cursor:pointer}
+.hchaps{display:flex;flex-direction:column;gap:2px}
+.hchaps button,.hres button{display:block;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:7px 9px;cursor:pointer;color:var(--ink);font:14px/1.35 var(--sans)}
+.hchaps button:hover,.hres button:hover{background:var(--grey-soft,#f0f0f3)}
+.hchaps b,.hres b{display:block;color:var(--blue);font-weight:600}
+.hchaps span,.hres span{display:block;color:var(--muted);font-size:12.5px}
+/* one chapter: its parts at the top, its walkthrough and the next chapter at the end */
+.hparts{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:4px 0 12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.hparts span{font:600 11px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-right:3px}
+.hparts a{font-size:12.5px;padding:2px 9px;border:1px solid var(--line);border-radius:999px;color:var(--blue);text-decoration:none}
+.hfoot{margin-top:24px;padding-top:12px;border-top:1px solid var(--line)}
+.hwalk{display:block;width:100%;text-align:left;border:1px solid var(--blue);background:var(--range,#eef3fb);border-radius:10px;padding:9px 12px;cursor:pointer;color:var(--ink);font:13px var(--sans);margin-bottom:12px}
+.hwalk b{display:block;color:var(--blue);font-size:14px}
+.hpn{display:flex;justify-content:space-between;gap:8px}
+.hpn button{font:500 12.5px var(--sans);color:var(--blue);background:none;border:1px solid var(--line);border-radius:999px;padding:4px 11px;cursor:pointer}
+#helpBody .hflash{animation:hflash 1.6s ease}
+@keyframes hflash{0%,40%{background:#fdf3df}100%{background:transparent}}
+.hres .hcount{color:var(--muted);font-size:12.5px;margin:10px 0 4px}
+.hres mark{background:#fdf3df;color:inherit}
+/* the ? menu */
+.hmenu{position:fixed;z-index:70;width:min(320px,calc(100vw - 24px));max-height:calc(100vh - 80px);overflow:auto;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:6px;font:14px var(--sans)}
+.hmenu[hidden]{display:none}
+.hmenu button{display:block;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:7px 10px;cursor:pointer;color:var(--ink);font:14px/1.35 var(--sans)}
+.hmenu button:hover,.hmenu button:focus-visible{background:var(--grey-soft,#f0f0f3);outline:0}
+.hmenu button b{display:block;font-weight:600;color:var(--blue)}
+.hmenu button span{display:block;color:var(--muted);font-size:12.5px}
+.hmenu .hmsub{font:600 11px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);padding:10px 10px 3px;border-top:1px solid var(--line);margin-top:4px}
+.hmenu .hmwalks button{padding:5px 10px}
+.hmenu .hmwalks button b{font-weight:500}
+.hmenu .hnew{padding:8px 10px;border-top:1px solid var(--line)}
+.hmenu .hnew b{color:var(--ink)}
+.hmenu .hnew .d{color:var(--muted);font-size:12px;margin-left:6px}
+.hmenu .hnew p{margin:3px 0 6px;font-size:13px;color:var(--ink)}
+.hmenu .hnew button{display:inline-block;width:auto;font:600 12.5px var(--sans);color:var(--blue);border:1px solid var(--blue);border-radius:999px;padding:3px 11px}
+.hdot,.bar .helpbtn.hasnew::after{display:inline-block;width:8px;height:8px;border-radius:50%;background:#e8a020}
+.bar .helpbtn{position:relative}
+.bar .helpbtn.hasnew::after{content:"";position:absolute;top:2px;right:2px}
+.hmenu .hdot{margin-left:6px;vertical-align:middle}
+/* "New" on a feature until the reader has seen it */
+.newtag{font:700 9.5px var(--sans);letter-spacing:.04em;text-transform:uppercase;font-style:normal;color:#fff;background:#e8a020;border-radius:999px;padding:1px 6px;margin-left:6px;vertical-align:1px}
+.tourcard .twalks{display:flex;flex-direction:column;gap:4px;margin:-4px 0 12px}
+.tourcard .twalks button{text-align:left;font:500 13px var(--sans);padding:5px 12px;color:var(--blue);border-color:color-mix(in srgb,var(--blue) 40%,transparent)}
+#helpBody h2{font:600 19px var(--serif,Georgia);color:var(--blue);margin:12px 0 6px}
 #helpBody p,#helpBody li{margin:6px 0}
 #helpPanel{--hsub:#6B3FA0}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #helpPanel{--hsub:#C4A8EC}}
@@ -3263,10 +3306,12 @@ body.helpleft #helpGrip{left:auto;right:-4px}
 </style>
 <aside id="helpPanel" hidden aria-label="Help">
  <div id="helpGrip" title="Drag to resize"></div>
- <div class="hhead"><h2>Help</h2><input id="helpFind" type="search" placeholder="Search help" aria-label="Search help"><button class="hx" id="helpTocBtn" type="button" aria-label="Show or hide the sections" title="Show or hide the sections" aria-pressed="true">☰</button><button class="hx" id="helpSide" type="button" aria-label="Move help to the other side" title="Move to the other side">⇄</button><button class="hx tourbtn" id="helpTour" type="button" title="A step-by-step tour of the page">Tour</button><button class="hx" id="helpClose" type="button" aria-label="Close help">×</button></div>
- <div id="helpBody">__HELP__</div>
+ <div class="hhead"><button class="hx back" id="helpBack" type="button" title="All topics" hidden>‹ Contents</button><h2 id="helpTitle">User’s guide</h2><button class="hx" id="helpSide" type="button" aria-label="Move help to the other side" title="Move to the other side">⇄</button><button class="hx" id="helpClose" type="button" aria-label="Close help">×</button></div>
+ <div class="hfind"><input id="helpFind" type="search" placeholder="Search the guide" aria-label="Search the guide"></div>
+ <div id="helpBody"><div id="helpHome"></div><div id="helpResults" class="hres" hidden></div>__HELP__</div>
 </aside>
 <div id="helpZoom" hidden></div>
+<div class="hmenu" id="helpMenu" role="menu" aria-label="Help" hidden></div>
 <script>
 // Help panel: the ? button on the bar, for everyone (the guide is English only, so not in the Hebrew interface).
 // Open or closed is remembered (prefs.helpOpen); ?help in a link opens it.
@@ -3278,34 +3323,101 @@ if(prefs.helpw)document.body.style.setProperty('--helpw',prefs.helpw+'px');
 // which side: left unless moved (prefs.helpSide)
 const sideL=()=>prefs.helpSide!=='right';document.body.classList.toggle('helpleft',sideL());
 $('helpSide').onclick=()=>{prefs.helpSide=sideL()?'right':'left';savePrefs();document.body.classList.toggle('helpleft',sideL());dispatchEvent(new Event('resize'))};
-function setHelp(open){P.hidden=!open;document.body.classList.toggle('helpopen',open);B.setAttribute('aria-expanded',String(open));
- prefs.helpOpen=open;savePrefs();dispatchEvent(new Event('resize'));if(open&&window.helpTocOn)requestAnimationFrame(helpTocOn)}
-B.onclick=()=>setHelp(P.hidden);$('helpClose').onclick=()=>setHelp(false);
-if(!RTL&&prefs.helpOpen)setHelp(true);
+function setHelp(open,view,anchor){P.hidden=!open;document.body.classList.toggle('helpopen',open);
+ prefs.helpOpen=open;savePrefs();dispatchEvent(new Event('resize'));if(open)helpGo(view||prefs.helpView||'home',anchor)}
+$('helpClose').onclick=()=>setHelp(false);
 // resize by the left edge
 $('helpGrip').addEventListener('pointerdown',e=>{e.preventDefault();const mv=ev=>{const w=Math.max(300,Math.min(innerWidth*.6,sideL()?ev.clientX:innerWidth-ev.clientX));
  document.body.style.setProperty('--helpw',w+'px');prefs.helpw=Math.round(w)},up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);savePrefs();dispatchEvent(new Event('resize'))};
  addEventListener('pointermove',mv);addEventListener('pointerup',up)});
-// the section pills stay in a fixed box above the scrolling text, and light up the section in view
-const toc=document.querySelector('#helpBody .htoc');P.insertBefore(toc,$('helpBody'));
-const tocOn=()=>{const top=$('helpBody').getBoundingClientRect().top+40;let cur=null;
- document.querySelectorAll('#helpBody .hsec').forEach(sec=>{if(!sec.hidden&&sec.getBoundingClientRect().top<=top)cur=sec.id});
- if(!cur){const f=[...document.querySelectorAll('#helpBody .hsec')].find(x=>!x.hidden);cur=f&&f.id}
- toc.querySelectorAll('a').forEach(a=>{const h=a.getAttribute('href');a.classList.toggle('on',h==='#'+cur);a.hidden=!!document.querySelector(h)?.hidden})};
-$('helpBody').addEventListener('scroll',tocOn,{passive:true});tocOn();window.helpTocOn=tocOn;
-// the pill box can be folded away for room; remembered (prefs.helpToc)
-const setToc=on=>{toc.hidden=!on;$('helpTocBtn').setAttribute('aria-pressed',String(on));prefs.helpToc=on;savePrefs()};
-setToc(prefs.helpToc!==false);$('helpTocBtn').onclick=()=>setToc(toc.hidden);
-toc.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();const t=document.querySelector(a.getAttribute('href'));if(t){$('helpBody').scrollTop+=t.getBoundingClientRect().top-$('helpBody').getBoundingClientRect().top;tocOn()}});
-// pictures open full size
-$('helpBody').addEventListener('click',e=>{const im=e.target.closest('.hfig img');if(im){const z=$('helpZoom');z.innerHTML=`<img src="${im.src}" alt="">`;z.hidden=false;return}
- const b=e.target.closest('.hshow');if(b){if(narrow.matches)setHelp(false);setTimeout(()=>show(b.dataset.show),narrow.matches?80:0)}});
+// The guide, one chapter at a time (author, 2026-12-02: a flat document read as "read all of this").
+// Front page: "How do I…?" questions, the chapters in groups, the tour and the walkthroughs. A chapter lists its
+// parts at the top and ends with its walkthrough and the chapters either side. Search lists the parts that match.
+const WALK_INFO={diagrams:{t:'Diagrams',x:'How a diagram maps a sugya, and finding a box’s line'},
+ layouts:{t:'Layouts and windows',x:'Tools on and off, the visuals panel, the daf at the centre'},
+ links:{t:'Terms, sages and measures',x:'The links in the outline and in the Gemara'},
+ gemara:{t:'Word lookup and margin sources',x:'Looking up a word, and the sources beside each line'},
+ listen:{t:'Listening',x:'The shiur, with the text following along'},
+ settings:{t:'Settings',x:'Every setting, tab by tab'}};
+const HB=$('helpBody'),META=JSON.parse($('helpMeta').textContent),CH=[...HB.querySelectorAll('.hsec')],home=$('helpHome'),res=$('helpResults');
+const chapName=s=>s.querySelector('h2').textContent;
+CH.forEach((s,k)=>{const parts=[...s.querySelectorAll('.hlead')];
+ if(parts.length>1){const n=document.createElement('nav');n.className='hparts';
+  n.innerHTML='<span>In this chapter</span>'+parts.map(x=>`<a href="#${x.id}" data-go="${x.id}">${esc(x.dataset.t)}</a>`).join('');s.querySelector('h2').after(n)}
+ const w=s.dataset.walk&&WALK_INFO[s.dataset.walk],f=document.createElement('div');f.className='hfoot';
+ f.innerHTML=(w?`<button type="button" class="hwalk" data-walk="${s.dataset.walk}"><b>Walk me through it</b>${esc(w.t)}, step by step on the page</button>`:'')
+  +`<div class="hpn">${k>0?`<button type="button" data-chap="${CH[k-1].id}">‹ ${esc(chapName(CH[k-1]))}</button>`:'<span></span>'}${k<CH.length-1?`<button type="button" data-chap="${CH[k+1].id}">${esc(chapName(CH[k+1]))} ›</button>`:''}</div>`;
+ s.append(f)});
+const chapBtn=s=>`<button type="button" data-chap="${s.id}"><b>${esc(chapName(s))}</b><span>${esc(s.dataset.desc)}</span></button>`;
+home.innerHTML=`<h3>How do I…?</h3><div class="hhow">${META.howto.map(([w,id])=>`<button type="button" data-go="${id}">${esc(w)}</button>`).join('')}</div>`
+ +META.groups.map(([g,ids])=>`<h3>${esc(g)}</h3><div class="hchaps">${ids.map(id=>chapBtn($(id))).join('')}</div>`).join('')
+ +`<h3>Learn by doing</h3><div class="hchaps"><button type="button" data-act="tour"><b>Take the tour</b><span>Each part of the page, one at a time</span></button>`
+ +Object.entries(WALK_INFO).map(([k,w])=>`<button type="button" data-walk="${k}"><b>Walkthrough: ${esc(w.t)}</b><span>${esc(w.x)}</span></button>`).join('')+'</div>';
+// a view: 'home' or a chapter's id; anchor = one of its parts, scrolled to and lit
+function helpGo(v,anchor){if(v!=='home'&&!(v&&$(v)&&$(v).classList.contains('hsec')))v='home';prefs.helpView=v;savePrefs();
+ $('helpFind').value='';res.hidden=true;home.hidden=v!=='home';CH.forEach(s=>{s.hidden=s.id!==v});
+ $('helpBack').hidden=v==='home';HB.scrollTop=0;
+ const a=anchor&&$(anchor);if(a)requestAnimationFrame(()=>{HB.scrollTop+=a.getBoundingClientRect().top-HB.getBoundingClientRect().top-10;
+  a.classList.add('hflash');setTimeout(()=>a.classList.remove('hflash'),1700)})}
+const goPart=id=>{const c=id.split('--')[0];helpGo(c,id!==c?id:null)};
+$('helpBack').onclick=()=>helpGo('home');
+HB.addEventListener('click',e=>{const im=e.target.closest('.hfig img');if(im){const z=$('helpZoom');z.innerHTML=`<img src="${im.src}" alt="">`;z.hidden=false;return}
+ const sh=e.target.closest('.hshow');if(sh){if(narrow.matches)setHelp(false);setTimeout(()=>show(sh.dataset.show),narrow.matches?80:0);return}
+ const c=e.target.closest('[data-chap]');if(c){helpGo(c.dataset.chap);return}
+ const g=e.target.closest('[data-go]');if(g){e.preventDefault();if(g.closest('.hparts')){const a=$(g.dataset.go);HB.scrollTop+=a.getBoundingClientRect().top-HB.getBoundingClientRect().top-10}else goPart(g.dataset.go);return}
+ const w=e.target.closest('[data-walk]');if(w){tourStart(w.dataset.walk);return}
+ if(e.target.closest('[data-act="tour"]'))tourStart()});
 $('helpZoom').onclick=()=>{$('helpZoom').hidden=true};
-// search: keep the blocks that mention every word
-$('helpFind').addEventListener('input',()=>{const w=$('helpFind').value.toLowerCase().split(/\s+/).filter(Boolean);
- document.querySelectorAll('#helpBody .hsec').forEach(sec=>{let any=false;[...sec.children].forEach(el=>{if(el.tagName==='H2')return;
-  const hit=!w.length||w.every(x=>el.textContent.toLowerCase().includes(x));el.hidden=!hit;if(hit)any=true});sec.hidden=!any});
- tocOn()});
+// search: the parts (or chapter openings) that mention every word, each with a line of context
+$('helpFind').addEventListener('input',()=>{const q=$('helpFind').value.trim(),w=q.toLowerCase().split(/\s+/).filter(Boolean);
+ if(!w.length){helpGo(prefs.helpView||'home');return}
+ const hits=new Map();
+ CH.forEach(s=>{let part=null;[...s.children].forEach(el=>{if(el.classList.contains('hlead'))part=el;if(el.matches('h2,.hparts,.hfoot'))return;
+  const tx=el.textContent.replace(/\s+/g,' '),lo=tx.toLowerCase();if(!w.every(x=>lo.includes(x)))return;
+  const key=part?part.id:s.id;if(hits.has(key))return;
+  const at=lo.indexOf(w[0]),from=Math.max(0,at-50),snip=(from?'…':'')+tx.slice(from,from+150)+(tx.length>from+150?'…':'');
+  hits.set(key,{t:chapName(s)+(part?' › '+part.dataset.t:''),snip})})});
+ const mark=s=>{let h=esc(s);w.forEach(x=>{h=h.replace(new RegExp(x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),m=>`<mark>${m}</mark>`)});return h};
+ res.innerHTML=`<p class="hcount">${hits.size?hits.size+(hits.size===1?' place':' places')+' in the guide':'Nothing in the guide matches that.'}</p>`
+  +[...hits].map(([k,h])=>`<button type="button" data-go="${k}"><b>${esc(h.t)}</b><span>${mark(h.snip)}</span></button>`).join('');
+ res.hidden=false;home.hidden=true;CH.forEach(s=>{s.hidden=true});$('helpBack').hidden=false;HB.scrollTop=0});
+res.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.stopPropagation();goPart(g.dataset.go)}},true);
+if(!RTL&&prefs.helpOpen)setHelp(true);
+// ---- the ? button opens a menu: the guide, the tour, the walkthroughs, What's new ----
+const WHATSNEW=[
+ {id:'diagrams',d:'December 2026',t:'Argument diagrams',x:'Each sugya’s argument mapped: positions, challenges and defences, and how it ends. Click a box to see its line in the Gemara.',walk:'diagrams'},
+ {id:'layouts',d:'December 2026',t:'New ways to arrange the page',x:'Put the daf at the centre with the study tools as windows, or the visuals in a panel of their own.',walk:'layouts'},
+ {id:'links',d:'December 2026',t:'Links in the Gemara',x:'Sages, measures and key terms linked in the Gemara itself and on the printed daf (Settings → Text).',walk:'links'},
+ {id:'settings',d:'December 2026',t:'Settings in tabs',x:'Settings are now in five tabs, each choice with a line saying what it does.',walk:'settings'}];
+if(FIRST_VISIT){prefs.newSeen=Object.fromEntries(WHATSNEW.map(n=>[n.id,1]));savePrefs()}
+const seenNew=k=>!!((prefs.newSeen||{})[k]||(prefs.walked||{})[k]);
+const M=$('helpMenu');
+function updNew(){B.classList.toggle('hasnew',!RTL&&WHATSNEW.some(n=>!(prefs.newSeen||{})[n.id]));
+ // "New" beside a feature until the reader has opened What's new or walked through it
+ [['diagrams','#tools [data-tool="diagrams"]'],['layouts','#stabs [data-st="layout"]'],['links','#textLinksTog']].forEach(([k,sel])=>{
+  let el=document.querySelector(sel);if(!el)return;if(el.tagName==='INPUT')el=el.closest('label');
+  const tag=el.querySelector('.newtag');if(seenNew(k)||RTL){tag&&tag.remove()}else if(!tag)el.insertAdjacentHTML('beforeend','<i class="newtag">New</i>')})}
+const walkBtns=()=>Object.entries(WALK_INFO).map(([k,w])=>`<button type="button" role="menuitem" data-walk="${k}"><b>${esc(w.t)}</b></button>`).join('');
+function menuMain(){const unseen=WHATSNEW.some(n=>!(prefs.newSeen||{})[n.id]);
+ return `<button type="button" role="menuitem" data-m="guide"><b>User’s guide</b><span>Read about any part of the site</span></button>
+ <button type="button" role="menuitem" data-m="tour"><b>Take the tour</b><span>Each part of the page, one at a time</span></button>
+ <button type="button" role="menuitem" data-m="new"><b>What’s new${unseen?'<i class="hdot"></i>':''}</b><span>Recent features</span></button>
+ <div class="hmsub">Walkthroughs: one feature, step by step</div><div class="hmwalks">${walkBtns()}</div>`}
+function menuNew(){prefs.newSeen=Object.fromEntries(WHATSNEW.map(n=>[n.id,1]));savePrefs();updNew();
+ return `<button type="button" data-m="back"><b>‹ Help</b></button>`+WHATSNEW.map(n=>`<div class="hnew"><b>${esc(n.t)}</b><span class="d">${esc(n.d)}</span><p>${esc(n.x)}</p>${n.walk?`<button type="button" data-walk="${n.walk}">Walk me through it</button>`:''}</div>`).join('')}
+function placeMenu(){const r=B.getBoundingClientRect();M.style.top=r.bottom+8+'px';M.style.right=Math.max(8,innerWidth-r.right)+'px'}
+function setMenu(open,html){M.hidden=!open;B.setAttribute('aria-expanded',String(open));if(!open)return;M.innerHTML=html||menuMain();placeMenu();
+ const f=M.querySelector('button');f&&f.focus({preventScroll:true})}
+window.setHelpMenu=setMenu;
+B.onclick=()=>setMenu(M.hidden);
+M.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const m=b.dataset.m;
+ if(m==='guide'){setMenu(false);setHelp(true)}else if(m==='tour'){setMenu(false);tourStart()}
+ else if(m==='new'){M.innerHTML=menuNew();M.querySelector('button').focus()}else if(m==='back'){M.innerHTML=menuMain();M.querySelector('button').focus()}
+ else if(b.dataset.walk){setMenu(false);tourStart(b.dataset.walk)}});
+document.addEventListener('pointerdown',e=>{if(!M.hidden&&!e.target.closest('#helpMenu,#helpBtn,.tourcard'))setMenu(false)},true);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!M.hidden&&tourAt<0){setMenu(false);B.focus()}});
+addEventListener('resize',()=>{if(!M.hidden)placeMenu()});
+updNew();setInterval(updNew,3000);   // the tool switches are drawn after a daf loads
 // "Show me": ring a part of the page, opening or doing what the guide describes
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function until(f,ms=8000){const t=Date.now();while(Date.now()-t<ms){try{const v=f();if(v)return v}catch(e){}await sleep(150)}return null}
@@ -3383,7 +3495,8 @@ function firstHebWord(){const pr=textPane.getBoundingClientRect();   // a line i
  const tw=document.createTreeWalker(he,NodeFilter.SHOW_TEXT);let n;while((n=tw.nextNode())){const m=/[א-ת][^\s]*/.exec(n.data);if(m){const r=document.createRange();r.setStart(n,m.index);r.setEnd(n,m.index+m[0].length);return{he,r:r.getBoundingClientRect()}}}return null}
 const shown=sel=>until(()=>[...document.querySelectorAll(sel)].find(vis),3000);
 const TOUR=[
- {t:'Welcome',x:'This tour shows the parts of the page, one at a time. Use Next and Back (or the arrow keys); Esc ends it. You can take it again from the ? button.',el:()=>null},
+ {t:'Welcome',x:'This tour shows the parts of the page, one at a time: use Next and Back, or the arrow keys; Esc ends it. Help is always here, under this ? button: the user’s guide, this tour again, and step-by-step walkthroughs of each feature.',
+  el:()=>{const b=$('helpBtn');return b&&!b.hidden&&vis(b)?b:null}},
  {t:'Choose a daf',x:'Pick a daf from this menu. For now it lists the dafim that have an outline.',el:()=>{const o=$('outPick');return o&&!o.hidden&&vis(o)?o:null}},
  {t:'Study tools',x:'The outline, charts, illustrations and diagrams are separate tools. Turn on the ones you want; with the outline off, each chart, picture and diagram shows under its section. Settings → Layout can also put the outline and the visuals in two panels side by side.',el:()=>{needOutline();const t=$('tools');return t&&!t.hidden&&vis(t)?t:null}},
  {t:'The outline',x:'The daf’s argument, section by section, in the order the Gemara gives it. Click a heading’s arrow to open it.',el:()=>inOutline('.ado-node')},
@@ -3428,8 +3541,11 @@ const TOUR=[
   el:async()=>{if(narrow.matches||RTL)return null;tourLayout=prefs.layout;setView('text');await sleep(400);const f=$('frail');if(!f||f.hidden)return null;
    const b=f.querySelector('[data-fw="visuals"]');if(b&&b.getAttribute('aria-pressed')!=='true')b.click();await sleep(300);return f},
   leave:()=>{if(tourLayout!=null){const fw=document.querySelector('#frail [data-fw="visuals"]');if(fw&&fw.getAttribute('aria-pressed')==='true')fw.click();setView(tourLayout);tourLayout=null}}},
- {t:'Help',x:'Click the ? at any time to open the help panel: the full guide, with a “Show me” for each part, and this tour again.',el:()=>$('helpBtn')},
- {t:'The help panel',x:'Search the guide, or open any section; the ? closes it again. That’s the tour!',el:async()=>{setHelp(true);return shown('#helpPanel')},leave:()=>setHelp(false)},
+ {t:'The Help menu',x:'Click ? any time for the user’s guide, this tour, What’s new, and the walkthroughs.',el:async()=>{setMenu(true);return shown('#helpMenu')},leave:()=>setMenu(false)},
+ {t:'The user’s guide',x:'The guide opens beside the page. Start from a question or a chapter; each chapter lists its parts at the top, and search finds any word.',
+  el:async()=>{setHelp(true,'home');return shown('#helpPanel')},leave:()=>setHelp(false)},
+ {t:'Walkthroughs',x:'Each walkthrough takes one feature step by step on the page. Pick one now, or any time from the ? menu. That’s the tour!',walks:true,
+  el:async()=>{setMenu(true);return shown('#helpMenu .hmwalks')},leave:()=>setMenu(false)},
 ];
 // ---------- walkthroughs: one feature at a time, in more depth than the tour (Help → each section's "Walk me through it") ----------
 // Each is a list of steps like the tour's. A step may set up the page it needs (stage), so Back works too;
@@ -3590,7 +3706,7 @@ const WALKS={
   {t:'Feedback',x:'Flags on headings puts a flag beside each heading, to send us a note on that section; “Your notes on this daf” lists what you have sent. That’s Settings!',el:inSet('fb',()=>$('flagTog').closest('.grp'))},
  ],{name:'Settings',end:()=>setMore(false)}),
 };
-let T=TOUR,tourGoing=null,tourLayout=null,tourAt=-1,tourEl=null,tourCard=null,tourRingEl=null,tourTok=0;
+let T=TOUR,tourThisLoad=false,tourGoing=null,tourLayout=null,tourAt=-1,tourEl=null,tourCard=null,tourRingEl=null,tourTok=0;
 const tourBase=()=>tourGoing!=null?Math.max(0,Math.min(T.length-1,tourGoing)):tourAt;   // the step being loaded, else the one shown
 function tourPlace(){if(tourAt<0)return;const c=tourCard,r=tourEl&&tourEl.isConnected?tourEl.getBoundingClientRect():null,W=innerWidth,H=innerHeight,cw=c.offsetWidth,ch=c.offsetHeight;
  if(r&&r.width){Object.assign(tourRingEl.style,{display:'',left:r.left-6+'px',top:r.top-6+'px',width:r.width+12+'px',height:r.height+12+'px'});
@@ -3607,27 +3723,35 @@ async function tourGo(i,dir=1){const tok=++tourTok;tourGoing=i;const pv=T[tourAt
  tourGoing=null;if(i<0||i>=T.length)return tourEnd();
  const st=T[tourAt];if(tourEl)tourEl.scrollIntoView({block:'nearest',behavior:'smooth'});
  const shown=T.length;
- tourCard.innerHTML=`<button class="tx" data-t="end" aria-label="End the tour">×</button>${T.name?`<div class="tk">${esc(T.name)}</div>`:''}<h3>${esc(st.t)}</h3><p>${esc(st.x)}</p>
+ tourCard.innerHTML=`<button class="tx" data-t="end" aria-label="End the tour">×</button>${T.name?`<div class="tk">${esc(T.name)}</div>`:''}<h3>${esc(st.t)}</h3><p>${esc(st.x)}</p>${st.walks?`<div class="twalks">${Object.entries(WALK_INFO).map(([k,w])=>`<button data-walk="${k}">${esc(w.t)}</button>`).join('')}</div>`:''}
   <div class="tnav"><span class="n">${tourAt+1} of ${shown}</span>${tourAt>0?'<button data-t="back">Back</button>':''}<button class="next" data-t="next">${tourAt===T.length-1?'Done':'Next'}</button></div>`;
  tourCard.querySelector('.next').focus({preventScroll:true})}
-async function tourStart(name){tourEnd();setHelp(false);setMore(false);T=typeof name==='string'&&WALKS[name]||TOUR;
+async function tourStart(name){tourEnd();setHelp(false);setMenu(false);setMore(false);T=typeof name==='string'&&WALKS[name]||TOUR;tourThisLoad=true;
+ if(T!==TOUR){prefs.walked={...(prefs.walked||{}),[name]:1};savePrefs();updNew()}
  // the tour needs a daf with an outline: the example (again if the page's own first load lands after it)
  for(let k=0;k<4&&!(D&&D.outline&&secs.length);k++){goDaf('Bava Metzia',3,'Example');await until(()=>D&&D.outline&&secs.length,4000);await sleep(700)}
  if(typeof curView==='function'&&curView()!=='both'&&!narrow.matches)setView('both');
  tourRingEl=document.createElement('div');tourRingEl.className='tourring';tourCard=document.createElement('div');tourCard.className='tourcard';
  tourCard.setAttribute('role','dialog');tourCard.setAttribute('aria-label','Tour of the page');document.body.append(tourRingEl,tourCard);
- tourCard.onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;const t=b.dataset.t;
+ tourCard.onclick=e=>{const wk=e.target.closest('[data-walk]');if(wk){tourEnd();tourStart(wk.dataset.walk);return}
+  const b=e.target.closest('[data-t]');if(!b)return;const t=b.dataset.t;
   if(t==='end'||(t==='next'&&tourAt===T.length-1))tourEnd();else if(t==='next')tourGo(tourBase()+1,1);else tourGo(tourBase()-1,-1)};
  if(T!==TOUR)wtSave();else{prefs.tourSeen=true;savePrefs()}tourAt=0;await tourGo(0);requestAnimationFrame(tourPlace)}
 function tourEnd(){const was=tourAt>=0;const pv=T[tourAt];if(pv&&pv.leave)try{pv.leave()}catch(e){}tourTok++;if(was&&T!==TOUR){try{T.end&&T.end()}catch(e){}try{wtRestore()}catch(e){console.warn(e)}}tourAt=-1;tourEl=null;tourCard&&tourCard.remove();tourRingEl&&tourRingEl.remove();tourCard=tourRingEl=null}
 addEventListener('keydown',e=>{if(tourAt<0)return;if(e.key==='Escape'){tourEnd();e.stopPropagation()}
  else if(e.key==='ArrowRight'){e.preventDefault();e.stopImmediatePropagation();tourBase()===T.length-1?tourEnd():tourGo(tourBase()+1,1)}
  else if(e.key==='ArrowLeft'){e.preventDefault();e.stopImmediatePropagation();if(tourBase()>0)tourGo(tourBase()-1,-1)}},true);
-$('helpTour').onclick=()=>tourStart();HELP_SHOW.tour=()=>tourStart();window.startTour=tourStart;
+HELP_SHOW.tour=()=>tourStart();window.startTour=tourStart;
 Object.keys(WALKS).forEach(k=>{HELP_SHOW['walk_'+k]=()=>tourStart(k)});
 // offered once, on a first visit (English interface; ?tour in a link starts it)
 if(!RTL&&q.has('tour'))until(()=>D).then(()=>setTimeout(()=>tourStart(q.get('tour')),2500));   // after the page's own first daf has settled
 else if(!RTL&&!prefs.tourSeen)until(()=>D,15000).then(ok=>{if(!ok||prefs.tourSeen||tourAt>=0)return;setTimeout(()=>{if(!prefs.tourSeen&&tourAt<0)tourStart()},2500)});   // a first visit opens on the tour
+setInterval(()=>{if(RTL||tourAt>=0||tourThisLoad||!prefs.tourSeen||(prefs.walked||{}).diagrams||prefs.hintDiag||document.querySelector('.touroffer'))return;
+ if(!document.querySelector('#outline .ado-diagram')||!vis($('main')))return;   // the daf has one (the outline opens folded, so it may not show yet)
+ prefs.hintDiag=1;savePrefs();const o=document.createElement('div');o.className='touroffer';o.setAttribute('role','status');
+ o.innerHTML='<span>This daf has argument diagrams. Want a 1-minute look at how they work?</span><button class="go" type="button">Show me</button><button type="button">No thanks</button>';
+ document.body.append(o);const t=setTimeout(()=>o.remove(),30000);
+ o.onclick=e=>{const b=e.target.closest('button');if(!b)return;clearTimeout(t);o.remove();if(b.classList.contains('go'))tourStart('diagrams')}},2500);
 function show(k){const f=HELP_SHOW[k];if(f)Promise.resolve(f()).catch(e=>console.warn('help',k,e))}
 window.helpShow=show;
 if(q.get('show'))until(()=>secs.length).then(()=>setTimeout(()=>show(q.get('show')),800));

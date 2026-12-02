@@ -5,6 +5,7 @@ Small markdown subset: ## headings, paragraphs, - and 1. lists, pipe tables, ![a
 Called by prototype/build_prototype.py. Run alone to preview: python3 guide/build_help.py > /tmp/help.html
 """
 import html
+import json
 import re
 import subprocess
 from pathlib import Path
@@ -33,8 +34,17 @@ def inline(t):
 
 def help_fragment():
     src = re.sub(r"<!--.*?-->", "", SRC.read_text(encoding="utf-8"), flags=re.S)
-    out, toc, i, lines = [], [], 0, src.split("\n")
-    open_sec = False
+    # @group Name: chapter, chapter   @howto Words -> part-id   (the Help panel's front page)
+    groups, howto = [], []
+    for ln in src.split("\n"):
+        if ln.startswith("@group "):
+            name, ids = ln[7:].split(":", 1); groups.append([name.strip(), [f"h-{x.strip()}" for x in ids.split(",")]])
+        elif ln.startswith("@howto "):
+            words, target = ln[7:].split("->"); howto.append([words.strip(), f"h-{target.strip()}"])
+    src = "\n".join(ln for ln in src.split("\n") if not ln.startswith(("@group ", "@howto ")))
+    out, i, lines = [], 0, src.split("\n")
+    open_sec, chap = False, ""
+    subs = set()
     while i < len(lines):
         ln = lines[i]
         if not ln.strip():
@@ -42,9 +52,17 @@ def help_fragment():
         if ln.startswith("## "):
             t = ln[3:].strip()
             if open_sec: out.append("</section>")
-            out.append(f'<section class="hsec" id="h-{slug(t)}"><h2>{inline(t)}</h2>'); open_sec = True
-            toc.append(f'<a href="#h-{slug(t)}">{inline(t)}</a>')
-            i += 1; continue
+            chap = slug(t); i += 1
+            while i < len(lines) and not lines[i].strip(): i += 1
+            desc = ""
+            # "> one line" right under a chapter's heading: its description on the Help panel's front page
+            if i < len(lines) and lines[i].startswith("> "):
+                desc = lines[i][2:].strip(); i += 1
+            walk = ""
+            if i < len(lines) and lines[i].startswith("@walk "):   # the chapter's walkthrough, offered at its end
+                walk = lines[i][6:].strip(); i += 1
+            out.append(f'<section class="hsec" id="h-{chap}" data-desc="{html.escape(desc)}" data-walk="{walk}"><h2>{inline(t)}</h2>'); open_sec = True
+            continue
         if ln.startswith("|"):
             rows = []
             while i < len(lines) and lines[i].startswith("|"):
@@ -65,9 +83,24 @@ def help_fragment():
             para.append(lines[i]); i += 1
         p = inline(" ".join(para))
         # a paragraph that opens in bold ("**Hebrew interface.** ...") starts a subsection
-        out.append(p if p.startswith("<figure") else f'<p class="hlead">{p}</p>' if p.startswith("<b>") else f"<p>{p}</p>")
+        if p.startswith("<b>"):
+            # a subsection: its bold opening names it in the chapter's own list of parts
+            name = re.sub(r"<[^>]+>", "", re.match(r"<b>(.*?)</b>", p)[1]).strip().rstrip(".")
+            sid = f"h-{chap}--{slug(name)}"
+            while sid in subs: sid += "-"
+            subs.add(sid)
+            out.append(f'<p class="hlead" id="{sid}" data-t="{html.escape(name)}">{p}</p>')
+        else:
+            out.append(p if p.startswith("<figure") else f"<p>{p}</p>")
     if open_sec: out.append("</section>")
-    return '<nav class="htoc">' + "".join(toc) + "</nav>" + "\n".join(out)
+    body = "\n".join(out)
+    ids = set(re.findall(r'id="(h-[^"]+)"', body))
+    for _, chs in groups:
+        for c in chs: assert c in ids, f"@group names a chapter that isn't there: {c}"
+    assert sorted(c for _, chs in groups for c in chs) == sorted(re.findall(r'<section class="hsec" id="([^"]+)"', body)), "every chapter belongs to one group"
+    for w, target in howto: assert target in ids, f"@howto points at a part that isn't there: {target}"
+    meta = json.dumps({"groups": groups, "howto": howto}, ensure_ascii=False).replace("</", "<\\/")
+    return f'<script type="application/json" id="helpMeta">{meta}</script>\n' + body
 
 
 def copy_help_images(out):
