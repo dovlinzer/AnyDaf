@@ -71,8 +71,8 @@ const StillShot: React.FC<{ src: string; zoom: [number, number]; len: number; W:
   const f = useCurrentFrame();
   const z = interpolate(f, [0, len], zoom, { extrapolateRight: "clamp", easing: Easing.inOut(Easing.sin) });
   return (
-    <div style={{ position: "absolute", inset: 0, overflow: "hidden", background: CREAM, display: "flex", alignItems: "center", justifyContent: "center" }}>
-      <Img src={staticFile(src)} style={{ height: H * 0.96, transform: `scale(${z})`, transformOrigin: origin, boxShadow: "0 0 40px rgba(0,0,0,.12)" }} />
+    <div style={{ position: "absolute", inset: 0, overflow: "hidden", background: "#fff", display: "flex", alignItems: "center", justifyContent: "center" }}>
+      <Img src={staticFile(src)} style={{ height: H * 0.96, transform: `scale(${z})`, transformOrigin: origin }} />
     </div>
   );
 };
