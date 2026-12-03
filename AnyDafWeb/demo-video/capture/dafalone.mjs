@@ -20,6 +20,8 @@ async function open() {
 }
 async function ready(s, hash = DAF, amud = "3a") {
   await L.load(s, hash);
+  // hide the scan's own border lines (a thin line at the top and left, a heavier one at the bottom)
+  await s.page.addStyleTag({ content: "#pageEl,dialog.xsrc img{clip-path:inset(0.45% 0 0.8% 0.55%)}" });
   await s.page.evaluate((am) => { Object.keys(FW).forEach((k) => fwClose(k)); showAmud(am); }, amud);
   await L.sleep(3500);
 }
