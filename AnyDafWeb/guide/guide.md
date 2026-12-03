@@ -108,7 +108,7 @@ A sugya diagram lays out the shape of one sugya: what is asked, the answers and 
 
 **The daf at the center** [[show:textlayout]]
 
-Choose *Text* under Settings → Layout → *What the page shows*, and the daf, the Gemara or the shiur fills the page. The study tools wait in a strip down the right side, and each opens as a window over the text:
+*Daf*, the default under Settings → Layout → *What the page shows*, fills the page with the daf, the Gemara or the shiur. The study tools wait in a strip down the right side, and each opens as a window over the text:
 
 - **Study tools:** the outline with its charts, illustrations and sugya diagrams, and the four switches.
 - **Outline:** the outline alone, its visuals left out.

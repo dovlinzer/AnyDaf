@@ -3799,7 +3799,7 @@ const WALKS={
    el:async()=>{await stage({layout:'text'});const f=$('frail');return f&&!f.hidden?f:null}},
   {t:'Marks beside the Gemara',x:'Small marks in the text’s left margin show where a section’s visuals are. A click opens the Visuals window there.',
    el:async()=>{await stage({layout:'text',pane:'text'});return firstIn('.fmk')}},
-  {t:'Choosing the layout',x:'Switch between Both, Text and Outline here at any time. Below it: a Contents column, two text panes side by side, the visuals panel, and swapping sides. That’s the layouts!',
+  {t:'Choosing the layout',x:'Switch between Daf, Outlines and Visuals, and Both here at any time. Below it: a Contents column, two text panes side by side, the visuals panel, and swapping sides. That’s the layouts!',
    el:async()=>{await stage({layout:'both'});return inSet('layout','#showSeg')()}},
  ],{name:'Layouts and windows'}),
 
