@@ -181,6 +181,7 @@ The text side shows one of three views, chosen in its header, and stays in step 
 - Zoom with the size slider at the foot of the pane, and drag to pan.
 - Right-click a word (on a touch screen, press and hold) to read that Gemara line, Rashi or Tosafot in a window, in Hebrew, English or both, with the word looked up. A plain tap moves the outline and the audio.
 - The references the Vilna prints in brackets inside Rashi and Tosafot (another daf, a verse, a mishnah) are links. On the page they're underlined in amber, and in the window they're amber: click one to open the source, and ‹ Back returns to the comment.
+- A source in another Gemara (from the margin sources or from Rashi and Tosafot) can open as the daf page, with its lines outlined: switch with Daf / Text at the top of the window, use ‹ › for the next amud and − + to zoom. Settings → Text → "Gemara references open as" picks which comes first.
 
 ![The daf page: the current section outlined, sources in the margin](img/dafpage.png)
 

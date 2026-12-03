@@ -255,6 +255,15 @@ body.xr-dots .xtick:hover,.xtick.open{background:var(--grey-soft)}
 .xsrc-seg .en b,.xsrc-seg .en strong{color:var(--blue)}
 .xsrc[data-mode="he"] .xsrc-seg .en,.xsrc[data-mode="en"] .xsrc-seg .he{display:none}
 .xsrc-msg{margin:1.2rem 0;color:var(--muted)}
+.xsrc.pagemode{width:min(920px,calc(100vw - 2rem));height:min(92vh,1200px);max-height:92vh}
+.xsrc.pagemode .xsrc-lang,.xsrc.pagemode .xsrc-pass,.xsrc.pagemode .xsrc-dict{display:none}
+.xsrc.pagemode .xsrc-body{padding:0;display:flex;flex-direction:column;overflow:hidden}
+.xpg-bar{display:flex;align-items:center;gap:8px;padding:6px 12px;border-bottom:1px solid var(--line);background:var(--ground);font:.9rem var(--sans)}
+.xpg-bar button{width:30px;height:28px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);font:1rem var(--sans);cursor:pointer}.xpg-bar button:disabled{opacity:.35;cursor:default}
+.xpg-z{margin-inline-start:auto;display:flex;gap:4px}
+.xpg{flex:1 1 auto;min-height:0;overflow:auto;background:var(--ground)}
+.xpg-wrap{position:relative;margin:0 auto;direction:ltr}.xpg-wrap img{display:block;width:100%;height:auto}.xpg-wrap svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.xpg .xhl{fill:rgba(240,176,40,.16);stroke:#C9861A;stroke-width:2;stroke-linecap:square;vector-effect:non-scaling-stroke}
 .xsrc-foot{display:flex;gap:16px;justify-content:flex-end;padding:9px 18px;border-top:1px solid var(--line);background:var(--ground)}
 .xsrc-foot a,.xsrc-foot button{font:600 .85rem var(--sans);color:var(--blue);text-decoration:none;background:none;border:0;cursor:pointer;padding:0}
 .xsrc-foot a:hover,.xsrc-foot button:hover{text-decoration:underline}
@@ -818,6 +827,9 @@ __SPRITE__
     <p class="sh">Where each line is codified in halakha, where else in Shas it appears, and the verses it quotes.</p>
     <span class="gl sub">Rambam references</span>
     <div class="seg" id="rmSeg" role="group" aria-label="Rambam references"><button data-r="en">English</button><button data-r="tr">Hebrew</button></div>
+    <span class="gl sub">Gemara references open as</span>
+    <div class="seg" id="xrvSeg" role="group" aria-label="Gemara references open as"><button data-v="text">The text</button><button data-v="page">The daf page</button></div>
+    <p class="sh">For the other Gemarot in the margin sources and the references in Rashi and Tosafot. The window has a Daf / Text switch either way.</p>
    </div>
   </div>
   <div class="stab" data-st="ref" role="tabpanel" hidden>
@@ -1032,7 +1044,7 @@ function savePrefs(){try{localStorage.setItem('adw',JSON.stringify(prefs))}catch
 // the code goes through tr(), keyed by the English.
 const UI=(()=>{const q=new URLSearchParams(location.search).get('lang');if(q==='he'||q==='en'){prefs.ui=q;savePrefs()}return prefs.ui==='he'?'he':'en'})();
 const RTL=UI==='he';
-const HEW={'Illustrations':'איורים','Sugya diagrams':'תרשימי סוגיה','Study':'לימוד','Charts and illustrations in their own panel':'טבלאות ואיורים בחלונית נפרדת',
+const HEW={'Gemara references open as':'מראי מקום לגמרא נפתחים כ','The text':'טקסט','The daf page':'דף הגמרא','For the other Gemarot in the margin sources and the references in Rashi and Tosafot. The window has a Daf / Text switch either way.':'למראי המקום לגמרא בשולי הטקסט ולמראי המקום ברש״י ובתוספות. בחלון אפשר לעבור בין דף לטקסט בכל מקרה.','Previous amud':'העמוד הקודם','Next amud':'העמוד הבא','Zoom in':'הגדלה','Zoom out':'הקטנה','No scan of this page.':'אין סריקה של דף זה.','Illustrations':'איורים','Sugya diagrams':'תרשימי סוגיה','Study':'לימוד','Charts and illustrations in their own panel':'טבלאות ואיורים בחלונית נפרדת',
  'The outline in one panel and its charts, illustrations and sugya diagrams in another beside it, following the section you’re reading. On wide screens.':'המתווה בחלונית אחת, והטבלאות, האיורים והתרשימים בחלונית לצדה, העוקבת אחרי הקטע שקוראים. במסכים רחבים.',
  '(trial): the daf, Gemara or shiur fills the page, and the outline, charts, illustrations and sugya diagrams open as windows you can move, resize or dock to a side.':'(ניסיוני): הדף, הגמרא או השיעור ממלאים את העמוד, והמתווה, הטבלאות, האיורים והתרשימים נפתחים בחלונות שאפשר להזיז, לשנות את גודלם או להצמיד לצד.',
  'The daf in the middle; the study tools open as windows (trial)':'הדף במרכז; כלי הלימוד נפתחים בחלונות (ניסיוני)',
@@ -2218,7 +2230,8 @@ function xrClean(html){const doc=new DOMParser().parseFromString(`<div>${html||'
 const xrFlat=v=>Array.isArray(v)?v.flatMap(xrFlat):[v||''];
 function xrBuild(){xrDlg=document.createElement('dialog');xrDlg.className='xsrc';xrDlg.setAttribute('aria-labelledby','xsrcT');
  xrDlg.innerHTML=`<div class="xsrc-head"><button type="button" class="xsrc-back" hidden>‹ ${esc(tr('Back'))}</button><div class="xsrc-titles"><h2 class="xsrc-title" id="xsrcT"></h2><div class="xsrc-he" lang="he" dir="rtl"></div></div>
-  <div class="xsrc-modes" role="group" aria-label="${esc(tr('Language'))}"><button type="button" data-m="he" lang="he">א</button><button type="button" data-m="both">אA</button><button type="button" data-m="en">A</button></div>
+  <div class="xsrc-modes xsrc-view" role="group" aria-label="${esc(tr('Show'))}" hidden><button type="button" data-v="page">${esc(tr('Daf'))}</button><button type="button" data-v="text">${esc(tr('Text'))}</button></div>
+  <div class="xsrc-modes xsrc-lang" role="group" aria-label="${esc(tr('Language'))}"><button type="button" data-m="he" lang="he">א</button><button type="button" data-m="both">אA</button><button type="button" data-m="en">A</button></div>
   <button type="button" class="xsrc-close" aria-label="${esc(tr('Close'))}">&times;</button></div>
   <button type="button" class="xsrc-pass" aria-expanded="false"></button>
   <div class="xsrc-body" tabindex="0"></div>
@@ -2226,7 +2239,8 @@ function xrBuild(){xrDlg=document.createElement('dialog');xrDlg.className='xsrc'
   <div class="xsrc-foot"><button type="button" class="xsrc-go" hidden>${esc(tr('Go to this daf'))}</button><a class="xsrc-out" target="_blank" rel="noopener">${esc(tr('Open on Sefaria'))} →</a></div>`;
  document.body.append(xrDlg);xrDlg.addEventListener('close',()=>{if(xrDlg.open)return;xrMarkCtx=null;xrBack=[];markWord(null)});   // close fires late: a lookup through the dimmed page may already have reopened it
  xrDlg.querySelector('.xsrc-close').onclick=()=>xrDlg.close();
- xrDlg.querySelector('.xsrc-back').onclick=()=>{const b=xrBack.pop();if(!b)return;xrMarkCtx=b.mark||null;xrOpen(b.ref,b.href,b.opt,true)};
+ xrDlg.querySelector('.xsrc-back').onclick=()=>{const b=xrBack.pop();if(!b)return;xrMarkCtx=b.mark||null;xrOpen(b.ref,b.href,b.opt,true,b.view)};
+ xrDlg.querySelectorAll('.xsrc-view button').forEach(b=>b.onclick=()=>{if(xrLast)xrOpen(xrLast.ref,xrLast.href,undefined,true,b.dataset.v)});
  xrDlg.querySelector('.xsrc-pass').onclick=()=>xrPassShut(!xrDlg.classList.contains('shut'));
  xrDlg.addEventListener('click',e=>{if(e.target===xrDlg)xrDlg.close()});
  // With the window open, the page behind it is blocked: a right-click (or a long press) on the dimmed page closes
@@ -2269,16 +2283,44 @@ let xrPick=null;
 function xrPassShut(shut){const b=xrDlg.querySelector('.xsrc-pass');xrDlg.classList.toggle('shut',shut);
  b.textContent=tr(shut?'Show the passage':'Hide the passage');b.setAttribute('aria-expanded',!shut);
  if(!shut&&xrPick)requestAnimationFrame(()=>xrPick.scrollIntoView({block:'center'}))}
-function xrOpen(ref,href,opt,keep){if(!xrDlg)xrBuild();xrCur=ref;const q=s=>xrDlg.querySelector(s),body=q('.xsrc-body');
- if(!keep)xrBack=[];xrLast={ref,href,opt};q('.xsrc-back').hidden=!xrBack.length;
+function xrOpen(ref,href,opt,keep,view){if(!xrDlg)xrBuild();xrCur=ref;const q=s=>xrDlg.querySelector(s),body=q('.xsrc-body');
+ // a Gemara source (margin sources, references in Rashi and Tosafot) can show as the daf page: Settings sets which first
+ const bv=!opt&&!!xrBavli(ref),pv=bv&&(view||prefs.xrRefView||'text')==='page';
+ q('.xsrc-view').hidden=!bv;q('.xsrc-view').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.v==='page')===pv));xrDlg.classList.toggle('pagemode',pv);
+ if(!keep)xrBack=[];xrLast={ref,href,opt,view:pv?'page':'text'};q('.xsrc-back').hidden=!xrBack.length;
  if(!(opt&&opt.pick))xrMarkCtx=null;markWord(null);xrPick=null;xrDlg.classList.toggle('wordmode',!!(opt&&opt.pick));xrPassShut(!!(opt&&opt.pick));
  q('.xsrc-title').textContent=opt&&opt.title||xrLabel(ref);q('.xsrc-he').textContent='';q('.xsrc-out').href=href||xrUrl(ref);
  q('.xsrc-go').hidden=!!opt||!xrBavli(ref);q('.xsrc-dict').hidden=true;curHx=opt&&opt.hx||'';curHeb=!!(opt&&opt.heb);curLine=opt&&opt.line||null;body.innerHTML=`<p class="xsrc-msg">${esc(tr('Loading…'))}</p>`;if(!xrDlg.open)xrDlg.showModal();
+ if(pv){xrDafView(ref,body);return}
  (opt&&opt.load?opt.load():xrLoad(ref)).then(({html,heRef})=>{if(xrCur!==ref)return;q('.xsrc-he').textContent=heRef||'';
    body.innerHTML=html||`<p class="xsrc-msg">${esc(tr('Sefaria has no text for this reference.'))}</p>`;if(opt&&opt.crefs)crLink(body,opt.crefs);if(opt&&opt.words)wrapWords(body);
    const h=body.querySelector('.hit');body.scrollTop=h?Math.max(0,h.offsetTop-body.offsetTop-12):0;
    const sp=opt&&opt.pick&&pickWord(body,opt.pick);if(sp){xrPick=sp;showWord(sp);markFromSpan(sp)}else if(opt&&opt.pick){xrDlg.classList.remove('wordmode','shut')}})
   .catch(()=>{if(xrCur===ref)xrDlg.classList.remove('wordmode','shut');if(xrCur===ref)body.innerHTML=`<p class="xsrc-msg">${esc(tr('Couldn’t load this passage. Use “Open on Sefaria” below.'))}</p>`})}
+// The daf page in the source window: the scan of the cited amud with its lines outlined, ‹ › to the next amud, − + to
+// zoom (remembered). The scan and its layout come from this daf's own data when it is the daf on screen, else
+// through api/dafImage and api/layout, as for a daf with no outline.
+async function xrDafView(ref,body,am2){const b=xrBavli(ref);if(!b)return;
+ const m=ref.match(/^(.+?) (\d+)([ab])(?::(\d+))?(?:-(?:(\d+)([ab]):)?(\d+))?$/)||[];const n=+m[2],am=`${n}${m[3]}`,shown=am2||am;
+ const from=m[4]?+m[4]:0,to=m[7]&&(!m[6]||`${m[5]}${m[6]}`===am)?+m[7]:(m[6]?999:from);
+ const T=TR[b.t],here=navAt&&navAt.t===b.t&&D&&D.images&&D.images[shown];
+ const [src,lay]=await Promise.all([here?D.images[shown]:pageIds().then(ids=>{const fid=(ids[b.t]||{})[String((parseInt(shown,10)-1)*2+(shown.endsWith('b')?1:0))];return fid?`api/dafImage?id=${encodeURIComponent(fid)}`:null}),
+  here&&layOf(shown)?layOf(shown):fetch(`api/layout?t=${encodeURIComponent(slugT(b.t))}&a=${shown}`).then(r=>r.ok?r.json():null).catch(()=>null)]);
+ if(xrCur!==ref||!body.isConnected)return;
+ const z=prefs.xpgZoom||100,step=d=>{const k=amudNum(shown)+d,a=`${Math.floor(k/2)}${k%2?'b':'a'}`;return inTr(T,a)?a:null},pa=step(-1),na=step(1);
+ const boxes=from&&shown===am&&lay&&lay.g?Object.entries(lay.g).filter(([l])=>{const [x,k]=l.split('.');return x===am&&+k>=from&&+k<=to}).flatMap(([,bs])=>bs):[];
+ body.innerHTML=`<div class="xpg-bar"><button type="button" data-a="${pa||''}" ${pa?'':'disabled'} aria-label="${esc(tr('Previous amud'))}">‹</button><b>${esc(amudName({tractate:b.t},shown))}</b><button type="button" data-a="${na||''}" ${na?'':'disabled'} aria-label="${esc(tr('Next amud'))}">›</button>
+  <span class="xpg-z"><button type="button" data-z="-1" aria-label="${esc(tr('Zoom out'))}">−</button><button type="button" data-z="1" aria-label="${esc(tr('Zoom in'))}">+</button></span></div>
+  <div class="xpg">${src?`<div class="xpg-wrap" style="width:${z}%"><img alt="${esc(amudName({tractate:b.t},shown))}" src="${esc(src)}"><svg class="lay" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"></svg></div>`:`<p class="xsrc-msg">${esc(tr('No scan of this page.'))}</p>`}</div>`;
+ const svg=body.querySelector('.xpg svg'),img=body.querySelector('.xpg img'),box=body.querySelector('.xpg');
+ if(svg&&boxes.length)svg.appendChild(outlinePath(rowHulls(boxes),'xhl'));
+ const toHit=()=>{const p=svg&&svg.querySelector('.xhl');if(!p)return;const r=p.getBoundingClientRect(),br=box.getBoundingClientRect();box.scrollTop+=r.top-br.top-box.clientHeight/3;box.scrollLeft+=r.left-br.left-(box.clientWidth-r.width)/2};
+ if(img)img.complete?toHit():img.addEventListener('load',toHit,{once:true});
+ body.querySelectorAll('.xpg-bar [data-a]').forEach(x=>x.onclick=()=>{if(x.dataset.a)xrDafView(ref,body,x.dataset.a)});
+ body.querySelectorAll('.xpg-bar [data-z]').forEach(x=>x.onclick=()=>{const w=body.querySelector('.xpg-wrap');if(!w)return;
+  const cx=(box.scrollLeft+box.clientWidth/2)/box.scrollWidth,cy=(box.scrollTop+box.clientHeight/2)/box.scrollHeight;
+  prefs.xpgZoom=Math.max(100,Math.min(300,(prefs.xpgZoom||100)+50*+x.dataset.z));savePrefs();w.style.width=prefs.xpgZoom+'%';
+  box.scrollLeft=cx*box.scrollWidth-box.clientWidth/2;box.scrollTop=cy*box.scrollHeight-box.clientHeight/2})}
 // a margin block taller than its line pushes the next line down, so the blocks never overlap
 function xrFit(){const on=document.body.classList.contains('xr-margin');
  document.querySelectorAll('#text .item,#shiur .quote').forEach(el=>{const m=el.querySelector(':scope>.xmg');
@@ -2300,6 +2342,8 @@ $('rmSeg').querySelectorAll('button').forEach(b=>b.onclick=()=>{rmSet(b.dataset.
  document.querySelectorAll('.xchips,.xmg,.xtick,.xrl').forEach(x=>x.remove());if(D)decorateXrefs(D)});
 if(RTL){$('rmSeg').querySelector('[data-r=en]').textContent='אנגלית';$('rmSeg').querySelector('[data-r=tr]').textContent='עברית'}
 rmSet(prefs.rmNames||'en');
+function xrvSet(v){prefs.xrRefView=v;savePrefs();$('xrvSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))}
+$('xrvSeg').querySelectorAll('button').forEach(b=>b.onclick=()=>xrvSet(b.dataset.v));xrvSet(prefs.xrRefView||'text');
 xrSetMode(prefs.xrMode||(prefs.xrefs===false?'off':'dots'));
 
 // ---------- size sliders (AnyTorah web's six steps) ----------
