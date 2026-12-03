@@ -1307,10 +1307,11 @@ function markLayout(s){const L=layOf(amudShown);if(!L||!s)return;const on=o=>s.a
 function pageAmudFor(s){const inRange=a=>{const L=layOf(a);return L&&Object.keys(L.g).some(l=>{const o=D.order[l];return o!=null&&o>=s.a&&o<=s.b})};
  if(amudShown&&inRange(amudShown))return amudShown;
  return D.amudim.find(a=>D.images[a]&&inRange(a))||s.from.split('.')[0]}
-function scrollPageTo(){const b=$('pageImg'),first=$('pageLay').querySelector('rect.g.on');if(!first)return;
+// top: the daf's first section, shown from the very top of the page (its header and folio), not from its first line
+function scrollPageTo(top0){const b=$('pageImg'),first=$('pageLay').querySelector('rect.g.on');if(!first)return;
  const run=()=>{const br=b.getBoundingClientRect(),r=first.getBoundingClientRect();if(!r.height)return;
   const top=r.top-br.top+b.scrollTop-b.clientHeight*.18,left=r.left+r.width/2-br.left+b.scrollLeft-b.clientWidth/2;
-  b.scrollTo({top:Math.max(0,top),left:Math.max(0,left),behavior:'smooth'})};
+  b.scrollTo({top:top0?0:Math.max(0,top),left:Math.max(0,left),behavior:'smooth'})};
  $('pageEl').complete?run():$('pageEl').addEventListener('load',run,{once:true})}
 // Rashi and Tosafot (L.c) count only for the long press / right-click lookup (withC): a tap or hover on them
 // marks nothing for now (author, 2026-12-01: the commentaries aren't texts the site engages yet)
@@ -2109,7 +2110,7 @@ function setCurrent(id,fromClick){
  for(const m of visibleModes())paneToSection(m,s,ranged)}
 // One pane to the start of an outline section.
 function paneToSection(m,s,ranged){
- if(m==='page'){showAmud(ranged?pageAmudFor(s):s.am);markLayout(s);if(Date.now()>pageTapHold)scrollPageTo();return}
+ if(m==='page'){showAmud(ranged?pageAmudFor(s):s.am);markLayout(s);if(Date.now()>pageTapHold)scrollPageTo(D.outline&&D.outline.sections&&D.outline.sections[0]&&D.outline.sections[0].id===s.id);return}
  if(m==='text'){let top=null;
   if(ranged){const i=itemOrd.findIndex(o=>o>=s.a);if(i>=0)top=posIn(textPane,itemEls[i])}
   else{const b=$('text').querySelector(`.amudbreak[data-amud="${CSS.escape(s.am)}"]`);if(b)top=posIn(textPane,b)}
