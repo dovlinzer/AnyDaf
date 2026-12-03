@@ -268,7 +268,7 @@ The gear on the bar opens Settings; ×, Esc or a click elsewhere closes it. Its 
 
 **Layout**
 
-- **What the page shows** (*Both*, the default): *Both* puts the study tools beside the text. *Text* puts the daf, Gemara or shiur in the center, with the study tools as windows opened from a strip at the right. *Outline* shows the study tools alone.
+- **What the page shows** (*Daf*, the default): *Daf* puts the daf, Gemara or shiur in the center, with the study tools as windows opened from a strip at the right, and turns on Links in the text. *Outlines and Visuals* shows the study tools alone, and *Both* puts them beside the text; these two turn Links in the text off. You can still change Links in the text yourself.
 - **Contents** (off): a column listing the outline's sections, to jump between them. It has its own depth control and a Close button.
 - **Two text panes** (off, wide screens): a second text pane, for example the daf page beside the Gemara. Each pane has its own Daf / Gemara / Shiur switch, and a click in one moves the other to the same line.
 - **Charts and illustrations in their own panel** (off, wide screens): the outline in one panel and its charts, illustrations and sugya diagrams in another beside it, following the section you're reading.
@@ -344,7 +344,7 @@ Add `?lang=he` or `?lang=en` to a link to open it in that language.
 4. **Turn on Links in the text** to tap sages, measures and terms right in the Gemara and on the printed page.
 5. **Section pills move everything at once:** the text, the outline and the audio.
 6. **Fold the whole outline** to see the daf's argument as headings only, then open just the step you need.
-7. **Put the daf at the center** (Settings → Layout → Text) and open the outline, the visuals and the glossary as windows around it.
+7. **Put the daf at the center** (Settings → Layout → Daf) and open the outline, the visuals and the glossary as windows around it.
 8. **Two panes:** the daf page beside the Gemara, kept on the same line.
 9. **Margin sources open in place.** Read Rambam or the parallel sugya without leaving the daf, and jump to that daf with one click.
 10. **The relationship map re-centers** on whichever sage you click, so you can walk from teacher to student across generations.
