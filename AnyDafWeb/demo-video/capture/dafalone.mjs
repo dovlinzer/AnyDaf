@@ -5,6 +5,8 @@
 import * as L from "./lib.mjs";
 
 const DAF = "#Bava_Metzia/3/Example";
+// DA_ZOOM=2.5 DA_PREFIX=B: the same takes with the daf zoomed in further (clips B_*), for the closer version
+const Z = +(process.env.DA_ZOOM || 1.75), PFX = process.env.DA_PREFIX || "A";
 const C = { ms: 1000, pause: 250 };
 const FULL = [0, 0, 1600, 900];
 // the reader's settings for these takes: daf at the center, links in the text, Gemara references open as the daf page
@@ -75,10 +77,10 @@ const TAKES = {
     const HIDE = "#pageLay,#pageMg,#pageDots,#pageXr,.pgxr,.pgmg,.pgdots{visibility:hidden!important}";
     await s.page.evaluate((css) => { const st = document.createElement("style"); st.id = "__print"; st.textContent = css; document.head.append(st); }, HIDE);
     const pg = async (pad = 10) => { const b = await s.page.locator("#pageEl").boundingBox(); return [b.x - pad, b.y - pad, b.width + 2 * pad, b.height + 2 * pad]; };
-    await L.record(s, "A_print", async () => {
+    await L.record(s, PFX + "_print", async () => {
       await L.focus(s, await pg()); await L.glide(s, [1500, 860], 10); await L.sleep(3500);
       // closer: the Ein Mishpat column and the margins
-      await zoomTo(s, 1.75, 300); await pageTo(s, 0.2, 0.2, 1200, 0.4); await L.sleep(400);
+      await zoomTo(s, Z, 300); await pageTo(s, 0.2, 0.2, 1200, 0.4); await L.sleep(400);
       await L.focus(s, [300, 120, 1150, 760]); await L.sleep(3800);
       // the same page, linked
       await s.page.evaluate(() => document.getElementById("__print").remove()); L.mark(s, "reveal");
@@ -88,9 +90,9 @@ const TAKES = {
   // the daf we know: the whole page, then closer, the sources beside their lines
   async page(s) {
     await ready(s);
-    await L.record(s, "A_page", async () => {
+    await L.record(s, PFX + "_page", async () => {
       await L.focus(s, FULL); await L.glide(s, [760, 500], 1200); await L.sleep(2500);
-      await zoomTo(s, 1.75); await L.sleep(400);
+      await zoomTo(s, Z); await L.sleep(400);
       await pageTo(s, 0.5, 0.12, 900, 0.3); await L.sleep(600);
       await L.focus(s, [300, 120, 1150, 760]); await L.sleep(600);
       await pageTo(s, 0.62, 0.45, 5000, 0.5); await L.sleep(1500);
@@ -98,8 +100,8 @@ const TAKES = {
   },
   // Ein Mishpat: the Rambam and Shulchan Arukh beside a line, opened in place, with the English
   async ein(s) {
-    await ready(s); await zoomTo(s, 1.75, 50); await pageTo(s, 0.6, 0.15, 10, 0.3); await L.sleep(800);
-    await L.record(s, "A_ein", async () => {
+    await ready(s); await zoomTo(s, Z, 50); await pageTo(s, 0.6, 0.15, 10, 0.3); await L.sleep(800);
+    await L.record(s, PFX + "_ein", async () => {
       await L.focus(s, FULL); await L.sleep(800);
       const a = await marginLink(s, "Mishneh Torah, Plaintiff and Defendant 9:7");
       await L.glide(s, a, 900); await L.sleep(900);
@@ -115,8 +117,8 @@ const TAKES = {
   },
   // Torah Or: a verse the Gemara quotes, opened in its chapter (Bava Metzia 2a)
   async verse(s) {
-    await ready(s, "#Bava_Metzia/2", "2a"); await zoomTo(s, 1.75, 50); await L.sleep(600);
-    await L.record(s, "A_verse", async () => {
+    await ready(s, "#Bava_Metzia/2", "2a"); await zoomTo(s, Z, 50); await L.sleep(600);
+    await L.record(s, PFX + "_verse", async () => {
       await L.focus(s, FULL);
       const a = await marginLink(s, "Deuteronomy 22:3");
       await L.glide(s, a, 1000); await L.sleep(900);
@@ -126,8 +128,8 @@ const TAKES = {
   },
   // Mesoret HaShas: a parallel in another tractate opens as its own page, the line outlined; then as text
   async shas(s) {
-    await ready(s); await zoomTo(s, 1.75, 50); await pageTo(s, 0.6, 0.2, 10, 0.3); await LEFT_WIN(s); await L.sleep(800);
-    await L.record(s, "A_shas", async () => {
+    await ready(s); await zoomTo(s, Z, 50); await pageTo(s, 0.6, 0.2, 10, 0.3); await LEFT_WIN(s); await L.sleep(800);
+    await L.record(s, PFX + "_shas", async () => {
       await L.focus(s, FULL);
       const a = await marginLink(s, "Bava Batra 94b");
       await L.glide(s, a, 1000); await L.sleep(900);
@@ -138,8 +140,8 @@ const TAKES = {
   },
   // Rashi and Tosafot's own references: a Tosafot citing Shevuot 40b, underlined on the page; the page it means, then its text
   async tosafot(s) {
-    await ready(s, DAF, "3b"); await zoomTo(s, 1.75, 50); await LEFT_WIN(s); await L.sleep(800);
-    await L.record(s, "A_tosafot", async () => {
+    await ready(s, DAF, "3b"); await zoomTo(s, Z, 50); await LEFT_WIN(s); await L.sleep(800);
+    await L.record(s, PFX + "_tosafot", async () => {
       await L.focus(s, FULL);
       if (!(await tapLink(s, "r", "Shevuot 40b", 2000))) return;
       await dialogHold(s, 5000);
@@ -148,8 +150,8 @@ const TAKES = {
   },
   // a sage, a term and a coin, linked on the printed page
   async links(s) {
-    await ready(s); await zoomTo(s, 1.75, 50); await L.sleep(800);
-    await L.record(s, "A_links", async () => {
+    await ready(s); await zoomTo(s, Z, 50); await L.sleep(800);
+    await L.record(s, PFX + "_links", async () => {
       await L.focus(s, FULL);
       if (await tapLink(s, "s", null)) { await L.sleep(900); await L.focus(s, "#swin", { pad: 20 }); await L.sleep(2600);
         const rel = s.page.locator("#swin .relbtn[data-rel]").first();
@@ -164,7 +166,7 @@ const TAKES = {
   // the study tools as windows: the outline, briefly
   async outline(s) {
     await ready(s); await zoomTo(s, 1.5, 50); await L.sleep(600);
-    await L.record(s, "A_outline", async () => {
+    await L.record(s, PFX + "_outline", async () => {
       await L.focus(s, FULL); await L.sleep(600);
       await L.glide(s, s.page.locator("#frail"), 900); await L.sleep(800);
       await L.click(s, s.page.locator('#frail [data-fw="outline"]'), C); await L.sleep(1500);
@@ -187,7 +189,7 @@ const TAKES = {
     const place = (loc, frac = 0.3) => loc.evaluate((el, frac) => { const sc = el.closest(".fwb") || el.parentElement;
       let p = el; while (p && p !== document.body) { if (p.scrollHeight > p.clientHeight + 4 && getComputedStyle(p).overflowY !== "visible") break; p = p.parentElement; }
       const box = p.getBoundingClientRect(), r = el.getBoundingClientRect(); p.scrollTop += r.top - (box.top + box.height * frac); }, frac);
-    await L.record(s, "A_visuals", async () => {
+    await L.record(s, PFX + "_visuals", async () => {
       await L.focus(s, FULL); await keepRight(10); await L.sleep(600);
       await L.click(s, s.page.locator('#frail [data-fw="visuals"]'), C); await L.sleep(2200);   // a window over the daf
       await L.click(s, s.page.locator(`${W} .fwh button[data-d="left"]`), C);                    // docked beside it, at half the screen
@@ -226,5 +228,5 @@ for (const [k, fn] of Object.entries(TAKES)) {
   if (want.length && !want.includes(k)) continue;
   const s = await open();
   console.log(k);
-  try { await fn(s); await L.still(s, `A_${k}_end`); } catch (e) { console.log("  FAILED:", e.message.split("\n")[0]); await L.still(s, `A_${k}_fail`); } finally { await s.browser.close(); }
+  try { await fn(s); await L.still(s, `${PFX}_${k}_end`); } catch (e) { console.log("  FAILED:", e.message.split("\n")[0]); await L.still(s, `${PFX}_${k}_fail`); } finally { await s.browser.close(); }
 }

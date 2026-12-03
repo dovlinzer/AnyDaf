@@ -5,6 +5,7 @@ import VOICE from "../public/voice/durations.json";
 import VOICE_CALM90 from "../public/voice/calm90/durations.json";
 import VOICE_CALM120 from "../public/voice/calm120/durations.json";
 import VOICE_OVERVIEW from "../public/voice/overview/durations.json";
+import VOICE_DAFCENTER from "../public/voice/dafcenter/durations.json";
 import { SCENES90 } from "./cut90";
 import { CALM } from "./calm";
 import { FEAT_ADD, FEAT_VOICE_IN, layout } from "./pieces";
@@ -16,7 +17,7 @@ export const cardsOf = (edit: string) => (CALM[edit] ? { titleS: CALM[edit].titl
 // endBeats: when the recorded end line says each word (voice/import.py finds them), so the card shows each as it is said
 const vo = (dir: string, j: Record<string, unknown>) => { const { end_beats, ...dur } = j; return { dir, dur: dur as Record<string, number>, endBeats: end_beats as number[] | undefined }; };
 export const VOICES: Record<string, { dir: string; dur: Record<string, number>; endBeats?: number[]; file?: Record<string, string> }> = {
-  "90": vo("voice", VOICE), calm90: vo("voice/calm90", VOICE_CALM90), overview: vo("voice/overview", VOICE_OVERVIEW) };
+  "90": vo("voice", VOICE), calm90: vo("voice/calm90", VOICE_CALM90), overview: vo("voice/overview", VOICE_OVERVIEW), dafcenter: vo("voice/dafcenter", VOICE_DAFCENTER) };
 // the 2-minute cut's recordings, by the names they were recorded under (s1.., terms, measures, f1.., topic_..)
 const REC120 = vo("voice/calm120", VOICE_CALM120);
 // the shorter cuts reuse the 2-minute cut's recordings: scene i plays line ids[i] ("" = no line: the scene runs silent),
@@ -87,11 +88,14 @@ const Shot: React.FC<{ clip: string; seg: Seg; keys: Key[]; W: number; H: number
 };
 
 // ---------- captions ----------
+// *...* in a caption is set in italics
+const capText = (t: string) => t.split(/(\*[^*]+\*)/).map((x, i) => x.startsWith("*") && x.endsWith("*") && x.length > 2 ? <i key={i}>{x.slice(1, -1)}</i> : x);
 // kicker: the scene's label (it fades in only with the scene); text: the caption, which can change per segment
 const Caption: React.FC<{ scene: Scene; text: string; first: boolean; last: boolean; fmt: Format; total: number; contIn?: boolean; contOut?: boolean }> = ({ scene, text, first, last, fmt, total, contIn, contOut }) => {
   const f = useCurrentFrame();
-  const inn = interpolate(f, first ? [4, 18] : [0, 10], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) });
-  const out = interpolate(f, [total - (last ? 10 : 6), total], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const ti = first ? scene.textIn ?? 0 : 0, to = last ? scene.textOut ?? 0 : 0;
+  const inn = interpolate(f, first ? [4 + ti, 18 + ti] : [0, 10], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) });
+  const out = interpolate(f, [total - to - (last ? 10 : 6), total - to], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   let kick = first ? inn * (last ? out : 1) : last ? out : 1;
   if (contIn || contOut) kick = (first && !contIn ? inn : 1) * (last && !contOut ? out : 1);
   const boxIn = first && !contIn;   // the box (not the text) slides in
@@ -99,7 +103,7 @@ const Caption: React.FC<{ scene: Scene; text: string; first: boolean; last: bool
     return (
       <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: TALL_CAP, background: NAVY, color: "white", padding: "70px 64px 0", boxSizing: "border-box", fontFamily: SANS }}>
         <div style={{ color: AMBER, fontWeight: 700, letterSpacing: 3, fontSize: 30, textTransform: "uppercase", marginBottom: 16, opacity: kick }}>{scene.kicker}</div>
-        <div style={{ fontSize: text.length > 90 ? 42 : 48, lineHeight: 1.22, fontWeight: 600, opacity: inn * out, transform: `translateY(${(1 - inn) * 14}px)` }}>{text}</div>
+        <div style={{ fontSize: text.length > 90 ? 42 : 48, lineHeight: 1.22, fontWeight: 600, opacity: inn * out, transform: `translateY(${(1 - inn) * 14}px)` }}>{capText(text)}</div>
       </div>
     );
   }
@@ -107,7 +111,7 @@ const Caption: React.FC<{ scene: Scene; text: string; first: boolean; last: bool
     <div style={{ position: "absolute", left: 56, bottom: 52, maxWidth: 1180, opacity: kick, transform: `translateY(${(1 - (boxIn ? inn : 1)) * 24}px)`, fontFamily: SANS }}>
       <div style={{ background: "rgba(27,58,138,.96)", color: "white", borderRadius: 20, padding: "24px 34px 26px", boxShadow: "0 12px 40px rgba(10,20,60,.35)" }}>
         <div style={{ color: AMBER, fontWeight: 700, letterSpacing: 2.5, fontSize: 22, textTransform: "uppercase", marginBottom: 8 }}>{scene.kicker}</div>
-        <div style={{ fontSize: text.length > 90 ? 34 : 38, lineHeight: 1.25, fontWeight: 600, opacity: (contIn || contOut) ? inn * out : first ? (last ? 1 : out) : inn * out }}>{text}</div>
+        <div style={{ fontSize: text.length > 90 ? 34 : 38, lineHeight: 1.25, fontWeight: 600, opacity: (contIn || contOut) ? inn * out : first ? (last ? 1 : out) : inn * out }}>{capText(text)}</div>
       </div>
     </div>
   );

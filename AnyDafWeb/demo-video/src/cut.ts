@@ -11,6 +11,8 @@ export type Seg = { from: number; to: number; rate: number; note?: string };   /
 export type Key = { t: number; x: number; y: number; w: number };
 export type Scene = {
   fadeIn?: number;   // frames this scene dissolves in over the one before (default XFADE)
+  textIn?: number;   // frames into the scene before its caption text starts to fade in
+  textOut?: number;  // frames before the scene's end by which its caption text has faded out
   clip: string;
   kicker: string;
   caption: string;

@@ -7,7 +7,7 @@ type Gen = { dur: number; marks: number[]; focus: (number | string)[][] };
 const G = GEN as Record<string, Gen>;
 
 // rate: this beat's own speed (else the edit's); hold: seconds to hold its last frame
-export type Beat = { fadeIn?: number; kicker: string; caption: string; from?: number; to?: number; rate?: number; hold?: number; clip?: string; minW?: number };
+export type Beat = { fadeIn?: number; textIn?: number; textOut?: number; kicker: string; caption: string; from?: number; to?: number; rate?: number; hold?: number; clip?: string; minW?: number };
 export const BEATS: Record<string, Beat> = {
   outline:      { kicker: "Study Outline", caption: "Every daf has a study outline. Open a section for its steps and the shiur's insights." },
   summary:      { kicker: "Study Outline", caption: "A summary of the whole daf, each point linked to its section." },
@@ -58,10 +58,11 @@ export const BEATS: Record<string, Beat> = {
   o_links:  { kicker: "Links in the Gemara", caption: "Tap a sage to learn who he was. Tap a coin to see what it was worth. Right in the text.", clip: "R_links" },
   o_listen: { kicker: "Listen", caption: "Listen to the shiur, and the text follows along.", clip: "R_listen" },
   // ---- the daf at the center (A_ takes, capture/dafalone.mjs) ----
-  a_print:  { kicker: "The printed daf", caption: "The printed daf. Its margins point to Tanakh, Shas, Rambam and Shulchan Arukh: the first hyperlinks.", clip: "A_print", rate: 1.0 },
-  a_what:   { kicker: "The printed daf", caption: "But what if it really were hyperlinked?", clip: "A_print", rate: 1.0, hold: 1.2 },
+  a_print:  { kicker: "The daf", caption: "The printed daf. Its margins point to Tanakh, Shas, Rambam and Shulchan Arukh: the first hyperlinks.", clip: "A_print", rate: 1.0 },
+  // one caption box from here to the answer: the question fades out before the linked page dissolves in, the answer after
+  a_what:   { kicker: "The daf", caption: "But what if it *really were* hyperlinked?", clip: "A_print", rate: 1.0, hold: 1.2, textOut: 1.2 },
   // the linked page dissolves in over the printed one
-  a_reveal: { kicker: "The daf, hyperlinked", caption: "Well, now it is.", clip: "A_print", rate: 1.0, fadeIn: 1.2 },
+  a_reveal: { kicker: "The daf", caption: "Well, now it is.", clip: "A_print", rate: 1.0, fadeIn: 1.2, textIn: 1.0 },
   a_page:   { kicker: "The daf", caption: "The daf we know, as printed: Gemara, Rashi and Tosafot, and beside each line, its sources.", clip: "A_page", rate: 1.1 },
   a_ein:    { kicker: "Ein Mishpat", caption: "Ein Mishpat, now as links: the Rambam and Shulchan Arukh open right on the page, in Hebrew and English.", clip: "A_ein" },
   a_verse:  { kicker: "Torah Or", caption: "Torah Or: the verse the Gemara quotes, in its chapter, with its translation.", clip: "A_verse" },
@@ -115,17 +116,23 @@ function openWide(keys: Key[], at: number): Key[] {
 
 // name, or name@from-to to play only part of the take, or name@a-b,c-d to play two parts of it (cut together);
 // a trailing "|wide" starts the scene on the whole screen (16:9) and moves in a second later
-export const beatScene = (spec0: string, rate: number): Scene => {
+// take: another recording of the same take (A_print -> B_print), its times shifted by the difference of the two takes' first marks
+export const beatScene = (spec0: string, rate: number, take?: string): Scene => {
   const [spec, opt] = spec0.split("|"), [name, part] = spec.split("@");
-  const b = { ...BEATS[name] }, clip = b.clip || "C_" + name, g = G[clip];
-  const parts = part ? part.split(",").map((x) => x.split("-").map(Number)) : [[b.from ?? 0.3, b.to ?? Math.max(1, (g?.dur || 8) - 0.15)]];
+  const b = { ...BEATS[name] };
+  let clip = b.clip || "C_" + name, shift = 0;
+  if (take && /^A_/.test(clip) && G[take + clip.slice(1)]) {
+    const alt = take + clip.slice(1); shift = (G[alt].marks[0] ?? 0) - (G[clip].marks[0] ?? 0); clip = alt;
+  }
+  const g = G[clip];
+  const parts = part ? part.split(",").map((x) => x.split("-").map((v) => Math.max(0, Number(v) + shift))) : [[b.from ?? 0.3, b.to ?? Math.max(1, (g?.dur || 8) - 0.15)]];
   if (name === "reference" && parts.length === 1 && parts[0][1] < 6.5) b.caption = "Tap a key term for its definition.";
   if (name === "terms" && parts.length === 1 && parts[0][1] < 10) b.caption = "Tap a key term for its definition, its halakhic significance and how the daf uses it.";
   // a glimpse (under 4 s of the take): a caption short enough to read in that time
   if (name === "chart" && parts.length === 1 && parts[0][1] - parts[0][0] < 4) b.caption = "Charts set the cases side by side.";
   const r = b.rate ?? rate, to = parts[parts.length - 1][1];
   return {
-    clip, kicker: b.kicker, caption: b.caption, ...(b.fadeIn ? { fadeIn: Math.round(b.fadeIn * 30) } : {}),
+    clip, kicker: b.kicker, caption: b.caption, ...(b.fadeIn ? { fadeIn: Math.round(b.fadeIn * 30) } : {}), ...(b.textIn ? { textIn: Math.round(b.textIn * 30) } : {}), ...(b.textOut ? { textOut: Math.round(b.textOut * 30) } : {}),
     segs: [...parts.map(([from, t]) => ({ from, to: t, rate: r })),
       // a hold: the last frame, played very slowly
       ...(b.hold ? [{ from: to - 0.03, to, rate: 0.03 / b.hold }] : [])],
@@ -137,7 +144,7 @@ export const beatScene = (spec0: string, rate: number): Scene => {
 // topic: a card after the title naming what this cut shows (the 30-second cuts each show one part of the whole)
 // words: the end card's three words (default: Explicated. Annotated. Illustrated.)
 export type Edit = { scenes: Scene[]; titleS: number; endS: number; features?: boolean; endPad?: number; topic?: string; words?: string[] };
-const edit = (names: string[], rate: number, titleS = 2.6, endS = 5.6, features = false, endPad?: number, topic?: string): Edit => ({ scenes: names.map((n) => beatScene(n, rate)), titleS, endS, features, endPad, topic });
+const edit = (names: string[], rate: number, titleS = 2.6, endS = 5.6, features = false, endPad?: number, topic?: string, take?: string): Edit => ({ scenes: names.map((n) => beatScene(n, rate, take)), titleS, endS, features, endPad, topic });
 
 export const CALM: Record<string, Edit> = {
   // about two minutes: every feature, each introduced by the Features card
@@ -153,7 +160,7 @@ export const CALM: Record<string, Edit> = {
 
 // ---- round 2: the feature clips (30–60 s each), ending on "Illustrated. Interactive. In reach." ----
 export const REACH = ["Illustrated.", "Interactive.", "In reach."];
-const clip = (names: string[], topic: string, rate = 1.15): Edit => ({ ...edit(names, rate, 2.2, 5.0, false, 0.8, topic), words: REACH });
+const clip = (names: string[], topic: string, rate = 1.15, take?: string): Edit => ({ ...edit(names, rate, 2.2, 5.0, false, 0.8, topic, take), words: REACH });
 export const FEATURE_CLIPS: Record<string, Edit> = {
   f1study:     clip(["r_open@0.3-3.6,10.2-24.6", "r_chart@0.5-16.0", "r_ill@0.5-8.3"], "Study Outlines,\nCharts and Illustrations"),
   f2diagrams:  clip(["r_dg1@0.3-10.9", "r_dg2@10.9-23.8", "r_dg3@23.8-33.0"], "Sugya Diagrams"),
@@ -171,3 +178,8 @@ CALM.overview = { ...edit(["o_open@0.3-3.6,10.2-21.0", "o_chart@0.5-11.5", "o_il
 CALM.dafcenter = clip(["a_print@1.8-6.6", "a_what@6.6-10.1", "a_reveal@10.4-16.4", "a_ein@0.3-7.0,9.0-22.5", "a_verse@0.3-9.3", "a_shas@0.3-11.3", "a_shas2@11.3-15.4",
   "a_tos@0.3-11.7", "a_tos2@11.7-15.7", "a_sage@0.3-16.5", "a_term@16.5-25.2", "a_coin@25.2-29.7",
   "a_outline@1.0-9.7", "a_dock@0.5-8.5", "a_chart@8.5-18.4", "a_ill@18.4-29.5", "a_dg1@29.5-35.5", "a_dg2@35.5-62.2"], "The Classic Daf,\nFully Linked", 1.3);
+// the same, with the daf zoomed in further (B_ takes: capture/dafalone.mjs with DA_ZOOM=2.5 DA_PREFIX=B)
+const DAFCENTER = ["a_print@1.8-6.6", "a_what@6.6-10.1", "a_reveal@10.4-16.4", "a_ein@0.3-7.0,9.0-22.5", "a_verse@0.3-9.3", "a_shas@0.3-11.3", "a_shas2@11.3-15.4",
+  "a_tos@0.3-11.7", "a_tos2@11.7-15.7", "a_sage@0.3-16.5", "a_term@16.5-25.2", "a_coin@25.2-29.7",
+  "a_outline@1.0-9.7", "a_dock@0.5-8.5", "a_chart@8.5-18.4", "a_ill@18.4-29.5", "a_dg1@29.5-35.5", "a_dg2@35.5-62.2"];
+CALM.dafcenterzoom = clip(DAFCENTER, "The Classic Daf,\nFully Linked", 1.3, "B");
