@@ -66,6 +66,17 @@ function camAt(keys: Key[], t: number): Key {
 }
 
 // One stretch of a take: plays from seg.from at seg.rate, framed by the camera into a W x H window.
+// a still page: fits the height, pushed in from zoom[0] to zoom[1] over the scene
+const StillShot: React.FC<{ src: string; zoom: [number, number]; len: number; W: number; H: number }> = ({ src, zoom, len, W, H }) => {
+  const f = useCurrentFrame();
+  const z = interpolate(f, [0, len], zoom, { extrapolateRight: "clamp", easing: Easing.inOut(Easing.sin) });
+  return (
+    <div style={{ position: "absolute", inset: 0, overflow: "hidden", background: CREAM, display: "flex", alignItems: "center", justifyContent: "center" }}>
+      <Img src={staticFile(src)} style={{ height: H * 0.96, transform: `scale(${z})`, transformOrigin: "50% 50%", boxShadow: "0 0 40px rgba(0,0,0,.12)" }} />
+    </div>
+  );
+};
+
 const Shot: React.FC<{ clip: string; seg: Seg; keys: Key[]; W: number; H: number }> = ({ clip, seg, keys, W, H }) => {
   const f = useCurrentFrame();
   const t = seg.from + (f / FPS) * seg.rate;
@@ -124,7 +135,7 @@ const SceneView: React.FC<{ scene: Scene; fmt: Format; W: number; H: number; con
     <AbsoluteFill style={{ background: CREAM }}>
       <div style={{ position: "absolute", left: 0, top, width: W, height: vh, overflow: "hidden" }}>
         {scene.segs.map((g, i) => { const from = at; at += segFrames(g);
-          return <Sequence key={i} from={from} durationInFrames={segFrames(g)}><Shot clip={scene.clip} seg={g} keys={fmt === "tall" ? scene.tall : scene.wide} W={W} H={vh} /></Sequence>; })}
+          return <Sequence key={i} from={from} durationInFrames={segFrames(g)}>{scene.image ? <StillShot src={scene.image} zoom={scene.zoom ?? [1, 1]} len={segFrames(g)} W={W} H={vh} /> : <Shot clip={scene.clip} seg={g} keys={fmt === "tall" ? scene.tall : scene.wide} W={W} H={vh} />}</Sequence>; })}
       </div>
       {scene.segs.map((g, i) => { const from = scene.segs.slice(0, i).reduce((n, x) => n + segFrames(x), 0), n = scene.segs.length;
         const text = g.note || scene.caption, same = (j: number) => (scene.segs[j].note || scene.caption) === text;

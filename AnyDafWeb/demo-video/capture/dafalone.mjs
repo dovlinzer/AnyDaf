@@ -71,6 +71,17 @@ async function toText(s, ms = 3500) {
 async function closeDialog(s) { await L.click(s, s.page.locator("dialog.xsrc[open] .xsrc-close"), { ms: 700, pause: 200 }); await L.sleep(600); }
 
 const TAKES = {
+  // the linked page, whole (it dissolves in over the printed page, a still), then closer: the sources beside their lines
+  async linked(s) {
+    await ready(s); await L.sleep(500);
+    const pg = async (pad = 10) => { const b = await s.page.locator("#pageEl").boundingBox(); return [b.x - pad, b.y - pad, b.width + 2 * pad, b.height + 2 * pad]; };
+    await L.record(s, PFX + "_linked", async () => {
+      await L.focus(s, await pg()); await L.glide(s, [1500, 860], 10); await L.sleep(3000); L.mark(s, "zoom");
+      await zoomTo(s, Z, 300); await pageTo(s, 0.55, 0.3, 1400, 0.42); await L.sleep(300);
+      await L.focus(s, FULL); await L.sleep(1200);
+      await pageTo(s, 0.6, 0.45, 2600, 0.45); await L.sleep(2200);
+    });
+  },
   // the printed daf with nothing added (our marks hidden), then the same page with its links
   async print(s) {
     await ready(s); await L.sleep(500);
@@ -214,9 +225,11 @@ const TAKES = {
       for (const sel of ['.ado-dk-position[data-line="3a.6"]', '.ado-dk-challenge[data-line="3a.6"]', '.ado-dk-defense[data-line="3a.7"]',
                          '.ado-dk-position[data-line="3a.4"]', '.ado-dk-challenge[data-line="3a.4"]', '.ado-dk-defense[data-line="3a.5"]']) {
         const bx = dg.locator(sel).first(); if (!(await bx.count())) { console.log("  no box", sel); continue; }
-        await place(bx, 0.32); await L.sleep(300);
-        await L.click(s, bx, { ms: 800, pause: 200 }); await L.sleep(500);
-        await keepRight(500); await L.sleep(1900);
+        // R. Yosi's column at a reading pace; the Rabbis' column quick, click-click-click, the highlight stepping down the daf
+        const quick = /3a\.[45]"/.test(sel);
+        await place(bx, 0.32); await L.sleep(quick ? 100 : 300);
+        await L.click(s, bx, quick ? { ms: 450, pause: 80 } : { ms: 800, pause: 200 }); await L.sleep(quick ? 250 : 500);
+        await keepRight(quick ? 300 : 500); await L.sleep(quick ? 450 : 1900);
       }
       await L.sleep(1200);
     });
