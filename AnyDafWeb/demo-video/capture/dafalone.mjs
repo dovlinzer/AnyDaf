@@ -43,11 +43,11 @@ const linkPt = (s, k, v) => s.page.evaluate(({ k, v }) => {
   const b = PLK.find((x) => x.k === k && (v == null || String(x.v).startsWith(v))); if (!b) return null;
   const r = $("pageEl").getBoundingClientRect(); return { fx: b.x + b.w / 2, fy: b.y + b.h / 2, x: r.left + (b.x + b.w / 2) * r.width, y: r.top + (b.y + b.h / 2) * r.height };
 }, { k, v });
-async function tapLink(s, k, v, hold = 1200) {
+async function tapLink(s, k, v, hold = 1200, closeUp = true) {
   let b = await linkPt(s, k, v); if (!b) { console.log("  no link", k, v); return false; }
   await pageTo(s, b.fx, b.fy, 1100, 0.45); await L.sleep(300);
   b = await linkPt(s, k, v);
-  await L.focus(s, [b.x - 360, b.y - 200, 720, 400]);   // move in on the underlined word
+  if (closeUp) await L.focus(s, [b.x - 360, b.y - 200, 720, 400]);   // move in on the underlined word
   await L.glide(s, [b.x, b.y], 1000); await L.sleep(hold);
   L.mark(s, `tap ${k} ${v ?? ""}`);
   await s.page.mouse.down(); await L.sleep(70); await s.page.mouse.up();
@@ -60,6 +60,7 @@ async function marginLink(s, ref) {
   await a.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "smooth" })); await L.sleep(1300);
   return a;
 }
+const LEFT_WIN = (s) => s.page.addStyleTag({ content: "dialog.xsrc[open]{margin:auto auto auto 20px!important}" });
 async function dialogHold(s, ms = 3000) { await L.sleep(800); await L.focus(s, "dialog.xsrc[open]", { pad: 20 }); await L.sleep(ms); }
 async function toText(s, ms = 3500) {
   const b = s.page.locator('dialog.xsrc[open] .xsrc-view button[data-v="text"]');
@@ -125,7 +126,7 @@ const TAKES = {
   },
   // Mesoret HaShas: a parallel in another tractate opens as its own page, the line outlined; then as text
   async shas(s) {
-    await ready(s); await zoomTo(s, 1.75, 50); await pageTo(s, 0.6, 0.2, 10, 0.3); await L.sleep(800);
+    await ready(s); await zoomTo(s, 1.75, 50); await pageTo(s, 0.6, 0.2, 10, 0.3); await LEFT_WIN(s); await L.sleep(800);
     await L.record(s, "A_shas", async () => {
       await L.focus(s, FULL);
       const a = await marginLink(s, "Bava Batra 94b");
@@ -137,7 +138,7 @@ const TAKES = {
   },
   // Rashi and Tosafot's own references: a Tosafot citing Shevuot 40b, underlined on the page; the page it means, then its text
   async tosafot(s) {
-    await ready(s, DAF, "3b"); await zoomTo(s, 1.75, 50); await L.sleep(800);
+    await ready(s, DAF, "3b"); await zoomTo(s, 1.75, 50); await LEFT_WIN(s); await L.sleep(800);
     await L.record(s, "A_tosafot", async () => {
       await L.focus(s, FULL);
       if (!(await tapLink(s, "r", "Shevuot 40b", 2000))) return;
@@ -156,7 +157,8 @@ const TAKES = {
       await closeAll(s); await L.focus(s, FULL); await L.sleep(500);
       if (await tapLink(s, "t", null)) { await L.sleep(900); await L.focus(s, "#gwin", { pad: 20 }); await L.sleep(3600); }
       await closeAll(s); await L.focus(s, FULL); await L.sleep(500);
-      if (await tapLink(s, "m", "maneh")) { await L.sleep(900); await L.focus(s, ".mpop", { pad: 20 }); await L.sleep(3800); }
+      await L.focus(s, FULL);
+      if (await tapLink(s, "m", "maneh", 1200, false)) { await L.sleep(4300); }
     });
   },
   // the study tools as windows: the outline, briefly
@@ -175,18 +177,22 @@ const TAKES = {
   // the Visuals window at half the screen: a chart, an illustration, then a sugya diagram clicked down its columns
   async visuals(s) {
     await ready(s); await L.sleep(600);
-    await s.page.evaluate(() => { prefs.fwKinds = { charts: true, ills: false, diagrams: false }; prefs.fw = { ...(prefs.fw || {}), visuals: { x: 8, y: 104, w: 790, h: 742 } }; savePrefs(); });
+    await s.page.evaluate(() => { prefs.fwKinds = { charts: true, ills: false, diagrams: false }; prefs.fw = {}; savePrefs(); });
     await zoomTo(s, 3.2, 50);
     const W = ".fwin.fw-visuals", kind = (k) => s.page.locator(`${W} .toolrow [data-vk="${k}"]`);
     // the Gemara column in the right half of the screen, beside the window
-    const keepRight = (ms = 600) => pageTo(s, 0.5, null, ms, null, 0.74);
+    let cx = 0.74;   // where the Gemara column sits across the page pane (the middle once the window is docked)
+    const keepRight = (ms = 600) => pageTo(s, 0.5, null, ms, null, cx);
     // an element of the window, scrolled to `frac` of the way down the window (above the captions)
     const place = (loc, frac = 0.3) => loc.evaluate((el, frac) => { const sc = el.closest(".fwb") || el.parentElement;
       let p = el; while (p && p !== document.body) { if (p.scrollHeight > p.clientHeight + 4 && getComputedStyle(p).overflowY !== "visible") break; p = p.parentElement; }
       const box = p.getBoundingClientRect(), r = el.getBoundingClientRect(); p.scrollTop += r.top - (box.top + box.height * frac); }, frac);
     await L.record(s, "A_visuals", async () => {
       await L.focus(s, FULL); await keepRight(10); await L.sleep(600);
-      await L.click(s, s.page.locator('#frail [data-fw="visuals"]'), C); await L.sleep(1800);
+      await L.click(s, s.page.locator('#frail [data-fw="visuals"]'), C); await L.sleep(2200);   // a window over the daf
+      await L.click(s, s.page.locator(`${W} .fwh button[data-d="left"]`), C);                    // docked beside it, at half the screen
+      await s.page.evaluate(() => { FW.visuals._dw = 780; fwLayoutDocks(); }); L.mark(s, "docked"); await L.sleep(900);
+      cx = 0.5; await keepRight(800); await L.sleep(1400);
       // the chart
       const ch = s.page.locator(`${W} .ado-chartw`).first();
       await place(ch, 0.04); await L.sleep(900);
