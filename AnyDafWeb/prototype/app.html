@@ -113,6 +113,7 @@ body.voices .vc-conclusion{font-weight:700}
 #gem[data-mode="shiur"] .vkey{display:none}
 .vkey .vnote{cursor:help}
 #pageLay .plk line{stroke:#2C6A6E;stroke-width:1.3;stroke-dasharray:4 3;opacity:.8;vector-effect:non-scaling-stroke}   /* a thin dashed teal line; dashed, so it reads apart from the section's solid blue border */
+#pageLay .pcr line{stroke:var(--amber,#9A6212);stroke-width:1.3;stroke-dasharray:3 2;opacity:.85;vector-effect:non-scaling-stroke}
 #pageLay .vcl{mix-blend-mode:lighten}#pageLay .vcl rect{fill:var(--vc)}
 .vkey span{display:inline-flex;align-items:center;gap:.3rem}.vkey i{width:.7rem;height:.7rem;border-radius:2px;background:var(--vc);display:inline-block}
 
@@ -207,6 +208,8 @@ body.xr-dots .xtick:hover,.xtick.open{background:var(--grey-soft)}
 .xsrc.wordmode.shut .xsrc-body,.xsrc.wordmode.shut .xsrc-modes{display:none}.xsrc.wordmode.shut .xsrc-dict{flex:1 1 auto}
 .xsrc.wordmode:not(.shut) .xsrc-pass::before{transform:rotate(90deg)}.xsrc.wordmode:not(.shut) .xsrc-dict{max-height:45%}
 /* the daf page's passage window: each Hebrew word looks itself up (Sefaria's dictionaries: Jastrow first) */
+.xsrc .cref{color:var(--amber,#9A6212);text-decoration:underline dotted;text-underline-offset:3px}.xsrc .cref .hw:hover{background:none}
+.xsrc-back{flex-shrink:0;align-self:center;border:1px solid rgba(255,255,255,.5);border-radius:999px;background:transparent;color:var(--panel);font:inherit;font-size:.85rem;padding:3px 10px;cursor:pointer}
 .xsrc .hw{cursor:pointer;border-radius:3px}.xsrc .hw:hover{background:var(--term)}.xsrc .hw.on{background:var(--amber-soft);box-shadow:0 0 0 1px var(--amber)}
 .xsrc-dict{flex:0 1 auto;max-height:45%;overflow-y:auto;border-top:1px solid var(--line);padding:10px 18px 12px;font-size:14px;line-height:1.5;background:var(--grey-soft)}
 .xsrc-dict .dh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0 0 4px}
@@ -1300,8 +1303,8 @@ function hitAt(x,y,withC){const L=layOf(amudShown);if(!L)return null;const r=$('
 // Links on the scan (Settings → Text → Links in the text): each linked word of the Hebrew (HL) underlined in
 // teal under its printed words; PLK holds their boxes, as fractions of the page, for taps.
 let PLK=[];
-function drawPageLinks(a){const svg=$('pageLay');svg.querySelectorAll('.plk').forEach(g=>g.remove());PLK=[];
- const L=layOf(a);if(!LINKS()||!L||!L.w||!D)return;let out='';
+function drawPageLinks(a){const svg=$('pageLay');svg.querySelectorAll('.plk,.pcr').forEach(g=>g.remove());PLK=[];
+ const L=layOf(a);if(!L)return;drawPageCrefs(L);if(!LINKS()||!L.w||!D)return;let out='';
  for(const [l,marks] of Object.entries(HL)){const rows=L.w[l],it=(D.items||[]).find(x=>x.l===l);if(l.split('.')[0]!==a||!rows||!it)continue;
   const start=[],cnt=[];let hw=0;it.he.trim().split(/\s+/).forEach((tok,ti)=>{const c=(tok.match(HWRE)||[]).length;start[ti]=hw;cnt[ti]=c;hw+=c});
   marks.forEach(([p,q,k,v])=>{if(start[p]==null||start[q]==null)return;const lo=start[p],hi=start[q]+cnt[q]-1;
@@ -1309,11 +1312,21 @@ function drawPageLinks(a){const svg=$('pageLay');svg.querySelectorAll('.plk').fo
     if(x1<0)continue;const x=x0/1e4,wd=(x1-x0)/1e4,y=w[0]/1e4,h=w[1]/1e4;
     PLK.push({x,y,w:wd,h,k,v});out+=`<line x1="${x}" y1="${y+h*.98}" x2="${x+wd}" y2="${y+h*.98}"/>`}})}
  if(out)svg.insertAdjacentHTML('beforeend',`<g class="plk">${out}</g>`)}
+// the references in Rashi and Tosafot on the scan (unless Margin sources is Off): a dashed amber underline under
+// their printed words; a tap opens the source. A comment's word places count its opening words, then the rest.
+function drawPageCrefs(L){if(prefs.xrMode==='off'||!L.c)return;const T=TR[navAt.t];let out='';
+ for(const c of L.c){if(!c.w||!c.w.length)continue;const toks=`${c.dh||''} ${c.text||''}`.trim().split(/\s+/),st=[];let p=0;
+  toks.forEach((t,i)=>{st[i]=p;p+=t.length+1});const s=toks.join(' ');
+  for(const h of crParse(s,T)){const lo=st.findIndex((x,i)=>x+toks[i].length>h.s),hi=st.findLastIndex(x=>x<h.e);if(lo<0||hi<lo)continue;
+   for(const w of c.w){let x0=1e9,x1=-1;for(let j=2;j<w.length;j+=3)if(w[j+2]>=lo&&w[j+2]<=hi){x0=Math.min(x0,w[j]);x1=Math.max(x1,w[j]+w[j+1])}
+    if(x1<0)continue;const x=x0/1e4,wd=(x1-x0)/1e4,y=w[0]/1e4,hh=w[1]/1e4;
+    PLK.push({x,y,w:wd,h:hh,k:'r',v:h.ref});out+=`<line x1="${x}" y1="${y+hh*.98}" x2="${x+wd}" y2="${y+hh*.98}"/>`}}}
+ if(out)$('pageLay').insertAdjacentHTML('beforeend',`<g class="pcr">${out}</g>`)}
 function linkAt(x,y){if(!PLK.length)return null;const r=$('pageEl').getBoundingClientRect(),fx=(x-r.left)/r.width,fy=(y-r.top)/r.height,pad=.002;
  return PLK.find(b=>fx>=b.x-pad&&fx<=b.x+b.w+pad&&fy>=b.y-pad&&fy<=b.y+b.h+pad)||null}
 // a tap on a linked word: the sage's card, or the measure's sizes (the Reference popup opens on a .mu click; after
 // this tap's own click has passed, which would otherwise close it at once)
-function openLink(lk){if(lk.k==='s'){openSage(lk.v);return}if(lk.k==='t'){openGloss(lk.v);return}
+function openLink(lk){if(lk.k==='r'){xrOpen(lk.v,xrUrl(lk.v));return}if(lk.k==='s'){openSage(lk.v);return}if(lk.k==='t'){openGloss(lk.v);return}
  setTimeout(()=>{const m=document.createElement('span');m.className='mu';m.dataset.m=lk.v;m.style.cssText='position:fixed;left:-9999px;top:0';
   document.body.append(m);m.click();m.remove()},60)}
 const hitSel=h=>h.l!=null?`rect.g[data-l="${CSS.escape(h.l)}"]`:`rect.c[data-c="${h.c}"]`;
@@ -1431,8 +1444,7 @@ function wordIn(el,x,y){let n,o;if(document.caretPositionFromPoint){const c=docu
 // word marks it faintly, as a hint that it can be looked up (right-click or long press).
 let xrMarkCtx=null;
 function rangeAt(el,i){const t=el.textContent;let m,k=0;HWRE.lastIndex=0;while((m=HWRE.exec(t))&&k<i)k++;if(!m||k!==i)return null;
- let a=m.index,b=a+m[0].length;const r=document.createRange(),tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let pos=0,n,s=0;
- while((n=tw.nextNode())){const L=n.nodeValue.length;if(!s&&a<pos+L){r.setStart(n,a-pos);s=1}if(s&&b<=pos+L){r.setEnd(n,b-pos);return r}pos+=L}return null}
+ return rangeChars(el,m.index,m.index+m[0].length)}
 function setHl(name,ranges){if(!window.CSS||!CSS.highlights||typeof Highlight==='undefined')return;
  ranges=ranges.filter(Boolean);if(ranges.length)CSS.highlights.set(name,new Highlight(...ranges));else CSS.highlights.delete(name)}
 function pageWordBoxes(a,m){const L=layOf(a);if(!L||a!==amudShown)return [];const rows=m.l!=null?(L.w||{})[m.l]:(L.c[m.c]||{}).w;if(!rows)return [];
@@ -1665,12 +1677,69 @@ function pageHelp(h,pick){const L=layOf(amudShown),T=TR[navAt.t];if(!T||h.l==nul
   const it=(D.items||[]).find(x=>x.l===h.l);
   xrOpen(ref,xrUrl(ref),{words:true,pick,hx:it&&it.hx,heb:isMishnah(h.l),line:{book,am,n},title:`${book} ${am}:${n}`,load:()=>xrApi(ref,0).then(d=>({html:one(xrFlat(d.he).join(' '),xrFlat(d.text).join(' ')),heRef:d.heRef}))});return}
  const c=L.c[h.c],[am,n]=c.on.split('.'),who=c.who,lineRef=`${who} on ${book} ${am}:${n}`;
- xrOpen(lineRef,xrUrl(lineRef),{words:true,pick,heb:true,title:`${RTL&&RASHI_HE[who]||who} · ${book} ${am}`,load:()=>xrApi(lineRef,0).then(d=>{
+ xrOpen(lineRef,xrUrl(lineRef),{words:true,pick,heb:true,crefs:T,title:`${RTL&&RASHI_HE[who]||who} · ${book} ${am}`,load:()=>xrApi(lineRef,0).then(d=>{
   const he=xrFlat(d.he),en=xrFlat(d.text),key=heNorm(c.dh||c.text).split(' ').slice(0,4).join(' ');
   let i=he.findIndex(x=>heNorm(x).startsWith(key));if(i<0)i=he.findIndex(x=>heNorm(x).includes(key));
   const idx=i<0?he.map((_,k)=>k):[i];   // not found: all of this line's comments, still nothing beyond the line
   if(i>=0)xrDlg.querySelector('.xsrc-out').href=xrUrl(`${lineRef}:${i+1}`);
   return {html:idx.map(k=>one(he[k],en[k])).join(''),heRef:c.dh||d.heRef}})});}
+// ---------- references inside Rashi and Tosafot ----------
+// The Vilna prints references in brackets inside Rashi and Tosafot: (זבחים דף פט.), (דף כו:), (יז:), (שמות ט״ו:ב׳),
+// (פ"ב משנה ה). crParse finds them in a comment's text and turns each into a Sefaria ref: a daf with no tractate is
+// the daf's own tractate, "שם" the last tractate named in the same comment. A bracket that doesn't read as one of
+// these (a variant reading, a bare number, "(שם)") is left alone.
+const CR_NUM={'א':1,'ב':2,'ג':3,'ד':4,'ה':5,'ו':6,'ז':7,'ח':8,'ט':9,'י':10,'כ':20,'ך':20,'ל':30,'מ':40,'ם':40,'נ':50,'ן':50,'ס':60,'ע':70,'פ':80,'ף':80,'צ':90,'ץ':90,'ק':100,'ר':200,'ש':300,'ת':400};
+const crNum=t=>{t=(t||'').replace(/["'׳״]/g,'');if(!/^[א-ת]{1,4}$/.test(t))return 0;let n=0;for(const c of t)n+=CR_NUM[c];return n};
+const CR_BOOKS={'בראשית':'Genesis','שמות':'Exodus','ויקרא':'Leviticus','במדבר':'Numbers','דברים':'Deuteronomy','יהושע':'Joshua','שופטים':'Judges',
+ 'שמואל א':'I Samuel','שמואל ב':'II Samuel','מלכים א':'I Kings','מלכים ב':'II Kings','ישעיהו':'Isaiah','ישעיה':'Isaiah','ירמיהו':'Jeremiah','ירמיה':'Jeremiah',
+ 'יחזקאל':'Ezekiel','הושע':'Hosea','יואל':'Joel','עמוס':'Amos','עובדיה':'Obadiah','יונה':'Jonah','מיכה':'Micah','נחום':'Nahum','חבקוק':'Habakkuk',
+ 'צפניה':'Zephaniah','חגי':'Haggai','זכריה':'Zechariah','מלאכי':'Malachi','תהלים':'Psalms','תהילים':'Psalms','משלי':'Proverbs','איוב':'Job',
+ 'שיר השירים':'Song of Songs','רות':'Ruth','איכה':'Lamentations','קהלת':'Ecclesiastes','אסתר':'Esther','דניאל':'Daniel','עזרא':'Ezra','נחמיה':'Nehemiah',
+ 'דברי הימים א':'I Chronicles','דברי הימים ב':'II Chronicles'};
+const CR_ABBR={'בק':'Bava Kamma','במ':'Bava Metzia','בב':'Bava Batra','עז':'Avodah Zarah','רה':'Rosh Hashanah','מוק':'Moed Katan','ערובין':'Eiruvin','עירובין':'Eiruvin',
+ 'קדושין':'Kiddushin','נידה':'Niddah','מגלה':'Megillah','חלין':'Hullin','ביצה':'Beitzah','יו"ט':'Beitzah','יוט':'Beitzah','תמורה':'Temurah','בבא':null};
+const CR_MISH={Eiruvin:'Eruvin',Hullin:'Chullin',Taanit:'Taanit'};
+const CR_MONLY={'פאה':'Peah','דמאי':'Demai','כלאים':'Kilayim','כלאיים':'Kilayim','שביעית':'Sheviit','תרומות':'Terumot','מעשרות':'Maasrot','מעשר שני':'Maaser Sheni',
+ 'חלה':'Challah','ערלה':'Orlah','ביכורים':'Bikkurim','בכורים':'Bikkurim','עדיות':'Eduyot','אבות':'Pirkei Avot','כלים':'Kelim','אהלות':'Oholot','נגעים':'Negaim',
+ 'פרה':'Parah','טהרות':'Tahorot','מקואות':'Mikvaot','מכשירין':'Makhshirin','זבים':'Zavim','טבול יום':'Tevul Yom','ידים':'Yadayim','ידיים':'Yadayim','עוקצין':'Oktzin'};
+let CR_NAMES=null;
+function crNames(){if(CR_NAMES)return CR_NAMES;const m=new Map();
+ for(const t of TRACTATES)if(t.he){const k=t.he.replace(/["'׳״]/g,'');m.set(k,{t});m.set(k.replace(/(?<=.)[יו](?=.)/g,''),{t})}
+ for(const [k,v] of Object.entries(CR_ABBR)){const t=v&&TRACTATES.find(x=>x.name===v);if(t)m.set(k.replace(/["'׳״]/g,''),{t})}
+ for(const [k,v] of Object.entries(CR_BOOKS))m.set(k,{book:v});
+ for(const [k,v] of Object.entries(CR_MONLY))m.set(k,{t:{name:v,text:v,monly:1}});
+ return CR_NAMES=[...m.entries()].sort((a,b)=>b[0].length-a[0].length)}
+function crRef(s,last,cur,again){
+ if(!again){const r=crRef(s,last,cur,1);if(r||!/^ו?ב[א-ת]/.test(s.trim()))return r;return crRef(s.trim().replace(/^ו?ב/,''),last,cur,2)}
+ s=s.replace(/\s+/g,' ').trim().replace(/^(?:ו?(?:לקמן|לעיל)|במס['׳]|מס['׳]|במסכת|מסכת|ועיין|ועי['׳]|עיין|עי['׳]) /,'');
+ const bare=s.replace(/["'׳״]/g,'');let name=null,rest=s;
+ if(/^שם(?: |$)/.test(s)){if(!last)return null;name={t:last};rest=s.slice(2).trim()}
+ else for(const [k,v] of crNames()){if(bare===k||bare.startsWith(k+' ')){name=v;
+  let i=0,n=0;while(n<k.length&&i<s.length){if(!/["'׳״]/.test(s[i]))n++;i++}rest=s.slice(i).trim();break}}
+ if(name&&name.book){const m=rest.match(/^([א-ת"'׳״]{1,5})(?:\s*[:,]\s*([א-ת"'׳״]{1,5})(?:\s*-\s*([א-ת"'׳״]{1,5}))?)?$/);if(!m)return null;
+  const ch=crNum(m[1]),v=crNum(m[2]),v2=crNum(m[3]);if(!ch||m[2]&&!v)return null;
+  return {ref:`${name.book} ${ch}${v?':'+v:''}${v2>v?'-'+v2:''}`}}
+ if(again===2&&!name)return null;const t=name?name.t:cur;if(!t)return null;
+ let m=rest.match(/^(?:פרק |פ["״'׳])([א-ת"'׳״]{1,3}) (?:משנה|מ["״'׳]) ?([א-ת"'׳״]{1,3})/);
+ if(m){const c=crNum(m[1]),n=crNum(m[2]);if(!c||!n||c>30)return null;return {ref:`Mishnah ${CR_MISH[t.text||t.name]||t.text||t.name} ${c}:${n}`,t}}
+ if(t.monly)return null;
+ m=rest.match(/^(?:דף |ד['׳] )?([א-ת"'׳״]{1,4}?)\s*(?:(\.|:)|,?\s+(?:ע["״]?)?([אב])['׳]?)(?=\s|$|[.,;])/);
+ const dafOnly=!m&&(name||/^(?:דף|ד['׳]) /.test(rest))&&rest.match(/^(?:דף |ד['׳] )([א-ת"'׳״]{1,4})$/);
+ if(!m&&!dafOnly)return null;
+ const n=crNum((m||dafOnly)[1]),a=m?(m[2]==='.'||m[3]==='א'?'a':'b'):'a';
+ const lo=+(t.start||t.first||2),hi=+(t.end||t.last||200);if(!n||n<lo||n>hi+1)return null;
+ return {ref:`${t.text||t.name} ${n}${a}`,t}}
+function crParse(text,cur){const out=[];let last=cur,m;const re=/\(([^()]{2,70})\)/g;
+ while((m=re.exec(text))){const r=crRef(m[1],last,cur);if(r){out.push({s:m.index,e:m.index+m[0].length,ref:r.ref});if(r.t)last=r.t}}
+ return out}
+// links in the passage window: wrapped before the words are, so a click on a reference opens it (‹ Back returns)
+function rangeChars(el,a,b){const r=document.createRange(),tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let pos=0,n,s=0;
+ while((n=tw.nextNode())){const L=n.nodeValue.length;if(!s&&a<pos+L){r.setStart(n,a-pos);s=1}if(s&&b<=pos+L){r.setEnd(n,b-pos);return r}pos+=L}return null}
+function crLink(body,cur){body.querySelectorAll('.he').forEach(p=>{const hits=crParse(p.textContent,cur);
+ for(const h of hits.reverse()){const r=rangeChars(p,h.s,h.e);if(!r)continue;const a=document.createElement('a');a.className='cref';a.dataset.ref=h.ref;a.href=xrUrl(h.ref);
+  a.title=xrLabel(h.ref);try{r.surroundContents(a)}catch{}}})}
+let xrBack=[],xrLast=null;
+function crGo(ref){if(xrLast)xrBack.push({...xrLast,mark:xrMarkCtx});xrOpen(ref,xrUrl(ref),undefined,true)}
 // ---------- word lookup (Sefaria's /api/words: Jastrow, Klein, Ben Yehuda, BDB) ----------
 // Sefaria strips some prefixes itself but misses most conjugated Aramaic verbs and suffixed forms, so when a word
 // finds nothing we try likely stems in turn: prefixes off, common suffixes off, verb prefixes off, final-letter form,
@@ -1954,7 +2023,8 @@ async function showWord(sp){
   d.querySelector('.dmain').insertAdjacentHTML('afterend',`<div class="de dklein"><p class="dh"><span class="dhw" lang="he">${esc(k.headword)}</span><span class="dlx">Klein</span></p><div class="dbody">${entryHtml(k)}</div></div>`);
   d.querySelectorAll('.dklein .dref').forEach(b=>b.onclick=async()=>{const t=await refEntry(b.dataset.hw);if(!t)return;const kb=d.querySelector('.dklein');
    kb.querySelector('.dh').innerHTML=`<span class="dhw" lang="he">${esc(t.headword)}</span><span class="dlx">Klein</span>`;kb.querySelector('.dbody').innerHTML=entryHtml(t)})}}
-document.addEventListener('click',e=>{const sp=e.target.closest('.xsrc .hw');if(sp){showWord(sp);markFromSpan(sp)}});
+document.addEventListener('click',e=>{const cr=e.target.closest('.xsrc .cref');if(cr){if(e.metaKey||e.ctrlKey)return;e.preventDefault();crGo(cr.dataset.ref);return}
+ const sp=e.target.closest('.xsrc .hw');if(sp){showWord(sp);markFromSpan(sp)}});
 function tapPage(x,y){const h=hitAt(x,y);if(!h||$('pageLay').classList.contains('off')){closePop();return}
  $('pageLay').querySelectorAll('.sel').forEach(e=>e.classList.remove('sel'));
  $('pageLay').querySelectorAll(hitSel(h)).forEach(e=>e.classList.add('sel'));
@@ -2147,15 +2217,16 @@ function xrClean(html){const doc=new DOMParser().parseFromString(`<div>${html||'
  return doc.body.firstChild.innerHTML}
 const xrFlat=v=>Array.isArray(v)?v.flatMap(xrFlat):[v||''];
 function xrBuild(){xrDlg=document.createElement('dialog');xrDlg.className='xsrc';xrDlg.setAttribute('aria-labelledby','xsrcT');
- xrDlg.innerHTML=`<div class="xsrc-head"><div class="xsrc-titles"><h2 class="xsrc-title" id="xsrcT"></h2><div class="xsrc-he" lang="he" dir="rtl"></div></div>
+ xrDlg.innerHTML=`<div class="xsrc-head"><button type="button" class="xsrc-back" hidden>‹ ${esc(tr('Back'))}</button><div class="xsrc-titles"><h2 class="xsrc-title" id="xsrcT"></h2><div class="xsrc-he" lang="he" dir="rtl"></div></div>
   <div class="xsrc-modes" role="group" aria-label="${esc(tr('Language'))}"><button type="button" data-m="he" lang="he">א</button><button type="button" data-m="both">אA</button><button type="button" data-m="en">A</button></div>
   <button type="button" class="xsrc-close" aria-label="${esc(tr('Close'))}">&times;</button></div>
   <button type="button" class="xsrc-pass" aria-expanded="false"></button>
   <div class="xsrc-body" tabindex="0"></div>
   <div class="xsrc-dict" hidden aria-live="polite"></div>
   <div class="xsrc-foot"><button type="button" class="xsrc-go" hidden>${esc(tr('Go to this daf'))}</button><a class="xsrc-out" target="_blank" rel="noopener">${esc(tr('Open on Sefaria'))} →</a></div>`;
- document.body.append(xrDlg);xrDlg.addEventListener('close',()=>{if(xrDlg.open)return;xrMarkCtx=null;markWord(null)});   // close fires late: a lookup through the dimmed page may already have reopened it
+ document.body.append(xrDlg);xrDlg.addEventListener('close',()=>{if(xrDlg.open)return;xrMarkCtx=null;xrBack=[];markWord(null)});   // close fires late: a lookup through the dimmed page may already have reopened it
  xrDlg.querySelector('.xsrc-close').onclick=()=>xrDlg.close();
+ xrDlg.querySelector('.xsrc-back').onclick=()=>{const b=xrBack.pop();if(!b)return;xrMarkCtx=b.mark||null;xrOpen(b.ref,b.href,b.opt,true)};
  xrDlg.querySelector('.xsrc-pass').onclick=()=>xrPassShut(!xrDlg.classList.contains('shut'));
  xrDlg.addEventListener('click',e=>{if(e.target===xrDlg)xrDlg.close()});
  // With the window open, the page behind it is blocked: a right-click (or a long press) on the dimmed page closes
@@ -2198,12 +2269,13 @@ let xrPick=null;
 function xrPassShut(shut){const b=xrDlg.querySelector('.xsrc-pass');xrDlg.classList.toggle('shut',shut);
  b.textContent=tr(shut?'Show the passage':'Hide the passage');b.setAttribute('aria-expanded',!shut);
  if(!shut&&xrPick)requestAnimationFrame(()=>xrPick.scrollIntoView({block:'center'}))}
-function xrOpen(ref,href,opt){if(!xrDlg)xrBuild();xrCur=ref;const q=s=>xrDlg.querySelector(s),body=q('.xsrc-body');
+function xrOpen(ref,href,opt,keep){if(!xrDlg)xrBuild();xrCur=ref;const q=s=>xrDlg.querySelector(s),body=q('.xsrc-body');
+ if(!keep)xrBack=[];xrLast={ref,href,opt};q('.xsrc-back').hidden=!xrBack.length;
  if(!(opt&&opt.pick))xrMarkCtx=null;markWord(null);xrPick=null;xrDlg.classList.toggle('wordmode',!!(opt&&opt.pick));xrPassShut(!!(opt&&opt.pick));
  q('.xsrc-title').textContent=opt&&opt.title||xrLabel(ref);q('.xsrc-he').textContent='';q('.xsrc-out').href=href||xrUrl(ref);
  q('.xsrc-go').hidden=!!opt||!xrBavli(ref);q('.xsrc-dict').hidden=true;curHx=opt&&opt.hx||'';curHeb=!!(opt&&opt.heb);curLine=opt&&opt.line||null;body.innerHTML=`<p class="xsrc-msg">${esc(tr('Loading…'))}</p>`;if(!xrDlg.open)xrDlg.showModal();
  (opt&&opt.load?opt.load():xrLoad(ref)).then(({html,heRef})=>{if(xrCur!==ref)return;q('.xsrc-he').textContent=heRef||'';
-   body.innerHTML=html||`<p class="xsrc-msg">${esc(tr('Sefaria has no text for this reference.'))}</p>`;if(opt&&opt.words)wrapWords(body);
+   body.innerHTML=html||`<p class="xsrc-msg">${esc(tr('Sefaria has no text for this reference.'))}</p>`;if(opt&&opt.crefs)crLink(body,opt.crefs);if(opt&&opt.words)wrapWords(body);
    const h=body.querySelector('.hit');body.scrollTop=h?Math.max(0,h.offsetTop-body.offsetTop-12):0;
    const sp=opt&&opt.pick&&pickWord(body,opt.pick);if(sp){xrPick=sp;showWord(sp);markFromSpan(sp)}else if(opt&&opt.pick){xrDlg.classList.remove('wordmode','shut')}})
   .catch(()=>{if(xrCur===ref)xrDlg.classList.remove('wordmode','shut');if(xrCur===ref)body.innerHTML=`<p class="xsrc-msg">${esc(tr('Couldn’t load this passage. Use “Open on Sefaria” below.'))}</p>`})}
@@ -2219,7 +2291,7 @@ function xrShut(shut){prefs.xrShut=shut;savePrefs();document.body.classList.togg
  t.firstChild.onclick=()=>xrShut(!document.body.classList.contains('xr-shut'));p.prepend(t)});
 xrShut(!!prefs.xrShut);
 // Settings: under the line / in the margin / off
-function xrSetMode(m){prefs.xrMode=m;savePrefs();['dots','under','margin','off'].forEach(x=>document.body.classList.toggle('xr-'+x,x===m));xrFit();xrPopClose();
+function xrSetMode(m){prefs.xrMode=m;savePrefs();if(typeof amudShown!=='undefined'&&amudShown)drawPageLinks(amudShown);['dots','under','margin','off'].forEach(x=>document.body.classList.toggle('xr-'+x,x===m));xrFit();xrPopClose();
  $('xrSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.x===m))}
 $('xrSeg').querySelectorAll('button').forEach(b=>b.onclick=()=>xrSetMode(b.dataset.x));
 // Rambam book names: English or transliterated; redraws the sources already on the page
