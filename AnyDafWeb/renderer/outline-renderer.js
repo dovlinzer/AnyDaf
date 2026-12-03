@@ -146,9 +146,11 @@
     return w[0] + w.slice(1).replace(/[aeiouy]/g, "") + end;
   }
   // "son of R. X", "bar R. X", "b. Rabbi X" all fold to "b X".
-  const foldName = (name) => name.replace(/[’']s$/, "").replace(/\bson of\b/g, "b").replace(/^#/, "")
+  // Davidson sets the patronymic off with a comma ("Rabbi Eliezer, son of Rabbi Yosei HaGelili"): the
+  // comma is part of the name, so it doesn't stop at "Rabbi Eliezer" (another sage).
+  const foldName = (name) => name.replace(/[’']s$/, "").replace(/,/g, "").replace(/\bson of\b/g, "b").replace(/^#/, "")
     .split(/\s+/).filter(Boolean).map(foldWord).join(" ").replace(/\bb r\b/g, "b");
-  const NAME_RE = /(?<![\w'’])(?:R\.|Rabbi|Rebbi|Rav|Rabban|Rabbah|Rabba|Mar|Bar|Reish)(?:\s+(?:b\.|ben|bar|son of|[A-Z][\w'’-]*)){1,6}|(?<![\w'’])[A-Z][a-z'’-]{2,}/g;
+  const NAME_RE = /(?<![\w'’])(?:R\.|Rabbi|Rebbi|Rav|Rabban|Rabbah|Rabba|Mar|Bar|Reish)(?:,?\s+(?:son of|ben|bar)|\s+(?:b\.|[A-Z][\w'’-]*)){1,6}|(?<![\w'’])[A-Z][a-z'’-]{2,}/g;
   function hebSageMatcher(sages) {
     const byName = new Map();
     (sages || []).forEach((sg, i) => [sg.he, ...(sg.aliases || [])].forEach((a) => {

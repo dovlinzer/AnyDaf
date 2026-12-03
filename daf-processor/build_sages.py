@@ -298,7 +298,7 @@ def name_index(sages):
     for s in sages.values():
         for t in s["titles_he"]:
             t = re.sub(r"\s*\(.*?\)", "", t).replace("'", "").strip()
-            t = re.sub(r"^ר ", "רבי ", t)
+            t = re.sub(r"(?:^|(?<= ))ר (?=[א-ת])", "רבי ", t)   # every abbreviated title, not only the first ("רבי אליעזר בנו של ר יוסי הגלילי")
             if (t.startswith(TITLES) and " " in t) or t in ONE_WORD or t in AFTER_AMAR:
                 idx.setdefault(t, set()).add(s["slug"])
             # the Zugot carry no title ("שמעון בן שטח", "שמעיה"): any of their names counts

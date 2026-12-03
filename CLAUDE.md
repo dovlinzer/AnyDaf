@@ -2355,7 +2355,7 @@ prefers the outline's list (no "?") and falls back to the guesses for older outl
 6 example's sages are `EXAMPLE_SAGES` in `outline_pass.py`. `panel(key)` shapes the list for the prototype,
 which shows it as a pop-out ("Sages" button). The shared renderer highlights the sages' names in
 the outline (`sages: [{aliases}]`, `onSage`): spellings are compared by a folded skeleton (R./Rabbi,
-ch/h, a final h, doubled letters, vowels dropped except a final one, "son of"/"bar R." -> "b"), and
+ch/h, a final h, doubled letters, vowels dropped except a final one, "son of"/"bar R." -> "b"), with a comma before the patronymic kept in the name ("Rabbi Eliezer, son of Rabbi Yosei HaGelili" is not R. Eliezer ben Hyrcanus; fixed 2026-12-03), and
 a trimmed match may drop a trailing ordinary word but never a patronymic or the name after a bare
 title (so "Rav Nachman bar Yitzchak" never links to Rav). A sage links once per daf, at the first
 mention (author's call, 2026-09-24; key terms too); Detailed and shiur bullets can hide, so
