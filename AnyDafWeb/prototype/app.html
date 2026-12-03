@@ -3330,7 +3330,8 @@ $('gVis').ondblclick=()=>{delete prefs.visw;savePrefs();setWidths()};
 $('gRail').ondblclick=()=>{delete prefs.railw;savePrefs();setWidths()};
 setWidths();
 // Start at the daf in the link, else where this reader left off, else the first outline.
-{const h=parseHash(),p=prefs.nav,o=DAFIM[0];
+// a first visit with no daf in the address opens on Bava Metzia 3 (Example), the worked example
+{const h=parseHash(),p=prefs.nav,o=DAFIM.find(d=>d.key==='bava_metzia_3_Example')||DAFIM[0];
  if(h)goDaf(h.t,h.n,h.v,{push:false});
  else if(p&&TR[p.t])goDaf(p.t,p.n,p.v,{push:false});
  else goDaf(o.tractate,Math.floor(o.daf),verLabel(o),{push:false})}
