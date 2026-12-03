@@ -7,7 +7,7 @@ type Gen = { dur: number; marks: number[]; focus: (number | string)[][] };
 const G = GEN as Record<string, Gen>;
 
 // rate: this beat's own speed (else the edit's); hold: seconds to hold its last frame
-export type Beat = { fadeIn?: number; textIn?: number; textOut?: number; capW?: number; capCenter?: boolean; kicker: string; caption: string; from?: number; to?: number; rate?: number; hold?: number; clip?: string; minW?: number };
+export type Beat = { voiceIn?: number; fadeIn?: number; textIn?: number; textOut?: number; capW?: number; capCenter?: boolean; kicker: string; caption: string; from?: number; to?: number; rate?: number; hold?: number; clip?: string; minW?: number };
 export const BEATS: Record<string, Beat> = {
   outline:      { kicker: "Study Outline", caption: "Every daf has a study outline. Open a section for its steps and the shiur's insights." },
   summary:      { kicker: "Study Outline", caption: "A summary of the whole daf, each point linked to its section." },
@@ -25,7 +25,7 @@ export const BEATS: Record<string, Beat> = {
   dafsync:      { kicker: "Study Outline", caption: "Tap a section, and the daf page goes there. Tap a passage on the daf, and the outline follows." },
   memory:       { kicker: "Quizzes & games", caption: "Or play term match: flip two cards to pair each term with its meaning.", rate: 1.4 },
   links:        { kicker: "Links to Tanakh, Shas and Halakha", caption: "Every passage on the daf links to its sources: the verses in Tanakh, parallels in Shas, and rulings in Rambam and Shulchan Arukh. Each opens in place, in its context.", rate: 1.35 },
-  xrefs:        { kicker: "Links to Tanakh, Shas and Halakha", caption: "Every line links to its sources: the verse in Tanakh, the parallels in Shas, the Rambam and Shulchan Arukh." },
+  xrefs:        { kicker: "Links to Tanakh, Shas and Halakha", caption: "Every line links to its sources: the verse in Tanakh, the parallels in Shas, Rambam and Shulchan Arukh." },
   dafpage:      { kicker: "Links to Tanakh, Shas and Halakha", caption: "On the daf page too, the sources in the margin. Tap a passage, and the outline goes there." },
   // a Gemara word (Jastrow), then a word from the verse the baraita quotes (BDB); a little slower than the rest
   // ---- round 2 (R_ takes, capture/round2.mjs): the feature clips ----
@@ -40,7 +40,7 @@ export const BEATS: Record<string, Beat> = {
   r_lk3:    { kicker: "Links in the Gemara", caption: "Tap a coin or a measure to see what it was worth, or how big it was.", clip: "R_links" },
   r_lk4:    { kicker: "Links in the Gemara", caption: "The links are on the printed daf too. Tap a term for its definition.", clip: "R_links" },
   r_words:  { kicker: "Every word", caption: "Right-click any word on the daf for its meaning and its dictionary entry: here, BDB at the verse being quoted.", clip: "R_words", hold: 0.8 },
-  r_src1:   { kicker: "Every source", caption: "Dots beside a line show its sources. Each opens in place: here, the Rambam in its chapter.", clip: "R_sources" },
+  r_src1:   { kicker: "Every source", caption: "Dots beside a line show its sources. Each opens in place: here, Rambam in its chapter.", clip: "R_sources" },
   r_src2:   { kicker: "Every source", caption: "A source in Shas opens too, with a link to go to that daf.", clip: "R_sources" },
   r_listen: { kicker: "Listen", caption: "Listen to the shiur, and the Gemara follows the line being read. A section pill jumps ahead.", clip: "R_listen" },
   r_ly1:    { kicker: "Arrange the page", caption: "The outline, charts, illustrations and diagrams are separate tools. Switch each on or off.", clip: "R_layouts" },
@@ -60,19 +60,19 @@ export const BEATS: Record<string, Beat> = {
   // ---- the daf at the center (A_ takes, capture/dafalone.mjs) ----
   a_print:  { kicker: "The daf", caption: "The printed daf. Its margins point to Tanakh, Shas, Rambam and Shulchan Arukh: the first hyperlinks.", clip: "A_print", rate: 1.0 },
   // one caption box from here to the answer: the question fades out before the linked page dissolves in, the answer after
-  a_what:   { kicker: "The daf", caption: "But what if it *really were* hyperlinked?", clip: "A_print", rate: 1.0, hold: 1.2, textOut: 1.2, capW: 820 },
+  a_what:   { kicker: "The daf", caption: "But what if it *really were* hyperlinked?", clip: "A_print", rate: 1.0, hold: 1.8, textOut: 1.2, capW: 820 },
   // the linked page dissolves in over the printed one
-  a_reveal: { kicker: "The daf", caption: "Well, now it is.", clip: "A_print", rate: 1.0, fadeIn: 1.2, textIn: 1.0, capW: 820, capCenter: true },
+  a_reveal: { kicker: "The daf", caption: "Well, now it is.", clip: "A_print", rate: 1.0, fadeIn: 1.2, textIn: 1.0, voiceIn: 1.1, capW: 820, capCenter: true },
   a_page:   { kicker: "The daf", caption: "The daf we know, as printed: Gemara, Rashi and Tosafot, and beside each line, its sources.", clip: "A_page", rate: 1.1 },
-  a_ein:    { kicker: "Ein Mishpat", caption: "Ein Mishpat, now as links: the Rambam and Shulchan Arukh open right on the page, in Hebrew and English.", clip: "A_ein" },
+  a_ein:    { kicker: "Ein Mishpat", caption: "Ein Mishpat, now as links: Rambam and Shulchan Arukh open right on the page, in Hebrew and English.", clip: "A_ein" },
   a_verse:  { kicker: "Torah Or", caption: "Torah Or: the verse the Gemara quotes, in its chapter, with its translation.", clip: "A_verse" },
   a_shas:   { kicker: "Mesoret HaShas", caption: "Mesoret HaShas: the parallel opens as its own daf, with the matching lines outlined.", clip: "A_shas" },
   a_shas2:  { kicker: "Mesoret HaShas", caption: "Or as text, from Sefaria.", clip: "A_shas" },
   a_tos:    { kicker: "Rashi & Tosafot", caption: "Even Rashi's and Tosafot's citations are links. See the very Gemara Tosafot is pointing to.", clip: "A_tosafot" },
   a_tos2:   { kicker: "Rashi & Tosafot", caption: "As the printed page, or as the text.", clip: "A_tosafot" },
-  a_sage:   { kicker: "Sages", caption: "Tap a sage's name on the daf: who he was, his teachers and his students.", clip: "A_links" },
+  a_sage:   { kicker: "Sages", caption: "Tap a sage's name on the daf and see who he was, his teachers and his students.", clip: "A_links" },
   a_term:   { kicker: "Terms", caption: "Tap a halakhic term for what it means, and how this daf uses it.", clip: "A_links" },
-  a_coin:   { kicker: "Weights, measures, coins", caption: "Tap a weight, a measure or a coin to see it.", clip: "A_links" },
+  a_coin:   { kicker: "Weights, measures, coins", caption: "Tap a weight, a measure or a coin, and see it and how it was used in Talmudic times.", clip: "A_links" },
   a_outline:{ kicker: "Study tools", caption: "When you want more, the study tools open as windows. An outline of the sugya…", clip: "A_outline" },
   a_dock:   { kicker: "Study tools", caption: "…and the visuals: open one over the daf, or dock it beside the daf.", clip: "A_visuals" },
   a_chart:  { kicker: "Charts", caption: "Charts set the cases side by side, each ruling marked.", clip: "A_visuals" },
@@ -132,7 +132,7 @@ export const beatScene = (spec0: string, rate: number, take?: string): Scene => 
   if (name === "chart" && parts.length === 1 && parts[0][1] - parts[0][0] < 4) b.caption = "Charts set the cases side by side.";
   const r = b.rate ?? rate, to = parts[parts.length - 1][1];
   return {
-    clip, kicker: b.kicker, caption: b.caption, ...(b.fadeIn ? { fadeIn: Math.round(b.fadeIn * 30) } : {}), ...(b.textIn ? { textIn: Math.round(b.textIn * 30) } : {}), ...(b.textOut ? { textOut: Math.round(b.textOut * 30) } : {}), ...(b.capW ? { capW: b.capW } : {}), ...(b.capCenter ? { capCenter: true } : {}),
+    clip, kicker: b.kicker, caption: b.caption, ...(b.fadeIn ? { fadeIn: Math.round(b.fadeIn * 30) } : {}), ...(b.textIn ? { textIn: Math.round(b.textIn * 30) } : {}), ...(b.textOut ? { textOut: Math.round(b.textOut * 30) } : {}), ...(b.capW ? { capW: b.capW } : {}), ...(b.capCenter ? { capCenter: true } : {}), ...(b.voiceIn != null ? { voiceIn: b.voiceIn } : {}),
     segs: [...parts.map(([from, t]) => ({ from, to: t, rate: r })),
       // a hold: the last frame, played very slowly
       ...(b.hold ? [{ from: to - 0.03, to, rate: 0.03 / b.hold }] : [])],

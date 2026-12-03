@@ -209,7 +209,7 @@ Most lookups open in a window on the page, so you never lose your place.
 
 **Margin sources.** Gemara lines show where they are cited elsewhere. [[show:marginpage|Show me on the daf]] [[show:margin|on the Gemara]]
 
-- **Halakha** (blue): the Rambam and Shulchan Arukh rulings, grouped by the words of the Gemara they rule on.
+- **Halakha** (blue): Rambam and Shulchan Arukh rulings, grouped by the words of the Gemara they rule on.
 - **Shas** (amber): parallel passages in other Gemarot, the Mishnah, Tosefta and Midrash.
 - **Verse:** the verses quoted on the line.
 
@@ -346,7 +346,7 @@ Add `?lang=he` or `?lang=en` to a link to open it in that language.
 6. **Fold the whole outline** to see the daf's argument as headings only, then open just the step you need.
 7. **Put the daf at the center** (Settings → Layout → Text) and open the outline, the visuals and the glossary as windows around it.
 8. **Two panes:** the daf page beside the Gemara, kept on the same line.
-9. **Margin sources open in place.** Read the Rambam or the parallel sugya without leaving the daf, and jump to that daf with one click.
+9. **Margin sources open in place.** Read Rambam or the parallel sugya without leaving the daf, and jump to that daf with one click.
 10. **The relationship map re-centers** on whichever sage you click, so you can walk from teacher to student across generations.
 11. **Chart icons have a key** under each chart. Shared outcomes (e.g. ½, ½) show each party's portion.
 12. **Daf links are shareable**, including the outline version (`/M`, `/H`) and language (`?lang=he`).

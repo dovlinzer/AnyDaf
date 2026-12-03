@@ -235,7 +235,7 @@ export const Demo: React.FC<{ fmt: Format; W: number; H: number; edit?: string; 
   return (
     <AbsoluteFill style={{ background: CREAM }}>
       {pieces.map((p, i) => {
-        const vin = Math.round((p.kind === "title" ? 0.3 : p.kind === "end" ? END_VOICE_IN : p.kind === "features" || p.kind === "topic" ? FEAT_VOICE_IN : VOICE_IN) * FPS);
+        const vin = Math.round((p.kind === "title" ? 0.3 : p.kind === "end" ? END_VOICE_IN : p.kind === "features" || p.kind === "topic" ? FEAT_VOICE_IN : p.scene?.voiceIn ?? VOICE_IN) * FPS);
         return <React.Fragment key={i}>
           <Sequence from={p.from} durationInFrames={p.len}>{i === 0 ? el(p) : <FadeIn n={p.scene?.fadeIn}>{el(p)}</FadeIn>}</Sequence>
           {voice && (dur[p.id] || 0) > 0 && <Sequence from={p.from + vin}><Audio src={staticFile(`${VOICES[edit].dir}/${VOICES[edit].file?.[p.id] ?? p.id}.wav`)} /></Sequence>}

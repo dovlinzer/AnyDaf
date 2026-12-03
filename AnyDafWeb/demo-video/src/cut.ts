@@ -12,6 +12,7 @@ export type Key = { t: number; x: number; y: number; w: number };
 export type Scene = {
   fadeIn?: number;   // frames this scene dissolves in over the one before (default XFADE)
   textIn?: number;   // frames into the scene before its caption text starts to fade in
+  voiceIn?: number;  // seconds into the scene before its narration starts (default VOICE_IN)
   capW?: number;     // 16:9: a fixed width for the caption box (px), so it doesn't change size between scenes
   capCenter?: boolean;   // 16:9: center the caption text in its box
   textOut?: number;  // frames before the scene's end by which its caption text has faded out
@@ -85,7 +86,7 @@ export type Voiced = { scenes: Scene[]; titleS: number; endS: number; ids: strin
 export function fitToVoice(scenes: Scene[], dur: Record<string, number>): Voiced {
   const ids = scenes.map((_, i) => "s" + (i + 1));
   const fitted = scenes.map((s, i) => {
-    const need = VOICE_IN + (dur[ids[i]] || 0) + VOICE_PAD, have = sceneFrames(s) / FPS;
+    const need = (s.voiceIn ?? VOICE_IN) + (dur[ids[i]] || 0) + VOICE_PAD, have = sceneFrames(s) / FPS;
     if (have >= need) return s;
     const k = have / need;   // slow every stretch of the scene by the same factor
     return { ...s, segs: s.segs.map((g) => ({ ...g, rate: g.rate * k })) };

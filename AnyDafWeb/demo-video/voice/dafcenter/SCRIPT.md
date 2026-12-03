@@ -10,15 +10,15 @@ Leave a real pause after **s2**: the linked page fades in before **s3**. Read th
 - **s1** (the printed daf): The printed daf. Its margins point to Tanakh, Shas, Rambam and Shulchan Arukh: the first hyperlinks.
 - **s2** (the question, over the printed page): But what if it really were hyperlinked?
 - **s3** (the linked page fades in): Well, now it is.
-- **s4** (Ein Mishpat): Ein Mishpat: the Rambam and the Shulchan Arukh open right on the page, in Hebrew and English.
+- **s4** (Ein Mishpat): Ein Mishpat: Rambam and Shulchan Arukh open right on the page, in Hebrew and English.
 - **s5** (Torah Or): Torah Or: the verse the Gemara quotes, in its chapter, with its translation.
 - **s6** (Mesoret HaShas, as a daf): Mesoret HaShas: the parallel opens as its own daf, with the matching lines outlined...
 - **s7** (Mesoret HaShas, as text): ...or as text, from Sefaria.
 - **s8** (a Tosafot reference): Even Rashi's and Tosafot's citations are links. Here is the very Gemara Tosafot is pointing to...
 - **s9** (the same, as text): ...as the printed page, or as the text.
-- **s10** (a sage): Tap a sage's name on the daf: who he was, his teachers, his students.
+- **s10** (a sage): Tap a sage's name on the daf and see who he was, his teachers, his students.
 - **s11** (a term): Tap a halakhic term for what it means, and how this daf uses it.
-- **s12** (a coin): Tap a weight, a measure or a coin, and see it.
+- **s12** (a coin): Tap a weight, a measure or a coin, and see it and how it was used in Talmudic times.
 - **s13** (the outline window): When you want more, the study tools open as windows. An outline of the sugya...
 - **s14** (the visuals window, docked): ...and the visuals: open one over the daf, or dock it beside the daf.
 - **s15** (a chart): Charts set the cases side by side, each ruling marked.
