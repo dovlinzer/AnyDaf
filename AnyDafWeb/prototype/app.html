@@ -1040,6 +1040,8 @@ function heLinks(he,en){
 const muOut=(html,seen)=>RTL?html:AnyDafMeasures.tag(html,'',seen);
 const FIRST_VISIT=(()=>{try{return !localStorage.getItem('adw')}catch(e){return false}})();
 const prefs=(()=>{try{return JSON.parse(localStorage.getItem('adw')||'{}')}catch(e){return {}}})();
+// a first visit opens on the daf at 250% (Fit is too small to read; it becomes readable around 200%)
+if(!prefs.layout&&!prefs.nav&&prefs.pageZoom==null)prefs.pageZoom=2.5;
 function savePrefs(){try{localStorage.setItem('adw',JSON.stringify(prefs))}catch(e){}}
 
 // ---------- interface language ----------
@@ -1565,8 +1567,10 @@ function fwFill(k){const w=FW[k];if(!w)return;const body=w.querySelector('.fwb')
   return `<button type="button" data-vk="${x}" aria-pressed="${fwKindOn(x)}"${n?'':` class="none" title="${esc(tr(NONE_TIP[x]))}"`}>${esc(tr(TOOL_LAB[x]))}</button>`}).join('')}</div><div class="fwvis"></div>`;
  body.querySelector('.toolrow').onclick=e=>{const b=e.target.closest('[data-vk]');if(!b)return;prefs.fwKinds[b.dataset.vk]=!fwKindOn(b.dataset.vk);savePrefs();fwFill('visuals');applyTools()};
  FWV[k]=AnyDafOutline.visuals(body.querySelector('.fwvis'),$('outline'),visOpts(kinds,tr(kinds.length?'Nothing to show with these on this daf.':'Switch one on above.')));
- if(current)FWV[k].mark(current,true,'auto')}
-function fwMarkCur(scroll){Object.entries(FWV).forEach(([k,v])=>{const w=FW[k];if(w&&!w.hidden)v.mark(current,scroll)})}
+ // at the daf's first section the window stays at its top (its switches and the first visual's heading in view)
+ if(current){const top=atFirst();FWV[k].mark(current,!top,'auto');if(top)body.scrollTop=0}}
+function fwMarkCur(scroll){const top=atFirst();Object.entries(FWV).forEach(([k,v])=>{const w=FW[k];if(w&&!w.hidden){v.mark(current,scroll&&!top);if(scroll&&top)w.querySelector('.fwb').scrollTop=0}})}
+const atFirst=()=>!!(D&&D.outline&&D.outline.sections&&D.outline.sections[0]&&D.outline.sections[0].id===current);
 // marks in the Gemara: at the first line of each section with a chart, illustration or diagram
 function fwMarks(){document.querySelectorAll('#text .fmk').forEach(x=>x.remove());if(!D||!D.outline||!secs.length)return;
  const at={};secs.forEach(s=>{if(s.a==null)return;const n=$('outline').querySelector(`.ado-node[data-id="${CSS.escape(s.id)}"]`);if(!n)return;
@@ -2365,7 +2369,7 @@ xrSetMode(prefs.xrMode||(prefs.xrefs===false?'off':'dots'));
 
 // ---------- size sliders (AnyTorah web's six steps) ----------
 const FONT_LEVELS=[-2,-1,0,2,4,6],FONT_LABELS=Object.fromEntries(Object.entries({'-2':'Smallest','-1':'Small','0':'Default','2':'Large','4':'Larger','6':'Largest'}).map(([k,v])=>[k,tr(v)]));
-const ZOOMS=[1,1.25,1.5,1.75,2,2.5];
+const ZOOMS=[1,1.25,1.5,1.75,2,2.5,3,3.5];
 const fontScale=l=>(15+2*l)/15;   // AnyTorah: px = base + 2 × level
 function slider(foot,{label,steps,names,value,onInput}){
  foot.innerHTML=`<span class="fa sm" aria-hidden="true">A</span><input type="range" min="0" max="${steps.length-1}" step="1" aria-label="${label}"><span class="fa lg" aria-hidden="true">A</span><span class="fl"></span>`;
@@ -2487,7 +2491,11 @@ const narrow=matchMedia('(max-width:860px)');
 const ENTRY_TEXT=!/italmud\./i.test(location.hostname);
 let phoneView=!prefs.layout?'text':'outline',textMoved=false,noOutline=false;
 // A first visit opens on Daf, the daf page in the middle, with Links in the text on (author, 2026-12-03)
-if(!prefs.layout&&!prefs.nav){prefs.layout='text';if(prefs.textLinks==null){prefs.textLinks=true;$('textLinksTog').checked=true}if(!prefs.pane)prefs.pane='page';savePrefs()}
+if(!prefs.layout&&!prefs.nav){prefs.layout='text';
+ // and with two windows open beside the daf: the outline on the left, the visuals on the right (just left of the tool strip)
+ {const t=Math.round(($('main').getBoundingClientRect().top||61)+84),h=Math.max(300,innerHeight-t-16),ow=Math.round(innerWidth*.22),vw=Math.round(innerWidth*.27);
+  prefs.fw=prefs.fw||{};prefs.fw.study={open:false};prefs.fw.outline={x:0,y:t,w:ow,h,open:true};prefs.fw.visuals={x:innerWidth-74-8-vw,y:t-24,w:vw,h:h+24,open:true}}
+ if(prefs.textLinks==null){prefs.textLinks=true;$('textLinksTog').checked=true}if(!prefs.pane)prefs.pane='page';savePrefs()}
 if(!prefs.layout){prefs.layout=prefs.nav||!ENTRY_TEXT?'both':'text';
  // italmud.com: the outline with the Gemara beside it, 40% of the width (author, 2026-10-16: 60/40)
  if(!ENTRY_TEXT&&!prefs.nav&&prefs.gemw==null)prefs.gemw=40;
