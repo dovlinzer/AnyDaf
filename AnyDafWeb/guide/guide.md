@@ -115,7 +115,7 @@ Choose *Text* under Settings → Layout → *What the page shows*, and the daf, 
 - **Visuals:** the charts, illustrations and sugya diagrams, each switched on or off at the top of the window. A visual shown there leaves the outline window, which keeps a mark in its place.
 - **Summary, Terms, Sages, Measures:** the daf's summary, its glossary, its sages, and the weights-and-measures reference.
 
-Drag a window by its header to move it, drag its corner to resize it, or dock it to the left or right edge. Small marks in the Gemara's left margin open the Visuals window at that section. Windows and their places are remembered.
+Drag a window by its header to move it, drag its corner to resize it, or dock it to the left or right edge. A docked window's inner edge drags to make it wider or narrower (up to most of the screen), and the daf makes room; double-click the edge to return it to a quarter of the screen. Small marks in the Gemara's left margin open the Visuals window at that section. Windows and their places are remembered.
 
 ![The daf at the center, with the Outline and Visuals windows open from the strip](img/textlayout.png)
 
