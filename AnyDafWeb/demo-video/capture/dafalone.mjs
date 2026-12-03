@@ -1,0 +1,202 @@
+// The daf at the center (December 2026): the classic page, its margin and Rashi/Tosafot references as live links,
+// sages, terms and measures linked on the printed page, then the study tools as windows. Clips are A_<name>.mp4.
+//   node capture/dafalone.mjs              all takes
+//   node capture/dafalone.mjs tosafot      just these
+import * as L from "./lib.mjs";
+
+const DAF = "#Bava_Metzia/3/Example";
+const C = { ms: 1000, pause: 250 };
+const FULL = [0, 0, 1600, 900];
+// the reader's settings for these takes: daf at the center, links in the text, Gemara references open as the daf page
+const SET = { layout: "text", pane: "page", textLinks: true, xrRefView: "page", xrMode: "dots", pgShut: false, pageZoom: 1, fw: {} };
+
+async function open() {
+  const s = await L.open();
+  await s.ctx.addInitScript((set) => { try { const p = JSON.parse(localStorage.getItem("adw") || "{}");
+    if (!sessionStorage.getItem("daSet")) { Object.assign(p, set); localStorage.setItem("adw", JSON.stringify(p)); sessionStorage.setItem("daSet", "1"); } } catch (e) {} }, SET);
+  return s;
+}
+async function ready(s, hash = DAF, amud = "3a") {
+  await L.load(s, hash);
+  await s.page.evaluate((am) => { Object.keys(FW).forEach((k) => fwClose(k)); showAmud(am); }, amud);
+  await L.sleep(3500);
+}
+// zoom the daf page in steps (the slider's own steps), keeping the middle of the view in place
+async function zoomTo(s, z, step = 260) {
+  for (const v of [1, 1.25, 1.5, 1.75, 2, 2.5].filter((v) => v <= z)) {
+    await s.page.evaluate((v) => { prefs.pageZoom = v; applyPage(v); if (typeof gemSlider !== "undefined" && gemSlider) gemSlider.set(v); }, v);
+    await L.sleep(step);
+  }
+}
+// scroll the daf page so a point of the page (fractions of its width and height) sits at (cx, cy) of the view, smoothly
+async function pageTo(s, fx, fy, ms = 1200, cy = 0.5, cx = 0.5) {
+  await s.page.evaluate(async ({ fx, fy, ms, cx, cy }) => {
+    const pi = $("pageImg"), r = $("pageEl").getBoundingClientRect(), pr = pi.getBoundingClientRect();
+    const dx = r.left + fx * r.width - (pr.left + pr.width * cx), dy = r.top + fy * r.height - (pr.top + pr.height * cy);
+    const x0 = pi.scrollLeft, y0 = pi.scrollTop, t0 = performance.now();
+    const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    await new Promise((res) => { const f = (now) => { const t = Math.min(1, (now - t0) / ms); pi.scrollLeft = x0 + dx * ease(t); pi.scrollTop = y0 + dy * ease(t); t < 1 ? requestAnimationFrame(f) : res(); }; requestAnimationFrame(f); });
+  }, { fx, fy, ms, cx, cy });
+}
+// a linked word on the page (PLK: s sage, t term, m measure, r reference), by kind and an optional value test
+const linkPt = (s, k, v) => s.page.evaluate(({ k, v }) => {
+  const b = PLK.find((x) => x.k === k && (v == null || String(x.v).startsWith(v))); if (!b) return null;
+  const r = $("pageEl").getBoundingClientRect(); return { fx: b.x + b.w / 2, fy: b.y + b.h / 2, x: r.left + (b.x + b.w / 2) * r.width, y: r.top + (b.y + b.h / 2) * r.height };
+}, { k, v });
+async function tapLink(s, k, v, hold = 1200) {
+  let b = await linkPt(s, k, v); if (!b) { console.log("  no link", k, v); return false; }
+  await pageTo(s, b.fx, b.fy, 1100, 0.45); await L.sleep(300);
+  b = await linkPt(s, k, v);
+  await L.focus(s, [b.x - 360, b.y - 200, 720, 400]);   // move in on the underlined word
+  await L.glide(s, [b.x, b.y], 1000); await L.sleep(hold);
+  L.mark(s, `tap ${k} ${v ?? ""}`);
+  await s.page.mouse.down(); await L.sleep(70); await s.page.mouse.up();
+  return true;
+}
+const closeAll = (s) => s.page.evaluate(() => { document.querySelectorAll("dialog.xsrc[open]").forEach((d) => d.close()); ["gwin", "swin"].forEach((i) => { $(i).hidden = true; });
+  document.querySelectorAll(".mpop,.sgx").forEach((x) => x.remove()); });
+async function marginLink(s, ref) {
+  const a = s.page.locator(`#pageImg a[data-ref^="${ref}"]`).first();
+  await a.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "smooth" })); await L.sleep(1300);
+  return a;
+}
+async function dialogHold(s, ms = 3000) { await L.sleep(800); await L.focus(s, "dialog.xsrc[open]", { pad: 20 }); await L.sleep(ms); }
+async function toText(s, ms = 3500) {
+  const b = s.page.locator('dialog.xsrc[open] .xsrc-view button[data-v="text"]');
+  if (await b.count()) { await L.click(s, b, C); await L.sleep(ms); }
+}
+async function closeDialog(s) { await L.click(s, s.page.locator("dialog.xsrc[open] .xsrc-close"), { ms: 700, pause: 200 }); await L.sleep(600); }
+
+const TAKES = {
+  // the daf we know: the whole page, then closer, the sources beside their lines
+  async page(s) {
+    await ready(s);
+    await L.record(s, "A_page", async () => {
+      await L.focus(s, FULL); await L.glide(s, [760, 500], 1200); await L.sleep(2500);
+      await zoomTo(s, 1.75); await L.sleep(400);
+      await pageTo(s, 0.5, 0.12, 900, 0.3); await L.sleep(600);
+      await L.focus(s, [300, 120, 1150, 760]); await L.sleep(600);
+      await pageTo(s, 0.62, 0.45, 5000, 0.5); await L.sleep(1500);
+    });
+  },
+  // Ein Mishpat: the Rambam and Shulchan Arukh beside a line, opened in place, with the English
+  async ein(s) {
+    await ready(s); await zoomTo(s, 1.75, 50); await pageTo(s, 0.6, 0.15, 10, 0.3); await L.sleep(800);
+    await L.record(s, "A_ein", async () => {
+      await L.focus(s, FULL); await L.sleep(800);
+      const a = await marginLink(s, "Mishneh Torah, Plaintiff and Defendant 9:7");
+      await L.glide(s, a, 900); await L.sleep(900);
+      await L.click(s, a, { ms: 300, pause: 200 });
+      await dialogHold(s, 4200);
+      await L.glide(s, s.page.locator("dialog.xsrc[open] .xsrc-body"), 700);
+      for (let i = 0; i < 12; i++) { await s.page.mouse.wheel(0, 30); await L.sleep(70); }
+      await L.sleep(1800);
+      await closeDialog(s); await L.focus(s, FULL);
+      const sa = await marginLink(s, "Shulchan Arukh, Choshen Mishpat 91:1");
+      await L.click(s, sa, C); await dialogHold(s, 3800);
+    });
+  },
+  // Torah Or: a verse the Gemara quotes, opened in its chapter (Bava Metzia 2a)
+  async verse(s) {
+    await ready(s, "#Bava_Metzia/2", "2a"); await zoomTo(s, 1.75, 50); await L.sleep(600);
+    await L.record(s, "A_verse", async () => {
+      await L.focus(s, FULL);
+      const a = await marginLink(s, "Deuteronomy 22:3");
+      await L.glide(s, a, 1000); await L.sleep(900);
+      await L.click(s, a, { ms: 300, pause: 200 });
+      await dialogHold(s, 4500);
+    });
+  },
+  // Mesoret HaShas: a parallel in another tractate opens as its own page, the line outlined; then as text
+  async shas(s) {
+    await ready(s); await zoomTo(s, 1.75, 50); await pageTo(s, 0.6, 0.2, 10, 0.3); await L.sleep(800);
+    await L.record(s, "A_shas", async () => {
+      await L.focus(s, FULL);
+      const a = await marginLink(s, "Bava Batra 94b");
+      await L.glide(s, a, 1000); await L.sleep(900);
+      await L.click(s, a, { ms: 300, pause: 200 });
+      await dialogHold(s, 5000);
+      await toText(s, 4000);
+    });
+  },
+  // Rashi and Tosafot's own references: a Tosafot citing Shevuot 40b, underlined on the page; the page it means, then its text
+  async tosafot(s) {
+    await ready(s, DAF, "3b"); await zoomTo(s, 1.75, 50); await L.sleep(800);
+    await L.record(s, "A_tosafot", async () => {
+      await L.focus(s, FULL);
+      if (!(await tapLink(s, "r", "Shevuot 40b", 2000))) return;
+      await dialogHold(s, 5000);
+      await toText(s, 4000);
+    });
+  },
+  // a sage, a term and a coin, linked on the printed page
+  async links(s) {
+    await ready(s); await zoomTo(s, 1.75, 50); await L.sleep(800);
+    await L.record(s, "A_links", async () => {
+      await L.focus(s, FULL);
+      if (await tapLink(s, "s", null)) { await L.sleep(900); await L.focus(s, "#swin", { pad: 20 }); await L.sleep(2600);
+        const rel = s.page.locator("#swin .relbtn[data-rel]").first();
+        if (await rel.count()) { await L.click(s, rel, C); await L.sleep(800); await L.focus(s, ".sgx", { pad: 10 }); await L.sleep(3000); } }
+      await closeAll(s); await L.focus(s, FULL); await L.sleep(500);
+      if (await tapLink(s, "t", null)) { await L.sleep(900); await L.focus(s, "#gwin", { pad: 20 }); await L.sleep(3600); }
+      await closeAll(s); await L.focus(s, FULL); await L.sleep(500);
+      if (await tapLink(s, "m", "maneh")) { await L.sleep(900); await L.focus(s, ".mpop", { pad: 20 }); await L.sleep(3800); }
+    });
+  },
+  // the study tools as windows: the outline, briefly
+  async outline(s) {
+    await ready(s); await zoomTo(s, 1.5, 50); await L.sleep(600);
+    await L.record(s, "A_outline", async () => {
+      await L.focus(s, FULL); await L.sleep(600);
+      await L.glide(s, s.page.locator("#frail"), 900); await L.sleep(800);
+      await L.click(s, s.page.locator('#frail [data-fw="outline"]'), C); await L.sleep(1500);
+      const w = s.page.locator(".fwin.fw-outline");
+      await L.glide(s, w, 800);
+      for (let i = 0; i < 16; i++) { await s.page.mouse.wheel(0, 40); await L.sleep(80); }
+      await L.sleep(2200);
+    });
+  },
+  // the Visuals window, docked: a chart, an illustration, then a sugya diagram clicked through, box by box
+  async visuals(s) {
+    await ready(s); await zoomTo(s, 1.75, 50); await L.sleep(600);
+    await s.page.evaluate(() => { prefs.fwKinds = { charts: true, ills: false, diagrams: false }; savePrefs(); });
+    const W = ".fwin.fw-visuals", kind = (k) => s.page.locator(`${W} .toolrow [data-vk="${k}"]`);
+    await L.record(s, "A_visuals", async () => {
+      await L.focus(s, FULL); await L.sleep(500);
+      await L.click(s, s.page.locator('#frail [data-fw="visuals"]'), C); await L.sleep(1200);
+      await L.click(s, s.page.locator(`${W} .fwh button[data-d="left"]`), C); await L.sleep(1500);
+      // the chart
+      const ch = s.page.locator(`${W} .ado-chartw`).first();
+      await ch.evaluate((el) => el.scrollIntoView({ block: "start" })); await L.sleep(800);
+      const b = await ch.boundingBox();
+      await L.glide(s, [b.x + 60, b.y + 90], 900); await L.sleep(800);
+      await L.glide(s, [b.x + b.width - 50, b.y + 90], 1800); await L.sleep(800);
+      await L.glide(s, [b.x + b.width - 50, b.y + b.height * 0.7], 1500); await L.sleep(1400);
+      // the illustration
+      await L.click(s, kind("charts"), C); await L.click(s, kind("ills"), C); await L.sleep(1500);
+      const il = s.page.locator(`${W} .ado-ill`).first();
+      await il.evaluate((el) => el.scrollIntoView({ block: "start" })); await L.sleep(1800);
+      await L.glide(s, il, 900); await L.sleep(2400);
+      // the diagram: R. Yosi's column, then the Rabbis', each box lighting its line on the daf in its own color
+      await L.click(s, kind("ills"), C); await L.click(s, kind("diagrams"), C); await L.sleep(1500);
+      const dg = s.page.locator(`${W} .ado-diagram`).first();
+      await dg.evaluate((el) => el.scrollIntoView({ block: "start" })); await L.sleep(2500);
+      const box = (sel) => dg.locator(sel).first();
+      for (const sel of ['.ado-dk-position[data-line="3a.6"]', '.ado-dk-challenge[data-line="3a.6"]', '.ado-dk-defense[data-line="3a.7"]',
+                         '.ado-dk-position[data-line="3a.4"]', '.ado-dk-challenge[data-line="3a.4"]', '.ado-dk-defense[data-line="3a.5"]']) {
+        const bx = box(sel); if (!(await bx.count())) { console.log("  no box", sel); continue; }
+        await bx.evaluate((el) => el.scrollIntoView({ block: "nearest" }));
+        await L.click(s, bx, { ms: 800, pause: 200 }); await L.sleep(2300);
+      }
+      await L.sleep(1200);
+    });
+  },
+};
+
+const want = process.argv.slice(2);
+for (const [k, fn] of Object.entries(TAKES)) {
+  if (want.length && !want.includes(k)) continue;
+  const s = await open();
+  console.log(k);
+  try { await fn(s); await L.still(s, `A_${k}_end`); } catch (e) { console.log("  FAILED:", e.message.split("\n")[0]); await L.still(s, `A_${k}_fail`); } finally { await s.browser.close(); }
+}

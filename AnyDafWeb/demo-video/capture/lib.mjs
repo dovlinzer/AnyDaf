@@ -139,6 +139,7 @@ export async function record(s, name, fn, { fps = 30 } = {}) {
   const out = path.join(ROOT, "public", "clips", `${name}.mp4`); fs.mkdirSync(path.dirname(out), { recursive: true });
   const r = spawnSync("ffmpeg", ["-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", "list.txt", "-vf", `fps=${fps},scale=trunc(iw/2)*2:trunc(ih/2)*2,format=yuv420p`, "-c:v", "libx264", "-preset", "slow", "-crf", "14", out], { cwd: dir });
   if (r.status) throw new Error(r.stderr.toString());
+  fs.rmSync(dir, { recursive: true, force: true });   // the frames are only for the encode (a take's frames run to ~1 GB)
   const off = frames.length ? frames[0].t - t0 : 0;   // the clip starts at the first frame
   fs.writeFileSync(out.replace(/\.mp4$/, ".marks.json"), JSON.stringify(s.marks.map(([l, t]) => [l, +(t - off).toFixed(2)]), null, 1));
   fs.writeFileSync(out.replace(/\.mp4$/, ".cam.json"), JSON.stringify(s.focus.map(([t, ...r]) => [+(t - off).toFixed(2), ...r])));

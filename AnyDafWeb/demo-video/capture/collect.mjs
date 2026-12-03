@@ -5,7 +5,7 @@ import path from "node:path";
 import { ROOT } from "./lib.mjs";
 
 const dir = path.join(ROOT, "public", "clips"), out = {};
-for (const f of fs.readdirSync(dir).filter((f) => /^[CR]_.*\.mp4$/.test(f)).sort()) {
+for (const f of fs.readdirSync(dir).filter((f) => /^[CRA]_.*\.mp4$/.test(f)).sort()) {
   const name = f.replace(/\.mp4$/, ""), rd = (ext) => { try { return JSON.parse(fs.readFileSync(path.join(dir, name + ext), "utf8")); } catch { return []; } };
   const marks = rd(".marks.json"), end = marks.find((m) => m[0] === "end");
   out[name] = { dur: end ? end[1] : 0, marks: marks.filter((m) => m[0] !== "end").map((m) => m[1]), focus: rd(".cam.json") };

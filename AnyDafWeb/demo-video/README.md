@@ -64,3 +64,9 @@ The 90-second overview (`overview` in `src/calm.ts`) is narrated: script `voice/
 `voice/overview/lines.json`). The current track is a draft in the Mac's voice (Samantha). Record the real lines, then
 `python3 voice/import.py <folder> --edit overview` and `node tools/render.mjs overview`. The end card's word timing is
 set by hand in `public/voice/overview/durations.json` (`end_beats`); recheck it after a new recording.
+
+The daf at the center (`dafcenter`, ~2:15, silent with captions): takes `capture/dafalone.mjs` (A_*: the classic
+page, Ein Mishpat, Torah Or on Bava Metzia 2a, Mesoret HaShas, a Tosafot reference, a sage, a term and a coin on the
+printed page, then the Outline and Visuals windows with a sugya diagram clicked down its columns). Render:
+`node tools/render.mjs --silent dafcenter`. The recorder now deletes each take's raw frames after encoding (they ran
+to ~1 GB a take and filled the disk).

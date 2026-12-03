@@ -57,6 +57,22 @@ export const BEATS: Record<string, Beat> = {
   o_dg2:    { kicker: "Sugya diagrams", caption: "Click any step, and the daf shows you where it's said.", clip: "R_diagrams" },
   o_links:  { kicker: "Links in the Gemara", caption: "Tap a sage to learn who he was. Tap a coin to see what it was worth. Right in the text.", clip: "R_links" },
   o_listen: { kicker: "Listen", caption: "Listen to the shiur, and the text follows along.", clip: "R_listen" },
+  // ---- the daf at the center (A_ takes, capture/dafalone.mjs) ----
+  a_page:   { kicker: "The daf", caption: "The daf we know, as printed: Gemara, Rashi and Tosafot, and beside each line, its sources.", clip: "A_page", rate: 1.1 },
+  a_ein:    { kicker: "Ein Mishpat", caption: "Ein Mishpat, now as links: the Rambam and Shulchan Arukh open right on the page, in Hebrew and English.", clip: "A_ein" },
+  a_verse:  { kicker: "Torah Or", caption: "Torah Or: the verse the Gemara quotes, in its chapter, with its translation.", clip: "A_verse" },
+  a_shas:   { kicker: "Mesoret HaShas", caption: "Mesoret HaShas: the parallel opens as its own daf, with the matching lines outlined.", clip: "A_shas" },
+  a_shas2:  { kicker: "Mesoret HaShas", caption: "Or as text, from Sefaria.", clip: "A_shas" },
+  a_tos:    { kicker: "Rashi & Tosafot", caption: "Even Rashi's and Tosafot's citations are links. See the very Gemara Tosafot is pointing to.", clip: "A_tosafot" },
+  a_tos2:   { kicker: "Rashi & Tosafot", caption: "As the printed page, or as the text.", clip: "A_tosafot" },
+  a_sage:   { kicker: "Sages", caption: "Tap a sage's name on the daf: who he was, his teachers and his students.", clip: "A_links" },
+  a_term:   { kicker: "Terms", caption: "Tap a halakhic term for what it means, and how this daf uses it.", clip: "A_links" },
+  a_coin:   { kicker: "Weights, measures, coins", caption: "Tap a weight, a measure or a coin to see it.", clip: "A_links" },
+  a_outline:{ kicker: "Study tools", caption: "When you want more, the study tools open as windows beside the daf. An outline of the sugya…", clip: "A_outline" },
+  a_chart:  { kicker: "Charts", caption: "…charts that set the cases side by side, each ruling marked…", clip: "A_visuals" },
+  a_ill:    { kicker: "Illustrations", caption: "…illustrations that put the case in front of you…", clip: "A_visuals" },
+  a_dg1:    { kicker: "Sugya diagrams", caption: "…and every sugya, mapped: its positions, challenges and defenses.", clip: "A_visuals" },
+  a_dg2:    { kicker: "Sugya diagrams", caption: "Click down a column, and the daf follows, line by line, each step in its own color.", clip: "A_visuals", rate: 1.1 },
   words:        { kicker: "Word Definitions", caption: "Right-click a line on the daf, then tap any word for its meaning and its entry in the dictionary: Jastrow for the Gemara, BDB for a verse.", rate: 1.2, hold: 0.8 },
 };
 
@@ -145,3 +161,8 @@ export const FEATURE_CLIPS: Record<string, Edit> = {
 Object.assign(CALM, FEATURE_CLIPS);
 // the overview: voice lines title, s1..s7, end (voice/overview/SCRIPT.md); public/voice/overview
 CALM.overview = { ...edit(["o_open@0.3-3.6,10.2-21.0", "o_chart@0.5-11.5", "o_ill@0.5-8.3", "o_dg1@0.3-10.9", "o_dg2@10.9-23.8", "o_links@11.4-20.6,23.2-29.0", "o_listen@4.5-20.2"], 1.15, 2.6, 5.6, false, 0.8), words: REACH };
+
+// ---- the daf at the center: about two minutes, the classic page fully linked, then the tools as windows ----
+CALM.dafcenter = clip(["a_page@0.3-13.6", "a_ein@0.3-22.5", "a_verse@0.3-9.3", "a_shas@0.3-11.3", "a_shas2@11.3-15.4",
+  "a_tos@0.3-11.7", "a_tos2@11.7-15.7", "a_sage@0.3-16.5", "a_term@16.5-25.2", "a_coin@25.2-30.1",
+  "a_outline@1.0-9.7", "a_chart@0.5-15.6", "a_ill@15.6-26.8", "a_dg1@26.8-35.6", "a_dg2@35.6-53.6"], "The Classic Daf,\nFully Linked", 1.3);
