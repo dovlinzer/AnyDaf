@@ -23,7 +23,7 @@ async function ready(s, hash = DAF, amud = "3a") {
 }
 // zoom the daf page in steps (the slider's own steps), keeping the middle of the view in place
 async function zoomTo(s, z, step = 260) {
-  for (const v of [1, 1.25, 1.5, 1.75, 2, 2.5].filter((v) => v <= z)) {
+  for (const v of [1, 1.25, 1.5, 1.75, 2, 2.5, z].filter((v, i, a) => v <= z && a.indexOf(v) === i)) {
     await s.page.evaluate((v) => { prefs.pageZoom = v; applyPage(v); if (typeof gemSlider !== "undefined" && gemSlider) gemSlider.set(v); }, v);
     await L.sleep(step);
   }
@@ -32,7 +32,7 @@ async function zoomTo(s, z, step = 260) {
 async function pageTo(s, fx, fy, ms = 1200, cy = 0.5, cx = 0.5) {
   await s.page.evaluate(async ({ fx, fy, ms, cx, cy }) => {
     const pi = $("pageImg"), r = $("pageEl").getBoundingClientRect(), pr = pi.getBoundingClientRect();
-    const dx = r.left + fx * r.width - (pr.left + pr.width * cx), dy = r.top + fy * r.height - (pr.top + pr.height * cy);
+    const dx = r.left + fx * r.width - (pr.left + pr.width * cx), dy = fy == null ? 0 : r.top + fy * r.height - (pr.top + pr.height * cy);
     const x0 = pi.scrollLeft, y0 = pi.scrollTop, t0 = performance.now();
     const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
     await new Promise((res) => { const f = (now) => { const t = Math.min(1, (now - t0) / ms); pi.scrollLeft = x0 + dx * ease(t); pi.scrollTop = y0 + dy * ease(t); t < 1 ? requestAnimationFrame(f) : res(); }; requestAnimationFrame(f); });
@@ -68,6 +68,22 @@ async function toText(s, ms = 3500) {
 async function closeDialog(s) { await L.click(s, s.page.locator("dialog.xsrc[open] .xsrc-close"), { ms: 700, pause: 200 }); await L.sleep(600); }
 
 const TAKES = {
+  // the printed daf with nothing added (our marks hidden), then the same page with its links
+  async print(s) {
+    await ready(s); await L.sleep(500);
+    const HIDE = "#pageLay,#pageMg,#pageDots,#pageXr,.pgxr,.pgmg,.pgdots{visibility:hidden!important}";
+    await s.page.evaluate((css) => { const st = document.createElement("style"); st.id = "__print"; st.textContent = css; document.head.append(st); }, HIDE);
+    const pg = async (pad = 10) => { const b = await s.page.locator("#pageEl").boundingBox(); return [b.x - pad, b.y - pad, b.width + 2 * pad, b.height + 2 * pad]; };
+    await L.record(s, "A_print", async () => {
+      await L.focus(s, await pg()); await L.glide(s, [1500, 860], 10); await L.sleep(3500);
+      // closer: the Ein Mishpat column and the margins
+      await zoomTo(s, 1.75, 300); await pageTo(s, 0.2, 0.2, 1200, 0.4); await L.sleep(400);
+      await L.focus(s, [300, 120, 1150, 760]); await L.sleep(3800);
+      // the same page, linked
+      await s.page.evaluate(() => document.getElementById("__print").remove()); L.mark(s, "reveal");
+      await L.sleep(1200); await pageTo(s, 0.55, 0.35, 2600, 0.45); await L.sleep(2500);
+    });
+  },
   // the daf we know: the whole page, then closer, the sources beside their lines
   async page(s) {
     await ready(s);
@@ -156,37 +172,43 @@ const TAKES = {
       await L.sleep(2200);
     });
   },
-  // the Visuals window, docked: a chart, an illustration, then a sugya diagram clicked through, box by box
+  // the Visuals window at half the screen: a chart, an illustration, then a sugya diagram clicked down its columns
   async visuals(s) {
-    await ready(s); await zoomTo(s, 1.75, 50); await L.sleep(600);
-    await s.page.evaluate(() => { prefs.fwKinds = { charts: true, ills: false, diagrams: false }; savePrefs(); });
+    await ready(s); await L.sleep(600);
+    await s.page.evaluate(() => { prefs.fwKinds = { charts: true, ills: false, diagrams: false }; prefs.fw = { ...(prefs.fw || {}), visuals: { x: 8, y: 104, w: 790, h: 742 } }; savePrefs(); });
+    await zoomTo(s, 3.2, 50);
     const W = ".fwin.fw-visuals", kind = (k) => s.page.locator(`${W} .toolrow [data-vk="${k}"]`);
+    // the Gemara column in the right half of the screen, beside the window
+    const keepRight = (ms = 600) => pageTo(s, 0.5, null, ms, null, 0.74);
+    // an element of the window, scrolled to `frac` of the way down the window (above the captions)
+    const place = (loc, frac = 0.3) => loc.evaluate((el, frac) => { const sc = el.closest(".fwb") || el.parentElement;
+      let p = el; while (p && p !== document.body) { if (p.scrollHeight > p.clientHeight + 4 && getComputedStyle(p).overflowY !== "visible") break; p = p.parentElement; }
+      const box = p.getBoundingClientRect(), r = el.getBoundingClientRect(); p.scrollTop += r.top - (box.top + box.height * frac); }, frac);
     await L.record(s, "A_visuals", async () => {
-      await L.focus(s, FULL); await L.sleep(500);
-      await L.click(s, s.page.locator('#frail [data-fw="visuals"]'), C); await L.sleep(1200);
-      await L.click(s, s.page.locator(`${W} .fwh button[data-d="left"]`), C); await L.sleep(1500);
+      await L.focus(s, FULL); await keepRight(10); await L.sleep(600);
+      await L.click(s, s.page.locator('#frail [data-fw="visuals"]'), C); await L.sleep(1800);
       // the chart
       const ch = s.page.locator(`${W} .ado-chartw`).first();
-      await ch.evaluate((el) => el.scrollIntoView({ block: "start" })); await L.sleep(800);
+      await place(ch, 0.04); await L.sleep(900);
       const b = await ch.boundingBox();
-      await L.glide(s, [b.x + 60, b.y + 90], 900); await L.sleep(800);
-      await L.glide(s, [b.x + b.width - 50, b.y + 90], 1800); await L.sleep(800);
-      await L.glide(s, [b.x + b.width - 50, b.y + b.height * 0.7], 1500); await L.sleep(1400);
+      await L.glide(s, [b.x + 80, b.y + 90], 900); await L.sleep(800);
+      await L.glide(s, [b.x + b.width - 60, b.y + 90], 1800); await L.sleep(800);
+      await L.glide(s, [b.x + b.width - 60, Math.min(b.y + b.height * 0.6, 640)], 1500); await L.sleep(1400);
       // the illustration
       await L.click(s, kind("charts"), C); await L.click(s, kind("ills"), C); await L.sleep(1500);
       const il = s.page.locator(`${W} .ado-ill`).first();
-      await il.evaluate((el) => el.scrollIntoView({ block: "start" })); await L.sleep(1800);
-      await L.glide(s, il, 900); await L.sleep(2400);
+      await place(il, 0.04); await L.sleep(1500);
+      await L.glide(s, il, 900); await L.sleep(2600);
       // the diagram: R. Yosi's column, then the Rabbis', each box lighting its line on the daf in its own color
       await L.click(s, kind("ills"), C); await L.click(s, kind("diagrams"), C); await L.sleep(1500);
       const dg = s.page.locator(`${W} .ado-diagram`).first();
-      await dg.evaluate((el) => el.scrollIntoView({ block: "start" })); await L.sleep(2500);
-      const box = (sel) => dg.locator(sel).first();
+      await place(dg, 0.02); await L.sleep(3000);
       for (const sel of ['.ado-dk-position[data-line="3a.6"]', '.ado-dk-challenge[data-line="3a.6"]', '.ado-dk-defense[data-line="3a.7"]',
                          '.ado-dk-position[data-line="3a.4"]', '.ado-dk-challenge[data-line="3a.4"]', '.ado-dk-defense[data-line="3a.5"]']) {
-        const bx = box(sel); if (!(await bx.count())) { console.log("  no box", sel); continue; }
-        await bx.evaluate((el) => el.scrollIntoView({ block: "nearest" }));
-        await L.click(s, bx, { ms: 800, pause: 200 }); await L.sleep(2300);
+        const bx = dg.locator(sel).first(); if (!(await bx.count())) { console.log("  no box", sel); continue; }
+        await place(bx, 0.32); await L.sleep(300);
+        await L.click(s, bx, { ms: 800, pause: 200 }); await L.sleep(500);
+        await keepRight(500); await L.sleep(1900);
       }
       await L.sleep(1200);
     });

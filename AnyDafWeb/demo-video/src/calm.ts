@@ -58,6 +58,8 @@ export const BEATS: Record<string, Beat> = {
   o_links:  { kicker: "Links in the Gemara", caption: "Tap a sage to learn who he was. Tap a coin to see what it was worth. Right in the text.", clip: "R_links" },
   o_listen: { kicker: "Listen", caption: "Listen to the shiur, and the text follows along.", clip: "R_listen" },
   // ---- the daf at the center (A_ takes, capture/dafalone.mjs) ----
+  a_print:  { kicker: "The printed daf", caption: "The printed daf. Its margins point to Tanakh, Shas, Rambam and Shulchan Arukh: the first hyperlinks.", clip: "A_print", rate: 1.0 },
+  a_reveal: { kicker: "The daf, linked", caption: "What if they really were links? Now they are.", clip: "A_print", rate: 1.0 },
   a_page:   { kicker: "The daf", caption: "The daf we know, as printed: Gemara, Rashi and Tosafot, and beside each line, its sources.", clip: "A_page", rate: 1.1 },
   a_ein:    { kicker: "Ein Mishpat", caption: "Ein Mishpat, now as links: the Rambam and Shulchan Arukh open right on the page, in Hebrew and English.", clip: "A_ein" },
   a_verse:  { kicker: "Torah Or", caption: "Torah Or: the verse the Gemara quotes, in its chapter, with its translation.", clip: "A_verse" },
@@ -163,6 +165,6 @@ Object.assign(CALM, FEATURE_CLIPS);
 CALM.overview = { ...edit(["o_open@0.3-3.6,10.2-21.0", "o_chart@0.5-11.5", "o_ill@0.5-8.3", "o_dg1@0.3-10.9", "o_dg2@10.9-23.8", "o_links@11.4-20.6,23.2-29.0", "o_listen@4.5-20.2"], 1.15, 2.6, 5.6, false, 0.8), words: REACH };
 
 // ---- the daf at the center: about two minutes, the classic page fully linked, then the tools as windows ----
-CALM.dafcenter = clip(["a_page@0.3-13.6", "a_ein@0.3-22.5", "a_verse@0.3-9.3", "a_shas@0.3-11.3", "a_shas2@11.3-15.4",
+CALM.dafcenter = clip(["a_print@0.3-10.0", "a_reveal@10.0-16.4", "a_ein@0.3-7.5,8.5-22.5", "a_verse@0.3-9.3", "a_shas@0.3-11.3", "a_shas2@11.3-15.4",
   "a_tos@0.3-11.7", "a_tos2@11.7-15.7", "a_sage@0.3-16.5", "a_term@16.5-25.2", "a_coin@25.2-30.1",
-  "a_outline@1.0-9.7", "a_chart@0.5-15.6", "a_ill@15.6-26.8", "a_dg1@26.8-35.6", "a_dg2@35.6-53.6"], "The Classic Daf,\nFully Linked", 1.3);
+  "a_outline@1.0-9.7", "a_chart@0.5-13.4", "a_ill@13.4-24.5", "a_dg1@24.5-30.5", "a_dg2@30.5-57.2"], "The Classic Daf,\nFully Linked", 1.3);
