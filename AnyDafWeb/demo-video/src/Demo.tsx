@@ -214,9 +214,9 @@ const TopicCard: React.FC<{ fmt: Format; text: string }> = ({ fmt, text }) => {
 };
 
 // a cross-fade in at the start of each piece after the first
-const FadeIn: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+const FadeIn: React.FC<{ children: React.ReactNode; n?: number }> = ({ children, n = XFADE }) => {
   const f = useCurrentFrame();
-  return <AbsoluteFill style={{ opacity: interpolate(f, [0, XFADE], [0, 1], { extrapolateRight: "clamp" }) }}>{children}</AbsoluteFill>;
+  return <AbsoluteFill style={{ opacity: interpolate(f, [0, n], [0, 1], { extrapolateRight: "clamp" }) }}>{children}</AbsoluteFill>;
 };
 
 export const Demo: React.FC<{ fmt: Format; W: number; H: number; edit?: string; voice?: boolean }> = ({ fmt, W, H, edit = "45", voice = false }) => {
@@ -233,7 +233,7 @@ export const Demo: React.FC<{ fmt: Format; W: number; H: number; edit?: string; 
       {pieces.map((p, i) => {
         const vin = Math.round((p.kind === "title" ? 0.3 : p.kind === "end" ? END_VOICE_IN : p.kind === "features" || p.kind === "topic" ? FEAT_VOICE_IN : VOICE_IN) * FPS);
         return <React.Fragment key={i}>
-          <Sequence from={p.from} durationInFrames={p.len}>{i === 0 ? el(p) : <FadeIn>{el(p)}</FadeIn>}</Sequence>
+          <Sequence from={p.from} durationInFrames={p.len}>{i === 0 ? el(p) : <FadeIn n={p.scene?.fadeIn}>{el(p)}</FadeIn>}</Sequence>
           {voice && (dur[p.id] || 0) > 0 && <Sequence from={p.from + vin}><Audio src={staticFile(`${VOICES[edit].dir}/${VOICES[edit].file?.[p.id] ?? p.id}.wav`)} /></Sequence>}
         </React.Fragment>; })}
     </AbsoluteFill>

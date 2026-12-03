@@ -48,6 +48,6 @@ export function layout(scenes: Scene[], titleS: number, endS: number, features =
   if (features) { f++; out.push({ kind: "features", id: "f" + f, len: featLen("f" + f, FEAT_ALL_S), features: labels, shown: labels.length, adding: false, chapter: "Features" }); }
   out.push({ kind: "end", id: "end", len: Math.round(endS * FPS) });
   let at = 0;
-  const pieces = out.map((p, i) => { const from = i === 0 ? 0 : at - XFADE; at = from + p.len; return { ...p, from }; });
+  const pieces = out.map((p, i) => { const from = i === 0 ? 0 : at - (p.scene?.fadeIn ?? XFADE); at = from + p.len; return { ...p, from }; });
   return { pieces, total: at };
 }

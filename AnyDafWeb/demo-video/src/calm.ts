@@ -7,7 +7,7 @@ type Gen = { dur: number; marks: number[]; focus: (number | string)[][] };
 const G = GEN as Record<string, Gen>;
 
 // rate: this beat's own speed (else the edit's); hold: seconds to hold its last frame
-export type Beat = { kicker: string; caption: string; from?: number; to?: number; rate?: number; hold?: number; clip?: string; minW?: number };
+export type Beat = { fadeIn?: number; kicker: string; caption: string; from?: number; to?: number; rate?: number; hold?: number; clip?: string; minW?: number };
 export const BEATS: Record<string, Beat> = {
   outline:      { kicker: "Study Outline", caption: "Every daf has a study outline. Open a section for its steps and the shiur's insights." },
   summary:      { kicker: "Study Outline", caption: "A summary of the whole daf, each point linked to its section." },
@@ -59,7 +59,9 @@ export const BEATS: Record<string, Beat> = {
   o_listen: { kicker: "Listen", caption: "Listen to the shiur, and the text follows along.", clip: "R_listen" },
   // ---- the daf at the center (A_ takes, capture/dafalone.mjs) ----
   a_print:  { kicker: "The printed daf", caption: "The printed daf. Its margins point to Tanakh, Shas, Rambam and Shulchan Arukh: the first hyperlinks.", clip: "A_print", rate: 1.0 },
-  a_reveal: { kicker: "The daf, linked", caption: "What if they really were links? Now they are.", clip: "A_print", rate: 1.0 },
+  a_what:   { kicker: "The printed daf", caption: "But what if it really were hyperlinked?", clip: "A_print", rate: 1.0, hold: 1.2 },
+  // the linked page dissolves in over the printed one
+  a_reveal: { kicker: "The daf, hyperlinked", caption: "Well, now it is.", clip: "A_print", rate: 1.0, fadeIn: 1.2 },
   a_page:   { kicker: "The daf", caption: "The daf we know, as printed: Gemara, Rashi and Tosafot, and beside each line, its sources.", clip: "A_page", rate: 1.1 },
   a_ein:    { kicker: "Ein Mishpat", caption: "Ein Mishpat, now as links: the Rambam and Shulchan Arukh open right on the page, in Hebrew and English.", clip: "A_ein" },
   a_verse:  { kicker: "Torah Or", caption: "Torah Or: the verse the Gemara quotes, in its chapter, with its translation.", clip: "A_verse" },
@@ -122,7 +124,7 @@ export const beatScene = (spec0: string, rate: number): Scene => {
   if (name === "chart" && parts.length === 1 && parts[0][1] - parts[0][0] < 4) b.caption = "Charts set the cases side by side.";
   const r = b.rate ?? rate, to = parts[parts.length - 1][1];
   return {
-    clip, kicker: b.kicker, caption: b.caption,
+    clip, kicker: b.kicker, caption: b.caption, ...(b.fadeIn ? { fadeIn: Math.round(b.fadeIn * 30) } : {}),
     segs: [...parts.map(([from, t]) => ({ from, to: t, rate: r })),
       // a hold: the last frame, played very slowly
       ...(b.hold ? [{ from: to - 0.03, to, rate: 0.03 / b.hold }] : [])],
@@ -165,6 +167,6 @@ Object.assign(CALM, FEATURE_CLIPS);
 CALM.overview = { ...edit(["o_open@0.3-3.6,10.2-21.0", "o_chart@0.5-11.5", "o_ill@0.5-8.3", "o_dg1@0.3-10.9", "o_dg2@10.9-23.8", "o_links@11.4-20.6,23.2-29.0", "o_listen@4.5-20.2"], 1.15, 2.6, 5.6, false, 0.8), words: REACH };
 
 // ---- the daf at the center: about two minutes, the classic page fully linked, then the tools as windows ----
-CALM.dafcenter = clip(["a_print@0.3-10.0", "a_reveal@10.0-16.4", "a_ein@0.3-7.5,8.5-22.5", "a_verse@0.3-9.3", "a_shas@0.3-11.3", "a_shas2@11.3-15.4",
+CALM.dafcenter = clip(["a_print@1.8-6.6", "a_what@6.6-10.1", "a_reveal@10.4-16.4", "a_ein@0.3-7.5,8.5-22.5", "a_verse@0.3-9.3", "a_shas@0.3-11.3", "a_shas2@11.3-15.4",
   "a_tos@0.3-11.7", "a_tos2@11.7-15.7", "a_sage@0.3-16.5", "a_term@16.5-25.2", "a_coin@25.2-30.1",
   "a_outline@1.0-9.7", "a_chart@0.5-13.4", "a_ill@13.4-24.5", "a_dg1@24.5-30.5", "a_dg2@30.5-57.2"], "The Classic Daf,\nFully Linked", 1.3);

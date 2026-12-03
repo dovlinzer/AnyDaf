@@ -10,6 +10,7 @@ export const SRC = { w: 1600, h: 900, scale: 2 };   // CSS size of the takes, an
 export type Seg = { from: number; to: number; rate: number; note?: string };   // note: the caption while it plays (else the scene's)
 export type Key = { t: number; x: number; y: number; w: number };
 export type Scene = {
+  fadeIn?: number;   // frames this scene dissolves in over the one before (default XFADE)
   clip: string;
   kicker: string;
   caption: string;
