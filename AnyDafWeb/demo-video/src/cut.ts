@@ -13,7 +13,8 @@ export type Scene = {
   fadeIn?: number;   // frames this scene dissolves in over the one before (default XFADE)
   textIn?: number;   // frames into the scene before its caption text starts to fade in
   image?: string;    // a still (public/stills/...) in place of a take, shown whole and slowly pushed in
-  zoom?: [number, number];   // the still's scale at the scene's start and end (1 = the page fits the height)
+  zoom?: [number, number];
+  origin?: string;   // the still's transform origin (CSS), where the push-in heads   // the still's scale at the scene's start and end (1 = the page fits the height)
   voiceIn?: number;  // seconds into the scene before its narration starts (default VOICE_IN)
   capW?: number;     // 16:9: a fixed width for the caption box (px), so it doesn't change size between scenes
   capCenter?: boolean;   // 16:9: center the caption text in its box

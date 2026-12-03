@@ -76,7 +76,7 @@ const TAKES = {
     await ready(s); await L.sleep(500);
     const pg = async (pad = 10) => { const b = await s.page.locator("#pageEl").boundingBox(); return [b.x - pad, b.y - pad, b.width + 2 * pad, b.height + 2 * pad]; };
     await L.record(s, PFX + "_linked", async () => {
-      await L.focus(s, await pg()); await L.glide(s, [1500, 860], 10); await L.sleep(3000); L.mark(s, "zoom");
+      await L.focus(s, FULL); await L.glide(s, [1500, 860], 10); await L.sleep(3000); L.mark(s, "zoom");
       await zoomTo(s, Z, 300); await pageTo(s, 0.55, 0.3, 1400, 0.42); await L.sleep(300);
       await L.focus(s, FULL); await L.sleep(1200);
       await pageTo(s, 0.6, 0.45, 2600, 0.45); await L.sleep(2200);
