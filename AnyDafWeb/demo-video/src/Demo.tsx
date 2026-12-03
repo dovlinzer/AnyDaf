@@ -108,10 +108,10 @@ const Caption: React.FC<{ scene: Scene; text: string; first: boolean; last: bool
     );
   }
   return (
-    <div style={{ position: "absolute", left: 56, bottom: 52, maxWidth: 1180, opacity: kick, transform: `translateY(${(1 - (boxIn ? inn : 1)) * 24}px)`, fontFamily: SANS }}>
+    <div style={{ position: "absolute", left: 56, bottom: 52, maxWidth: 1180, ...(scene.capW ? { width: scene.capW } : {}), opacity: kick, transform: `translateY(${(1 - (boxIn ? inn : 1)) * 24}px)`, fontFamily: SANS }}>
       <div style={{ background: "rgba(27,58,138,.96)", color: "white", borderRadius: 20, padding: "24px 34px 26px", boxShadow: "0 12px 40px rgba(10,20,60,.35)" }}>
         <div style={{ color: AMBER, fontWeight: 700, letterSpacing: 2.5, fontSize: 22, textTransform: "uppercase", marginBottom: 8 }}>{scene.kicker}</div>
-        <div style={{ fontSize: text.length > 90 ? 34 : 38, lineHeight: 1.25, fontWeight: 600, opacity: (contIn || contOut) ? inn * out : first ? (last ? 1 : out) : inn * out }}>{capText(text)}</div>
+        <div style={{ fontSize: text.length > 90 ? 34 : 38, lineHeight: 1.25, fontWeight: 600, ...(scene.capCenter ? { textAlign: "center" as const } : {}), opacity: (contIn || contOut) ? inn * out : first ? (last ? 1 : out) : inn * out }}>{capText(text)}</div>
       </div>
     </div>
   );

@@ -7,7 +7,7 @@ type Gen = { dur: number; marks: number[]; focus: (number | string)[][] };
 const G = GEN as Record<string, Gen>;
 
 // rate: this beat's own speed (else the edit's); hold: seconds to hold its last frame
-export type Beat = { fadeIn?: number; textIn?: number; textOut?: number; kicker: string; caption: string; from?: number; to?: number; rate?: number; hold?: number; clip?: string; minW?: number };
+export type Beat = { fadeIn?: number; textIn?: number; textOut?: number; capW?: number; capCenter?: boolean; kicker: string; caption: string; from?: number; to?: number; rate?: number; hold?: number; clip?: string; minW?: number };
 export const BEATS: Record<string, Beat> = {
   outline:      { kicker: "Study Outline", caption: "Every daf has a study outline. Open a section for its steps and the shiur's insights." },
   summary:      { kicker: "Study Outline", caption: "A summary of the whole daf, each point linked to its section." },
@@ -60,9 +60,9 @@ export const BEATS: Record<string, Beat> = {
   // ---- the daf at the center (A_ takes, capture/dafalone.mjs) ----
   a_print:  { kicker: "The daf", caption: "The printed daf. Its margins point to Tanakh, Shas, Rambam and Shulchan Arukh: the first hyperlinks.", clip: "A_print", rate: 1.0 },
   // one caption box from here to the answer: the question fades out before the linked page dissolves in, the answer after
-  a_what:   { kicker: "The daf", caption: "But what if it *really were* hyperlinked?", clip: "A_print", rate: 1.0, hold: 1.2, textOut: 1.2 },
+  a_what:   { kicker: "The daf", caption: "But what if it *really were* hyperlinked?", clip: "A_print", rate: 1.0, hold: 1.2, textOut: 1.2, capW: 820 },
   // the linked page dissolves in over the printed one
-  a_reveal: { kicker: "The daf", caption: "Well, now it is.", clip: "A_print", rate: 1.0, fadeIn: 1.2, textIn: 1.0 },
+  a_reveal: { kicker: "The daf", caption: "Well, now it is.", clip: "A_print", rate: 1.0, fadeIn: 1.2, textIn: 1.0, capW: 820, capCenter: true },
   a_page:   { kicker: "The daf", caption: "The daf we know, as printed: Gemara, Rashi and Tosafot, and beside each line, its sources.", clip: "A_page", rate: 1.1 },
   a_ein:    { kicker: "Ein Mishpat", caption: "Ein Mishpat, now as links: the Rambam and Shulchan Arukh open right on the page, in Hebrew and English.", clip: "A_ein" },
   a_verse:  { kicker: "Torah Or", caption: "Torah Or: the verse the Gemara quotes, in its chapter, with its translation.", clip: "A_verse" },
@@ -132,7 +132,7 @@ export const beatScene = (spec0: string, rate: number, take?: string): Scene => 
   if (name === "chart" && parts.length === 1 && parts[0][1] - parts[0][0] < 4) b.caption = "Charts set the cases side by side.";
   const r = b.rate ?? rate, to = parts[parts.length - 1][1];
   return {
-    clip, kicker: b.kicker, caption: b.caption, ...(b.fadeIn ? { fadeIn: Math.round(b.fadeIn * 30) } : {}), ...(b.textIn ? { textIn: Math.round(b.textIn * 30) } : {}), ...(b.textOut ? { textOut: Math.round(b.textOut * 30) } : {}),
+    clip, kicker: b.kicker, caption: b.caption, ...(b.fadeIn ? { fadeIn: Math.round(b.fadeIn * 30) } : {}), ...(b.textIn ? { textIn: Math.round(b.textIn * 30) } : {}), ...(b.textOut ? { textOut: Math.round(b.textOut * 30) } : {}), ...(b.capW ? { capW: b.capW } : {}), ...(b.capCenter ? { capCenter: true } : {}),
     segs: [...parts.map(([from, t]) => ({ from, to: t, rate: r })),
       // a hold: the last frame, played very slowly
       ...(b.hold ? [{ from: to - 0.03, to, rate: 0.03 / b.hold }] : [])],
@@ -178,8 +178,8 @@ CALM.overview = { ...edit(["o_open@0.3-3.6,10.2-21.0", "o_chart@0.5-11.5", "o_il
 CALM.dafcenter = clip(["a_print@1.8-6.6", "a_what@6.6-10.1", "a_reveal@10.4-16.4", "a_ein@0.3-7.0,9.0-22.5", "a_verse@0.3-9.3", "a_shas@0.3-11.3", "a_shas2@11.3-15.4",
   "a_tos@0.3-11.7", "a_tos2@11.7-15.7", "a_sage@0.3-16.5", "a_term@16.5-25.2", "a_coin@25.2-29.7",
   "a_outline@1.0-9.7", "a_dock@0.5-8.5", "a_chart@8.5-18.4", "a_ill@18.4-29.5", "a_dg1@29.5-35.5", "a_dg2@35.5-62.2"], "The Classic Daf,\nFully Linked", 1.3);
-// the same, with the daf zoomed in further (B_ takes: capture/dafalone.mjs with DA_ZOOM=2.5 DA_PREFIX=B)
+// the video uses the B_ takes, the daf zoomed in further (B_ takes: capture/dafalone.mjs with DA_ZOOM=2.5 DA_PREFIX=B)
 const DAFCENTER = ["a_print@1.8-6.6", "a_what@6.6-10.1", "a_reveal@10.4-16.4", "a_ein@0.3-7.0,9.0-22.5", "a_verse@0.3-9.3", "a_shas@0.3-11.3", "a_shas2@11.3-15.4",
   "a_tos@0.3-11.7", "a_tos2@11.7-15.7", "a_sage@0.3-16.5", "a_term@16.5-25.2", "a_coin@25.2-29.7",
   "a_outline@1.0-9.7", "a_dock@0.5-8.5", "a_chart@8.5-18.4", "a_ill@18.4-29.5", "a_dg1@29.5-35.5", "a_dg2@35.5-62.2"];
-CALM.dafcenterzoom = clip(DAFCENTER, "The Classic Daf,\nFully Linked", 1.3, "B");
+CALM.dafcenter = clip(DAFCENTER, "The Classic Daf,\nFully Linked", 1.3, "B");   // chosen: the daf at 250% (author, 2026-12-03)

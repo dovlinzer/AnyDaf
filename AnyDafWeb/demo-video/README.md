@@ -70,3 +70,7 @@ page, Ein Mishpat, Torah Or on Bava Metzia 2a, Mesoret HaShas, a Tosafot referen
 printed page, then the Outline and Visuals windows with a sugya diagram clicked down its columns). Render:
 `node tools/render.mjs --silent dafcenter`. The recorder now deletes each take's raw frames after encoding (they ran
 to ~1 GB a take and filled the disk).
+
+The daf-at-the-center video uses the B_ takes (the daf at 250%, chosen 2026-12-03): record them with
+`DA_ZOOM=2.5 DA_PREFIX=B node capture/dafalone.mjs print ein verse shas tosafot links`; outline and visuals stay A_.
+Narration script: `voice/dafcenter/SCRIPT.md`.
