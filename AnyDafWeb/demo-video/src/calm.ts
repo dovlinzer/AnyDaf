@@ -66,7 +66,7 @@ export const BEATS: Record<string, Beat> = {
   a_page:   { kicker: "The daf", caption: "The daf we know, as printed: Gemara, Rashi and Tosafot, and beside each line, its sources.", clip: "A_page", rate: 1.1 },
   a_ein:    { kicker: "Ein Mishpat", caption: "Ein Mishpat, now as links: Rambam and Shulchan Arukh open right on the page, in Hebrew and English.", clip: "A_ein" },
   a_verse:  { kicker: "Torah Or", caption: "Torah Or: the verse the Gemara quotes, in its chapter, with its translation.", clip: "A_verse" },
-  a_shas:   { kicker: "Mesoret HaShas", caption: "Mesoret HaShas: the parallel opens as its own daf, with the matching lines outlined.", clip: "A_shas" },
+  a_shas:   { kicker: "Mesoret HaShas", caption: "Mesoret HaShas: the parallel opens as its own daf, with the matching passage outlined.", clip: "A_shas" },
   a_shas2:  { kicker: "Mesoret HaShas", caption: "Or as text, from Sefaria.", clip: "A_shas" },
   a_tos:    { kicker: "Rashi & Tosafot", caption: "Even Rashi's and Tosafot's citations are links. See the very Gemara Tosafot is pointing to.", clip: "A_tosafot" },
   a_tos2:   { kicker: "Rashi & Tosafot", caption: "As the printed page, or as the text.", clip: "A_tosafot" },
