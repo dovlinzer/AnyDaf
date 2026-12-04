@@ -3820,6 +3820,7 @@ const HELP_SHOW={
  gemara:()=>{needText();setPane('text');ring('#langSeg','Hebrew, both, or English')},
  shiur:()=>{needText();setPane('shiur');ring('#gem')},
  pills:()=>{needText();ring('#gPills','Section pills')},
+ flip:async()=>{const c=await flipDemo();if(c)ring(c,'Double-click a line to turn it over')},
  twopanes:()=>{if(!focusOn())setView('text');setTimeout(()=>ring('#fwPane2','Opens the other view in a window'),300)},
  tools:()=>{needOutline();ring('#tools','Turn each tool on or off')},
  vispanel:()=>{needOutline();setTimeout(()=>{const b=$('tools').querySelector('.vsplit');ring(b&&!b.hidden?b:'#tools','Puts the visuals in their own panel')},300)},
@@ -3862,6 +3863,9 @@ const TOUR=[
   el:()=>{const b=$('helpBtn');return b&&!b.hidden&&vis(b)?b:null}},
  {t:'Choose a daf',x:'Pick a daf from this menu, or step through it with ‹ ›. For now it lists the dafim that have an outline.',el:()=>{const o=$('outPick');return o&&!o.hidden&&vis(o)?o:null}},
  {t:'Study tools',x:'The outline, charts, illustrations and sugya diagrams are separate tools. Turn on the ones you want; with the outline off, each chart, picture and sugya diagram shows under its section. The arrow beside Charts, Illustrations and Sugya diagrams puts the visuals in a panel of their own beside the outline.',el:()=>{needOutline();const t=$('tools');return t&&!t.hidden&&vis(t)?t:null}},
+ {t:'Visuals in their own panel',x:'Split off, the charts, illustrations and sugya diagrams follow the section you are reading, beside the outline. The arrow in this panel’s own switches merges them back into the outline.',
+  el:async()=>{if(narrow.matches||RTL)return null;await stage({layout:'both',tools:{outline:true,charts:true,ills:true,diagrams:true},visPanel:true});const v=$('visPane');return v&&!v.hidden&&vis(v)?v:null},
+  leave:async()=>{if(prefs.visPanel)await stage({visPanel:false})}},
  {t:'The outline',x:'The daf’s argument, section by section, in the order the Gemara gives it. Click a heading’s arrow to open it.',el:()=>inOutline('.ado-node')},
  {t:'Open, fold, summarize',x:'Open every section at once, fold them back, or jump to the summary of the whole daf.',el:()=>document.querySelector('#outHead .ado-foldbar')},
  {t:'Charts',x:'Where the Gemara lays out several cases or opinions, a chart puts them side by side. The icons show each outcome.',el:()=>inOutline('.ado-chartw')},
@@ -3874,6 +3878,8 @@ const TOUR=[
   el:async()=>{const t=await inOutline('.ado-sage');if(!t)return null;t.click();return shown('#swin')},leave:()=>{$('swin').hidden=true}},
  {t:'The printed daf',x:'Beside the outline, the Vilna page itself. The lines of the section you are reading are outlined, and a click on a line moves the outline there.',
   el:()=>{needText();setPane('page');return $('gem')}},
+ {t:'English on the daf',x:'Double-click a line of the daf page (on a phone or tablet, double-tap it) and it lifts off the page and turns over: the Hebrew with its English. Double-click it again, or its ×, to put it back. Settings → Text turns this off.',
+  el:flipDemo,leave:()=>flipClose()},
  {t:'Any daf in Shas',x:'These pickers reach any masechet, daf and amud; ‹ › turn the page, and Daf Yomi goes to today’s daf. A daf with no outline yet still has its page, its Gemara and its shiur.',
   el:()=>{needText();const g=$('gem').querySelector('.gpick');return g&&vis(g)?g:null}},
  {t:'The Gemara text',x:'The Gemara in Hebrew and Aramaic with its English translation, line by line (א, אA, A choose the languages). It follows the outline as you read.',
@@ -3903,7 +3909,7 @@ const TOUR=[
   leave:()=>{if(!$('rwin').hidden)$('resBtn').click()}},
  {t:'Settings',x:'Five tabs: Layout, Study tools, Text, Reference and Feedback. Each choice has a line saying what it does, and every choice is remembered.',
   el:async()=>{setMore(true);setSTab('layout');await sleep(200);return $('more')},leave:()=>setMore(false)},
- {t:'The daf at the center',x:'Layout → Daf puts the daf (or the Gemara, or the shiur) in the middle of the page. The study tools open from this strip as windows you can move, resize or dock. The tour puts the page back as it was.',
+ {t:'The daf at the center',x:'Layout → Daf puts the daf (or the Gemara, or the shiur) in the middle of the page. The study tools open from this strip as windows you can move, resize or dock: a button opens its window, brings it to the front if another covers it, or closes it. The bottom button opens the daf page beside the text (or the text beside the daf). The tour puts the page back as it was.',
   el:async()=>{if(narrow.matches||RTL)return null;tourLayout=prefs.layout;setView('text');await sleep(400);const f=$('frail');if(!f||f.hidden)return null;
    const b=f.querySelector('[data-fw="visuals"]');if(b&&b.getAttribute('aria-pressed')!=='true')b.click();await sleep(300);return f},
   leave:()=>{if(tourLayout!=null){const fw=document.querySelector('#frail [data-fw="visuals"]');if(fw&&fw.getAttribute('aria-pressed')==='true')fw.click();setView(tourLayout);tourLayout=null}}},
@@ -3955,6 +3961,9 @@ async function wordWin(){await stage({pane:'text'});await shown('#text .item .he
  w.he.dispatchEvent(new MouseEvent('contextmenu',{bubbles:true,cancelable:true,clientX:w.r.left+w.r.width/2,clientY:w.r.top+w.r.height/2}));
  const d=await shown('dialog.xsrc[open]');if(d){d.close();d.classList.add('tourshow');d.show()}return d}
 const firstIn=(sel,root=document)=>[...root.querySelectorAll(sel)].find(vis);
+// a line of the daf page turned over to its English (the flip card), for the tour, a walkthrough and Show me
+async function flipDemo(){await stage({pane:'page'});await sleep(600);const L=layOf(amudShown);if(!L||!D)return null;
+ const l=(D.items||[]).map(x=>x.l).find(k=>L.g[k]&&L.g[k].length);if(!l)return null;flipClose();flipOpen(l);await sleep(1100);return document.querySelector('.flipcard.open')||document.querySelector('.flipcard')}
 async function linksOn(){if(!prefs.textLinks){prefs.textLinks=true;$('textLinksTog').checked=true;renderDaf(D);await sleep(900)}}
 
 const WALKS={
@@ -3991,7 +4000,7 @@ const WALKS={
   {t:'The panel’s own switches',x:'The visuals panel has its own Charts, Illustrations and Sugya diagrams switches, and an arrow that merges it back into the outline. Drag the divider between the panels to share the width.',el:async()=>{await stage({visPanel:true});const t=$('tools2');return t&&vis(t)?t:null}},
   {t:'The daf at the center',x:'Settings → Layout → Daf puts the daf, Gemara or shiur in the middle of the page. The study tools wait in this strip.',
    el:async()=>{await stage({layout:'text',visPanel:false,tools:{outline:true,charts:true,ills:true,diagrams:true}});const f=$('frail');return f&&!f.hidden?f:null}},
-  {t:'Windows',x:'Each button opens a window over the text. Visuals: the charts, illustrations and sugya diagrams. Outline: the outline alone. All tools: the outline with its visuals. The top button opens the daf page in a window beside the text, or the text beside the daf.',
+  {t:'Windows',x:'Each button opens a window over the text. Visuals: the charts, illustrations and sugya diagrams. Outline: the outline alone. All tools: the outline with its visuals. The bottom button (Daf or Text) opens the daf page in a window beside the text, or the text beside the daf. A button opens its window, brings it to the front if another covers it, or closes it; a new window opens a quarter of the screen wide, where it covers least.',
    el:async()=>{await stage({layout:'text'});fwOpen('study');await sleep(400);return FW.study&&!FW.study.hidden?FW.study:null}},
   {t:'Move, resize, dock',x:'Drag a window by its header, resize it from its corner, or dock it to the left or right edge with these buttons. Drag a docked window\'s inner edge to widen it; the daf makes room. × closes it. Windows and their places are remembered.',
    el:async()=>{await stage({layout:'text'});fwOpen('study');await sleep(300);return FW.study&&FW.study.querySelector('.fwh')}},
@@ -4001,7 +4010,7 @@ const WALKS={
    el:async()=>{await stage({layout:'text'});const f=$('frail');return f&&!f.hidden?f:null}},
   {t:'Marks beside the Gemara',x:'Small marks in the text’s left margin show where a section’s visuals are. A click opens the Visuals window there.',
    el:async()=>{await stage({layout:'text',pane:'text'});return firstIn('.fmk')}},
-  {t:'Choosing the layout',x:'Switch between Daf, Outlines and Visuals, and Both here at any time. Below it: a Contents column and swapping sides. That’s the layouts!',
+  {t:'Choosing the layout',x:'Switch between Daf, Outlines and Visuals, and Both here at any time. Below it: section pills and swapping sides. That’s the layouts!',
    el:async()=>{await stage({layout:'both'});return inSet('layout','#showSeg')()}},
  ],{name:'Layouts and windows'}),
 
@@ -4033,6 +4042,8 @@ const WALKS={
   {t:'Every word',x:'Every other word in the window is clickable too. “More from the dictionaries” shows every entry that could fit, with prefixes and suffixes worked out. “Report a mistake” tells us about a wrong gloss.',el:wordWin,leave:()=>closeBoxes()},
   {t:'On the printed page',x:'On the daf page, right-click or press and hold a printed word, in the Gemara, Rashi or Tosafot. A plain click moves the outline and audio instead.',
    el:async()=>{await stage({pane:'page'});return firstIn('#pageLay rect.g')}},
+  {t:'English on the daf',x:'Double-click a line of the daf page (double-tap on a touch screen) and it turns over to show its Hebrew and English. The אA / A switch on the card shows the English alone. Double-click again or × to put it back.',
+   el:flipDemo,leave:()=>flipClose()},
   {t:'Margin sources',x:'Lines with sources have a stack of dots beside them: blue for halakha (Rambam, Shulchan Arukh), amber for Shas (other Gemarot, Mishnah, Tosefta, Midrash), and the verses quoted.',
    el:async()=>{await stage({pane:'text'});if(prefs.xrMode!=='dots')xrSetMode('dots');const tk=await shown('#text .xtick');if(tk){tk.scrollIntoView({block:'center'});await sleep(300)}return tk}},
   {t:'A line’s sources',x:'Click the dots to see them. Halakhic sources are grouped by the words of the Gemara they rule on.',

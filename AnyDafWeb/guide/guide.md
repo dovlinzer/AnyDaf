@@ -110,14 +110,14 @@ A sugya diagram lays out the shape of one sugya: what is asked, the answers and 
 
 *Daf*, the default under Settings → Layout → *What the page shows*, fills the page with the daf, the Gemara or the shiur. The study tools wait in a strip down the right side, and each opens as a window over the text:
 
-- **Daf** or **Text** (at the top): the other view in a window of its own. With the Gemara or shiur in the center, *Daf* opens the daf page beside it; with the daf page in the center, *Text* opens the Gemara. The window has its own Daf / Gemara / Shiur switch, and a click in one moves the other to the same line. [[show:twopanes]]
+- **Daf** or **Text** (at the bottom): the other view in a window of its own. With the Gemara or shiur in the center, *Daf* opens the daf page beside it; with the daf page in the center, *Text* opens the Gemara. The window has its own Daf / Gemara / Shiur switch, and a click in one moves the other to the same line. [[show:twopanes]]
 - **Visuals:** the charts, illustrations and sugya diagrams, each switched on or off at the top of the window. A visual shown there leaves the outline window, which keeps a mark in its place.
 - **Outline:** the outline alone, its visuals left out.
 - **Summary:** the daf's summary.
 - **All tools:** the outline with its charts, illustrations and sugya diagrams, and the four switches. Opening it closes the Visuals, Outline and Summary windows.
 - **Terms, Sages, Measures:** the daf's glossary, its sages, and the weights-and-measures reference.
 
-Drag a window by its header to move it, drag its corner to resize it, or dock it to the left or right edge. A docked window's inner edge drags to make it wider or narrower (up to most of the screen), and the daf makes room; double-click the edge to return it to a quarter of the screen. Small marks in the Gemara's left margin open the Visuals window at that section. Windows and their places are remembered.
+A button opens its window; if another window covers it, the button brings it to the front; pressed again, it closes it. A new window opens a quarter of the screen wide and full height, on the side where it covers least. Drag a window by its header to move it, drag its corner to resize it, or dock it to the left or right edge. A docked window's inner edge drags to make it wider or narrower (up to most of the screen), and the daf makes room; double-click the edge to return it to a quarter of the screen. Small marks in the Gemara's left margin open the Visuals window at that section. Windows and their places are remembered.
 
 ![The daf at the center, with the Outline and Visuals windows open from the strip](img/textlayout.png)
 
@@ -187,9 +187,11 @@ The text side shows one of three views, chosen in its header, and stays in step 
 
 ![The daf page: the current section outlined, sources in the margin](img/dafpage.png)
 
+**English on the daf.** Double-click a line of the daf page (on a phone or tablet, double-tap it) and it lifts off the page and turns over to show the Hebrew with its English. The אA / A switch on the card shows the English alone. Double-click the line again, or click the card's ×, to put it back; only one line is turned at a time. Settings → Text → *English on the daf page* turns this off. [[show:flip]]
+
 **Moving between dafim.** The Gemara and the shiur end with *Previous daf* and *Next daf* buttons.
 
-**The daf beside the text.** In the *Daf* layout, the *Daf* (or *Text*) button at the top of the strip at the right opens the other view in a window, for example the daf page beside the Gemara. A click in one moves the other to the same line. [[show:twopanes]]
+**The daf beside the text.** In the *Daf* layout, the *Daf* (or *Text*) button at the bottom of the strip at the right opens the other view in a window, for example the daf page beside the Gemara. A click in one moves the other to the same line. [[show:twopanes]]
 
 **Sizing.** Each side has a text-size slider at its foot. Drag the dividers to resize the columns; double-click a divider to reset it. *Swap sides* in Settings puts the text on the left.
 
