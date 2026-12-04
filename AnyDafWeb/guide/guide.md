@@ -26,7 +26,7 @@ The Illustrated Talmud puts study tools for the daf beside the daf itself: an ou
 
 **The screen at a glance**
 
-- **Top bar:** the daf picker, the language button (English / עברית), the light-blue study tools (Quizzes & Games, Resources), the ruler (weights, measures and money), the bearded-face button (the Sages chart), the gear (Settings), and ? (Help: the user's guide, the tour and the walkthroughs).
+- **Top bar:** the daf picker, the language button (English / עברית; not on phones), the light-blue study tools (Quizzes & Games, Resources), the book button (a menu of Key terms, Sages, Measures and Resources), the gear (Settings), and ? (Help: the user's guide, the tour and the walkthroughs). The daf picker lists each daf's outline versions.
 - **Study tools side:** switches for Outline, Charts, Illustrations and Sugya diagrams, then the daf's title and a one-sentence summary, Open all / Collapse all, and the tools you've chosen.
 - **Text side:** a header with Daf / Gemara / Shiur, section pills, and its own masechet, daf and amud pickers. Under it is the text, and at its foot the Listen button.
 
@@ -148,13 +148,13 @@ Key terms, sages' names and amounts are links in the outline, and can be in the 
 
 ![A sage's name linked in the Gemara, and his card](img/textlinks.png)
 
-**The Sages chart.** The bearded-face button on the bar (or *All sages* in a Sages window) opens a chart of all the Tannaim and Amoraim by generation and region. Click a sage for their relationship map: teachers, students, colleagues and family, which re-centers on whoever you click next. *Sages chart: show every sage* in Settings lists every name in each box. [[show:sageschart]]
+**The Sages chart.** *Sages* in the book button's menu on the bar (or *All sages* in a Sages window) opens a chart of all the Tannaim and Amoraim by generation and region. Click a sage for their relationship map: teachers, students, colleagues and family, which re-centers on whoever you click next. *Sages chart: show every sage* in Settings lists every name in each box. [[show:sageschart]]
 
 ![The Sages chart, by generation](img/sageschart.png)
 
 ![A sage's relationship map: teachers above, students below, colleagues beside](img/relationships.png)
 
-**Weights, measures and money.** The ruler button opens the full reference: lengths, areas, volumes, weights, and coins with their buying power. Click any one item and every other item is shown in relation to it. [[show:ruler]]
+**Weights, measures and money.** *Measures* in the book button's menu opens the full reference: lengths, areas, volumes, weights, and coins with their buying power. Click any one item and every other item is shown in relation to it. [[show:ruler]]
 
 ## The text side
 
@@ -174,7 +174,7 @@ The text side shows one of three views, chosen in its header, and stays in step 
 
 **Staying in step.** Scroll the outline and the text follows to the section you are reading. Click a Gemara line, a shiur quote or a line on the daf page, and the outline jumps to its section. *Follow the outline* in Settings turns the first direction off.
 
-**Section pills.** The pills in the text header are the shiur's sections. A pill moves the text, the outline and the audio together. Drag the strip, or scroll it with the wheel, to see more. [[show:pills]]
+**Section pills.** The pills in the text header are the shiur's sections. They show with the shiur, and everywhere if *Section pills* is on in Settings → Layout. A pill moves the text, the outline and the audio together. Drag the strip, or scroll it with the wheel, to see more. [[show:pills]]
 
 **The daf page.** [[show:daf]]
 
@@ -271,7 +271,7 @@ The gear on the bar opens Settings; ×, Esc or a click elsewhere closes it. Its 
 **Layout**
 
 - **What the page shows** (*Daf*, the default): *Daf* puts the daf, Gemara or shiur in the center, with the study tools as windows opened from a strip at the right, and turns on Links in the text. *Outlines and Visuals* shows the study tools alone, and *Both* puts them beside the text; these two turn Links in the text off. You can still change Links in the text yourself.
-- **Contents** (off): a column listing the outline's sections, to jump between them. It has its own depth control and a Close button.
+- **Section pills** (off): the shiur's sections as pills above the Gemara and the daf page. With the shiur they always show.
 - **Swap sides:** puts the text on the other side of the page.
 
 **Study tools**
@@ -311,7 +311,7 @@ Settings also links to two pages worth bookmarking: the [Sages chart](sages.html
 
 > The Hebrew interface, using a phone, and keyboard keys.
 
-**Hebrew interface.** The English / עברית button reloads the site in Hebrew at the same daf. In Hebrew: [[show:lang]]
+**Hebrew interface.** The English / עברית button (on a computer; on a phone add `?lang=he` to the address) reloads the site in Hebrew at the same daf. In Hebrew: [[show:lang]]
 
 - The page reads right to left, with tractates and dafim named in Hebrew.
 - Outlines are in Hebrew, with the pictures mirrored to read right to left.

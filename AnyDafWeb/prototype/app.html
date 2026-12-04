@@ -655,6 +655,13 @@ html[lang="he"] .outhead h1,html[lang="he"] .outhead p{font-family:var(--hebrew)
 .more .gl{font:700 11px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--teal)}   /* section headers teal, setting names blue, explanations grey */
 /* What to show: the outline, the text side, or both. On a phone only one at a time. */
 #showSeg .w{display:inline-block}
+/* the three choices as separate pills (author, 2026-12-04) */
+#showSeg{display:flex;flex-wrap:wrap;gap:6px;border:0;background:none;padding:0}
+#showSeg button{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:6px 13px;font-weight:600}
+#showSeg button:hover{border-color:var(--blue);color:var(--blue)}
+#showSeg button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:var(--panel)}
+/* section pills: off unless Settings turns them on; with the shiur in the pane they always show */
+body:not(.secpills) #gem:not([data-mode="shiur"]) #gPills{display:none!important}
 @media (min-width:861px){
  .main[data-view="outline"],.main.textleft[data-view="outline"]{grid-template-columns:minmax(0,1fr)}
  .main[data-view="outline"] .gem,.main[data-view="outline"] #gGem{display:none}
@@ -686,7 +693,9 @@ html[lang="he"] .outhead h1,html[lang="he"] .outhead p{font-family:var(--hebrew)
  .askip{padding:4px 7px}
  #aFollow button{padding:5px 9px}
  .nav .pick{font-size:15px;padding:4px 5px}
- #tracPick,#outPick{max-width:13rem}
+ #tracPick{max-width:13rem}#outPick{max-width:11.5rem}
+ #uiBtn,#resBtn,.tools .lg{display:none}
+ .more{position:fixed;top:auto;left:12px;right:12px;inset-inline-end:auto;width:auto;max-height:calc(100dvh - 140px)}
  #paneSeg,.tools,#moreBtn{order:2}
  .bar{gap:8px 6px}
  #paneSeg button{padding:5px 8px}
@@ -801,15 +810,17 @@ __SPRITE__
   <button class="btn" id="todayBtn" type="button" title="Go to today's daf yomi" hidden>Daf Yomi</button>
  </div>
  <button class="btn" id="uiBtn" type="button"></button>
- <div class="seg" id="verSeg" role="group" aria-label="Outline version" hidden></div>
+ <div class="seg" id="verSeg" role="group" aria-label="Outline version" hidden></div>   <!-- not shown (author, 2026-12-04): the daf menu lists the versions -->
  <span class="spacer"></span>
  <div class="seg" id="paneSeg" role="group" aria-label="Beside the outline"><button data-p="outline" class="ph">Study</button><button data-p="page">Daf</button><button data-p="text" aria-pressed="true">Gemara</button><button data-p="shiur">Shiur</button></div>
  <div class="tools" role="group" aria-label="Study tools">
-  <button class="btn tool" id="practiceBtn" aria-pressed="false" title="Quizzes and games on this daf" hidden>Quizzes &amp; Games</button>
+  <button class="btn tool" id="practiceBtn" aria-pressed="false" title="Quizzes and games on this daf" hidden>Quizzes<span class="lg"> &amp; Games</span></button>
   <button class="btn tool" id="resBtn" aria-pressed="false" title="Articles, teshuvot and shiurim from the YCT Torah Library on this daf">Resources</button>
  </div>
- <button class="refbtn" id="refBtn" type="button" aria-label="Reference: weights, measures and money" title="Reference: weights, measures and money"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="2.5" y="8" width="19" height="8" rx="1.5" fill="currentColor"/><path d="M6 8v4M9 8v3M12 8v4M15 8v3M18 8v4" stroke="var(--panel)" stroke-width="1.4"/></svg></button>
- <button class="barbtn" id="sagesBtn" type="button" aria-label="Sages of the Talmud" title="Sages of the Talmud"><span class="sageico" aria-hidden="true"></span></button>
+ <button class="barbtn" id="refMenuBtn" type="button" aria-label="Reference: key terms, sages, measures, resources" title="Key terms, sages, measures and resources" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v13"/></svg></button>
+ <div class="hmenu" id="refMenu" role="menu" aria-label="Reference" hidden></div>
+ <button class="refbtn" hidden id="refBtn" type="button" aria-label="Reference: weights, measures and money" title="Reference: weights, measures and money"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="2.5" y="8" width="19" height="8" rx="1.5" fill="currentColor"/><path d="M6 8v4M9 8v3M12 8v4M15 8v3M18 8v4" stroke="var(--panel)" stroke-width="1.4"/></svg></button>
+ <button class="barbtn" hidden id="sagesBtn" type="button" aria-label="Sages of the Talmud" title="Sages of the Talmud"><span class="sageico" aria-hidden="true"></span></button>
  <button class="barbtn helpbtn" id="helpBtn" type="button" aria-label="Help" title="Help: the user’s guide, the tour and walkthroughs" aria-haspopup="menu" aria-expanded="false" hidden>?</button>
  <button class="iconbtn gear" id="moreBtn" type="button" aria-expanded="false" aria-controls="more" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6a.5.5 0 0 0 .1-.6l-2-3.5a.5.5 0 0 0-.6-.2l-2.5 1a7.4 7.4 0 0 0-1.7-1l-.4-2.6a.5.5 0 0 0-.5-.4h-4a.5.5 0 0 0-.5.4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1a.5.5 0 0 0-.6.2l-2 3.5a.5.5 0 0 0 .1.6L4.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6a.5.5 0 0 0-.1.6l2 3.5a.5.5 0 0 0 .6.2l2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.6a.5.5 0 0 0 .5.4h4a.5.5 0 0 0 .5-.4l.4-2.6a7.4 7.4 0 0 0 1.7-1l2.5 1a.5.5 0 0 0 .6-.2l2-3.5a.5.5 0 0 0-.1-.6zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg></button>
  <div class="more opts" id="more" role="dialog" aria-label="Settings">
@@ -821,8 +832,9 @@ __SPRITE__
     <p class="sh"><b>Daf</b>: the daf, Gemara or shiur fills the page, and the study tools open as windows from the strip at the right, to move, resize or dock to a side. It turns on Links in the text (Settings → Text); the other two turn them off. Either way you can change that yourself.</p>
    </div>
    <div class="grp"><span class="gl">Arrangement</span>
-    <button class="btn" id="railBtn" aria-pressed="false" title="Show the contents beside the outline (wide screens)">Contents</button>
-    <p class="sh">A list of the outline’s sections in a column of its own.</p>
+    <button class="btn" id="railBtn" aria-pressed="false" hidden>Contents</button>   <!-- taken out of Settings (author, 2026-12-04) -->
+    <label class="tog"><input type="checkbox" id="secPillsTog"> Section pills</label>
+    <p class="sh">The shiur’s sections as pills above the Gemara and the daf page; tap one to go there. With the shiur they always show.</p>
     <button class="btn" id="sideBtn" type="button" aria-label="Move the text to the other side">⇄ Swap sides</button>
    </div>
   </div>
@@ -1092,7 +1104,7 @@ const HEW={'All tools':'כל הכלים','The Gemara text in a window beside the
  'Every study tool is off. Turn one on:':'כל כלי הלימוד כבויים. הפעילו אחד:','Nothing to show with these tools on this daf.':'אין מה להציג בכלים אלה בדף זה.',
  'Resize the visuals panel':'שינוי רוחב חלונית האיורים','Layout':'פריסה','Text':'טקסט','Reference':'עזרים','Feedback':'משוב','What the page shows':'מה מוצג בעמוד','Arrangement':'סידור','Detail':'פירוט','Sections':'פרקים','Terms':'מושגים','Charts':'טבלאות','Reading':'קריאה','Rambam references':'הפניות לרמב"ם','Your notes on this daf':'ההערות שלך על הדף','Key terms list at the top of the outline':'רשימת מושגי המפתח בראש המתווה','(trial): the daf, Gemara or shiur fills the page, and the outline, charts and pictures open as windows you can move, resize or dock to a side.':'(ניסיוני): הדף, הגמרא או השיעור ממלאים את העמוד, והמתווה, הטבלאות והאיורים נפתחים בחלונות שאפשר להזיז, לשנות את גודלם או להצמיד לצד.','A list of the outline’s sections in a column of its own.':'רשימת פרקי המתווה בעמודה משלה.','For example the daf page beside the Gemara text; the two move together.':'למשל צילום הדף לצד טקסט הגמרא; השניים זזים יחד.','Points from the recorded shiur, marked as such, beside the Gemara’s own.':'נקודות מהשיעור המוקלט, מסומנות ככאלה, לצד דברי הגמרא.','Headings only, each opening with its arrow. Off: the whole outline at once.':'כותרות בלבד, וכל אחת נפתחת בחץ שלה. כבוי: כל המתווה בבת אחת.','Key terms are the few the sugya turns on. All terms adds the other legal terms, background and everyday words, in the glossary and as links.':'מושגי המפתח הם המעטים שהסוגיה סובבת עליהם. "כל המושגים" מוסיף את שאר המושגים ההלכתיים, מושגי הרקע ומילים מחיי היום־יום, במילון וכקישורים.','The text moves to each section as you read the outline.':'הטקסט עובר לכל פרק בזמן קריאת המתווה.','Mishnah, baraita, questions, challenges, answers and verses in their own colors, in the text and on the daf. On a few dafim so far.':'משנה, ברייתא, שאלות, קושיות, תשובות ופסוקים, כל אחד בצבעו, בטקסט ועל הדף. בינתיים בדפים מעטים.','Where each line is codified in halakha, where else in Shas it appears, and the verses it quotes.':'היכן נפסקה כל שורה להלכה, היכן עוד היא מופיעה בש"ס, והפסוקים שהיא מביאה.','Off: the chart lists the best-known sages in each box, with the rest a click away.':'כבוי: בכל תיבה מופיעים החכמים הידועים, והשאר בלחיצה.','A flag beside each heading, to send a note on that section.':'דגל ליד כל כותרת, לשליחת הערה על אותו פרק.','Explanation':'ביאור','The subsections below carry this part.':'הפרקים שלהלן מפרטים חלק זה.','Daf at center':'הדף במרכז','Charts':'טבלאות','Pictures':'איורים','Daf summary':'סיכום הדף','Terms':'מושגים','Measures':'מידות','Dock on the left':'הצמדה לשמאל','Dock on the right':'הצמדה לימין','Open the chart':'פתיחת הטבלה','Open the picture':'פתיחת האיור','No charts on this daf.':'אין טבלאות בדף זה.','No pictures on this daf.':'אין איורים בדף זה.','No summary for this daf yet.':'אין עדיין סיכום לדף זה.','No outline for this daf yet.':'אין עדיין מתווה לדף זה.','Dots beside the line':'נקודות לצד השורה','Close':'סגירה','Key terms':'מושגי מפתח','All terms on the daf':'כל המושגים בדף','Outline':'מתווה','Map':'מפה','Statement':'מימרא','Resolution':'הכרעה','Proof':'ראיה','Dispute':'מחלוקת','Ruling':'הלכה','Aside':'אגב','answers':'עונה על','challenges':'מקשה על','supports':'מסייע ל','qualifies':'מסייג את','continues':'ממשיך את','returns to':'חוזר אל','Each box is a part of the sugya, nested under what it answers or develops; an arrow shows a box responding to something further up. Click a box to open that part of the outline.':'כל תיבה היא חלק מהסוגיה, משובצת תחת מה שהיא עונה עליו או מפתחת; חץ מראה תיבה המגיבה למשהו שלמעלה ממנה. לחיצה על תיבה פותחת את החלק הזה של המתווה.','rejected':'נדחה','The parts below carry this one.':'החלקים שלהלן מפרטים חלק זה.','Color the Gemara by speaker':'צביעת הגמרא לפי דובר','Mishnah':'משנה','Baraita / tannaitic source':'ברייתא / מקור תנאי','Verse':'פסוק','Question':'שאלה','Challenge':'קושיה','Answer':'תשובה','An amora’s statement':'מימרא של אמורא','Story':'מעשה','Conclusion':'מסקנה','Uncolored: the Gemara’s own voice (stam). Marked automatically, so some lines may be off.':'ללא צבע: לשון הגמרא עצמה (סתמא). הסימון נעשה אוטומטית, ולכן ייתכנו טעויות.','Hebrew':'עברית','Common Aramaic word':'מילה ארמית נפוצה','In English':'באנגלית','or':'או','Jastrow refers to':'יאסטרוב מפנה אל','See':'ראו','Steinsaltz':'שטיינזלץ','Looking up':'מחפש את','No dictionary entry found for':'לא נמצא ערך במילון עבור','Entries for the form':'ערכים לצורה','Other possible forms:':'צורות אפשריות נוספות:','More':'עוד','from':'מתוך','Sefaria has no English translation of this passage.':'אין בספריא תרגום לאנגלית לקטע זה.','Sources':'מקורות','Rambam references':'הפניות לרמב"ם','Show the sources':'הצגת המקורות','Hide the sources':'הסתרת המקורות','Off':'כבוי','Margin sources':'מראי מקומות','Under the line':'מתחת לשורה','In the margin':'בשוליים','Halakha':'הלכה','Shas':'ש"ס','Verse':'פסוק','Go to this daf':'לדף זה','Open on Sefaria':'פתיחה בספריא','Show the passage':'הצגת הקטע','Hide the passage':'הסתרת הקטע','Loading…':'טוען…','Sefaria has no text for this reference.':'אין בספריא טקסט למקור זה.','Couldn’t load this passage. Use “Open on Sefaria” below.':'לא ניתן לטעון את הקטע. אפשר לפתוח אותו בספריא.','Ein Mishpat':'עין משפט','Mesoret HaShas':'מסורת הש"ס','Verses':'פסוקים','Daf summary':'סיכום הדף','Relationships':'קשרים','All sages':'כל החכמים','Sages':'חכמים','Sages chart: show every sage':'לוח החכמים: כל החכמים','The chart as a page ↗':'הלוח בעמוד נפרד ↗','Sages of the Talmud':'חכמי התלמוד',
  'Choose a daf':'בחירת דף','Continue Learning':'להמשך הלימוד',"Today's Learning":'הלימוד היום',"This Week's Learning":'הלימוד השבוע',"This Month's Learning":'הלימוד החודש','Illustrated Talmud':'התלמוד המאויר','Yeshivat Chovevei Torah':'ישיבת חובבי תורה','Previous daf':'הדף הקודם','Previous daf (←)':'הדף הקודם (→)','Masechet':'מסכת','Daf':'דף','Next daf':'הדף הבא','Next daf (→)':'הדף הבא (←)',
- "Go to today's daf yomi":'לדף היומי של היום','Daf Yomi':'הדף היומי','Origin':'מקור','verse':'פסוק','Listen':'האזנה','Key terms list':'רשימת המושגים','Collapsible outline':'מתווה מתקפל','Icons in charts':'סמלים בטבלאות','Start with sections open':'הסעיפים פתוחים בפתיחת הדף','{0} tagged to this daf, more nearby and across the tractate':'{0} מתויגים לדף זה, ועוד בדפים הסמוכים ובמסכת','Flags on headings':'כפתורי הערה ליד הכותרות','Choose a daf…':'בחירת דף…','Two text panes':'שתי חלוניות טקסט','Show a second text beside the first':'טקסט שני לצד הראשון','Close the audio player':'סגירת נגן השמע','Settings':'הגדרות','Close settings':'סגירת ההגדרות','Quizzes & Games':'חידונים ומשחקים','Quizzes and games on this daf':'חידונים ומשחקים על הדף','Study tools':'כלי לימוד','Outline version':'גרסת המתווה','Show':'תצוגה','Only the outline':'המתווה בלבד','Outline':'מתווה',
+ "Go to today's daf yomi":'לדף היומי של היום','Daf Yomi':'הדף היומי','Origin':'מקור','verse':'פסוק','Listen':'האזנה','Key terms list':'רשימת המושגים','Collapsible outline':'מתווה מתקפל','Icons in charts':'סמלים בטבלאות','Start with sections open':'הסעיפים פתוחים בפתיחת הדף','{0} tagged to this daf, more nearby and across the tractate':'{0} מתויגים לדף זה, ועוד בדפים הסמוכים ובמסכת','Flags on headings':'כפתורי הערה ליד הכותרות','Choose a daf…':'בחירת דף…','Two text panes':'שתי חלוניות טקסט','Show a second text beside the first':'טקסט שני לצד הראשון','Close the audio player':'סגירת נגן השמע','Settings':'הגדרות','Close settings':'סגירת ההגדרות','Quizzes & Games':'חידונים ומשחקים','Quizzes':'חידונים','& Games':'ומשחקים','Key terms':'מושגים','Sages':'חכמים','Resources':'מקורות נוספים','Quizzes and games on this daf':'חידונים ומשחקים על הדף','Study tools':'כלי לימוד','Outline version':'גרסת המתווה','Show':'תצוגה','Only the outline':'המתווה בלבד','Outline':'מתווה',
  'The outline with the text beside it':'המתווה והטקסט זה לצד זה','Outlines and Visuals':'מתווים ואיורים','The outline and its charts, illustrations and diagrams alone':'המתווה והטבלאות, האיורים והתרשימים שלו בלבד','Both':'שניהם','Only the Gemara, shiur or daf page':'הגמרא או צילום הדף בלבד','Text':'טקסט',
  'Beside the outline':'לצד המתווה','Gemara':'גמרא','Shiur':'שיעור',
  'Articles, teshuvot and shiurim from the YCT Torah Library on this daf':'מאמרים, תשובות ושיעורים על הדף מספריית התורה של ישיבת חובבי תורה (באנגלית)',
@@ -2649,7 +2661,7 @@ document.querySelectorAll('#showSeg button').forEach(b=>b.onclick=()=>{setView(b
 function setSTab(t){prefs.stab=t;savePrefs();document.querySelectorAll('#stabs [data-st]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.st===t)));
  document.querySelectorAll('.stab').forEach(p=>p.hidden=p.dataset.st!==t)}
 $('stabs').onclick=e=>{const b=e.target.closest('[data-st]');if(b)setSTab(b.dataset.st)};setSTab(prefs.stab||'layout');
-function setMore(open){document.querySelector('.bar').classList.toggle('open',open);$('moreBtn').setAttribute('aria-expanded',String(open))}
+function setMore(open){document.querySelector('.bar').classList.toggle('open',open);if(open&&narrow.matches)$('more').style.top=Math.max(8,$('moreBtn').getBoundingClientRect().bottom+6)+'px';else $('more').style.top='';$('moreBtn').setAttribute('aria-expanded',String(open))}
 $('moreBtn').onclick=e=>{e.stopPropagation();setMore($('moreBtn').getAttribute('aria-expanded')!=='true')};
 $('moreClose').onclick=()=>setMore(false);
 // Measures: U.S. (default) or metric, read by the Reference popup from <html data-units>
@@ -2663,8 +2675,26 @@ document.addEventListener('pointerdown',e=>{if($('moreBtn').getAttribute('aria-e
 ['resBtn','notesBtn','practiceBtn'].forEach(id=>$(id).addEventListener('click',()=>setMore(false)));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('moreBtn').getAttribute('aria-expanded')==='true')setMore(false)});
 narrow.addEventListener('change',()=>{applyView();if(current){const c=current;current=null;setCurrent(c)}});
+prefs.rail=false;   // Contents is out of Settings (author, 2026-12-04)
 function setRail(on){$('main').classList.toggle('rail',on);$('railBtn').setAttribute('aria-pressed',String(on));prefs.rail=on;savePrefs()}
 $('railBtn').onclick=()=>setRail(!$('main').classList.contains('rail'));
+function applySecPills(){document.body.classList.toggle('secpills',!!prefs.secPills);$('secPillsTog').checked=!!prefs.secPills}
+$('secPillsTog').onchange=()=>{prefs.secPills=$('secPillsTog').checked;savePrefs();applySecPills()};applySecPills();
+// the Reference menu: key terms, sages, measures and resources, from one button on the bar
+{const B=$('refMenuBtn'),M=$('refMenu');
+ const item=(k,t,d)=>`<button type="button" role="menuitem" data-r="${k}"><b>${esc(tr(t))}</b><span>${esc(tr(d))}</span></button>`;
+ const set=open=>{M.hidden=!open;B.setAttribute('aria-expanded',String(open));if(!open)return;
+  M.innerHTML=item('terms','Key terms','The glossary of this daf')+item('sages','Sages','Who is who on this daf, and all the sages')
+   +(RTL?'':item('measures','Measures','Weights, measures and money'))+item('res','Resources','Articles, teshuvot and shiurim from the YCT Torah Library');
+  const r=B.getBoundingClientRect();M.style.top=r.bottom+8+'px';M.style.right=Math.max(8,innerWidth-r.right)+'px';M.style.left='auto'};
+ B.onclick=e=>{e.stopPropagation();set(M.hidden)};
+ M.onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;e.stopPropagation();set(false);const k=b.dataset.r;
+  if(k==='terms')openGloss(null);
+  else if(k==='sages'){if(D&&(D.sages||[]).length)openSage(null);else $('sagesBtn').click()}
+  else if(k==='measures')setTimeout(()=>window.openRef?openRef('volume'):$('refBtn').click(),0);
+  else if(k==='res')$('resBtn').click()};
+ document.addEventListener('pointerdown',e=>{if(!M.hidden&&!e.target.closest('#refMenu,#refMenuBtn'))set(false)},true);
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&!M.hidden)set(false)})}
 $('railClose').onclick=()=>setRail(false);
 function setSide(left){$('main').classList.toggle('textleft',left);document.body.classList.toggle('textleft',left);prefs.left=left;savePrefs()}
 $('sideBtn').onclick=()=>{setSide(!$('main').classList.contains('textleft'));applyTools()};
@@ -3306,7 +3336,7 @@ function parseHash(){const m=location.hash.match(/^#([^/]+)\/(\d+)(?:\/(\w+))?/)
 $('tracPick').innerHTML=TRACTATES.map(t=>`<option value="${esc(t.name)}">${esc(RTL?t.he:t.name)}</option>`).join('');
 function fillDafs(t){$('dafNum').innerHTML=dafsOf(TR[t]).map(n=>`<option value="${n}">${RTL?hebNum(n):n}${OUT_BY[t+'|'+n]?' ✦':''}</option>`).join('')}
 {const groups=[];DAFIM_UI.forEach(d=>{const g=RTL?'מתווים בעברית':d.group||'';let G=groups.find(x=>x.g===g);if(!G)groups.push(G={g,items:[]});G.items.push(d)});
- $('outPick').innerHTML=`<option value="" disabled>${tr('Choose a daf…')}</option>`+groups.map(G=>`<optgroup label="${esc(G.g)}">${G.items.map(d=>`<option value="${esc(d.key)}">${esc(RTL?dafName(d.tractate,Math.floor(d.daf)):d.title)}</option>`).join('')}</optgroup>`).join('')}
+ $('outPick').innerHTML=`<option value="" disabled>${tr('Choose a daf…')}</option>`+groups.map(G=>`<optgroup label="${esc(G.g)}">${G.items.map(d=>`<option value="${esc(d.key)}">${esc(RTL?dafName(d.tractate,Math.floor(d.daf)):narrow.matches?d.title.replace(/ \(Example\)$/,' (E)'):d.title)}</option>`).join('')}</optgroup>`).join('')}
 function goDaf(t,n,v,{push=true}={}){const T=TR[t];if(!T)return;
  const ds=dafsOf(T);n=Math.max(ds[0],Math.min(ds[ds.length-1],n));
  // a version named in the link may be in the other language's list (a Hebrew reader opening the English outline)
@@ -3319,7 +3349,7 @@ function goDaf(t,n,v,{push=true}={}){const T=TR[t];if(!T)return;
  if($('gTrac').value!==t||$('gDaf').options.length!==ds.length){$('gTrac').value=t;$('gDaf').innerHTML=$('dafNum').innerHTML}
  $('gDaf').value=String(n);
  $('prevDaf').disabled=t===TRACTATES[0].name&&n===ds[0];$('nextDaf').disabled=t===TRACTATES[TRACTATES.length-1].name&&n===ds[ds.length-1];
- $('verSeg').hidden=outs.length<2;
+ $('verSeg').hidden=true;
  $('verSeg').innerHTML=outs.length<2?'':outs.map(x=>`<button type="button" data-v="${esc(verLabel(x))}" aria-pressed="${x===o}" title="${esc(x.title)}">${esc(verLabel(x))}</button>`).join('');
  $('outPick').value=o?o.key:'';
  if(OUT_SEQ&&OUT_SEQ.length)markOutStep();
@@ -3519,6 +3549,7 @@ body.helpleft #helpGrip{left:auto;right:-4px}
 /* the ? menu */
 .hmenu{position:fixed;z-index:70;width:min(320px,calc(100vw - 24px));max-height:calc(100vh - 80px);overflow:auto;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:6px;font:14px var(--sans)}
 .hmenu[hidden]{display:none}
+#refMenu{z-index:100001;width:min(300px,calc(100vw - 24px))}
 .hmenu button{display:block;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:7px 10px;cursor:pointer;color:var(--ink);font:14px/1.35 var(--sans)}
 .hmenu button:hover,.hmenu button:focus-visible{background:var(--grey-soft,#f0f0f3);outline:0}
 .hmenu button b{display:block;font-weight:600;color:var(--blue)}
@@ -3735,7 +3766,7 @@ const HELP_SHOW={
  illustration:async()=>ring(await inOutline('.ado-ill')),
  term:async()=>{const t=await inOutline('.ado-term');if(!t)return;await ring(t,'A key term');setTimeout(()=>t.click(),1300)},
  sage:async()=>{const t=await inOutline('.ado-sage');if(!t)return;await ring(t,'A sage');setTimeout(()=>t.click(),1300)},
- measure:async()=>{const t=await inOutline('.mu');if(!t)return ring('#refBtn','No measures on this daf: the full reference is here');await ring(t,'A measure');setTimeout(()=>t.click(),1300)},
+ measure:async()=>{const t=await inOutline('.mu');if(!t)return ring('#refMenuBtn','No measures on this daf: Measures in this menu has the full reference');await ring(t,'A measure');setTimeout(()=>t.click(),1300)},
  daf:()=>{needText();setPane('page');ring('#gem')},
  gemara:()=>{needText();setPane('text');ring('#langSeg','Hebrew, both, or English')},
  shiur:()=>{needText();setPane('shiur');ring('#gem')},
@@ -3817,7 +3848,7 @@ const TOUR=[
   leave:()=>{if(!$('pwin').hidden)$('practiceBtn').click()}},
  {t:'Resources',x:'Articles, teshuvot and shiurim on this daf from the YCT Torah Library.',el:async()=>{if($('rwin').hidden)$('resBtn').click();return shown('#rwin')},
   leave:()=>{if(!$('rwin').hidden)$('resBtn').click()}},
- {t:'The Sages of the Talmud',x:'All the sages, by generation and place, and how they are connected.',el:()=>$('sagesBtn')},
+ {t:'Key terms, sages, measures',x:'This button opens the glossary of the daf, its sages (and all the sages, by generation and place), weights and measures, and the YCT Torah Library’s resources.',el:()=>$('refMenuBtn')},
  {t:'Settings',x:'Five tabs: Layout, Study tools, Text, Reference and Feedback. Each choice has a line saying what it does, and every choice is remembered.',
   el:async()=>{setMore(true);setSTab('layout');await sleep(200);return $('more')},leave:()=>setMore(false)},
  {t:'The daf at the center',x:'Layout → Daf puts the daf (or the Gemara, or the shiur) in the middle of the page. The study tools open from this strip as windows you can move, resize or dock. The tour puts the page back as it was.',
@@ -3981,7 +4012,7 @@ const WALKS={
  settings:Object.assign([
   {t:'Settings',x:'The gear opens Settings. Its choices are in five tabs, each with a line saying what it does, and every choice is remembered in this browser. Here is each one.',el:async()=>{setMore(true);await sleep(200);return $('more')}},
   {t:'What the page shows',x:'Daf: the daf or text in the center, with the study tools as windows. Outlines and Visuals: the study tools alone. Both: the study tools beside the text.',el:inSet('layout','#showSeg')},
-  {t:'Contents',x:'A column listing the outline’s sections, to jump between them.',el:inSet('layout','#railBtn')},
+  {t:'Section pills',x:'Turn on pills for the shiur’s sections above the Gemara and the daf page.',el:inSet('layout','#secPillsTog')},
   {t:'Swap sides',x:'Puts the text on the other side of the page.',el:inSet('layout','#sideBtn')},
   {t:'Detail level',x:'Headlines, Standard or Detailed: how much of each section shows. Shiur insights adds the points drawn from the shiur, marked as such.',el:inSet('outline',()=>$('levels').closest('.grp'))},
   {t:'Folding',x:'Collapsible outline gives each heading an arrow that opens its section; off shows the whole outline with an At a glance list. Start with sections open opens every daf unfolded.',el:inSet('outline',()=>$('optCollapse').closest('.grp'))},
