@@ -866,8 +866,6 @@ __SPRITE__
 </div>
 <p class="dedline" id="dedLine" hidden></p>
 <nav class="frail" id="frail" aria-label="Study tools" hidden>
- <button type="button" data-fw="pane2" id="fwPane2"><span>▯</span>Daf</button>
- <hr>
  <button type="button" data-fw="visuals" title="Charts, illustrations and sugya diagrams; switch each on or off"><span>▦</span>Visuals</button>
  <button type="button" data-fw="outline" title="The outline alone"><span>☰</span>Outline</button>
  <button type="button" data-fw="summary"><span>≡</span>Summary</button>
@@ -876,6 +874,8 @@ __SPRITE__
  <button type="button" data-fw="glossary"><span>Aa</span>Terms</button>
  <button type="button" data-fw="sages"><span>☺</span>Sages</button>
  <button type="button" data-fw="measures"><span>⟷</span>Measures</button>
+ <hr>
+ <button type="button" data-fw="pane2" id="fwPane2"><span>▯</span>Daf</button>
 </nav>
 <div class="main" id="main" data-view="both">
  <nav class="railp" aria-label="At a glance"><div class="railtop"><button class="btn" id="railClose" type="button" aria-label="Close Contents">Close</button></div><div class="zoomable" id="rail"></div></nav>
@@ -1503,8 +1503,10 @@ const FW={};
 function fwMake(k,title){if(FW[k])return FW[k];const w=document.createElement('section');w.className='fwin fw-'+k;w.hidden=true;
  w.innerHTML=`<div class="fwh"><b>${esc(tr(title))}</b><button type="button" data-d="left" title="${esc(tr('Dock on the left'))}">⇤</button><button type="button" data-d="right" title="${esc(tr('Dock on the right'))}">⇥</button><button type="button" data-d="x" aria-label="${esc(tr('Close'))}">×</button></div><div class="fwb"></div><div class="fwgrip" role="separator" aria-orientation="vertical" aria-label="${esc(tr('Resize the window'))}" title="${esc(tr('Drag to resize · double-click to reset'))}"></div>`;
  document.body.append(w);FW[k]=w;
- const st=(prefs.fw||{})[k]||{};w._dock=st.dock||null;w._dw=st.dw||null;if(w._dock){w.classList.add('docked');w.dataset.dock=w._dock;w._dw=w._dw||dockW()}
- Object.assign(w.style,{left:(st.x??(k==='visuals'?24:innerWidth-560-90))+'px',top:(st.y??120)+'px',width:(st.w??520)+'px',height:(st.h??Math.min(620,innerHeight-160))+'px'});
+ let st=(prefs.fw||{})[k]||{};w._dock=st.dock||null;w._dw=st.dw||null;if(w._dock){w.classList.add('docked');w.dataset.dock=w._dock;w._dw=w._dw||dockW()}
+ // no saved place, or a saved one too small to use: a quarter of the width, the full height, where no other window is
+ if(!(st.w>=300&&st.h>=300)){const d=fwDefault();st={...st,...d}}
+ Object.assign(w.style,{left:st.x+'px',top:st.y+'px',width:st.w+'px',height:st.h+'px'});
  const save=()=>{const r=w.getBoundingClientRect();prefs.fw=prefs.fw||{};prefs.fw[k]={x:Math.round(r.left),y:Math.round(r.top),w:Math.round(r.width),h:Math.round(r.height),dock:w._dock,dw:w._dw||null,open:!w.hidden};savePrefs()};
  w._save=save;
  w.querySelector('.fwh').addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;if(w._dock){fwDock(w,null)}
@@ -1532,9 +1534,16 @@ var zTop=100;
 // docking snaps to a quarter of the width (300-480px) the first time, then to the width the reader last dragged it to;
 // undocking returns the window to a floating size
 const dockW=()=>Math.round(Math.max(300,Math.min(480,innerWidth*.25)));
+// a new window: a quarter of the width, from below the bar to the bottom, at the right (beside the strip), else the
+// left, else further in, whichever overlaps the open windows least
+function fwDefault(){const top=Math.round($('main').getBoundingClientRect().top||61),wd=dockW(),R0=innerWidth-74,
+  xs=[R0-wd,0,R0-2*wd,wd,Math.round((R0-wd)/2)].filter(x=>x>=0),
+  open=Object.values(FW).filter(w=>!w.hidden).map(w=>w.getBoundingClientRect()),
+  ov=x=>open.reduce((t,r)=>t+Math.max(0,Math.min(x+wd,r.right)-Math.max(x,r.left)),0);
+ const x=xs.reduce((b,x)=>ov(x)<ov(b)?x:b,xs[0]);return{x,y:top,w:wd,h:innerHeight-top}}
 function fwDock(w,side){w._dock=side;w.classList.toggle('docked',!!side);w.dataset.dock=side||'';
  if(side)w._dw=w._dw||dockW();
- else Object.assign(w.style,{height:Math.min(620,innerHeight-160)+'px',width:'520px'});
+ else{const d=fwDefault(),r=w.getBoundingClientRect();Object.assign(w.style,{height:d.h+'px',width:d.w+'px',top:d.y+'px',left:Math.min(r.left,innerWidth-74-d.w)+'px'})}
  fwLayoutDocks()}
 // docked windows stand beside the page from below the bar to the bottom, and the page makes room for them
 function fwLayoutDocks(){const top=$('main').getBoundingClientRect().top;let L=0,R=0;
@@ -1548,7 +1557,7 @@ function fwLayoutDocks(){const top=$('main').getBoundingClientRect().top;let L=0
 // alone); opening one closes the other. Visuals is a view of the charts, illustrations and sugya diagrams, with its own switches.
 const fwHost=()=>['study','outline'].find(k=>FW[k]&&!FW[k].hidden)||null;
 function fwOpen(k){if(!focusOn())return;
- if(k==='glossary'){openGloss(null);return}if(k==='sages'){$('sagesBtn').click();return}if(k==='measures'){$('refBtn').click();return}
+ if(k==='glossary'){openGloss(null);return}if(k==='sages'){$('sagesBtn').click();return}if(k==='measures'){setTimeout(()=>window.openRef?openRef('volume'):$('refBtn').click(),0);return}
  const title={study:'All tools',outline:'Outline',visuals:'Visuals',summary:'Daf summary',pane2:'Daf'}[k];if(!title)return;
  const w=fwMake(k,title);
  // All tools holds the outline with its visuals: the separate Visuals, Outline and Summary windows close
@@ -1671,7 +1680,10 @@ function setFocus(on){const was=document.body.classList.contains('focus');docume
  else{$('outRow').prepend($('outPane'));Object.values(FW).forEach(w=>w.hidden=true);if(mode2){mode2=null;layoutPanes()}document.body.style.setProperty('--dockL','0px');document.body.style.setProperty('--dockR','0px')}
  fwLayoutDocks();fwMark()}
 $('frail').onclick=e=>{const b=e.target.closest('[data-fw]');if(!b)return;const k=b.dataset.fw,w=FW[k];
- if(w&&!w.hidden&&b.getAttribute('aria-pressed')==='true')fwClose(k);else fwOpen(k)};
+ if(w&&!w.hidden&&b.getAttribute('aria-pressed')==='true'){
+  const z=x=>+x.style.zIndex||0,top=Object.values(FW).filter(x=>!x.hidden&&!x._dock).every(x=>x===w||z(x)<z(w));
+  if(w._dock||top)fwClose(k);else front(w,true)}
+ else fwOpen(k)};
 addEventListener('resize',()=>{if(focusOn())fwLayoutDocks()});
 // ---------- color by speaker / role (daf-processor/voice_rules.py: voices/<Tractate>_<amud>.json) ----------
 // Each line's Hebrew is cut into spans [from_word, to_word, role]; words are counted by whitespace.
@@ -3745,13 +3757,21 @@ const TOUR=[
 // Each is a list of steps like the tour's. A step may set up the page it needs (stage), so Back works too;
 // what a walkthrough changed is put back when it ends (its start saves, its end restores).
 let wtSaved=null;
-function wtSave(){wtSaved={layout:prefs.layout,tools:{...prefs.tools},visPanel:!!prefs.visPanel,textLinks:!!prefs.textLinks,xrMode:prefs.xrMode||'dots',pane:mode}}
+function wtSave(){wtSaved={layout:prefs.layout,tools:{...prefs.tools},visPanel:!!prefs.visPanel,textLinks:!!prefs.textLinks,xrMode:prefs.xrMode||'dots',pane:mode,
+  zoom:prefs.pageZoom??1,fw:JSON.parse(JSON.stringify(prefs.fw||{}))}}
+function wtZoom(z){prefs.pageZoom=z;savePrefs();applyPage(z);setupGemSlider()}
 function wtRestore(){const s=wtSaved;wtSaved=null;if(!s)return;closeBoxes();setMore(false);
  if(typeof markDiagramLine==='function')markDiagramLine(null);if(typeof dgMark==='function')dgMark(null);
  prefs.tools={...s.tools};prefs.visPanel=s.visPanel;
  if(!!prefs.textLinks!==s.textLinks){prefs.textLinks=s.textLinks;$('textLinksTog').checked=s.textLinks;if(D)renderDaf(D)}
  if((prefs.xrMode||'dots')!==s.xrMode)xrSetMode(s.xrMode);
- savePrefs();if(curView()!==s.layout&&!narrow.matches)setView(s.layout);applyTools();if(s.pane&&s.pane!==mode)setPane(s.pane)}
+ if((prefs.pageZoom??1)!==s.zoom)wtZoom(s.zoom);
+ // the windows: as they were (setView reopens them from prefs.fw when it puts the daf back in the center)
+ const focusWas=focusOn();prefs.fw=JSON.parse(JSON.stringify(s.fw));
+ savePrefs();if(curView()!==s.layout&&!narrow.matches)setView(s.layout);applyTools();if(s.pane&&s.pane!==mode)setPane(s.pane);
+ if(focusWas&&focusOn()){const open=k=>!!(s.fw[k]&&s.fw[k].open);
+  Object.keys(FW).forEach(k=>{if(!FW[k].hidden&&!open(k))fwClose(k)});
+  ['visuals','outline','summary','study','pane2'].forEach(k=>{if(open(k)&&(!FW[k]||FW[k].hidden))fwOpen(k)});prefs.fw=JSON.parse(JSON.stringify(s.fw));savePrefs()}}
 // the page as a step needs it: {layout, tools:{outline:true…}, visPanel, pane}
 async function stage(o={}){if(o.layout&&!narrow.matches&&prefs.layout!==o.layout)setView(o.layout);
  let ch=false;if(o.tools)for(const[k,v]of Object.entries(o.tools))if(toolOn(k)!==v){prefs.tools[k]=v;ch=true}
@@ -3921,6 +3941,7 @@ async function tourGo(i,dir=1){const tok=++tourTok;tourGoing=i;const pv=T[tourAt
 async function tourStart(name){tourEnd();setHelp(false);setMenu(false);setMore(false);T=typeof name==='string'&&WALKS[name]||TOUR;tourThisLoad=true;document.querySelectorAll('.touroffer').forEach(o=>o.remove());
  if(T!==TOUR){prefs.walked={...(prefs.walked||{}),[name]:1};savePrefs();updNew()}
  // the tour needs a daf with an outline: the example (again if the page's own first load lands after it)
+ wtSave();if((prefs.pageZoom??1)>1)wtZoom(1);   // the reader's page comes back when the tour ends; meanwhile the daf at Fit
  for(let k=0;k<4&&!(D&&D.outline&&secs.length);k++){goDaf('Bava Metzia',3,'Example');await until(()=>D&&D.outline&&secs.length,4000);await sleep(700)}
  if(typeof curView==='function'&&curView()!=='both'&&!narrow.matches)setView('both');
  tourRingEl=document.createElement('div');tourRingEl.className='tourring';tourCard=document.createElement('div');tourCard.className='tourcard';
@@ -3928,8 +3949,8 @@ async function tourStart(name){tourEnd();setHelp(false);setMenu(false);setMore(f
  tourCard.onclick=e=>{const wk=e.target.closest('[data-walk]');if(wk){tourEnd();tourStart(wk.dataset.walk);return}
   const b=e.target.closest('[data-t]');if(!b)return;const t=b.dataset.t;
   if(t==='end'||(t==='next'&&tourAt===T.length-1))tourEnd();else if(t==='next')tourGo(tourBase()+1,1);else tourGo(tourBase()-1,-1)};
- if(T!==TOUR)wtSave();else{prefs.tourSeen=true;savePrefs()}tourAt=0;await tourGo(0);requestAnimationFrame(tourPlace)}
-function tourEnd(){const was=tourAt>=0;const pv=T[tourAt];if(pv&&pv.leave)try{pv.leave()}catch(e){}tourTok++;if(was&&T!==TOUR){try{T.end&&T.end()}catch(e){}try{wtRestore()}catch(e){console.warn(e)}}tourAt=-1;tourEl=null;tourCard&&tourCard.remove();tourRingEl&&tourRingEl.remove();tourCard=tourRingEl=null}
+ if(T===TOUR){prefs.tourSeen=true;savePrefs()}tourAt=0;await tourGo(0);requestAnimationFrame(tourPlace)}
+function tourEnd(){const was=tourAt>=0;const pv=T[tourAt];if(pv&&pv.leave)try{pv.leave()}catch(e){}tourTok++;if(was){try{T.end&&T.end()}catch(e){}try{wtRestore()}catch(e){console.warn(e)}}tourAt=-1;tourEl=null;tourCard&&tourCard.remove();tourRingEl&&tourRingEl.remove();tourCard=tourRingEl=null}
 addEventListener('keydown',e=>{if(tourAt<0)return;if(e.key==='Escape'){tourEnd();e.stopPropagation()}
  else if(e.key==='ArrowRight'){e.preventDefault();e.stopImmediatePropagation();tourBase()===T.length-1?tourEnd():tourGo(tourBase()+1,1)}
  else if(e.key==='ArrowLeft'){e.preventDefault();e.stopImmediatePropagation();if(tourBase()>0)tourGo(tourBase()-1,-1)}},true);
