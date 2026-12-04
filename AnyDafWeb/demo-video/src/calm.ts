@@ -75,6 +75,7 @@ export const BEATS: Record<string, Beat> = {
   a_tos2:   { kicker: "Rashi & Tosafot", caption: "As the printed page, or as the text.", clip: "A_tosafot" },
   a_sage:   { kicker: "Sages", caption: "Tap a sage's name on the daf and see who he was, his teachers and his students.", clip: "A_links" },
   a_term:   { kicker: "Terms", caption: "Tap a halakhic term for what it means, and how this daf uses it.", clip: "A_links" },
+  a_term2:  { kicker: "Terms", caption: "Every key term on the daf is in the glossary: what it means, and the role it plays on this daf.", clip: "A_links" },
   a_coin:   { kicker: "Weights, measures, coins", caption: "Tap a weight, a measure or a coin, and see it and how it was used in Talmudic times.", clip: "A_links" },
   a_outline:{ kicker: "Study tools", caption: "When you want more, the study tools open as windows. An outline of the sugya…", clip: "A_outline" },
   a_dock:   { kicker: "Study tools", caption: "…and the visuals: open one over the daf, or dock it beside the daf.", clip: "A_visuals" },
@@ -197,8 +198,9 @@ CALM.dafcenter = clip(["a_print@1.8-6.6", "a_what@6.6-10.1", "a_reveal@10.4-16.4
   "a_outline@1.0-9.7", "a_dock@0.5-8.5", "a_chart@8.5-18.4", "a_ill@18.4-29.5", "a_dg1@29.5-35.5", "a_dg2@35.5-62.2"], "The Classic Daf,\nFully Linked", 1.3);
 // the video uses the B_ takes, the daf zoomed in further (B_ takes: capture/dafalone.mjs with DA_ZOOM=2.5 DA_PREFIX=B)
 const DAFCENTER = ["p_print", "p_what", "l_reveal@6.7-12.4", "a_ein@0.3-7.0,9.0-22.5", "a_verse@0.3-9.3", "a_shas@0.3-11.3", "a_shas2@11.7-15.4",
-  "a_tos@0.3-9.9", "a_tos2@12.0-15.7", "a_sage@0.3-16.5", "a_term@16.5-25.2", "a_coin@25.2-29.7",
+  "a_tos@0.3-9.9", "a_tos2@12.0-15.7", "a_sage@0.3-16.5", "a_term@16.5-29.9", "a_term2@29.9-43.4", "a_coin@43.4-48.0",
   "a_outline@1.0-9.7", "a_dock@0.5-8.5", "a_chart@8.5-18.4", "a_ill@18.4-29.5", "a_dg1@29.5-35.5", "a_dg2@35.5-47.9,47.9-54.6*1.7"];
+// (2026-12-03) two terms, the B_links take re-recorded: the second term is narrated by its own line, "term2"
 CALM.dafcenter = clip(DAFCENTER, "The Classic Daf,\nFully Linked", 1.3, "B");   // chosen: the daf at 250% (author, 2026-12-03)
 // second version: the diagrams part from the two-diagram take (simple, then complex), narrated s17-s19
 CALM.dafcenter2 = clip([...DAFCENTER.slice(0, -2), "g_dg1x@0.3-12.4", "g_dg2@12.4-22.6", "g_dg3@22.6-37.2*1.4"], "The Classic Daf,\nFully Linked", 1.3, "B");

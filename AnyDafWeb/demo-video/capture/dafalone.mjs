@@ -170,8 +170,20 @@ const TAKES = {
         const rel = s.page.locator("#swin .relbtn[data-rel]").first();
         if (await rel.count()) { await L.click(s, rel, C); await L.sleep(800); await L.focus(s, ".sgx", { pad: 10 }); await L.sleep(3000); } }
       await closeAll(s); await L.focus(s, FULL); await L.sleep(500);
-      if (await tapLink(s, "t", null)) { await L.sleep(900); await L.focus(s, "#gwin", { pad: 20 }); await L.sleep(3600); }
-      await closeAll(s); await L.focus(s, FULL); await L.sleep(500);
+      // terms: two of them, each held long enough to read, the window's entry scrolled slowly
+      const terms = await s.page.evaluate(() => [...new Set(PLK.filter((x) => x.k === "t").sort((a, b) => a.y - b.y).map((x) => String(x.v)))]);
+      console.log("  terms on the page:", terms.join(" | "));
+      const T2 = process.env.DA_T2 ? process.env.DA_T2.split("|") : terms.slice(0, 2);
+      for (const [i, tv] of T2.entries()) {
+        if (await tapLink(s, "t", tv, i ? 700 : 1200)) {
+          await L.sleep(900); L.mark(s, `term${i + 1}`); await L.focus(s, "#gwin", { pad: 20 }); await L.sleep(3200);
+          await s.page.evaluate(async () => { const g = $("gwin"); const sc = [...g.querySelectorAll("*")].find((e) => e.scrollHeight > e.clientHeight + 20 && /auto|scroll/.test(getComputedStyle(e).overflowY));
+            if (!sc) return; const y0 = sc.scrollTop, dy = Math.min(260, sc.scrollHeight - sc.clientHeight - y0), t0 = performance.now();
+            await new Promise((r) => { const f = (n) => { const t = Math.min(1, (n - t0) / 2200); sc.scrollTop = y0 + dy * t; t < 1 ? requestAnimationFrame(f) : r(); }; requestAnimationFrame(f); }); });
+          await L.sleep(i ? 3000 : 3400);
+        }
+        await closeAll(s); await L.focus(s, FULL); await L.sleep(500);
+      }
       await L.focus(s, FULL);
       if (await tapLink(s, "m", "maneh", 1200, false)) { await L.sleep(4300); }
     });

@@ -38,6 +38,9 @@ Object.assign(VOICES, {
   calm30study: reuse(REC120, ["s1", "s4", "s5"], "topic_study"),
   calm30reference: reuse(REC120, ["terms", "measures", "s7", "s12"], "topic_reference"),
   calm30practice: reuse(REC120, ["s8", "s9", "s10"], "topic_practice"),
+  // the daf at the center, with a second term after s11: its line is "term2" (silent until recorded)
+  dafcenter: reuse(VOICES.dafcenter, [...Array.from({ length: 11 }, (_, i) => "s" + (i + 1)), "term2", ...Array.from({ length: 7 }, (_, i) => "s" + (i + 12))], "topic"),
+  dafcenter2: reuse(VOICES.dafcenter2, [...Array.from({ length: 11 }, (_, i) => "s" + (i + 1)), "term2", ...Array.from({ length: 8 }, (_, i) => "s" + (i + 12))], "topic"),
 });
 export const featuresOf = (edit: string) => !!CALM[edit]?.features;
 // the whole timeline of an edit (silent or voiced): pieces and total frames
