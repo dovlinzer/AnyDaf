@@ -84,6 +84,9 @@ export const BEATS: Record<string, Beat> = {
   // two diagrams, simple then complex (capture/dafalone.mjs dgtwo)
   g_dg1:    { kicker: "Sugya diagrams", caption: "A simple sugya: two positions, each challenged and defended. Click a box, and its line lights up on the daf.", clip: "B_dgtwo" },
   g_dg1x:   { kicker: "Sugya diagrams", caption: "And sugya diagrams, which map every sugya. Some are simple: two positions, each challenged and defended.", clip: "B_dgtwo" },
+  // the second half's quick recap of the linked daf
+  t_reveal: { kicker: "The daf", caption: "The classic daf, fully linked: every source, word, term and sage, a tap away.", clip: "B_linked", rate: 1.0 },
+  t_words:  { kicker: "The daf", caption: "Tap anything on the page, and it opens in place.", clip: "B_words" },
   // a word right-clicked on the printed daf (Jastrow), then a word of the verse the baraita quotes (BDB); Hullin 88a (capture/dafalone.mjs words)
   b_words:  { kicker: "Every word", caption: "Right-click any word for its meaning and its dictionary entry: Jastrow for the Gemara, BDB for a verse it quotes.", clip: "B_words" },
   g_dg2:    { kicker: "Sugya diagrams", caption: "Others are more complex. Here, one question and four answers: three rejected, one that stands.", clip: "B_dgtwo" },
@@ -209,3 +212,9 @@ CALM.dafcenter = clip(DAFCENTER, "The Classic Daf,\nFully Linked", 1.3, "B");   
 const at = (n: string) => DAFCENTER.find((b) => b.startsWith(n + "@"))!;
 CALM.dafcenter2 = clip([...DAFCENTER.slice(0, 9), "b_words@0.3-18.6*1.15", at("a_term"), at("a_term2"), at("a_sage"), at("a_coin"),
   ...DAFCENTER.slice(13, -2), "g_dg1x@0.3-12.4", "g_dg2@12.4-22.6", "g_dg3@22.6-37.2*1.4"], "The Classic Daf,\nFully Linked", 1.3, "B");
+
+// (2026-12-04) the second version in two halves: the linked daf alone, and the study tools with a quick recap of the daf first
+CALM.dafcenterLinked = clip([...DAFCENTER.slice(0, 9), "b_words@0.3-18.6*1.15", at("a_term"), at("a_term2"), at("a_sage"), at("a_coin")], "The Classic Daf,\nFully Linked", 1.3, "B");
+CALM.dafcenterTools = clip(["t_reveal@6.7-12.4", "t_words@2.6-9.0", ...DAFCENTER.slice(13, -2), "g_dg1x@0.3-12.4", "g_dg2@12.4-22.6", "g_dg3@22.6-37.2*1.4"],
+  "The Study Tools,\nAround the Daf", 1.3, "B");
+

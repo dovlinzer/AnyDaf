@@ -26,6 +26,7 @@ const REC120 = vo("voice/calm120", VOICE_CALM120);
 // the shorter cuts reuse the 2-minute cut's recordings: scene i plays line ids[i] ("" = no line: the scene runs silent),
 // with the same title and end; topic: the line for the cut's opening card (recorded with the others, e.g. topic_study)
 // (the Features card lines f1.. come along too)
+const has2 = (id: string) => (VOICES.dafcenter2.dur[id] ? id : "");
 const reuse = (b: typeof REC120, ids: string[], topic?: string) => {
   const file: Record<string, string> = Object.fromEntries(ids.map((id, i) => ["s" + (i + 1), id]).filter(([, id]) => id));
   if (topic) file.topic = topic;
@@ -43,6 +44,9 @@ Object.assign(VOICES, {
   // word, term, term2, sage, coin; "words" until recorded is silent ("")
   dafcenter2: reuse(VOICES.dafcenter2, [...Array.from({ length: 9 }, (_, i) => "s" + (i + 1)), VOICES.dafcenter2.dur.words ? "words" : "", "s11", "term2", "s10", "s12",
     ...Array.from({ length: 7 }, (_, i) => "s" + (i + 13))], "topic"),
+  // the two halves (unrecorded lines run silent until they are recorded: words, recap, recap2, topic_tools)
+  dafcenterLinked: reuse(VOICES.dafcenter2, [...Array.from({ length: 9 }, (_, i) => "s" + (i + 1)), has2("words"), "s11", "term2", "s10", "s12"], "topic"),
+  dafcenterTools: reuse(VOICES.dafcenter2, [has2("recap"), has2("recap2"), ...Array.from({ length: 7 }, (_, i) => "s" + (i + 13))], VOICES.dafcenter2.dur.topic_tools ? "topic_tools" : undefined),
 });
 export const featuresOf = (edit: string) => !!CALM[edit]?.features;
 // the whole timeline of an edit (silent or voiced): pieces and total frames
