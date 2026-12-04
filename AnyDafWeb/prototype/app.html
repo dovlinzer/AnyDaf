@@ -92,7 +92,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-o
 #gToday{font-size:12.5px;padding:3px 9px}
 /* Quizzes & Games is in the book menu now (author, 2026-12-04); the button stays for the code that clicks it */
 #practiceBtn{display:none!important}
-@media (max-width:380px){body .gemhead>#paneSeg button{padding:4px 5px;font-size:12.5px}body .gemhead{gap:6px 5px;padding:8px 8px}body .gemhead .gpick .pick{font-size:12.5px;padding:3px 2px}body #gToday{padding:3px 6px}body .nav #gTrac{width:6rem}body .nav .pick{font-size:13px}}
+@media (max-width:380px){body .gemhead>#paneSeg button{padding:4px 5px;font-size:12.5px}body .gemhead{gap:6px 5px;padding:8px 8px}body .gemhead .gpick .pick{font-size:12.5px;padding:3px 2px}body #gToday{padding:3px 6px}body .nav .pick{font-size:13px}}
 /* Resources is in the book menu too (author, 2026-12-04), so the bar has no study-tool pills */
 .bar>.tools{display:none!important}
 #gTrac{max-width:10rem}
@@ -706,8 +706,7 @@ body:not(.secpills) #gem:not([data-mode="shiur"]) #gPills{display:none!important
 /* one row under the title: masechet, the outline daf menu, then the buttons; the pane's own top line
    holds Study / Daf / Gemara / Shiur with the daf and amud pickers */
  .nav{flex:1;min-width:0;gap:4px}
- .nav #gTrac{width:6.4rem;flex:none}
- .nav #outPick{flex:none;width:5.4rem}
+ .nav #outPick{flex:none;max-width:11.5rem}
  .nav{gap:3px;flex:none}
  .nav .navb{width:28px;height:30px;flex:none;font-size:1.2rem}
  .bar .barbtn,.bar .iconbtn{width:32px;height:32px}
@@ -2650,9 +2649,7 @@ function curView(){if(narrow.matches)return phoneView;const l=prefs.layout;retur
 const focusOn=()=>prefs.layout==='text'&&!narrow.matches;
 const textHidden=()=>curView()==='outline';
 function placePaneSeg(){const seg=$('paneSeg'),head=$('gem').querySelector('.gemhead');
- // on a phone the masechet picker leads the top row; elsewhere it leads the text pane's pickers
- const gt=$('gTrac');if(narrow.matches){if(gt.nextElementSibling!==$('prevDaf'))$('prevDaf').before(gt)}
- else if(gt.parentElement!==head.querySelector('.gpick'))head.querySelector('.gpick').prepend(gt);
+
  const t=narrow.matches&&curView()==='outline'?$('outCol'):head;if(t.firstElementChild!==seg)t.prepend(seg)}
 function markPaneSeg(){const v=curView();placePaneSeg();document.querySelectorAll('#paneSeg button').forEach(x=>x.setAttribute('aria-pressed',String(
  narrow.matches&&v==='outline'?x.dataset.p==='outline':x.dataset.p===mode)));
@@ -3368,8 +3365,8 @@ function hashFor(t,n,v){return `#${slugT(t)}/${n}${v?'/'+v:''}`}
 function parseHash(){const m=location.hash.match(/^#([^/]+)\/(\d+)(?:\/(\w+))?/);if(!m)return null;const t=unslugT(m[1]);return t?{t,n:+m[2],v:m[3]||null}:null}
 $('tracPick').innerHTML=TRACTATES.map(t=>`<option value="${esc(t.name)}">${esc(RTL?t.he:t.name)}</option>`).join('');
 function fillDafs(t){$('dafNum').innerHTML=dafsOf(TR[t]).map(n=>`<option value="${n}">${RTL?hebNum(n):n}${OUT_BY[t+'|'+n]?' ✦':''}</option>`).join('')}
-{const groups=[];DAFIM_UI.forEach(d=>{const g=RTL?'מתווים בעברית':narrow.matches?d.tractate:d.group||'';let G=groups.find(x=>x.g===g);if(!G)groups.push(G={g,items:[]});G.items.push(d)});
- $('outPick').innerHTML=`<option value="" disabled>${tr('Choose a daf…')}</option>`+groups.map(G=>`<optgroup label="${esc(G.g)}">${G.items.map(d=>`<option value="${esc(d.key)}">${esc(RTL?dafName(d.tractate,Math.floor(d.daf)):narrow.matches?d.title.replace(d.tractate+' ','').replace(/ \(Example\)$/,' (E)'):d.title)}</option>`).join('')}</optgroup>`).join('')}
+{const groups=[];DAFIM_UI.forEach(d=>{const g=RTL?'מתווים בעברית':d.group||'';let G=groups.find(x=>x.g===g);if(!G)groups.push(G={g,items:[]});G.items.push(d)});
+ $('outPick').innerHTML=`<option value="" disabled>${tr('Choose a daf…')}</option>`+groups.map(G=>`<optgroup label="${esc(G.g)}">${G.items.map(d=>`<option value="${esc(d.key)}">${esc(RTL?dafName(d.tractate,Math.floor(d.daf)):narrow.matches?d.title.replace(/ \(Example\)$/,' (E)'):d.title)}</option>`).join('')}</optgroup>`).join('')}
 function goDaf(t,n,v,{push=true}={}){const T=TR[t];if(!T)return;
  const ds=dafsOf(T);n=Math.max(ds[0],Math.min(ds[ds.length-1],n));
  // a version named in the link may be in the other language's list (a Hebrew reader opening the English outline)
