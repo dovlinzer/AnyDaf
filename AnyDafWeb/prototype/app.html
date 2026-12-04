@@ -853,7 +853,7 @@ __SPRITE__
     <label class="tog"><input type="checkbox" id="textLinksTog"> Links in the text</label>
     <p class="sh">Sages’ names, weights and measures, and key terms are underlined in the Gemara (English and Hebrew), the shiur and on the daf page, as in the outline; tap one for the sage’s card, the conversion or the definition.</p>
     <label class="tog" id="flipOpt"><input type="checkbox" id="flipTog"> English on the daf page (trial)</label>
-    <p class="sh">Double-click a line on the daf page and it lifts off the page and turns over to show its English. Double-click another line and the first turns back. Double-click the open one, or press Esc, to put it back.</p>
+    <p class="sh">Double-click (or double-tap) a line on the daf page and it lifts off the page and turns over to show its English. Double-click another line and the first turns back. Double-click the open one, or press Esc, to put it back.</p>
     <label class="tog" hidden><input type="checkbox" id="vcTog"> Color the Gemara by speaker</label>
     <p class="sh" hidden>Mishnah, baraita, questions, challenges, answers and verses in their own colors, in the text and on the daf. On a few dafim so far.</p>
    </div>
@@ -2458,6 +2458,10 @@ function applyPage(z){if(typeof flipClose==='function'&&flipCur)flipClose();cons
  // A press that doesn't move is a tap on the page: the outline and the shiur go to the line or
  // comment under it, and its text opens.
  b.addEventListener('pointerup',e=>{if(st)clearTimeout(st.timer);if(st&&st.long){st=null;return}const tap=st&&!st.moved;if(st&&st.moved)skimmed(skimKey('page'));st=null;b.classList.remove('grabbing');if(!tap)return;
+  // touch and pen: two quick taps in one place are a double-tap (phones don't reliably send dblclick): the English card
+  if(e.pointerType!=='mouse'&&prefs.flipEn){const now=Date.now(),lt=flipTap;flipTap={t:now,x:e.clientX,y:e.clientY};
+   if(lt&&now-lt.t<350&&Math.hypot(e.clientX-lt.x,e.clientY-lt.y)<30){const h=hitAt(e.clientX,e.clientY);flipTap=null;
+    if(h&&h.l!=null){flipTapAt=now;flipOpen(h.l);return}}}
   const dot=document.elementFromPoint(e.clientX,e.clientY)?.closest('.pgdot');if(dot){pgDot(dot);return}   // the pointer is captured, so not e.target
   const lk=!$('pageLay').classList.contains('off')&&linkAt(e.clientX,e.clientY);if(lk){openLink(lk);return}
   const h=hitAt(e.clientX,e.clientY),L=layOf(amudShown),l=h&&(h.l!=null?h.l:L.c[h.c].on);
@@ -2473,7 +2477,7 @@ function applyPage(z){if(typeof flipClose==='function'&&flipCur)flipClose();cons
 // A double-click on a Gemara line lifts that piece of the page off as a card: its front is the scan cut out at the
 // line's place, and it turns over, growing to a readable size, to show the line's English. One card at a time:
 // another line turns the first back. Double-click the open card's line again, or Esc, to put it back.
-var flipCur=null;
+var flipCur=null,flipTap=null,flipTapAt=0;
 $('flipTog').checked=!!prefs.flipEn;$('flipTog').onchange=()=>{prefs.flipEn=$('flipTog').checked;savePrefs();if(!prefs.flipEn)flipClose()};
 function flipClose(){const c=flipCur;flipCur=null;if(!c)return;const el=c.el;el.classList.remove('open');
  Object.assign(el.style,c.home);setTimeout(()=>el.classList.remove('lift'),450);setTimeout(()=>el.remove(),700)}
@@ -2507,7 +2511,7 @@ function flipOpen(l){const L=layOf(amudShown),bs=L&&L.g[l],it=D&&(D.items||[]).f
  let T0=oy+fy*ir.height;const vtop=$('pageImg').scrollTop,vh=view.height;T0=Math.max(vtop+8,Math.min(T0,vtop+vh-H-8));
  el.getBoundingClientRect();el.classList.add('lift');
  requestAnimationFrame(()=>requestAnimationFrame(()=>{if(flipCur&&flipCur.el===el){el.classList.add('open');Object.assign(el.style,{left:L0+'px',top:T0+'px',width:W+'px',height:H+'px'})}}))}
-$('pageImg').addEventListener('dblclick',e=>{if(!prefs.flipEn||e.target.closest('.flipcard,#pageMg,.pgtog,.pgdot'))return;
+$('pageImg').addEventListener('dblclick',e=>{if(!prefs.flipEn||Date.now()-flipTapAt<800||e.target.closest('.flipcard,#pageMg,.pgtog,.pgdot'))return;   // a double-tap already did it
  const h=hitAt(e.clientX,e.clientY);if(h&&h.l!=null){e.preventDefault();getSelection&&getSelection().removeAllRanges();flipOpen(h.l)}});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&flipCur)flipClose()});
 const outSlider=slider($('outFoot'),{label:tr('Outline text size'),steps:FONT_LEVELS,names:v=>FONT_LABELS[v],onInput:l=>{prefs.outSize=l;savePrefs();applyOut(l)}});
