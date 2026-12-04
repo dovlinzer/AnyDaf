@@ -26,15 +26,15 @@ The Illustrated Talmud puts study tools for the daf beside the daf itself: an ou
 
 **The screen at a glance**
 
-- **Top bar:** the daf picker, the book button (a menu of Quizzes & Games, Key terms, Sages, Measures and Resources), the gear (Settings), and ? (Help: the user's guide, the tour and the walkthroughs). The daf picker lists each daf's outline versions.
+- **Top bar:** the daf menu with ‹ ›, the book button (a menu of Quizzes & Games, Key terms, Sages, Measures and Resources), the gear (Settings), and ? (Help: the user's guide, the tour and the walkthroughs). The daf picker lists each daf's outline versions.
 - **Study tools side:** switches for Outline, Charts, Illustrations and Sugya diagrams, then the daf's title and a one-sentence summary, Open all / Collapse all, and the tools you've chosen.
-- **Text side:** a header with Daf / Gemara / Shiur, section pills, and its own masechet, daf and amud pickers. Under it is the text, and at its foot the Listen button.
+- **Text side:** a header with Daf / Gemara / Shiur, its own masechet, daf and amud pickers, ‹ › to turn the page, and Daf Yomi; the shiur's section pills show under it with the shiur. Under that is the text, and at its foot the Listen button.
 
 **Choosing a daf** [[show:picker]]
 
 - The bar's daf menu lists the dafim that have an outline so far. ‹ › and the ← → keys step through that list.
 - The text pane's own pickers reach any daf in Shas. A daf without an outline still shows its page, its Gemara and its shiur.
-- **Daf Yomi** (in the text pane's header) jumps to today's daf. [[show:dafyomi]]
+- **Daf Yomi** (in the text pane's header; *Yomi* on a phone's top row) jumps to today's daf. [[show:dafyomi]]
 - Every daf has its own link, e.g. `…/#Bava_Metzia/11`. Copy it from the address bar to share a daf.
 
 ## Outline, charts and illustrations
@@ -128,7 +128,7 @@ Drag a window by its header to move it, drag its corner to resize it, or dock it
 
 Key terms, sages' names and amounts are links in the outline, and can be in the Gemara itself: tap one to learn more without leaving the daf.
 
-**Key terms.** The legal concepts the sugya turns on (*chatzer*, *migo*, *ona'ah*…) are highlighted where they first appear. Tap one for its definition, its halakhic significance, and how it is used on this daf. The Key terms window lists them all, *As they appear* or A–Z. *Key terms list* in Settings also shows them at the top of the outline. [[show:term]]
+**Key terms.** The legal concepts the sugya turns on (*chatzer*, *migo*, *ona'ah*…) are highlighted where they first appear. Tap one for its definition, its halakhic significance, and how it is used on this daf. The Key terms window (also from the book button on the bar) lists them all, *As they appear* or A–Z. *Key terms list* in Settings also shows them at the top of the outline. [[show:term]]
 
 ![A key term's definition, with every key term on the daf below it](img/term.png)
 
@@ -255,7 +255,7 @@ Any source opens in a window with its full chapter, the cited passage marked. A 
 
 ![The audio panel](img/audio.png)
 
-**Resources** lists what the YCT Torah Library has on this daf: articles, teshuvot from psak.yctorah.org, and audio shiurim and podcasts. Items are grouped as on this daf, within two dafim, or elsewhere in the tractate, and open on the library's site. [[show:resources]]
+**Resources** (in the book button's menu) lists what the YCT Torah Library has on this daf: articles, teshuvot from psak.yctorah.org, and audio shiurim and podcasts. Items are grouped as on this daf, within two dafim, or elsewhere in the tractate, and open on the library's site. [[show:resources]]
 
 ![Resources from the YCT Torah Library](img/resources.png)
 
@@ -323,9 +323,9 @@ Settings also links to two pages worth bookmarking: the [Sages chart](sages.html
 
 Add `?lang=he` or `?lang=en` to a link to open it in that language.
 
-**On a phone.** One side shows at a time: the Study button joins Daf / Gemara / Shiur on the bar, and the tool switches scroll sideways at the top of the study side. Switching sides keeps your place, and the audio panel runs across the foot of the screen.
+**On a phone.** One side shows at a time. The top row has the daf menu with ‹ ›, Yomi, the book button, ? and the gear; the panel's own top line has Study / Daf / Gemara / Shiur with the masechet, daf and amud pickers, and the page's ‹ › sit beside the zoom slider. The tool switches scroll sideways at the top of the study side. A phone held sideways gets the same layout. Switching sides keeps your place, and the audio panel runs across the foot of the screen.
 
-![On a phone: Study / Daf / Gemara / Shiur on the bar](img/phone.png)
+![On a phone: Study / Daf / Gemara / Shiur at the top of the panel](img/phone.png)
 
 **Keyboard.**
 

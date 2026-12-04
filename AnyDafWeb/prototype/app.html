@@ -3747,6 +3747,7 @@ res.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.s
 if(!RTL&&prefs.helpOpen)setHelp(true);
 // ---- the ? button opens a menu: the guide, the tour, the walkthroughs, What's new ----
 const WHATSNEW=[
+ {id:'bookmenu',d:'December 2026',t:'One button for the reference tools',x:'The book button on the bar now opens Quizzes & Games, Key terms, Sages, Measures and Resources. On a phone, Study / Daf / Gemara / Shiur sits at the top of the panel with the masechet, daf and amud pickers.'},
  {id:'diagrams',d:'December 2026',t:'Sugya diagrams',x:'The shape of each sugya at a glance: positions, challenges and defenses, and how it ends. Click a box to see its line in the Gemara.',walk:'diagrams'},
  {id:'layouts',d:'December 2026',t:'New ways to arrange the page',x:'Put the daf at the center with the study tools as windows, or the visuals in a panel of their own.',walk:'layouts'},
  {id:'links',d:'December 2026',t:'Links in the Gemara',x:'Sages, measures and key terms linked in the Gemara itself and on the printed daf (Settings → Text).',walk:'links'},
@@ -3859,7 +3860,7 @@ const shown=sel=>until(()=>[...document.querySelectorAll(sel)].find(vis),3000);
 const TOUR=[
  {t:'Welcome',x:'This tour shows the parts of the page, one at a time: use Next and Back, or the arrow keys; Esc ends it. Help is always here, under this ? button: the user’s guide, this tour again, and step-by-step walkthroughs of each feature.',
   el:()=>{const b=$('helpBtn');return b&&!b.hidden&&vis(b)?b:null}},
- {t:'Choose a daf',x:'Pick a daf from this menu. For now it lists the dafim that have an outline.',el:()=>{const o=$('outPick');return o&&!o.hidden&&vis(o)?o:null}},
+ {t:'Choose a daf',x:'Pick a daf from this menu, or step through it with ‹ ›. For now it lists the dafim that have an outline.',el:()=>{const o=$('outPick');return o&&!o.hidden&&vis(o)?o:null}},
  {t:'Study tools',x:'The outline, charts, illustrations and sugya diagrams are separate tools. Turn on the ones you want; with the outline off, each chart, picture and sugya diagram shows under its section. The arrow beside Charts, Illustrations and Sugya diagrams puts the visuals in a panel of their own beside the outline.',el:()=>{needOutline();const t=$('tools');return t&&!t.hidden&&vis(t)?t:null}},
  {t:'The outline',x:'The daf’s argument, section by section, in the order the Gemara gives it. Click a heading’s arrow to open it.',el:()=>inOutline('.ado-node')},
  {t:'Open, fold, summarize',x:'Open every section at once, fold them back, or jump to the summary of the whole daf.',el:()=>document.querySelector('#outHead .ado-foldbar')},
@@ -3873,11 +3874,13 @@ const TOUR=[
   el:async()=>{const t=await inOutline('.ado-sage');if(!t)return null;t.click();return shown('#swin')},leave:()=>{$('swin').hidden=true}},
  {t:'The printed daf',x:'Beside the outline, the Vilna page itself. The lines of the section you are reading are outlined, and a click on a line moves the outline there.',
   el:()=>{needText();setPane('page');return $('gem')}},
+ {t:'Any daf in Shas',x:'These pickers reach any masechet, daf and amud; ‹ › turn the page, and Daf Yomi goes to today’s daf. A daf with no outline yet still has its page, its Gemara and its shiur.',
+  el:()=>{needText();const g=$('gem').querySelector('.gpick');return g&&vis(g)?g:null}},
  {t:'The Gemara text',x:'The Gemara in Hebrew and Aramaic with its English translation, line by line (א, אA, A choose the languages). It follows the outline as you read.',
   el:()=>{needText();setPane('text');return $('gem')}},
  {t:'The written shiur',x:'The shiur on this daf written out, with the lines of Gemara it explains set into it. Use the Listen button to hear it.',
   el:()=>{needText();if(HE)return null;setPane('shiur');return $('gem')}},
- {t:'Sections of the shiur',x:'Jump the text, the outline and the audio to a section of the shiur.',el:()=>{const g=$('gPills');return g&&!g.hidden&&vis(g)?g:null}},
+ {t:'Sections of the shiur',x:'Jump the text, the outline and the audio to a section of the shiur. They show with the shiur; Settings → Layout can show them everywhere.',el:()=>{const g=$('gPills');return g&&!g.hidden&&vis(g)?g:null}},
  {t:'Sources in the margin',x:'Each line’s sources: where it is codified in the halakha, where else in Shas it appears, and the verses it quotes. A click on the dots opens them; a click on a source opens it here.',
   el:async()=>{needText();setPane('text');if(prefs.xrMode==='off')xrSetMode('dots');const tk=await shown('#text .xtick');
    if(tk&&(prefs.xrMode||'dots')==='dots'){tk.scrollIntoView({block:'center'});await sleep(300);xrPop(tk);return xrPopEl}return firstRef()},leave:()=>xrPopClose()},
@@ -3889,14 +3892,15 @@ const TOUR=[
    const d=await shown('dialog.xsrc[open]');if(d){d.close();d.classList.add('tourshow');d.show()}   // not modal, so the tour card stays on top and usable
    return d},leave:()=>{if(xrDlg){xrDlg.classList.remove('tourshow');if(xrDlg.open)xrDlg.close()}}},
  {t:'Listen',x:'Play the shiur. The text follows the audio as it is read.',el:()=>{const b=$('aListen');return b&&!b.hidden&&vis(b)?b:null}},
- {t:'Measures',x:'Weights, measures and money: each one shown against things you know, in U.S. or metric units. Measures named in the outline open it too.',
+ {t:'The book button',x:'One button for the reference tools: Quizzes & Games, Key terms (the daf’s glossary), Sages, Measures and Resources. The next steps open each one.',
+  el:async()=>{await sleep(80);if($('refMenu').hidden)$('refMenuBtn').click();return shown('#refMenu')},leave:()=>{if(!$('refMenu').hidden)$('refMenuBtn').click()}},
+ {t:'Measures',x:'From the book button: weights, measures and money: each one shown against things you know, in U.S. or metric units. Measures named in the outline open it too.',
   el:async()=>{if(RTL||!window.openRef)return null;await sleep(80);   // after the Next click is done, or the box takes it as a click outside and closes
    if(!document.querySelector('.mpop'))openRef('volume');return shown('.mpop')},leave:()=>{if(document.querySelector('.mpop'))openRef('volume')}},
- {t:'Quizzes & Games',x:'Review the daf with a quiz and a few games.',el:async()=>{const b=$('practiceBtn');if(!b||b.hidden)return null;if($('pwin').hidden)b.click();return shown('#pwin')},
+ {t:'Quizzes & Games',x:'From the book button: review the daf with a quiz and a few games.',el:async()=>{const b=$('practiceBtn');if(!b||b.hidden)return null;if($('pwin').hidden)b.click();return shown('#pwin')},
   leave:()=>{if(!$('pwin').hidden)$('practiceBtn').click()}},
- {t:'Resources',x:'Articles, teshuvot and shiurim on this daf from the YCT Torah Library.',el:async()=>{if($('rwin').hidden)$('resBtn').click();return shown('#rwin')},
+ {t:'Resources',x:'From the book button: articles, teshuvot and shiurim on this daf from the YCT Torah Library.',el:async()=>{if($('rwin').hidden)$('resBtn').click();return shown('#rwin')},
   leave:()=>{if(!$('rwin').hidden)$('resBtn').click()}},
- {t:'Key terms, sages, measures',x:'This button opens the glossary of the daf, its sages (and all the sages, by generation and place), weights and measures, and the YCT Torah Library’s resources.',el:()=>$('refMenuBtn')},
  {t:'Settings',x:'Five tabs: Layout, Study tools, Text, Reference and Feedback. Each choice has a line saying what it does, and every choice is remembered.',
   el:async()=>{setMore(true);setSTab('layout');await sleep(200);return $('more')},leave:()=>setMore(false)},
  {t:'The daf at the center',x:'Layout → Daf puts the daf (or the Gemara, or the shiur) in the middle of the page. The study tools open from this strip as windows you can move, resize or dock. The tour puts the page back as it was.',

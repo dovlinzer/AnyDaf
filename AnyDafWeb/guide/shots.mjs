@@ -112,7 +112,7 @@ const SHOTS = {
   },
   async games(s) {
     const p = s.page;
-    await tap(p, "#practiceBtn"); await L.sleep(1000);
+    await tap(p, "#refMenuBtn"); await L.sleep(400); await tap(p, '#refMenu [data-r="games"]'); await L.sleep(1000);
     await shot(s, "games", "#pwin");
     await tap(p, '#pgames [data-g="quiz"]'); await L.sleep(1200);
     await tap(p, '#pgames .adg-opt[data-k="0"]'); await L.sleep(1200);
@@ -120,12 +120,12 @@ const SHOTS = {
   },
   async resources(s) {
     const p = s.page;
-    await tap(p, "#resBtn"); await L.sleep(4000);
+    await tap(p, "#refMenuBtn"); await L.sleep(400); await tap(p, '#refMenu [data-r="res"]'); await L.sleep(4000);
     await shot(s, "resources", "#rwin");
   },
   async sageschart(s) {
     const p = s.page;
-    await tap(p, "#sagesBtn"); await L.sleep(2500);
+    await p.evaluate(() => document.getElementById("sagesBtn").click()); await L.sleep(2500);   // the Shas-wide chart (All sages)
     await shot(s, "sageschart");
   },
   // a diagram with a box clicked: its line marked on the daf page beside it
