@@ -447,6 +447,7 @@ body.dragging{cursor:col-resize;user-select:none}
 .sgrip{flex:0 0 auto;height:9px;cursor:row-resize;touch-action:none;position:relative;margin-top:-5px;z-index:1}
 .sgrip::after{content:"";position:absolute;left:50%;top:3px;width:36px;height:3px;margin-left:-18px;border-radius:2px;background:var(--line)}
 .sgrip:hover::after,.sgrip.drag::after{background:var(--blue)}
+body.focus #swin:not(.big){width:min(50vw,calc(100vw - 100px));height:calc(100% - 96px);top:80px}
 #swin.big{width:min(1180px,calc(100vw - 32px));height:calc(100% - 96px);inset-inline-start:16px;inset-inline-end:auto;top:80px}
 #swin::after{content:"";position:absolute;inset-inline-end:3px;bottom:3px;width:10px;height:10px;border-inline-end:2px solid var(--line);border-bottom:2px solid var(--line);pointer-events:none}
 .tlg button.on{background:var(--blue);color:var(--panel)}
@@ -1528,7 +1529,7 @@ function fwMake(k,title){if(FW[k])return FW[k];const w=document.createElement('s
   grip.addEventListener('pointermove',mv);grip.addEventListener('pointerup',up)});
  grip.addEventListener('dblclick',()=>{w._dw=dockW();fwLayoutDocks();save()});
  new ResizeObserver(()=>{if(!w.hidden)clearTimeout(w._rt),w._rt=setTimeout(save,300)}).observe(w);
- w.addEventListener('pointerdown',()=>front(w),true);
+ w.addEventListener('pointerdown',()=>{if(!w._dock)front(w)},true);   // a docked window stays under the floating ones
  return w}
 var zTop=100;
 // docking snaps to a quarter of the width (300-480px) the first time, then to the width the reader last dragged it to;
@@ -1552,12 +1553,16 @@ function fwLayoutDocks(){const top=$('main').getBoundingClientRect().top;let L=0
  dk.forEach(w=>{const wd=Math.round(Math.min(cap,w._dw||360));
   Object.assign(w.style,{top:top+'px',height:(innerHeight-top)+'px',width:wd+'px',left:w._dock==='left'?L+'px':(innerWidth-74-R-wd)+'px'});
   if(w._dock==='left')L+=wd;else R+=wd});
+ // a window docked over a floating one would hide it: the floating windows come up above every docked one
+ const z=x=>+x.style.zIndex||0,dz=Math.max(0,...dk.map(z));
+ Object.values(FW).filter(w=>!w.hidden&&!w._dock&&z(w)<dz).sort((a,b)=>z(a)-z(b)).forEach(w=>front(w));
  document.body.style.setProperty('--dockL',L+'px');document.body.style.setProperty('--dockR',R+'px');requestAnimationFrame(pgFitW)}
 // The real outline (#outPane) lives in one window at a time: Study tools (with its switches) or Outline (the outline
 // alone); opening one closes the other. Visuals is a view of the charts, illustrations and sugya diagrams, with its own switches.
 const fwHost=()=>['study','outline'].find(k=>FW[k]&&!FW[k].hidden)||null;
 function fwOpen(k){if(!focusOn())return;
- if(k==='glossary'){openGloss(null);return}if(k==='sages'){$('sagesBtn').click();return}if(k==='measures'){setTimeout(()=>window.openRef?openRef('volume'):$('refBtn').click(),0);return}
+ if(k==='glossary'){openGloss(null);return}if(k==='sages'){if(!(D&&(D.sages||[]).length)){$('sagesBtn').click();return}const w=$('swin'),was=w.hidden;openSage(null);
+  if(was&&!w.dataset.moved&&!w.classList.contains('big')){w.style.left=Math.max(8,innerWidth-74-8-w.offsetWidth)+'px';w.style.right='auto'}return}if(k==='measures'){setTimeout(()=>window.openRef?openRef('volume'):$('refBtn').click(),0);return}
  const title={study:'All tools',outline:'Outline',visuals:'Visuals',summary:'Daf summary',pane2:'Daf'}[k];if(!title)return;
  const w=fwMake(k,title);
  // All tools holds the outline with its visuals: the separate Visuals, Outline and Summary windows close
@@ -1679,7 +1684,7 @@ function setFocus(on){const was=document.body.classList.contains('focus');docume
   fwMarks()}
  else{$('outRow').prepend($('outPane'));Object.values(FW).forEach(w=>w.hidden=true);if(mode2){mode2=null;layoutPanes()}document.body.style.setProperty('--dockL','0px');document.body.style.setProperty('--dockR','0px')}
  fwLayoutDocks();fwMark()}
-$('frail').onclick=e=>{const b=e.target.closest('[data-fw]');if(!b)return;const k=b.dataset.fw,w=FW[k];
+$('frail').onclick=e=>{const b=e.target.closest('[data-fw]');if(!b)return;e.stopPropagation();const k=b.dataset.fw,w=FW[k];
  if(w&&!w.hidden&&b.getAttribute('aria-pressed')==='true'){
   const z=x=>+x.style.zIndex||0,top=Object.values(FW).filter(x=>!x.hidden&&!x._dock).every(x=>x===w||z(x)<z(w));
   if(w._dock||top)fwClose(k);else front(w,true)}

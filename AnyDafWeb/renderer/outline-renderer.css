@@ -181,7 +181,9 @@
 .ado .ado-deb{padding:6px 0 8px}
 .ado .ado-sides{margin:2px 0 0;padding-inline-start:28px}.ado .ado-sides li{margin:3px 0}
 .ado .ado-debq{font-weight:600;margin:0 0 4px}
-.ado .ado-sumterms{display:grid;grid-template-columns:max-content 1fr;gap:3px 12px;margin:0}
+.ado .ado-sumsec{container-type:inline-size}
+.ado .ado-sumterms{display:grid;grid-template-columns:fit-content(40%) 1fr;gap:3px 12px;margin:0}
+@container (max-width:520px){.ado .ado-sumterms{grid-template-columns:1fr}.ado .ado-sumterms dd{margin-bottom:6px}}
 .ado .ado-sumterms dt{font-weight:600}
 .ado .ado-sumterms dd{margin:0}
 .ado .ado-debo{margin:6px 0 0}
