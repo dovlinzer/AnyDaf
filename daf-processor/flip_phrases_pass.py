@@ -28,7 +28,7 @@ from pathlib import Path
 HERE = Path(__file__).parent
 SITE = HERE.parent / "AnyDafWeb" / "site"
 OUT = HERE / "outline" / "flip_phrases"
-MODELS = {"sonnet": ("claude-sonnet-5-5", (1.5, 7.5)), "haiku": ("claude-haiku-5-5", (0.5, 2.5))}   # batch $/M in, out
+MODELS = {"opus": ("claude-opus-5-5", (2.5, 12.5)), "sonnet": ("claude-sonnet-5-5", (1.5, 7.5)), "haiku": ("claude-haiku-5-5", (0.5, 2.5))}   # batch $/M in, out
 POLL = 30
 
 NIKUD = re.compile(r"[֑-ׇ]")
@@ -62,7 +62,7 @@ def split_he(he):
         for i, p in enumerate(ph):
             if hwords(p) > 2 or re.search(r";\W*$", p):   # a clause ending in ";" stands on its own (אֲבָל בְּדַקָּה;)
                 continue
-            ends = re.search(r"[.:?!]\W*$", p)
+            ends = re.search(r"[.?!]\W*$", p)   # ends a sentence: joins the one before; ":" introduces what follows
             if (ends and i > 0) or i == len(ph) - 1:
                 ph[i - 1] = ph[i - 1] + " " + p
             else:
@@ -101,6 +101,7 @@ Divide the English into exactly as many consecutive pieces as there are Hebrew p
 - Every piece must contain at least one bold word: each Hebrew phrase is translated by some bold words, and those words belong to its piece. Never give a phrase a piece of plain words only; if the English puts an explanation or connective ("All the more so, if one") before a phrase's bold words, that explanation goes with the phrase it introduces, not with the phrase before it.
 - Each piece holds the translation of all of its phrase's words, so it normally has at least as many bold words as the phrase has Hebrew words. A piece with far fewer bold words than its phrase has words is a sign the division is off by a phrase.
 - One bold run often covers two or more phrases ("**sold the forelegs he has not sold the head.**" translates מָכַר אֶת הָרַגְלַיִם – and לֹא מָכַר אֶת הָרֹאשׁ.). Cut inside the run, at the word where the next phrase's translation begins ("sold" | "he has not sold"); never shift a phrase's bold words onto its neighbor to keep a run whole.
+- When a phrase's Hebrew goes on after a question mark (מִי נִתְאַנָּה? מוֹכֵר.), its piece must also include the English that follows the question (the answer: "**who was exploited?** **The seller.**").
 - A lead-in like "§ The mishna teaches:" or "The Gemara answers:" goes with the first phrase it introduces.
 If the English puts the phrases' translations in a different order, so that no division into consecutive pieces in the Hebrew's order is right, give null for that line.
 
@@ -182,6 +183,9 @@ def merge_line(it, starts):
     for h, p in zip(it["ph"], pieces):       # far fewer bold words than Hebrew ones: the piece lacks part of its phrase
         if sum(len(b.split()) for b in re.findall(r"\*\*(.+?)\*\*", p)) < 0.6 * hwords(h):
             return None
+        # Hebrew that goes on after a question (מִי נִתְאַנָּה? מוֹכֵר.): its answer must come after the English question too
+        if re.search(r"\?\W*\s+\S*[א-ת]", h) and "?" in p and "**" not in p[p.rfind("?"):]:
+            return None
     return [{"he": h, "en": trim(e), "full": e} for h, e in zip(it["ph"], pieces)]
 
 
@@ -202,7 +206,7 @@ def answers(raw, cid):
         if not objs:
             print("  unreadable:", f.stem)
         for o in objs:
-            out.update(o)
+            out.update({re.sub(r"^Line\s+", "", k): v for k, v in o.items()})
     return out
 
 
@@ -232,6 +236,7 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--merge-only", action="store_true")
     ap.add_argument("--retry", action="store_true", help="ask again only for the lines whose answers failed the checks")
+    ap.add_argument("--retry-model", choices=list(MODELS), help="with --retry: ask this model instead (answers kept with --model's)")
     ap.add_argument("--every", type=int, default=1, help="pilot on every Nth sample daf (1 = all)")
     a = ap.parse_args()
     model, price = MODELS[a.model]
@@ -278,9 +283,13 @@ def main():
             out_dir.mkdir(parents=True, exist_ok=True)
             if a.retry:
                 _, _, _, _, failed = merge_all(todo, raw)
+                if a.retry_model:
+                    model, price = MODELS[a.retry_model]
                 n = len(list(raw.glob("*__r*.txt")))
-                reqs = [{"custom_id": f"{cid}__r{n + 1}", "params": {**next(r for r in reqs if r["custom_id"] == cid)["params"],
-                         "messages": [{"role": "user", "content": prompt(lines)}]}} for cid, lines in failed.items()]
+                reqs = [{"custom_id": f"{cid}__r{n + 1}", "params": {**{k: v for k, v in next(r for r in reqs if r["custom_id"] == cid)["params"].items()
+                                                                          if not (k == "thinking" and a.retry_model == "opus")},
+                         "messages": [{"role": "user", "content": prompt(lines)}], "model": model,
+                         **({"max_tokens": 16000} if a.retry_model == "opus" else {})}} for cid, lines in failed.items()]
             else:
                 reqs = [r for r in reqs if not (raw / f"{r['custom_id']}.txt").exists()]   # only what isn't done
             print(f"submitting {len(reqs)} requests", flush=True)

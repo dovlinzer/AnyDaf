@@ -187,7 +187,7 @@ The text side shows one of three views, chosen in its header, and stays in step 
 
 ![The daf page: the current section outlined, sources in the margin](img/dafpage.png)
 
-**English on the daf.** Double-click a line of the daf page (on a phone or tablet, double-tap it) and it lifts off the page and turns over to show the Hebrew with its English. The אA / A switch on the card shows the English alone. Double-click the line again, or click the card's ×, to put it back; only one line is turned at a time. Settings → Text → *English on the daf page* turns this off. [[show:flip]]
+**English on the daf.** Double-click a line of the daf page (on a phone or tablet, double-tap it) and it lifts off the page and turns over to show the Hebrew with its English. The אA / A switch on the card shows the English alone. On the sample dafim the card turns over just the phrase you clicked, the words between two of the translator's punctuation marks, with its translation; Settings → Text → *The whole line* turns over the full line instead. Double-click it again, or click the card's ×, to put it back; only one card is turned at a time. Settings → Text → *English on the daf page* turns this off. [[show:flip]]
 
 **Moving between dafim.** The Gemara and the shiur end with *Previous daf* and *Next daf* buttons.
 
@@ -291,6 +291,7 @@ The gear on the bar opens Settings; ×, Esc or a click elsewhere closes it. Its 
 - **Follow the outline** (on): the text moves to each section as you read the outline. Off leaves the text where you put it.
 - **Links in the text** (off): sages, measures and key terms linked in the Gemara's English and Hebrew, in the shiur, and on the daf page.
 - **English on the daf page** (on): double-click (on a phone or tablet, double-tap) a line on the daf page and it lifts off the page and turns over to show its English (with the Hebrew above it; the אA / A switch on the card shows the English alone). Double-click another line and the first turns back; double-click the open one, its ×, or Esc puts it back.
+- **A phrase / The whole line** (A phrase): what a double-click turns over. A phrase is the words between two of the translator's punctuation marks, with only its own translation (on the sample dafim so far; elsewhere the whole line).
 - **Margin sources** (*Dots beside the line*): where each line's sources show: dots beside the line that open them, pills under the line, a column in the margin, or off.
 - **Rambam references** (*English*): Rambam book names in English or in Hebrew transliteration.
 

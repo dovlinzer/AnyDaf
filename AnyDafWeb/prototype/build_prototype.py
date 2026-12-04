@@ -518,6 +518,21 @@ def shared_terms(key, tractate, daf, outline, terms):
     return out
 
 
+_PHRASES = {}
+
+
+def phrases(tractate):
+    """{line label: [{he, en}, ...]} for a tractate, from every daf the phrase pass has done (Sonnet's)."""
+    t = tractate.lower().replace(" ", "_")
+    if t not in _PHRASES:
+        d = {}
+        for f in sorted((DP / "outline" / "flip_phrases" / "sonnet").glob(f"{t}_*.json")):
+            if re.fullmatch(rf"{t}_\d+b?", f.stem):
+                d.update(json.loads(f.read_text(encoding="utf-8")))
+        _PHRASES[t] = d
+    return _PHRASES[t]
+
+
 def build_daf(spec, src, pages, out):
     key, tag, mark = parse_spec(spec)
     tractate, daf = parse_dir_name(key)
@@ -558,6 +573,14 @@ def build_daf(spec, src, pages, out):
               for s in text.get(after, [])[:EDGE]]
     items = [it for it in items if not (it.get("ctx") == "Before this daf's outline" and
              order[it["l"]] < order[first] - 3)]
+
+    # phrase-sized flip cards (daf-processor/flip_phrases_pass.py): [[Hebrew phrase, its English], ...] per line
+    if not (outline or {}).get("lang") == "he":
+        ph = phrases(tractate)
+        for it in items:
+            p = ph.get(it["l"])
+            if p and re.sub(r"\s+", " ", it["he"]).strip() == " ".join(x["he"] for x in p):
+                it["ph"] = [[x["he"], x["en"]] for x in p]
 
     heb_to_label = {}
     for l, h, _ in pool:
