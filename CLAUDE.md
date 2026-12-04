@@ -1828,7 +1828,7 @@ contract, open questions, milestones). Built so far, no Next.js scaffold yet:
   Author decisions 2026-09-24: saved copy of the Bavli text (a `daf_text` table), not live
   Sefaria; link-only access for now.
 - Multi-daf version (2026-09-24): `build_prototype.py --out DIR [--source local|supabase]` (`--page-only`: only the page, ~1 s, reusing the dafim of the last
-  full build into DIR, saved in `.dafim.json`; for app.html / renderer changes) writes
+  full build into DIR, saved in `.dafim.json`; for app.html / renderer changes; every build runs `node --check` on each inline script of index.html, reference.html and sages.html (`check_scripts`) and stops without writing index.html if one fails to parse: an unescaped apostrophe in a quoted string once silently hid the whole help script) writes
   `index.html` + `data/<key>.json` (fetched on demand by the picker) + `img/<key>_<amud>.jpg`
   (Vilna pages from AnyTorahWeb's `public/pages.json` Drive ids, resized to 1300px q45, cached in
   `daf-processor/outline/.page_cache/`). Artifacts can't load outside images or call Supabase from

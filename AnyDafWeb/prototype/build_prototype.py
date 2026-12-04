@@ -657,6 +657,28 @@ def sages_page(html):
             "AnySages.chart(document.getElementById('sghost'))})()</script></body></html>")
 
 
+def check_scripts(html: str, name: str):
+    """Stop the build if any inline script on the page fails to parse (node --check). A single syntax error, such
+    as an unescaped apostrophe in a quoted string, silently stops that whole script in the browser: on 2026-12-03
+    "a docked window's inner edge" in the walkthroughs hid the ? button, the tour and the walkthroughs."""
+    import tempfile
+    bad = []
+    for i, m in enumerate(re.finditer(r"<script(?![^>]*\bsrc=)([^>]*)>(.*?)</script>", html, re.S)):
+        attrs, code = m.group(1), m.group(2)
+        if "json" in attrs or not code.strip():
+            continue
+        module = "module" in attrs
+        with tempfile.NamedTemporaryFile("w", suffix=".mjs" if module else ".js", delete=False, encoding="utf-8") as f:
+            f.write(code)
+        r = subprocess.run(["node", "--check", f.name], capture_output=True, text=True)
+        os.unlink(f.name)
+        if r.returncode:
+            line = html[:m.start(2)].count("\n")
+            bad.append(f"  script {i} (page line {line + 1}):\n" + "\n".join("    " + l for l in r.stderr.strip().splitlines()[1:4]))
+    if bad:
+        sys.exit(f"{name}: a script does not parse, so the page was not written:\n" + "\n".join(bad))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dafim", nargs="+", default=DAFIM)
@@ -758,7 +780,11 @@ def main():
     (out / "voices").mkdir(exist_ok=True)
     for f in (DP / "outline" / "voices").glob("*.json"):
         (out / "voices" / f.name).write_bytes(f.read_bytes())
+    check_scripts(html, "index.html")
     (out / "index.html").write_text(html, encoding="utf-8")
+    for extra in ("reference.html", "sages.html"):
+        if (out / extra).exists():
+            check_scripts((out / extra).read_text(encoding="utf-8"), extra)
     size = sum(f.stat().st_size for f in out.rglob("*") if f.is_file())
     print(f"wrote {out}/index.html + {len(index)} dafim ({size / 1e6:.1f} MB total)")
 
