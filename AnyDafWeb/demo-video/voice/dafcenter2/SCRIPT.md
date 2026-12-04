@@ -18,3 +18,11 @@ Save as `words.m4a` and `s17.m4a`; then `python3 voice/import.py <folder> --edit
 - **topic_tools** (topic card): The study tools, around the daf.
 - **recap** (the linked page): The classic daf, fully linked: every source, word, term and sage, a tap away.
 - **recap2** (a word looked up): Tap anything on the page, and it opens in place.
+
+## The flip card (2026-12-04), version 2 and the first half
+
+Right after "Well, now it is." (s3), a line of the daf is double-clicked and turns over:
+
+- **flip** (about 13 s): Double-click any line, and it turns over: the Hebrew, with its translation. Or the English alone.
+
+Ein Mishpat (s4) now opens only the Rambam window, with its book in transliteration (*To'en ve'Nit'an*); your s4 line still fits.

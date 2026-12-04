@@ -10,7 +10,8 @@ const Z = +(process.env.DA_ZOOM || 1.75), PFX = process.env.DA_PREFIX || "A";
 const C = { ms: 1000, pause: 250 };
 const FULL = [0, 0, 1600, 900];
 // the reader's settings for these takes: daf at the center, links in the text, Gemara references open as the daf page
-const SET = { layout: "text", pane: "page", textLinks: true, xrRefView: "page", xrMode: "dots", pgShut: false, pageZoom: 1, fw: {} };
+const SET = { layout: "text", pane: "page", textLinks: true, xrRefView: "page", xrMode: "dots", pgShut: false, pageZoom: 1, fw: {},
+  rmNames: "tr", flipEn: true, flipLang: "both" };   // Rambam's books transliterated (author, 2026-12-04); the flip card on
 
 async function open() {
   const s = await L.open();
@@ -123,9 +124,7 @@ const TAKES = {
       await L.glide(s, s.page.locator("dialog.xsrc[open] .xsrc-body"), 700);
       for (let i = 0; i < 12; i++) { await s.page.mouse.wheel(0, 30); await L.sleep(70); }
       await L.sleep(1800);
-      await closeDialog(s); await L.focus(s, FULL);
-      const sa = await marginLink(s, "Shulchan Arukh, Choshen Mishpat 91:1");
-      await L.click(s, sa, C); await dialogHold(s, 3800);
+      // (2026-12-04) the Shulchan Arukh window is no longer opened: the Rambam alone makes the point
     });
   },
   // Torah Or: a verse the Gemara quotes, opened in its chapter (Bava Metzia 2a)
@@ -159,6 +158,27 @@ const TAKES = {
       if (!(await tapLink(s, "r", "Shevuot 40b", 2000))) return;
       await dialogHold(s, 5000);
       await toText(s, 4000);
+    });
+  },
+  // the flip card: a double-click on a line of the daf lifts it off and turns it over: the Hebrew with its English;
+  // then English alone, then the card goes back (2026-12-04)
+  async flip(s) {
+    const p = s.page, LINE = process.env.DA_FLIP || "3a.6";
+    await ready(s); await zoomTo(s, Z, 50); await L.sleep(800);
+    const pt = () => p.evaluate((l) => { const bs = layOf(amudShown).g[l], r = $("pageEl").getBoundingClientRect();
+      const b = bs.reduce((a, x) => (x[2] > a[2] ? x : a)); const fx = b[0] + b[2] / 2, fy = b[1] + b[3] / 2;
+      return { fx, fy, x: r.left + fx * r.width, y: r.top + fy * r.height }; }, LINE);
+    let b = await pt(); await pageTo(s, b.fx, b.fy, 10, 0.4); await L.sleep(600);
+    await L.record(s, PFX + "_flip", async () => {
+      await L.focus(s, FULL); await L.sleep(900);
+      b = await pt(); await L.glide(s, [b.x, b.y], 1100); await L.sleep(700);
+      L.mark(s, "dblclick");
+      await p.mouse.dblclick(b.x, b.y); await L.sleep(1200);
+      L.mark(s, "open"); await L.focus(s, ".flipcard.open", { pad: 30 }); await L.sleep(4500);
+      await L.click(s, p.locator('.flipcard.open [data-fl="en"]'), C); L.mark(s, "english"); await L.sleep(2600);
+      await L.click(s, p.locator('.flipcard.open [data-fl="both"]'), { ms: 700, pause: 150 }); await L.sleep(800);
+      await L.focus(s, FULL);
+      await L.click(s, p.locator(".flipcard.open .fx"), C); L.mark(s, "back"); await L.sleep(1800);
     });
   },
   // a word on the page, right-clicked: its meaning and Jastrow entry; then a word of the verse the baraita quotes, in BDB (Hullin 88a)

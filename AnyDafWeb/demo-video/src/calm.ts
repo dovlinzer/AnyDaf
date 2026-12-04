@@ -84,6 +84,8 @@ export const BEATS: Record<string, Beat> = {
   // two diagrams, simple then complex (capture/dafalone.mjs dgtwo)
   g_dg1:    { kicker: "Sugya diagrams", caption: "A simple sugya: two positions, each challenged and defended. Click a box, and its line lights up on the daf.", clip: "B_dgtwo" },
   g_dg1x:   { kicker: "Sugya diagrams", caption: "And sugya diagrams, which map every sugya. Some are simple: two positions, each challenged and defended.", clip: "B_dgtwo" },
+  // a double-click on a line of the daf turns it over: the Hebrew with its English (capture/dafalone.mjs flip; 2026-12-04)
+  b_flip:   { kicker: "The daf, translated", caption: "Double-click any line, and it turns over: the Hebrew, with its translation, or the English alone.", clip: "B_flip" },
   // the second half's quick recap of the linked daf
   t_reveal: { kicker: "The daf", caption: "The classic daf, fully linked: every source, word, term and sage, a tap away.", clip: "B_linked", rate: 1.0 },
   t_words:  { kicker: "The daf", caption: "Tap anything on the page, and it opens in place.", clip: "B_words" },
@@ -202,7 +204,7 @@ CALM.dafcenter = clip(["a_print@1.8-6.6", "a_what@6.6-10.1", "a_reveal@10.4-16.4
   "a_tos@0.3-11.7", "a_tos2@11.7-15.7", "a_sage@0.3-16.5", "a_term@16.5-25.2", "a_coin@25.2-29.7",
   "a_outline@1.0-9.7", "a_dock@0.5-8.5", "a_chart@8.5-18.4", "a_ill@18.4-29.5", "a_dg1@29.5-35.5", "a_dg2@35.5-62.2"], "The Classic Daf,\nFully Linked", 1.3);
 // the video uses the B_ takes, the daf zoomed in further (B_ takes: capture/dafalone.mjs with DA_ZOOM=2.5 DA_PREFIX=B)
-const DAFCENTER = ["p_print", "p_what", "l_reveal@6.7-12.4", "a_ein@0.3-7.0,9.0-22.5", "a_verse@0.3-9.3", "a_shas@0.3-11.3", "a_shas2@11.7-15.4",
+const DAFCENTER = ["p_print", "p_what", "l_reveal@6.7-12.4", "a_ein@0.3-13.2", "a_verse@0.3-9.3", "a_shas@0.3-11.3", "a_shas2@11.7-15.4",
   "a_tos@0.3-9.9", "a_tos2@12.0-15.7", "a_sage@0.3-16.5", "a_term@16.5-29.9", "a_term2@29.9-43.4", "a_coin@43.4-48.0",
   "a_outline@1.0-9.7", "a_dock@0.5-8.5", "a_chart@8.5-18.4", "a_ill@18.4-29.5", "a_dg1@29.5-35.5", "a_dg2@35.5-47.9,47.9-54.6*1.7"];
 // (2026-12-03) two terms, the B_links take re-recorded: the second term is narrated by its own line, "term2"
@@ -210,11 +212,11 @@ CALM.dafcenter = clip(DAFCENTER, "The Classic Daf,\nFully Linked", 1.3, "B");   
 // second version: the diagrams part from the two-diagram take (simple, then complex), narrated s17-s19
 // (2026-12-04) plus a word lookup (Jastrow, then BDB), and the links reordered: word, terms, sage, coin
 const at = (n: string) => DAFCENTER.find((b) => b.startsWith(n + "@"))!;
-CALM.dafcenter2 = clip([...DAFCENTER.slice(0, 9), "b_words@0.3-18.6*1.15", at("a_term"), at("a_term2"), at("a_sage"), at("a_coin"),
+CALM.dafcenter2 = clip([...DAFCENTER.slice(0, 3), "b_flip@0.3-17.7", ...DAFCENTER.slice(3, 9), "b_words@0.3-18.6*1.15", at("a_term"), at("a_term2"), at("a_sage"), at("a_coin"),
   ...DAFCENTER.slice(13, -2), "g_dg1x@0.3-12.4", "g_dg2@12.4-22.6", "g_dg3@22.6-37.2*1.4"], "The Classic Daf,\nFully Linked", 1.3, "B");
 
 // (2026-12-04) the second version in two halves: the linked daf alone, and the study tools with a quick recap of the daf first
-CALM.dafcenterLinked = clip([...DAFCENTER.slice(0, 9), "b_words@0.3-18.6*1.15", at("a_term"), at("a_term2"), at("a_sage"), at("a_coin")], "The Classic Daf,\nFully Linked", 1.3, "B");
+CALM.dafcenterLinked = clip([...DAFCENTER.slice(0, 3), "b_flip@0.3-17.7", ...DAFCENTER.slice(3, 9), "b_words@0.3-18.6*1.15", at("a_term"), at("a_term2"), at("a_sage"), at("a_coin")], "The Classic Daf,\nFully Linked", 1.3, "B");
 CALM.dafcenterTools = clip(["t_reveal@6.7-12.4", "t_words@2.6-9.0", ...DAFCENTER.slice(13, -2), "g_dg1x@0.3-12.4", "g_dg2@12.4-22.6", "g_dg3@22.6-37.2*1.4"],
   "The Study Tools,\nAround the Daf", 1.3, "B");
 
