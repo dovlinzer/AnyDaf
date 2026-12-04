@@ -26,7 +26,7 @@ The Illustrated Talmud puts study tools for the daf beside the daf itself: an ou
 
 **The screen at a glance**
 
-- **Top bar:** the daf picker, the language button (English / עברית; not on phones), the light-blue study tools (Quizzes & Games, Resources), the book button (a menu of Key terms, Sages, Measures and Resources), the gear (Settings), and ? (Help: the user's guide, the tour and the walkthroughs). The daf picker lists each daf's outline versions.
+- **Top bar:** the daf picker, the language button (English / עברית; not on phones), Resources, the book button (a menu of Quizzes & Games, Key terms, Sages, Measures and Resources), the gear (Settings), and ? (Help: the user's guide, the tour and the walkthroughs). The daf picker lists each daf's outline versions.
 - **Study tools side:** switches for Outline, Charts, Illustrations and Sugya diagrams, then the daf's title and a one-sentence summary, Open all / Collapse all, and the tools you've chosen.
 - **Text side:** a header with Daf / Gemara / Shiur, section pills, and its own masechet, daf and amud pickers. Under it is the text, and at its foot the Listen button.
 
@@ -225,7 +225,7 @@ Any source opens in a window with its full chapter, the cited passage marked. A 
 
 > Five ways to review the daf.
 
-**Quizzes & Games** reviews the daf you are on. Each game ends with links back to the outline sections it drew from. [[show:games]]
+**Quizzes & Games** (in the book button's menu on the bar) reviews the daf you are on. Each game ends with links back to the outline sections it drew from. [[show:games]]
 
 | Game | How it works |
 | --- | --- |
