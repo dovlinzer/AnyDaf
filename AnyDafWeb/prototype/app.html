@@ -92,6 +92,9 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-o
 #gToday{font-size:12.5px;padding:3px 9px}
 /* Quizzes & Games is in the book menu now (author, 2026-12-04); the button stays for the code that clicks it */
 #practiceBtn{display:none!important}
+@media (max-width:380px){body .gemhead>#paneSeg button{padding:4px 5px;font-size:12.5px}body .gemhead{gap:6px 5px;padding:8px 8px}body .gemhead .gpick .pick{font-size:12.5px;padding:3px 2px}body #gToday{padding:3px 6px}body .nav #gTrac{width:6rem}body .nav .pick{font-size:13px}}
+/* Resources is in the book menu too (author, 2026-12-04), so the bar has no study-tool pills */
+.bar>.tools{display:none!important}
 #gTrac{max-width:10rem}
 .now{flex-basis:100%;font-size:12.5px;color:var(--muted);min-height:1.4em}
 .now b{color:var(--ink);font-weight:600}
@@ -703,9 +706,13 @@ body:not(.secpills) #gem:not([data-mode="shiur"]) #gPills{display:none!important
 /* one row under the title: masechet, the outline daf menu, then the buttons; the pane's own top line
    holds Study / Daf / Gemara / Shiur with the daf and amud pickers */
  .nav{flex:1;min-width:0;gap:4px}
- .nav #gTrac{max-width:9rem;flex:0 1 auto;min-width:0}
- .nav #outPick{flex:0 1 auto}
- .nav #prevDaf,.nav #nextDaf,.bar>.spacer{display:none}
+ .nav #gTrac{width:6.4rem;flex:none}
+ .nav #outPick{flex:1 1 0;min-width:3.4rem;max-width:7rem}
+ .nav{gap:3px}
+ .bar>.spacer{display:none}
+ .nav .navb{width:28px;height:30px;flex:none;font-size:1.2rem}
+ .bar .barbtn,.bar .iconbtn{width:32px;height:32px}
+ .nav .pick{font-size:14px;padding:4px 3px}
  #gem .pagebar{display:none}
  .nav #outPick{flex:1;min-width:0;max-width:none}
  .bar{gap:8px 5px}
