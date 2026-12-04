@@ -26,7 +26,7 @@ The Illustrated Talmud puts study tools for the daf beside the daf itself: an ou
 
 **The screen at a glance**
 
-- **Top bar:** the daf picker, the language button (English / עברית; not on phones), the book button (a menu of Quizzes & Games, Key terms, Sages, Measures and Resources), the gear (Settings), and ? (Help: the user's guide, the tour and the walkthroughs). The daf picker lists each daf's outline versions.
+- **Top bar:** the daf picker, the book button (a menu of Quizzes & Games, Key terms, Sages, Measures and Resources), the gear (Settings), and ? (Help: the user's guide, the tour and the walkthroughs). The daf picker lists each daf's outline versions.
 - **Study tools side:** switches for Outline, Charts, Illustrations and Sugya diagrams, then the daf's title and a one-sentence summary, Open all / Collapse all, and the tools you've chosen.
 - **Text side:** a header with Daf / Gemara / Shiur, section pills, and its own masechet, daf and amud pickers. Under it is the text, and at its foot the Listen button.
 
@@ -311,7 +311,7 @@ Settings also links to two pages worth bookmarking: the [Sages chart](sages.html
 
 > The Hebrew interface, using a phone, and keyboard keys.
 
-**Hebrew interface.** The English / עברית button (on a computer; on a phone add `?lang=he` to the address) reloads the site in Hebrew at the same daf. In Hebrew: [[show:lang]]
+**Hebrew interface.** Adding `?lang=he` to the address reloads the site in Hebrew at the same daf. In Hebrew: [[show:lang]]
 
 - The page reads right to left, with tractates and dafim named in Hebrew.
 - Outlines are in Hebrew, with the pictures mirrored to read right to left.

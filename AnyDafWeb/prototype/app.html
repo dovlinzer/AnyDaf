@@ -92,6 +92,9 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-o
 #gToday{font-size:12.5px;padding:3px 9px}
 /* Quizzes & Games is in the book menu now (author, 2026-12-04); the button stays for the code that clicks it */
 #practiceBtn{display:none!important}
+#uiBtn{display:none!important}   /* the English / עברית button is off the bar (author, 2026-12-04); ?lang=he still works */
+.gpick>.amudnav{margin-inline-start:2px}.gpick>.amudnav .navb{width:26px;height:26px;font-size:1.1rem}
+.gpick>#gToday{margin-inline-start:10px}
 @media (max-width:380px){body .gemhead>#paneSeg button{padding:4px 5px;font-size:12.5px}body .gemhead{gap:6px 5px;padding:8px 8px}body .gemhead .gpick .pick{font-size:12.5px;padding:3px 2px}body #gToday{padding:3px 6px}body .nav .pick{font-size:13px}}
 /* Resources is in the book menu too (author, 2026-12-04), so the bar has no study-tool pills */
 .bar>.tools{display:none!important}
@@ -701,7 +704,7 @@ body:not(.secpills) #gem:not([data-mode="shiur"]) #gPills{display:none!important
  #aFollow button{padding:5px 9px}
  .nav .pick{font-size:15px;padding:4px 5px}
  #tracPick{max-width:13rem}
- #uiBtn,.tools{display:none!important}
+ .tools{display:none!important}
  .more{position:fixed;top:auto;left:12px;right:12px;inset-inline-end:auto;width:auto;max-height:calc(100dvh - 140px)}
 /* one row under the title: masechet, the outline daf menu, then the buttons; the pane's own top line
    holds Study / Daf / Gemara / Shiur with the daf and amud pickers */
@@ -2563,7 +2566,9 @@ const AMUDNAV=document.querySelector('#pagePane .amudnav'),PAGEBAR=document.quer
 function setupGemSlider(){if(AMUDNAV.parentElement!==PAGEBAR)PAGEBAR.append(AMUDNAV);
  setupFoot($('gemFoot'),mode);if(splitOn())setupFoot($('gemFoot2'),mode2);
  // on a phone the amud arrows sit at the start of the zoom slider's row, not on a row of their own
- if(narrow.matches&&mode==='page'&&AMUDNAV.closest('#gem'))$('gemFoot').prepend(AMUDNAV)}
+ if(narrow.matches&&mode==='page'&&AMUDNAV.closest('#gem'))$('gemFoot').prepend(AMUDNAV)
+ // on a wider screen they sit in the pane's own row, after the amud picker, before Daf Yomi
+ else if(!narrow.matches&&mode==='page'&&AMUDNAV.closest('#gem'))$('gAmud').after(AMUDNAV)}
 function setupFoot(foot,m){
  if(m==='page'){gemSlider=slider(foot,{label:tr('Daf page zoom'),steps:ZOOMS,names:z=>z===1?tr('Fit'):Math.round(z*100)+'%',onInput:z=>{prefs.pageZoom=z;savePrefs();applyPage(z)}});gemSlider.set(prefs.pageZoom??1)}
  else{gemSlider=slider(foot,{label:tr('Text size'),steps:FONT_LEVELS,names:v=>FONT_LABELS[v],onInput:l=>{prefs.textSize=l;savePrefs();applyText(l)}});gemSlider.set(prefs.textSize??0)}
@@ -2658,6 +2663,7 @@ function placePaneSeg(){const seg=$('paneSeg'),head=$('gem').querySelector('.gem
  // on a phone the daf-yomi button sits on the top row after the daf menu's ›; elsewhere at the end of the pane's pickers
  const gy=$('gToday');if(narrow.matches){if(gy.previousElementSibling!==$('nextDaf'))$('nextDaf').after(gy)}
  else if(gy.parentElement!==head.querySelector('.gpick'))head.querySelector('.gpick').append(gy);
+ gy.textContent=tr(narrow.matches?'Yomi':'Daf Yomi');
 
  const t=narrow.matches&&curView()==='outline'?$('outCol'):head;if(t.firstElementChild!==seg)t.prepend(seg)}
 function markPaneSeg(){const v=curView();placePaneSeg();document.querySelectorAll('#paneSeg button').forEach(x=>x.setAttribute('aria-pressed',String(
@@ -3651,6 +3657,8 @@ body.helpleft #helpGrip{left:auto;right:-4px}
 .touroffer{position:fixed;z-index:2147483600;left:50%;bottom:20px;transform:translateX(-50%);background:var(--panel);border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow);padding:8px 10px 8px 18px;display:flex;align-items:center;gap:10px;font:14px var(--sans);color:var(--ink);max-width:calc(100vw - 32px)}
 .touroffer button{font:600 13px var(--sans);border-radius:999px;padding:6px 14px;cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
 .touroffer button.go{background:var(--blue);border-color:var(--blue);color:var(--panel)}
+/* a phone: a card across the foot, not a pill (a wrapped pill became a circle with the words spilling out) */
+@media (max-width:860px),(max-height:500px) and (pointer:coarse){.touroffer{left:12px;right:12px;transform:none;max-width:none;border-radius:14px;flex-wrap:wrap;padding:12px 14px;bottom:calc(16px + env(safe-area-inset-bottom))}.touroffer>span{flex:1 0 100%;line-height:1.4}}
 @keyframes helpring{50%{box-shadow:0 0 0 10px rgba(232,160,32,.12)}}
 @media (max-width:860px),(max-height:500px) and (pointer:coarse){body.helpopen,body.helpopen.helpleft{padding:0}#helpPanel{width:100%;left:0}#helpGrip{display:none}}
 </style>
