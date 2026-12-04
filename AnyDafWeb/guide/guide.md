@@ -288,7 +288,7 @@ The gear on the bar opens Settings; ×, Esc or a click elsewhere closes it. Its 
 
 - **Follow the outline** (on): the text moves to each section as you read the outline. Off leaves the text where you put it.
 - **Links in the text** (off): sages, measures and key terms linked in the Gemara's English and Hebrew, in the shiur, and on the daf page.
-- **English on the daf page (trial)** (off): double-click (on a phone or tablet, double-tap) a line on the daf page and it lifts off the page and turns over to show its English (with the Hebrew above it; the אA / A switch on the card shows the English alone). Double-click another line and the first turns back; double-click the open one, its ×, or Esc puts it back.
+- **English on the daf page** (on): double-click (on a phone or tablet, double-tap) a line on the daf page and it lifts off the page and turns over to show its English (with the Hebrew above it; the אA / A switch on the card shows the English alone). Double-click another line and the first turns back; double-click the open one, its ×, or Esc puts it back.
 - **Margin sources** (*Dots beside the line*): where each line's sources show: dots beside the line that open them, pills under the line, a column in the margin, or off.
 - **Rambam references** (*English*): Rambam book names in English or in Hebrew transliteration.
 
