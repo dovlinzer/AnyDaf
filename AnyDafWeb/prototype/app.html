@@ -3801,7 +3801,7 @@ const WALKS={
    el:async()=>{await stage({layout:'text',visPanel:false,tools:{outline:true,charts:true,ills:true,diagrams:true}});const f=$('frail');return f&&!f.hidden?f:null}},
   {t:'Windows',x:'Each button opens a window over the text. Study tools: the outline with its visuals. Outline: the outline alone. Visuals: the charts, illustrations and sugya diagrams.',
    el:async()=>{await stage({layout:'text'});fwOpen('study');await sleep(400);return FW.study&&!FW.study.hidden?FW.study:null}},
-  {t:'Move, resize, dock',x:'Drag a window by its header, resize it from its corner, or dock it to the left or right edge with these buttons. Drag a docked window's inner edge to widen it; the daf makes room. × closes it. Windows and their places are remembered.',
+  {t:'Move, resize, dock',x:'Drag a window by its header, resize it from its corner, or dock it to the left or right edge with these buttons. Drag a docked window\'s inner edge to widen it; the daf makes room. × closes it. Windows and their places are remembered.',
    el:async()=>{await stage({layout:'text'});fwOpen('study');await sleep(300);return FW.study&&FW.study.querySelector('.fwh')}},
   {t:'The Visuals window',x:'Open Visuals beside the outline: a visual shown here leaves the outline window, which keeps a mark in its place. Its switches choose which kinds it shows.',
    el:async()=>{await stage({layout:'text'});fwOpen('visuals');await sleep(500);return FW.visuals&&!FW.visuals.hidden?FW.visuals:null}},
