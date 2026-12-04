@@ -41,6 +41,8 @@ DARK = 170        # a pixel darker than this counts as ink
 COVER = 0.05      # a line: one unbroken dark run of at least this share of the edge (no letter is that wide)
 CLOSE = 1         # no closing of breaks: footnote text closes into long runs otherwise
 INK = 0.02        # a row/column with at least this share of dark pixels counts as printed text
+BRIDGE = 0.0012    # pieces of one line are at most this far apart (share of the page)
+REACH = 0.02       # a line never reaches further in than this
 SOFT = 0.01       # a line's faint shoulders: still part of it above this share
 
 
@@ -76,7 +78,7 @@ def longest_runs(dark: np.ndarray) -> np.ndarray:
     return out / d.shape[1]
 
 
-def edge(runs: np.ndarray, profile: np.ndarray, band: int) -> dict | None:
+def edge(runs: np.ndarray, profile: np.ndarray, band: int, n: int) -> dict | None:
     """runs: longest dark run per row (or column); profile: dark-pixel share per row; both ordered
     from the edge inward and measured away from the two neighboring edges (so their own lines
     don't count here)."""
@@ -91,8 +93,17 @@ def edge(runs: np.ndarray, profile: np.ndarray, band: int) -> dict | None:
             break
     while start > 0 and profile[start - 1] > SOFT:            # the line's soft shoulders
         start -= 1
-    while end + 1 < len(profile) and profile[end + 1] > SOFT and end + 1 - start < 40:
-        end += 1
+    # a broken or slanting line comes in pieces: take in any further dark rows separated by fewer
+    # than BRIDGE blank rows, up to REACH of the page
+    bridge, reach = max(2, int(BRIDGE * n)), int(REACH * n)
+    i = end + 1
+    while i < min(len(profile), reach):
+        if profile[i] > SOFT:
+            end, i = i, i + 1
+        elif i - end > bridge:
+            break
+        else:
+            i += 1
     gap = next((i - end - 1 for i in range(end + 1, len(profile)) if profile[i] >= INK), None)
     return {"from": start, "to": end, "run": round(float(runs[start:end + 1].max()), 2), "gap": gap}
 
@@ -107,7 +118,7 @@ def measure(img: np.ndarray) -> dict:
     out = {"w": w, "h": h}
     for name, run, prof, n in (("top", rruns, rows, h), ("bottom", rruns[::-1], rows[::-1], h),
                                ("left", cruns, cols, w), ("right", cruns[::-1], cols[::-1], w)):
-        e = edge(run, prof, int(n * BAND))
+        e = edge(run, prof, int(n * BAND), n)
         if e:
             e["frac"] = round((e["to"] + 1) / n, 4)   # how far in the line reaches, as a share of the page
             out[name] = e

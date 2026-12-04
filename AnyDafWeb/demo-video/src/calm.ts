@@ -82,6 +82,7 @@ export const BEATS: Record<string, Beat> = {
   a_ill:    { kicker: "Illustrations", caption: "Illustrations put the case in front of you.", clip: "A_visuals" },
   // two diagrams, simple then complex (capture/dafalone.mjs dgtwo)
   g_dg1:    { kicker: "Sugya diagrams", caption: "A simple sugya: two positions, each challenged and defended. Click a box, and its line lights up on the daf.", clip: "B_dgtwo" },
+  g_dg1x:   { kicker: "Sugya diagrams", caption: "And every sugya, mapped. Some are simple: two positions, each challenged and defended.", clip: "B_dgtwo" },
   g_dg2:    { kicker: "Sugya diagrams", caption: "Others are more complex. Here, one question and four answers: three rejected, one that stands.", clip: "B_dgtwo" },
   g_dg3:    { kicker: "Sugya diagrams", caption: "Click down a column: one answer, challenged three times and defended twice. The daf follows every step.", clip: "B_dgtwo" },
   a_dg1:    { kicker: "Sugya diagrams", caption: "And every sugya, mapped: its positions, challenges and defenses.", clip: "A_visuals" },
@@ -199,3 +200,5 @@ const DAFCENTER = ["p_print", "p_what", "l_reveal@6.7-12.4", "a_ein@0.3-7.0,9.0-
   "a_tos@0.3-9.9", "a_tos2@12.0-15.7", "a_sage@0.3-16.5", "a_term@16.5-25.2", "a_coin@25.2-29.7",
   "a_outline@1.0-9.7", "a_dock@0.5-8.5", "a_chart@8.5-18.4", "a_ill@18.4-29.5", "a_dg1@29.5-35.5", "a_dg2@35.5-47.9,47.9-54.6*1.7"];
 CALM.dafcenter = clip(DAFCENTER, "The Classic Daf,\nFully Linked", 1.3, "B");   // chosen: the daf at 250% (author, 2026-12-03)
+// second version: the diagrams part from the two-diagram take (simple, then complex), narrated s17-s19
+CALM.dafcenter2 = clip([...DAFCENTER.slice(0, -2), "g_dg1x@0.3-12.4", "g_dg2@12.4-22.6", "g_dg3@22.6-37.2*1.4"], "The Classic Daf,\nFully Linked", 1.3, "B");
