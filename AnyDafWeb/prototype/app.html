@@ -350,6 +350,7 @@ body.textonly .lay .secp{display:none}
 .lay .hovp{fill:none;stroke:#1B3A8A;stroke-width:1.5;stroke-linecap:square;vector-effect:non-scaling-stroke}
 .lay .hovp.c{stroke:#9A6212}
 .lay .wsel{fill:rgba(240,176,40,.38);stroke:#C9861A;stroke-width:1.5;vector-effect:non-scaling-stroke}   /* the word being looked up */
+.lay .phov{fill:rgba(46,134,140,.2);stroke:none;pointer-events:none}   /* the phrase a double-click turns over */
 .lay .whov{fill:rgba(27,58,138,.07);stroke:rgba(27,58,138,.45);stroke-width:1;vector-effect:non-scaling-stroke;pointer-events:none}
 ::highlight(wsel){background-color:rgba(240,176,40,.45)}
 ::highlight(whov){background-color:rgba(27,58,138,.09)}
@@ -1559,8 +1560,12 @@ function markWord(m){const svg=$('pageLay');svg.querySelectorAll('.wsel').forEac
  setHl('wsel',rs)}
 function markFromSpan(sp){if(!xrMarkCtx||!xrDlg)return;const i=[...xrDlg.querySelectorAll('.xsrc-body .he .hw')].indexOf(sp);if(i<0)return;markWord({...xrMarkCtx,i})}
 let hovWord='';
-function hoverWord(x,y){let key='',box=null;const h=hitAt(x,y,true),w=h&&wordAt(x,y,h);if(w){key=(h.l??'c'+h.c)+':'+w.i;box=w.b}
- if(key===hovWord)return;hovWord=key;const svg=$('pageLay');svg.querySelectorAll('.whov').forEach(e=>e.remove());if(box)svg.insertAdjacentHTML('beforeend',wordRect(box,'whov'))}
+function hoverWord(x,y){let key='',box=null,ph=null;const h=hitAt(x,y,true),w=h&&wordAt(x,y,h);if(w){key=(h.l??'c'+h.c)+':'+w.i;box=w.b}
+ // in phrase mode, the phrase a double-click would turn over is tinted around the word
+ if(w&&h.l!=null&&prefs.flipEn&&D){const it=(D.items||[]).find(i=>i.l===h.l);ph=it&&flipPhrase(it,h.l,x,y)}
+ if(key===hovWord)return;hovWord=key;const svg=$('pageLay');svg.querySelectorAll('.whov,.phov').forEach(e=>e.remove());
+ if(ph)svg.insertAdjacentHTML('beforeend',ph.bs.map(b=>`<rect class="phov" x="${b[0]-.002}" y="${b[1]-.0008}" width="${b[2]+.004}" height="${b[3]+.0016}" rx=".002"/>`).join(''));
+ if(box)svg.insertAdjacentHTML('beforeend',wordRect(box,'whov'))}
 let hovText='',hovTextEl=null;
 document.addEventListener('mousemove',e=>{const he=e.target.closest&&e.target.closest('#text .item .he,#shiur .quote .q-he');
  if(!he){if(hovText){hovText='';setHl('whov',[])}return}const w=wordIn(he,e.clientX,e.clientY),key=w?w.i+w.t:'';
@@ -2517,7 +2522,7 @@ function applyPage(z){if(typeof flipClose==='function'&&flipCur)flipClose();cons
    visibleModes().filter(x=>x!=='page').forEach(x=>paneToLine(x,l,o,false))}   // the other pane before the outline (fromPane)
   tapPage(e.clientX,e.clientY);if(o!=null)outHold=Date.now()+2000});
  b.addEventListener('pointercancel',()=>{if(st)clearTimeout(st.timer);st=null;b.classList.remove('grabbing')});
- b.addEventListener('pointerleave',()=>{if(!st){hovEl=null;drawHover(null);b.style.cursor='';hovWord='';$('pageLay').querySelectorAll('.whov').forEach(e=>e.remove())}});
+ b.addEventListener('pointerleave',()=>{if(!st){hovEl=null;drawHover(null);b.style.cursor='';hovWord='';$('pageLay').querySelectorAll('.whov,.phov').forEach(e=>e.remove())}});
  // wheel/trackpad scrolling of the page counts as the reader moving it
  b.addEventListener('wheel',()=>pageTapHold=Date.now()+1500,{passive:true})})();
 // ---------- English on the daf page (Settings → Text, trial) ----------
