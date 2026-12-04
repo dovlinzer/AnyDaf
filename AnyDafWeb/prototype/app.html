@@ -686,7 +686,7 @@ body:not(.secpills) #gem:not([data-mode="shiur"]) #gPills{display:none!important
  .main.rail[data-view="outline"]{grid-template-columns:var(--railw) minmax(0,1fr)}
  .main.rail.textleft[data-view="outline"]{grid-template-columns:minmax(0,1fr) var(--railw)}
 }
-@media (max-width:860px){
+@media (max-width:860px),(max-height:500px) and (pointer:coarse){
  #showSeg{display:none}
  .seg .ph{display:inline-block}
  .bar{gap:8px 10px;padding:8px 12px}
@@ -707,13 +707,14 @@ body:not(.secpills) #gem:not([data-mode="shiur"]) #gPills{display:none!important
    holds Study / Daf / Gemara / Shiur with the daf and amud pickers */
  .nav{flex:1;min-width:0;gap:4px}
  .nav #gTrac{width:6.4rem;flex:none}
- .nav #outPick{flex:1 1 0;min-width:3.4rem;max-width:7rem}
- .nav{gap:3px}
- .bar>.spacer{display:none}
+ .nav #outPick{flex:none;width:5.4rem}
+ .nav{gap:3px;flex:none}
  .nav .navb{width:28px;height:30px;flex:none;font-size:1.2rem}
  .bar .barbtn,.bar .iconbtn{width:32px;height:32px}
  .nav .pick{font-size:14px;padding:4px 3px}
  #gem .pagebar{display:none}
+ #gemFoot>.amudnav{margin-inline-end:auto}
+ #gemFoot>.amudnav .navb{width:30px;height:30px}
  .nav #outPick{flex:1;min-width:0;max-width:none}
  .bar{gap:8px 5px}
  .gemhead{padding:8px 10px;gap:6px 8px}
@@ -774,7 +775,7 @@ dialog.fb .fine{font-size:12px;color:var(--muted);margin:8px 0 0}
 #gem2 .gemhead{gap:8px}
 #split2Close{font-size:16px;line-height:1;padding:3px 10px}
 body.hemode #pane2Seg [data-p="shiur"]{display:none}
-@media (max-width:860px){#gem2{display:none!important}}
+@media (max-width:860px),(max-height:500px) and (pointer:coarse){#gem2{display:none!important}}
 /* the day's dedication: a line above the bar while it lasts, and a window once a day */
 .dedline{margin:0;padding:4px 16px;text-align:center;font:italic 13px/1.4 var(--serif);color:var(--muted);background:var(--panel);border-bottom:1px solid var(--line)}
 dialog.ded{text-align:center;width:min(380px,calc(100vw - 32px))}
@@ -2553,7 +2554,11 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&flipCur)flipClose()});
 const outSlider=slider($('outFoot'),{label:tr('Outline text size'),steps:FONT_LEVELS,names:v=>FONT_LABELS[v],onInput:l=>{prefs.outSize=l;savePrefs();applyOut(l)}});
 // The text side's slider is font size for Gemara and shiur, zoom for the daf page (kept separately).
 let gemSlider=null;
-function setupGemSlider(){setupFoot($('gemFoot'),mode);if(splitOn())setupFoot($('gemFoot2'),mode2)}
+const AMUDNAV=document.querySelector('#pagePane .amudnav'),PAGEBAR=document.querySelector('#pagePane .pagebar');
+function setupGemSlider(){if(AMUDNAV.parentElement!==PAGEBAR)PAGEBAR.append(AMUDNAV);
+ setupFoot($('gemFoot'),mode);if(splitOn())setupFoot($('gemFoot2'),mode2);
+ // on a phone the amud arrows sit at the start of the zoom slider's row, not on a row of their own
+ if(narrow.matches&&mode==='page'&&AMUDNAV.closest('#gem'))$('gemFoot').prepend(AMUDNAV)}
 function setupFoot(foot,m){
  if(m==='page'){gemSlider=slider(foot,{label:tr('Daf page zoom'),steps:ZOOMS,names:z=>z===1?tr('Fit'):Math.round(z*100)+'%',onInput:z=>{prefs.pageZoom=z;savePrefs();applyPage(z)}});gemSlider.set(prefs.pageZoom??1)}
  else{gemSlider=slider(foot,{label:tr('Text size'),steps:FONT_LEVELS,names:v=>FONT_LABELS[v],onInput:l=>{prefs.textSize=l;savePrefs();applyText(l)}});gemSlider.set(prefs.textSize??0)}
@@ -2618,7 +2623,7 @@ $('split2Close').onclick=closePane2;
 document.querySelectorAll('#pane2Seg button').forEach(b=>b.onclick=()=>{if(b.dataset.p!==mode2)setPane2(b.dataset.p)});
 // On a phone the outline and the text side take turns on the screen; "Outline" in the same switch
 // flips between them. With "Follow the outline" on, each side opens where the other left off.
-const narrow=matchMedia('(max-width:860px)');
+const narrow=matchMedia('(max-width:860px),(max-height:500px) and (pointer:coarse)');
 // On wider screens the reader picks what to show (Show: Outline / Both / Text, remembered);
 // curView() is what is on screen now. A daf with no outline shows its text instead.
 // Where a first visit opens depends on the address it came through: italmud.com / .org (the
@@ -2749,7 +2754,7 @@ function setGOrder(o){prefs.gOrder=o;savePrefs();document.querySelectorAll('#gOr
 $('gOrder').onclick=e=>{const b=e.target.closest('[data-o]');if(b)setGOrder(b.dataset.o)};
 if(prefs.gOrder)document.querySelectorAll('#gOrder button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.o===prefs.gOrder)));
 [['gwin','gwinBar'],['swin','swinBar'],['rwin','rwinBar'],['pwin','pwinBar']].forEach(([wid,hid])=>{const w=$(wid),h=$(hid);let s=null;
- h.addEventListener('pointerdown',e=>{if(e.target.closest('button')||matchMedia('(max-width:860px)').matches)return;const r=w.getBoundingClientRect();s={x:e.clientX-r.left,y:e.clientY-r.top};h.setPointerCapture(e.pointerId)});
+ h.addEventListener('pointerdown',e=>{if(e.target.closest('button')||matchMedia('(max-width:860px),(max-height:500px) and (pointer:coarse)').matches)return;const r=w.getBoundingClientRect();s={x:e.clientX-r.left,y:e.clientY-r.top};h.setPointerCapture(e.pointerId)});
  h.addEventListener('pointermove',e=>{if(!s)return;w.dataset.moved='1';w.style.left=Math.max(0,Math.min(innerWidth-80,e.clientX-s.x))+'px';w.style.top=Math.max(0,Math.min(innerHeight-40,e.clientY-s.y))+'px';w.style.right='auto'});
  h.addEventListener('pointerup',()=>s=null)});
 // Sages box: a larger size, and a divider to give the timeline more or less of the box.
@@ -3641,7 +3646,7 @@ body.helpleft #helpGrip{left:auto;right:-4px}
 .touroffer button{font:600 13px var(--sans);border-radius:999px;padding:6px 14px;cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
 .touroffer button.go{background:var(--blue);border-color:var(--blue);color:var(--panel)}
 @keyframes helpring{50%{box-shadow:0 0 0 10px rgba(232,160,32,.12)}}
-@media (max-width:860px){body.helpopen,body.helpopen.helpleft{padding:0}#helpPanel{width:100%;left:0}#helpGrip{display:none}}
+@media (max-width:860px),(max-height:500px) and (pointer:coarse){body.helpopen,body.helpopen.helpleft{padding:0}#helpPanel{width:100%;left:0}#helpGrip{display:none}}
 </style>
 <aside id="helpPanel" hidden aria-label="Help">
  <div id="helpGrip" title="Drag to resize"></div>
