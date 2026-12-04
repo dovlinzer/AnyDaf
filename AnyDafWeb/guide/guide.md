@@ -104,16 +104,18 @@ A sugya diagram lays out the shape of one sugya: what is asked, the answers and 
 - With the outline off, each chart and illustration shows under its section's heading, with the sections above it and the section's summary line, so you know where it belongs. Click one and the text (and the audio) moves there. Sections with nothing to show are skipped.
 - A tool that has nothing on this daf is shown dashed.
 
-**Visuals in their own panel.** Settings → Layout → *Charts and illustrations in their own panel* splits the study-tools side in two on wide screens: the outline in one panel, and its charts, illustrations and sugya diagrams in another beside it, with their own switches at the top. The visuals follow the section you're reading, and a ▦, ◩ or ⤳ in an outline heading marks a visual waiting in the other panel. Click a visual and the outline and the text move there. Drag the divider between the panels to share the width. [[show:vispanel]]
+**Visuals in their own panel.** The Charts, Illustrations and Sugya diagrams switches sit together in one group with an arrow at its end. On wide screens the arrow splits the study-tools side in two: the outline in one panel, and its charts, illustrations and sugya diagrams in another beside it, with their own switches at the top. The visuals follow the section you're reading, and a ▦, ◩ or ⤳ in an outline heading marks a visual waiting in the other panel. Click a visual and the outline and the text move there. Drag the divider between the panels to share the width. The arrow in the visuals panel's group merges them back into the outline. [[show:vispanel]]
 
 **The daf at the center** [[show:textlayout]]
 
 *Daf*, the default under Settings → Layout → *What the page shows*, fills the page with the daf, the Gemara or the shiur. The study tools wait in a strip down the right side, and each opens as a window over the text:
 
-- **Study tools:** the outline with its charts, illustrations and sugya diagrams, and the four switches.
-- **Outline:** the outline alone, its visuals left out.
+- **Daf** or **Text** (at the top): the other view in a window of its own. With the Gemara or shiur in the center, *Daf* opens the daf page beside it; with the daf page in the center, *Text* opens the Gemara. The window has its own Daf / Gemara / Shiur switch, and a click in one moves the other to the same line. [[show:twopanes]]
 - **Visuals:** the charts, illustrations and sugya diagrams, each switched on or off at the top of the window. A visual shown there leaves the outline window, which keeps a mark in its place.
-- **Summary, Terms, Sages, Measures:** the daf's summary, its glossary, its sages, and the weights-and-measures reference.
+- **Outline:** the outline alone, its visuals left out.
+- **Summary:** the daf's summary.
+- **All tools:** the outline with its charts, illustrations and sugya diagrams, and the four switches. Opening it closes the Visuals, Outline and Summary windows.
+- **Terms, Sages, Measures:** the daf's glossary, its sages, and the weights-and-measures reference.
 
 Drag a window by its header to move it, drag its corner to resize it, or dock it to the left or right edge. A docked window's inner edge drags to make it wider or narrower (up to most of the screen), and the daf makes room; double-click the edge to return it to a quarter of the screen. Small marks in the Gemara's left margin open the Visuals window at that section. Windows and their places are remembered.
 
@@ -187,7 +189,7 @@ The text side shows one of three views, chosen in its header, and stays in step 
 
 **Moving between dafim.** The Gemara and the shiur end with *Previous daf* and *Next daf* buttons.
 
-**Two text panes.** Turn on *Two text panes* in Settings (wider screens only) to put, say, the daf page beside the Gemara. Each pane has its own Daf / Gemara / Shiur switch. A click in one pane moves the other to the same line. [[show:twopanes]]
+**The daf beside the text.** In the *Daf* layout, the *Daf* (or *Text*) button at the top of the strip at the right opens the other view in a window, for example the daf page beside the Gemara. A click in one moves the other to the same line. [[show:twopanes]]
 
 **Sizing.** Each side has a text-size slider at its foot. Drag the dividers to resize the columns; double-click a divider to reset it. *Swap sides* in Settings puts the text on the left.
 
@@ -270,8 +272,6 @@ The gear on the bar opens Settings; ×, Esc or a click elsewhere closes it. Its 
 
 - **What the page shows** (*Daf*, the default): *Daf* puts the daf, Gemara or shiur in the center, with the study tools as windows opened from a strip at the right, and turns on Links in the text. *Outlines and Visuals* shows the study tools alone, and *Both* puts them beside the text; these two turn Links in the text off. You can still change Links in the text yourself.
 - **Contents** (off): a column listing the outline's sections, to jump between them. It has its own depth control and a Close button.
-- **Two text panes** (off, wide screens): a second text pane, for example the daf page beside the Gemara. Each pane has its own Daf / Gemara / Shiur switch, and a click in one moves the other to the same line.
-- **Charts and illustrations in their own panel** (off, wide screens): the outline in one panel and its charts, illustrations and sugya diagrams in another beside it, following the section you're reading.
 - **Swap sides:** puts the text on the other side of the page.
 
 **Study tools**
