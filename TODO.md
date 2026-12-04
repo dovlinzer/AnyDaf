@@ -207,6 +207,9 @@ daf's terms link to master entries from the start. Not built; awaiting the autho
 
 ## Later
 
+- [ ] **Games on the diagrams and the illustrations** (author, 2026-12-04): fill in a diagram's hidden
+      boxes or rulings; fill in the rulings on an illustration. Notes in `AnyDafWeb/GAMES.md` ("Ideas").
+
 - [ ] Apply the transliteration standard to the shiur essays (2,363 dafim; they mostly write kaf as
       "ch"). Start with the glossary's key terms, which a known-spelling list can fix for free;
       respelling every Hebrew word is a much larger job. Author: wanted, not urgent.

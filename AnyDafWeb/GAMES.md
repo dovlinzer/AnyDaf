@@ -89,6 +89,13 @@ artifact `room` capability, or Supabase realtime on the Vercel site); a kids' le
 cards and the Headlines view; "find it on the daf" (tap the line on the Vilna page, using the
 live-text layouts).
 
+**Games from the diagrams and illustrations (author, 2026-12-04, not started).** A game or quiz built on the
+sugya diagrams (e.g. a diagram with some boxes blank, or its rulings hidden, to fill in: which answer stands,
+which is refuted, what the ruling is), and perhaps one on the illustrations: the picture shown with its
+rulings removed, and the reader fills them in (like "Fill in the chart", for pictures). Material is already
+in the data: diagram boxes with kinds, outcomes and outcome tags; illustration labels with the ruling marks
+(`#mark-ok` / `#mark-no`) and badges.
+
 ## Open questions to settle at the start
 
 - Where the games sit in the page: a "Practice" button per section, a games panel per daf, or
