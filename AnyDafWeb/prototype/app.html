@@ -317,10 +317,18 @@ body.xr-off .pagewrap{--xrw:0px}
 .flipcard .ff.back{transform:rotateY(180deg);background:var(--panel,#fff);color:var(--ink,#222);border:1px solid var(--blue,#1b3a8a);box-shadow:0 14px 36px rgba(0,0,0,.3);
  overflow:auto;padding:10px 14px 12px;font:400 15px/1.55 var(--sans);user-select:text;-webkit-user-select:text;cursor:auto;direction:ltr;text-align:left}
 .flipcard .ff.back .fbh{display:flex;align-items:center;gap:8px;margin:0 0 6px;font:600 11.5px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--blue,#1b3a8a)}
-.flipcard .ff.back .fbh span{flex:1}
+.flipcard .ff.back .fbh>span:first-child{flex:1}
 .flipcard .ff.back .fbh button{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:6px;width:24px;height:22px;cursor:pointer;font:600 13px var(--sans);padding:0}
 .flipcard .ff.back .fbh button:hover{color:var(--blue);border-color:var(--blue)}
 .flipcard .ff.back p{margin:0}
+/* as in the source windows: added words in plain black, the Gemara's own words in blue */
+.flipcard .ff.back .en{margin:0;color:var(--ink);font-size:.97rem;line-height:1.6}
+.flipcard .ff.back .en b,.flipcard .ff.back .en strong{color:var(--blue);font-weight:600}
+.flipcard .ff.back .he{margin:0 0 8px;font:400 1.22rem/1.7 var(--hebrew);text-align:right;direction:rtl;color:var(--ink)}
+.flipcard .fbody[data-l="en"] .he{display:none}
+.flipcard .fbh .seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;letter-spacing:0;text-transform:none}
+.flipcard .ff.back .fbh .seg button{border:0;border-radius:0;width:auto;min-width:30px;padding:0 6px;font:600 12.5px var(--hebrew),var(--sans)}
+.flipcard .ff.back .fbh .seg button[aria-pressed="true"]{background:var(--range);color:var(--blue)}
 .lay{position:absolute;inset:0 auto 0 0;width:calc(100% - var(--xrw,18px));height:100%;pointer-events:none;overflow:visible}
 .lay rect{fill:transparent;stroke:none;vector-effect:non-scaling-stroke}
 .lay .qhit{fill:rgba(232,160,32,.22);stroke:#d48806;stroke-width:2.5;vector-effect:non-scaling-stroke;animation:qhit 3.5s ease-out forwards}   /* a quiz question's line, briefly */
@@ -2468,6 +2476,12 @@ var flipCur=null;
 $('flipTog').checked=!!prefs.flipEn;$('flipTog').onchange=()=>{prefs.flipEn=$('flipTog').checked;savePrefs();if(!prefs.flipEn)flipClose()};
 function flipClose(){const c=flipCur;flipCur=null;if(!c)return;const el=c.el;el.classList.remove('open');
  Object.assign(el.style,c.home);setTimeout(()=>el.classList.remove('lift'),450);setTimeout(()=>el.remove(),700)}
+// the back's height at width W, measured flat on a hidden copy (up to 70% of the view)
+function flipH(el,W,vh){const ms=el.querySelector('.back').cloneNode(true);
+ Object.assign(ms.style,{position:'absolute',visibility:'hidden',transform:'none',inset:'auto',left:'-9999px',top:'0',width:W+'px',height:'auto'});el.append(ms);
+ const H=Math.min(ms.offsetHeight+2,vh*.7);ms.remove();return H}
+function flipFit(el){const pi=$('pageImg'),vh=pi.getBoundingClientRect().height,W=parseFloat(el.style.width),H=flipH(el,W,vh);
+ let T=parseFloat(el.style.top);T=Math.max(pi.scrollTop+8,Math.min(T,pi.scrollTop+vh-H-8));Object.assign(el.style,{height:H+'px',top:T+'px'})}
 function flipOpen(l){const L=layOf(amudShown),bs=L&&L.g[l],it=D&&(D.items||[]).find(x=>x.l===l);if(!bs||!bs.length||!it)return;
  if(flipCur&&flipCur.l===l){flipClose();return}flipClose();
  const wrap=$('pageWrap'),img=$('pageEl'),wr=wrap.getBoundingClientRect(),ir=img.getBoundingClientRect();
@@ -2475,17 +2489,19 @@ function flipOpen(l){const L=layOf(amudShown),bs=L&&L.g[l],it=D&&(D.items||[]).f
  const pad=.004,fx=Math.max(0,x0-pad),fy=Math.max(0,y0-pad),fw=Math.min(1,x1+pad)-fx,fh=Math.min(1,y1+pad)-fy;
  const ox=ir.left-wr.left,oy=ir.top-wr.top,home={left:ox+fx*ir.width+'px',top:oy+fy*ir.height+'px',width:fw*ir.width+'px',height:fh*ir.height+'px'};
  const el=document.createElement('div');el.className='flipcard';el.dataset.l=l;Object.assign(el.style,home);
- el.innerHTML=`<div class="flipin"><div class="ff front"></div><div class="ff back"><div class="fbh"><span>${esc(amudName(D,l.split('.')[0]))} · ${esc(tr('English'))}</span><button type="button" aria-label="${esc(tr('Close'))}" title="${esc(tr('Put it back'))}">×</button></div>${lineHtml(it).en||''}</div></div>`;
+ el.innerHTML=`<div class="flipin"><div class="ff front"></div><div class="ff back"><div class="fbh"><span>${esc(amudName(D,l.split('.')[0]))}</span><span class="seg" role="group" aria-label="${esc(tr('Language'))}"><button type="button" data-fl="both" aria-label="${esc(tr('Hebrew and English'))}">אA</button><button type="button" data-fl="en" aria-label="${esc(tr('English only'))}">A</button></span><button type="button" class="fx" aria-label="${esc(tr('Close'))}" title="${esc(tr('Put it back'))}">×</button></div><div class="fbody" data-l="${prefs.flipLang==='both'?'both':'en'}">${(x=>`<p class="he" lang="he">${x.he}</p>${x.en||''}`)(lineHtml(it))}</div></div></div>`;
  const fr=el.querySelector('.front');   // the scan, cut out at the line's place
  Object.assign(fr.style,{backgroundImage:`url("${img.currentSrc||img.src}")`,backgroundSize:`${100/fw}% ${100/fh}%`,
   backgroundPosition:`${fw<1?fx/(1-fw)*100:0}% ${fh<1?fy/(1-fh)*100:0}%`});
- el.querySelector('.fbh button').onclick=e=>{e.stopPropagation();flipClose()};
+ el.querySelector('.fbh .fx').onclick=e=>{e.stopPropagation();flipClose()};
+ // English, or the Hebrew above it (remembered); the card grows or shrinks to fit
+ const markFl=()=>el.querySelectorAll('[data-fl]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.fl===el.querySelector('.fbody').dataset.l)));markFl();
+ el.querySelector('.fbh .seg').onclick=e=>{const b=e.target.closest('[data-fl]');if(!b)return;e.stopPropagation();prefs.flipLang=b.dataset.fl;savePrefs();
+  el.querySelector('.fbody').dataset.l=b.dataset.fl;markFl();if(flipCur&&flipCur.el===el)flipFit(el)};
  wrap.append(el);flipCur={l,el,home};
  // the open size: wide enough to read, as tall as its English needs (up to most of the view), kept on the page
  const view=$('pageImg').getBoundingClientRect(),W=Math.min(Math.max(fw*ir.width,380),wr.width-16,view.width-24);
- const back=el.querySelector('.back'),ms=back.cloneNode(true);   // measured flat, off the page, at the open width
- Object.assign(ms.style,{position:'absolute',visibility:'hidden',transform:'none',inset:'auto',left:'-9999px',top:'0',width:W+'px',height:'auto'});el.append(ms);
- const H=Math.min(ms.offsetHeight+2,view.height*.7);ms.remove();
+ const H=flipH(el,W,view.height);
  let L0=ox+(fx+fw/2)*ir.width-W/2;L0=Math.max(8,Math.min(wr.width-W-8,L0));
  let T0=oy+fy*ir.height;const vtop=$('pageImg').scrollTop,vh=view.height;T0=Math.max(vtop+8,Math.min(T0,vtop+vh-H-8));
  el.getBoundingClientRect();el.classList.add('lift');
