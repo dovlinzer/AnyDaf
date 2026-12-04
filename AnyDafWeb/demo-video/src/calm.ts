@@ -80,6 +80,10 @@ export const BEATS: Record<string, Beat> = {
   a_dock:   { kicker: "Study tools", caption: "…and the visuals: open one over the daf, or dock it beside the daf.", clip: "A_visuals" },
   a_chart:  { kicker: "Charts", caption: "Charts set the cases side by side, each ruling marked.", clip: "A_visuals" },
   a_ill:    { kicker: "Illustrations", caption: "Illustrations put the case in front of you.", clip: "A_visuals" },
+  // two diagrams, simple then complex (capture/dafalone.mjs dgtwo)
+  g_dg1:    { kicker: "Sugya diagrams", caption: "A simple sugya: two positions, each challenged and defended. Click a box, and its line lights up on the daf.", clip: "B_dgtwo" },
+  g_dg2:    { kicker: "Sugya diagrams", caption: "Others are more complex. Here, one question and four answers: three rejected, one that stands.", clip: "B_dgtwo" },
+  g_dg3:    { kicker: "Sugya diagrams", caption: "Click down a column: one answer, challenged three times and defended twice. The daf follows every step.", clip: "B_dgtwo" },
   a_dg1:    { kicker: "Sugya diagrams", caption: "And every sugya, mapped: its positions, challenges and defenses.", clip: "A_visuals" },
   a_dg2:    { kicker: "Sugya diagrams", caption: "Click down a column, and the daf follows, line by line, each step in its own color.", clip: "A_visuals", rate: 1.1 },
   words:        { kicker: "Word Definitions", caption: "Right-click a line on the daf, then tap any word for its meaning and its entry in the dictionary: Jastrow for the Gemara, BDB for a verse.", rate: 1.2, hold: 0.8 },
@@ -181,6 +185,8 @@ export const FEATURE_CLIPS: Record<string, Edit> = {
   f7practice:  clip(["r_quiz@0.3-14.3", "r_fill@14.3-25.4", "r_res@0.5-11.3"], "Quizzes, Games\nand Resources"),
 };
 Object.assign(CALM, FEATURE_CLIPS);
+// sugya diagrams, simple then complex, on the daf-at-the-center layout (author, 2026-12-03)
+CALM.diagrams2 = clip(["g_dg1@0.3-12.4", "g_dg2@12.4-22.6", "g_dg3@22.6-37.2*1.4"], "Sugya Diagrams,\nSimple and Complex");
 // the overview: voice lines title, s1..s7, end (voice/overview/SCRIPT.md); public/voice/overview
 CALM.overview = { ...edit(["o_open@0.3-3.6,10.2-21.0", "o_chart@0.5-11.5", "o_ill@0.5-8.3", "o_dg1@0.3-10.9", "o_dg2@10.9-23.8", "o_links@11.4-20.6,23.2-29.0", "o_listen@4.5-20.2"], 1.15, 2.6, 5.6, false, 0.8), words: REACH };
 

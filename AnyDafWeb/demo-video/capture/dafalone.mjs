@@ -236,6 +236,48 @@ const TAKES = {
       await L.sleep(1200);
     });
   },
+  // two sugya diagrams: the simple contest (3a), R. Yosi's column; a smooth scroll down to the search diagram (3b),
+  // its question, then the first answer's column of challenges and defenses, quickly
+  async dgtwo(s) {
+    await ready(s); await L.sleep(600);
+    await s.page.evaluate(() => { prefs.fwKinds = { charts: false, ills: false, diagrams: true }; prefs.fw = {}; savePrefs(); });
+    await zoomTo(s, 3.2, 50);
+    const W = ".fwin.fw-visuals";
+    let cx = 0.74;
+    const keepRight = (ms = 600) => pageTo(s, 0.5, null, ms, null, cx);
+    // the window's scroller, moved so an element sits `frac` of the way down it, over `ms` (0: at once)
+    const place = (loc, frac = 0.3, ms = 0) => loc.evaluate(async (el, { frac, ms }) => {
+      let p = el; while (p && p !== document.body) { if (p.scrollHeight > p.clientHeight + 4 && getComputedStyle(p).overflowY !== "visible") break; p = p.parentElement; }
+      const box = p.getBoundingClientRect(), r = el.getBoundingClientRect(), y0 = p.scrollTop, dy = r.top - (box.top + box.height * frac);
+      if (!ms) { p.scrollTop = y0 + dy; return; }
+      const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2), t0 = performance.now();
+      await new Promise((res) => { const f = (now) => { const t = Math.min(1, (now - t0) / ms); p.scrollTop = y0 + dy * ease(t); t < 1 ? requestAnimationFrame(f) : res(); }; requestAnimationFrame(f); });
+    }, { frac, ms });
+    // set up before recording: the Visuals window docked at the left, half the screen
+    await s.page.locator('#frail [data-fw="visuals"]').click(); await L.sleep(1200);
+    await s.page.locator(`${W} .fwh button[data-d="left"]`).click();
+    await s.page.evaluate(() => { FW.visuals._dw = 780; fwLayoutDocks(); }); await L.sleep(800);
+    cx = 0.5; await keepRight(10);
+    const d1 = s.page.locator(`${W} .ado-diagram`).nth(0), d2 = s.page.locator(`${W} .ado-diagram`).nth(1);
+    await place(d1, 0.02); await L.sleep(1500);
+    const tap = async (dg, sel, quick) => {
+      const bx = dg.locator(sel).first(); if (!(await bx.count())) { console.log("  no box", sel); return; }
+      await place(bx, 0.34, quick ? 250 : 500); await L.sleep(quick ? 80 : 250);
+      await L.click(s, bx, quick ? { ms: 450, pause: 80 } : { ms: 800, pause: 200 }); await L.sleep(quick ? 250 : 500);
+      await keepRight(quick ? 300 : 500); await L.sleep(quick ? 650 : 1900);
+    };
+    await L.record(s, PFX + "_dgtwo", async () => {
+      await L.focus(s, FULL); await L.sleep(2600); L.mark(s, "d1");
+      await tap(d1, '.ado-dk-position[data-line="3a.6"]', false); L.mark(s, "yosi");
+      await tap(d1, '.ado-dk-challenge[data-line="3a.6"]', false); L.mark(s, "challenge");
+      // down to the second diagram, visibly scrolling past what lies between
+      L.mark(s, "scroll"); await place(d2, 0.02, 2200); L.mark(s, "d2"); await L.sleep(2600);
+      await tap(d2, '.ado-dk-question[data-line="3b.3"]', false); L.mark(s, "question");
+      for (const [k, l] of [["answer", "3b.3"], ["challenge", "3b.4"], ["defense", "3b.5"], ["challenge", "3b.6"], ["defense", "3b.7"], ["challenge", "3b.12"]])
+        await tap(d2, `.ado-dk-${k}[data-line="${l}"]`, true);
+      L.mark(s, "column"); await L.sleep(1500);
+    });
+  },
 };
 
 const want = process.argv.slice(2);
