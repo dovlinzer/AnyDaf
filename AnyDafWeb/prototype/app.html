@@ -706,18 +706,24 @@ body:not(.secpills) #gem:not([data-mode="shiur"]) #gPills{display:none!important
 /* one row under the title: masechet, the outline daf menu, then the buttons; the pane's own top line
    holds Study / Daf / Gemara / Shiur with the daf and amud pickers */
  .nav{flex:1;min-width:0;gap:4px}
- .nav #outPick{flex:none;max-width:11.5rem}
- .nav{gap:3px;flex:none}
+ .nav #outPick{flex:0 1 auto;min-width:5.5rem;max-width:11.5rem}
+ .nav #gToday{flex:none;font-size:13px;padding:4px 8px}
+ .gemhead{flex-wrap:nowrap}
+ .gemhead>#paneSeg{flex:none}
+ .gemhead .gpick{flex:1 1 auto;min-width:0}
+ .gemhead .gpick #gTrac{flex:0 1 auto;min-width:3.5rem}
+ .gemhead .gpick .num{flex:none}
+ .nav{gap:3px;flex:1 1 0;min-width:0}
+ .bar>.spacer{display:none}
  .nav .navb{width:28px;height:30px;flex:none;font-size:1.2rem}
  .bar .barbtn,.bar .iconbtn{width:32px;height:32px}
  .nav .pick{font-size:14px;padding:4px 3px}
  #gem .pagebar{display:none}
  #gemFoot>.amudnav{margin-inline-end:auto}
  #gemFoot>.amudnav .navb{width:30px;height:30px}
- .nav #outPick{flex:1;min-width:0;max-width:none}
  .bar{gap:8px 5px}
  .gemhead{padding:8px 10px;gap:6px 8px}
- .gemhead>#paneSeg button{padding:4px 7px;font-size:13.5px}
+ .gemhead>#paneSeg button{padding:4px 6px;font-size:13px}
  .gemhead .gpick .pick{padding:3px 4px}
  #outCol>#paneSeg{align-self:flex-start;margin:8px 12px 4px;flex:none}
  .gemhead>#paneSeg{flex:none}
@@ -2649,6 +2655,9 @@ function curView(){if(narrow.matches)return phoneView;const l=prefs.layout;retur
 const focusOn=()=>prefs.layout==='text'&&!narrow.matches;
 const textHidden=()=>curView()==='outline';
 function placePaneSeg(){const seg=$('paneSeg'),head=$('gem').querySelector('.gemhead');
+ // on a phone the daf-yomi button sits on the top row after the daf menu's ›; elsewhere at the end of the pane's pickers
+ const gy=$('gToday');if(narrow.matches){if(gy.previousElementSibling!==$('nextDaf'))$('nextDaf').after(gy)}
+ else if(gy.parentElement!==head.querySelector('.gpick'))head.querySelector('.gpick').append(gy);
 
  const t=narrow.matches&&curView()==='outline'?$('outCol'):head;if(t.firstElementChild!==seg)t.prepend(seg)}
 function markPaneSeg(){const v=curView();placePaneSeg();document.querySelectorAll('#paneSeg button').forEach(x=>x.setAttribute('aria-pressed',String(
