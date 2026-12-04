@@ -60,7 +60,7 @@ def split_he(he):
     while changed and len(ph) > 1:
         changed = False
         for i, p in enumerate(ph):
-            if hwords(p) > 2:
+            if hwords(p) > 2 or re.search(r";\W*$", p):   # a clause ending in ";" stands on its own (אֲבָל בְּדַקָּה;)
                 continue
             ends = re.search(r"[.:?!]\W*$", p)
             if (ends and i > 0) or i == len(ph) - 1:
@@ -98,6 +98,9 @@ For each line you get the Hebrew already divided into numbered phrases, and the 
 Divide the English into exactly as many consecutive pieces as there are Hebrew phrases, in order, so that each piece is the English for its phrase. Give the number of the English word where each piece starts: the first is always 0, the numbers rise, and every piece has at least one word.
 - Each phrase's piece should contain the bold words that translate it.
 - Plain explanatory words go with the phrase they explain: an explanation introducing a phrase goes with that phrase; one that follows and comments on it stays with it.
+- Every piece must contain at least one bold word: each Hebrew phrase is translated by some bold words, and those words belong to its piece. Never give a phrase a piece of plain words only; if the English puts an explanation or connective ("All the more so, if one") before a phrase's bold words, that explanation goes with the phrase it introduces, not with the phrase before it.
+- Each piece holds the translation of all of its phrase's words, so it normally has at least as many bold words as the phrase has Hebrew words. A piece with far fewer bold words than its phrase has words is a sign the division is off by a phrase.
+- One bold run often covers two or more phrases ("**sold the forelegs he has not sold the head.**" translates מָכַר אֶת הָרַגְלַיִם – and לֹא מָכַר אֶת הָרֹאשׁ.). Cut inside the run, at the word where the next phrase's translation begins ("sold" | "he has not sold"); never shift a phrase's bold words onto its neighbor to keep a run whole.
 - A lead-in like "§ The mishna teaches:" or "The Gemara answers:" goes with the first phrase it introduces.
 If the English puts the phrases' translations in a different order, so that no division into consecutive pieces in the Hebrew's order is right, give null for that line.
 
@@ -138,6 +141,28 @@ def balance(pieces):
     return out
 
 
+# A card explains its phrase, so a piece ends with the phrase's own translation: the translator's explanation after its
+# last bold word is dropped (author, 2026-12-04), except a short tail that finishes the sentence ("to take an oath.")
+# or one after a dangling word ("administer three oaths to ...").
+DANGLE = set("to from of the a an if that this also and or but as in on for with by at say said says when which who whose would will is are was be not his her their its one he she they".split())
+def trim(en, maxw=8):
+    k = en.rfind('**')
+    if k < 0: return en
+    keep, tail = en[:k+2], en[k+2:]
+    if not tail.strip(): return en
+    bare = re.sub(r'\*', '', keep).rstrip()
+    last = re.sub(r'\W', '', bare.split()[-1].lower()) if bare.split() else ''
+    m0 = re.match(r'\s*,\s*([^,.;?!]{0,25}[?.!])\s*$', tail)
+    if m0 and len(m0.group(1).split()) <= 3: return en          # ", mean?"
+    if re.search(r'[.?!,;:]["”’]?$', bare) or re.match(r'\s*(,|;|—|–|\(|i\.e\.)', tail):
+        return keep
+    m = re.search(r'(,\s*i\.e\.|;|\s[–—]\s|[.?!:](?=\s|$)|,\s)', tail)
+    part = tail[:m.end()].rstrip() if m else tail
+    if m and (m.group(1).startswith(',') or m.group(1).strip() in ('–', '—', ';')): part = tail[:m.start()]
+    lim = 15 if last in DANGLE else maxw
+    return keep + part if len(part.split()) <= lim else keep
+
+
 def merge_line(it, starts):
     ws = en_words(it["en"])
     n = len(it["ph"])
@@ -152,7 +177,53 @@ def merge_line(it, starts):
     cuts = starts + [len(ws)]
     pieces = balance([" ".join(ws[a:b]) for a, b in zip(cuts, cuts[1:])])
     assert re.sub(r"\*", "", " ".join(pieces)) == re.sub(r"\*", "", " ".join(ws))   # nothing lost or added
-    return [{"he": h, "en": e} for h, e in zip(it["ph"], pieces)]
+    if any("**" not in p for p in pieces):   # every phrase needs its literal translation
+        return None
+    for h, p in zip(it["ph"], pieces):       # far fewer bold words than Hebrew ones: the piece lacks part of its phrase
+        if sum(len(b.split()) for b in re.findall(r"\*\*(.+?)\*\*", p)) < 0.6 * hwords(h):
+            return None
+    return [{"he": h, "en": trim(e), "full": e} for h, e in zip(it["ph"], pieces)]
+
+
+def answers(raw, cid):
+    """{line: starts} from a request's reply and its retries (later retries win)."""
+    out = {}
+    for f in sorted(raw.glob(f"{cid}.txt")) + sorted(raw.glob(f"{cid}__r*.txt"), key=lambda f: int(f.stem.rsplit("__r", 1)[1])):
+        t = f.read_text(encoding="utf-8")
+        objs, dec, i = [], json.JSONDecoder(), 0   # the reply's JSON objects; a reply that corrects itself sends a second
+        while (i := t.find("{", i)) >= 0:
+            try:
+                o, j = dec.raw_decode(t, i)
+                objs.append(o)
+                i = j
+            except ValueError:
+                i += 1
+        objs = [o for o in objs if isinstance(o, dict)]
+        if not objs:
+            print("  unreadable:", f.stem)
+        for o in objs:
+            out.update(o)
+    return out
+
+
+def merge_all(todo, raw):
+    res, failed = defaultdict(dict), defaultdict(list)
+    ok = nul = bad = 0
+    for cid, (base, lines) in todo.items():
+        if not (raw / f"{cid}.txt").exists():
+            continue
+        j = answers(raw, cid)
+        for it in lines:
+            v = j.get(it["l"])
+            m = merge_line(it, v) if v is not None else None
+            if m:
+                res[base][it["l"]] = m
+                ok += 1
+            else:
+                nul += v is None
+                bad += v is not None
+                failed[cid].append(it)
+    return res, ok, nul, bad, failed
 
 
 def main():
@@ -160,7 +231,8 @@ def main():
     ap.add_argument("--model", choices=list(MODELS), default="sonnet")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--merge-only", action="store_true")
-    ap.add_argument("--every", type=int, default=3, help="pilot on every Nth sample daf (1 = all)")
+    ap.add_argument("--retry", action="store_true", help="ask again only for the lines whose answers failed the checks")
+    ap.add_argument("--every", type=int, default=1, help="pilot on every Nth sample daf (1 = all)")
     a = ap.parse_args()
     model, price = MODELS[a.model]
     out_dir = OUT / a.model
@@ -204,7 +276,13 @@ def main():
             bid = json.loads(state.read_text())["id"]
         else:
             out_dir.mkdir(parents=True, exist_ok=True)
-            reqs = [r for r in reqs if not (raw / f"{r['custom_id']}.txt").exists()]   # only what isn't done
+            if a.retry:
+                _, _, _, _, failed = merge_all(todo, raw)
+                n = len(list(raw.glob("*__r*.txt")))
+                reqs = [{"custom_id": f"{cid}__r{n + 1}", "params": {**next(r for r in reqs if r["custom_id"] == cid)["params"],
+                         "messages": [{"role": "user", "content": prompt(lines)}]}} for cid, lines in failed.items()]
+            else:
+                reqs = [r for r in reqs if not (raw / f"{r['custom_id']}.txt").exists()]   # only what isn't done
             print(f"submitting {len(reqs)} requests", flush=True)
             bid = client.messages.batches.create(requests=reqs).id
             state.write_text(json.dumps({"id": bid}))
@@ -235,30 +313,7 @@ def main():
         prev = json.loads(uf.read_text()) if uf.exists() else {"in": 0, "out": 0, "usd": 0}
         uf.write_text(json.dumps({"in": prev["in"] + tin, "out": prev["out"] + tout, "usd": round(prev["usd"] + cost, 3), "model": model}))
 
-    res = defaultdict(dict)
-    ok = nul = bad = 0
-    for cid, (base, lines) in todo.items():
-        f = raw / f"{cid}.txt"
-        if not f.exists():
-            continue
-        t = f.read_text(encoding="utf-8")
-        try:
-            j = json.loads(t[t.find("{"): t.rfind("}") + 1])
-        except Exception:
-            print("  unreadable:", cid)
-            bad += len(lines)
-            continue
-        for it in lines:
-            v = j.get(it["l"])
-            if v is None:
-                nul += 1
-                continue
-            m = merge_line(it, v)
-            if m:
-                res[base][it["l"]] = m
-                ok += 1
-            else:
-                bad += 1
+    res, ok, nul, bad, failed = merge_all(todo, raw)
     for base, d in res.items():
         (out_dir / f"{base}.json").write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{ok} lines divided, {nul} left whole by the model, {bad} invalid replies")
