@@ -204,7 +204,7 @@ body.xr-dots .xtick:hover,.xtick.open{background:var(--grey-soft)}
 /* a right-click on a word: the dictionary first, the passage folded under it (opened by .xsrc-pass) */
 .xsrc-pass{display:none;order:3;width:100%;text-align:start;border:0;border-top:1px solid var(--line);background:var(--panel);color:var(--blue);font:600 13px var(--sans);padding:9px 18px;cursor:pointer}
 .xsrc-pass::before{content:'▸';display:inline-block;width:1.1em;transition:transform .15s}[dir=rtl] .xsrc-pass::before{transform:scaleX(-1)}
-.xsrc.wordmode .xsrc-pass{display:block}.xsrc.wordmode .xsrc-dict{order:2;flex:0 1 auto;max-height:none;border-top:0;background:var(--panel);padding-top:14px}
+/* the "Show the passage" button stays hidden (author, 2026-12-04: too busy); the passage stays folded */.xsrc.wordmode .xsrc-dict{order:2;flex:0 1 auto;max-height:none;border-top:0;background:var(--panel);padding-top:14px}
 .xsrc.wordmode .xsrc-body{order:4;border-top:1px solid var(--line);padding-top:10px}.xsrc.wordmode .xsrc-foot{order:5}
 .xsrc.wordmode.shut .xsrc-body,.xsrc.wordmode.shut .xsrc-modes{display:none}.xsrc.wordmode.shut .xsrc-dict{flex:1 1 auto}
 .xsrc.wordmode:not(.shut) .xsrc-pass::before{transform:rotate(90deg)}.xsrc.wordmode:not(.shut) .xsrc-dict{max-height:45%}
