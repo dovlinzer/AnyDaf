@@ -83,7 +83,9 @@ export const BEATS: Record<string, Beat> = {
   a_ill:    { kicker: "Illustrations", caption: "Illustrations put the case in front of you.", clip: "A_visuals" },
   // two diagrams, simple then complex (capture/dafalone.mjs dgtwo)
   g_dg1:    { kicker: "Sugya diagrams", caption: "A simple sugya: two positions, each challenged and defended. Click a box, and its line lights up on the daf.", clip: "B_dgtwo" },
-  g_dg1x:   { kicker: "Sugya diagrams", caption: "And every sugya, mapped. Some are simple: two positions, each challenged and defended.", clip: "B_dgtwo" },
+  g_dg1x:   { kicker: "Sugya diagrams", caption: "And sugya diagrams, which map every sugya. Some are simple: two positions, each challenged and defended.", clip: "B_dgtwo" },
+  // a word right-clicked on the printed daf (Jastrow), then a word of the verse the baraita quotes (BDB); Hullin 88a (capture/dafalone.mjs words)
+  b_words:  { kicker: "Every word", caption: "Right-click any word for its meaning and its dictionary entry: Jastrow for the Gemara, BDB for a verse it quotes.", clip: "B_words" },
   g_dg2:    { kicker: "Sugya diagrams", caption: "Others are more complex. Here, one question and four answers: three rejected, one that stands.", clip: "B_dgtwo" },
   g_dg3:    { kicker: "Sugya diagrams", caption: "Click down a column: one answer, challenged three times and defended twice. The daf follows every step.", clip: "B_dgtwo" },
   a_dg1:    { kicker: "Sugya diagrams", caption: "And every sugya, mapped: its positions, challenges and defenses.", clip: "A_visuals" },
@@ -203,4 +205,7 @@ const DAFCENTER = ["p_print", "p_what", "l_reveal@6.7-12.4", "a_ein@0.3-7.0,9.0-
 // (2026-12-03) two terms, the B_links take re-recorded: the second term is narrated by its own line, "term2"
 CALM.dafcenter = clip(DAFCENTER, "The Classic Daf,\nFully Linked", 1.3, "B");   // chosen: the daf at 250% (author, 2026-12-03)
 // second version: the diagrams part from the two-diagram take (simple, then complex), narrated s17-s19
-CALM.dafcenter2 = clip([...DAFCENTER.slice(0, -2), "g_dg1x@0.3-12.4", "g_dg2@12.4-22.6", "g_dg3@22.6-37.2*1.4"], "The Classic Daf,\nFully Linked", 1.3, "B");
+// (2026-12-04) plus a word lookup (Jastrow, then BDB), and the links reordered: word, terms, sage, coin
+const at = (n: string) => DAFCENTER.find((b) => b.startsWith(n + "@"))!;
+CALM.dafcenter2 = clip([...DAFCENTER.slice(0, 9), "b_words@0.3-18.6*1.15", at("a_term"), at("a_term2"), at("a_sage"), at("a_coin"),
+  ...DAFCENTER.slice(13, -2), "g_dg1x@0.3-12.4", "g_dg2@12.4-22.6", "g_dg3@22.6-37.2*1.4"], "The Classic Daf,\nFully Linked", 1.3, "B");

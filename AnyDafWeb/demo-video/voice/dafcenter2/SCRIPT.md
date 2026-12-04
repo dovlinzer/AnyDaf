@@ -1,0 +1,10 @@
+# Narration: The Classic Daf, Fully Linked, second version (dafcenter2): two new lines (2026-12-04)
+
+Everything else keeps your recorded lines. The links part now runs: word, term, second term, sage, coin.
+
+- **words** (a word right-clicked on the daf, then a word of the verse it quotes, about 14 s):
+  Right-click any word for its meaning and its dictionary entry: Jastrow for the Gemara, and BDB for a verse it quotes.
+- **s17** (Diagram 1, replaces the old s17):
+  And sugya diagrams, which map every sugya. Some are simple: two positions, each challenged and defended. Click a box, and its line lights up on the daf.
+
+Save as `words.m4a` and `s17.m4a`; then `python3 voice/import.py <folder> --edit dafcenter2` and `node tools/render.mjs --only 16x9 dafcenter2`.

@@ -161,6 +161,42 @@ const TAKES = {
       await toText(s, 4000);
     });
   },
+  // a word on the page, right-clicked: its meaning and Jastrow entry; then a word of the verse the baraita quotes, in BDB (Hullin 88a)
+  async words(s) {
+    const p = s.page;
+    await ready(s, "#Hullin/88", "88a"); await zoomTo(s, Z, 50); await L.sleep(800);
+    // where a word sits on the page: its place among the line's words (found by opening the line once, off the record)
+    const LINE = "88a.10";
+    const place = async (word) => {
+      const r = await p.locator(`#pageLay rect.g[data-l="${LINE}"]`).first().boundingBox();
+      await p.mouse.click(r.x + r.width / 2, r.y + r.height / 2, { button: "right" }); await L.sleep(2500);
+      const i = await p.evaluate((w) => { const strip = (t) => t.replace(/[\u0591-\u05C7]/g, "");
+        return [...document.querySelectorAll("dialog.xsrc[open] .he .hw")].findIndex((x) => strip(x.textContent).includes(strip(w))); }, word);
+      await closeAll(s); await L.sleep(500); return i;
+    };
+    const wi = await place("זבל"); console.log("  word place", wi);
+    const box = (i) => p.evaluate(({ l, i }) => { const rows = (layOf(amudShown).w || {})[l]; const r = $("pageEl").getBoundingClientRect();
+      for (const row of rows || []) for (let k = 2; k < row.length; k += 3) if (row[k + 2] === i) {
+        const fx = (row[k] + row[k + 1] / 2) / 1e4, fy = (row[0] + row[1] / 2) / 1e4; return { fx, fy, x: r.left + fx * r.width, y: r.top + fy * r.height }; }
+      return null; }, { l: LINE, i });
+    await L.record(s, PFX + "_words", async () => {
+      await L.focus(s, FULL);
+      let b = await box(wi); if (!b) throw new Error("no word box");
+      await pageTo(s, b.fx, b.fy, 1100, 0.45); await L.sleep(300); b = await box(wi);
+      await L.focus(s, [b.x - 360, b.y - 200, 720, 400]);
+      await L.glide(s, [b.x, b.y], 1000); await L.sleep(900);
+      L.mark(s, "rclick");
+      await p.mouse.down({ button: "right" }); await L.sleep(60); await p.mouse.up({ button: "right" });
+      await L.sleep(1000); L.mark(s, "jastrow"); await L.focus(s, "dialog.xsrc[open]", { pad: 20 }); await L.sleep(4200);
+      // a word from the verse the baraita quotes: its BDB entry, at that verse
+      L.mark(s, "verse");
+      await L.click(s, p.locator("dialog.xsrc[open]").getByText("Show the passage").first(), C); await L.sleep(1600);
+      const vw = p.locator("dialog.xsrc[open] .hw", { hasText: "וְכִסָּהוּ" }).first();
+      await vw.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "smooth" })); await L.sleep(1000);
+      await L.click(s, vw, C);
+      L.mark(s, "bdb"); await L.sleep(4500);
+    });
+  },
   // a sage, a term and a coin, linked on the printed page
   async links(s) {
     await ready(s); await zoomTo(s, Z, 50); await L.sleep(800);
