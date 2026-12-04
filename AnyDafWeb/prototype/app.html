@@ -655,6 +655,8 @@ html[lang="he"] .outhead h1,html[lang="he"] .outhead p{font-family:var(--hebrew)
 .more .gl{font:700 11px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--teal)}   /* section headers teal, setting names blue, explanations grey */
 /* What to show: the outline, the text side, or both. On a phone only one at a time. */
 #showSeg .w{display:inline-block}
+/* the daf's name is in the pickers above it (author, 2026-12-04); in the Daf/Text window it stays */
+#gem #folio{display:none}
 /* the three choices as separate pills (author, 2026-12-04) */
 #showSeg{display:flex;flex-wrap:wrap;gap:6px;border:0;background:none;padding:0}
 #showSeg button{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:6px 13px;font-weight:600}
@@ -696,7 +698,9 @@ body:not(.secpills) #gem:not([data-mode="shiur"]) #gPills{display:none!important
  #tracPick{max-width:13rem}#outPick{max-width:11.5rem}
  #uiBtn,#resBtn,.tools .lg{display:none}
  .more{position:fixed;top:auto;left:12px;right:12px;inset-inline-end:auto;width:auto;max-height:calc(100dvh - 140px)}
- #paneSeg,.tools,#moreBtn{order:2}
+ .tools,#moreBtn{order:2}
+ #outCol>#paneSeg{align-self:flex-start;margin:8px 12px 4px;flex:none}
+ .gemhead>#paneSeg{flex:none}
  .bar{gap:8px 6px}
  #paneSeg button{padding:5px 8px}
  .more .layout{display:none}
@@ -864,7 +868,7 @@ __SPRITE__
     <p class="sh">The text moves to each section as you read the outline.</p>
     <label class="tog"><input type="checkbox" id="textLinksTog"> Links in the text</label>
     <p class="sh">Sages’ names, weights and measures, and key terms are underlined in the Gemara (English and Hebrew), the shiur and on the daf page, as in the outline; tap one for the sage’s card, the conversion or the definition.</p>
-    <label class="tog" id="flipOpt"><input type="checkbox" id="flipTog"> English on the daf page (trial)</label>
+    <label class="tog" id="flipOpt"><input type="checkbox" id="flipTog"> English on the daf page</label>
     <p class="sh">Double-click (or double-tap) a line on the daf page and it lifts off the page and turns over to show its English. Double-click another line and the first turns back. Double-click the open one, or press Esc, to put it back.</p>
     <label class="tog" hidden><input type="checkbox" id="vcTog"> Color the Gemara by speaker</label>
     <p class="sh" hidden>Mishnah, baraita, questions, challenges, answers and verses in their own colors, in the text and on the daf. On a few dafim so far.</p>
@@ -2579,11 +2583,9 @@ function layoutPanes(){$('gem').dataset.mode=mode;requestAnimationFrame(()=>type
  {const b=$('fwPane2');b.innerHTML=mode==='page'?`<span>¶</span>${esc(tr('Text'))}`:`<span>▯</span>${esc(tr('Daf'))}`;
   b.title=tr(mode==='page'?'The Gemara text in a window beside the daf':'The daf page in a window beside the text');
   if(FW.pane2)FW.pane2.querySelector('.fwh b').textContent=tr({page:'Daf',text:'Gemara',shiur:'Shiur'}[mode2]||'Daf')}
- // the Daf / Gemara / Shiur switch sits in the text pane's own header; on a phone, where it also
- // flips to the outline, it stays on the top bar
- const seg=$('paneSeg'),head=$('gem').querySelector('.gemhead');
- if(!narrow.matches&&seg.parentElement!==head)head.prepend(seg);
- else if(narrow.matches&&seg.parentElement===head)$('practiceBtn').parentElement.before(seg);
+ // the Study / Daf / Gemara / Shiur switch sits at the top of the panel on screen: the text pane's
+ // own header, or on a phone with the outline showing, the top of the outline column (placePaneSeg)
+ placePaneSeg();
  $('langSeg').hidden=mode==='page';$('langSeg2').hidden=mode2==='page';
  document.querySelectorAll('#pane2Seg button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.p===mode2)));
  if(typeof setWidths==='function')setWidths();setupGemSlider()}
@@ -2622,7 +2624,9 @@ function curView(){if(narrow.matches)return phoneView;const l=prefs.layout;retur
 // Text on a wide screen: the text in the middle, the study tools as windows
 const focusOn=()=>prefs.layout==='text'&&!narrow.matches;
 const textHidden=()=>curView()==='outline';
-function markPaneSeg(){const v=curView();document.querySelectorAll('#paneSeg button').forEach(x=>x.setAttribute('aria-pressed',String(
+function placePaneSeg(){const seg=$('paneSeg'),head=$('gem').querySelector('.gemhead');
+ const t=narrow.matches&&curView()==='outline'?$('outCol'):head;if(t.firstElementChild!==seg)t.prepend(seg)}
+function markPaneSeg(){const v=curView();placePaneSeg();document.querySelectorAll('#paneSeg button').forEach(x=>x.setAttribute('aria-pressed',String(
  narrow.matches&&v==='outline'?x.dataset.p==='outline':x.dataset.p===mode)));
  document.querySelectorAll('#showSeg button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.s===(prefs.layout))))}
 // The section for the Gemara or shiur line at the top of the text side, when the reader scrolled it
