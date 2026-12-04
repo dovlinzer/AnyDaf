@@ -308,6 +308,19 @@ body.xr-off .pagewrap{--xrw:0px}
 .pageimg img{display:block;width:100%;max-width:none;height:auto}
 /* Live text: boxes from page_layout over the scan. The scan is always white, so these colors
    don't change in dark mode. Strokes stay one pixel whatever the zoom. */
+.flipcard{position:absolute;z-index:6;perspective:1400px;transition:left .55s ease,top .55s ease,width .55s ease,height .55s ease}
+.flipcard .flipin{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .6s ease}
+.flipcard.open .flipin{transform:rotateY(180deg)}
+.flipcard .ff{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:4px}
+.flipcard .ff.front{background-repeat:no-repeat;background-color:#fff;box-shadow:0 0 0 1px rgba(27,58,138,.35)}
+.flipcard.lift .ff.front{box-shadow:0 10px 26px rgba(0,0,0,.28),0 0 0 1px rgba(27,58,138,.45)}
+.flipcard .ff.back{transform:rotateY(180deg);background:var(--panel,#fff);color:var(--ink,#222);border:1px solid var(--blue,#1b3a8a);box-shadow:0 14px 36px rgba(0,0,0,.3);
+ overflow:auto;padding:10px 14px 12px;font:400 15px/1.55 var(--sans);user-select:text;-webkit-user-select:text;cursor:auto;direction:ltr;text-align:left}
+.flipcard .ff.back .fbh{display:flex;align-items:center;gap:8px;margin:0 0 6px;font:600 11.5px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--blue,#1b3a8a)}
+.flipcard .ff.back .fbh span{flex:1}
+.flipcard .ff.back .fbh button{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:6px;width:24px;height:22px;cursor:pointer;font:600 13px var(--sans);padding:0}
+.flipcard .ff.back .fbh button:hover{color:var(--blue);border-color:var(--blue)}
+.flipcard .ff.back p{margin:0}
 .lay{position:absolute;inset:0 auto 0 0;width:calc(100% - var(--xrw,18px));height:100%;pointer-events:none;overflow:visible}
 .lay rect{fill:transparent;stroke:none;vector-effect:non-scaling-stroke}
 .lay .qhit{fill:rgba(232,160,32,.22);stroke:#d48806;stroke-width:2.5;vector-effect:non-scaling-stroke;animation:qhit 3.5s ease-out forwards}   /* a quiz question's line, briefly */
@@ -467,8 +480,8 @@ body.focus #swin:not(.big){width:min(50vw,calc(100vw - 100px));height:calc(100% 
 .tlg button{font:500 11px/1.25 var(--sans);text-align:start;border:0;border-radius:4px;padding:1px 5px;background:var(--term);color:var(--ink);cursor:pointer;max-width:100%}
 .tlg button.moved{background:var(--amber-soft)}
 /* links in the text: the words keep their own color, with a thin dashed underline (teal for sages, blue for terms) */
-#text .ado-sage,#shiur .ado-sage{font:inherit;color:inherit;background:none;border:0;border-bottom:1px dashed color-mix(in srgb,var(--teal) 70%,transparent);padding:0;cursor:pointer}
-#text .ado-sage:hover,#shiur .ado-sage:hover{border-bottom-style:solid}
+#text .ado-sage,#shiur .ado-sage,.flipcard .ado-sage{font:inherit;color:inherit;background:none;border:0;border-bottom:1px dashed color-mix(in srgb,var(--teal) 70%,transparent);padding:0;cursor:pointer}
+#text .ado-sage:hover,#shiur .ado-sage:hover,.flipcard .ado-sage:hover{border-bottom-style:solid}
 #text .ado-term,#shiur .ado-term{font:inherit;color:inherit;background:none;border:0;border-bottom:1px dashed color-mix(in srgb,var(--blue) 60%,transparent);padding:0;cursor:pointer}
 #text .ado-term:hover,#shiur .ado-term:hover{border-bottom-style:solid}
 .tlg button.moved.on{background:var(--blue);color:var(--panel)}   /* the selected sage stays blue even if he moved (white on amber was unreadable) */
@@ -830,6 +843,8 @@ __SPRITE__
     <p class="sh">The text moves to each section as you read the outline.</p>
     <label class="tog"><input type="checkbox" id="textLinksTog"> Links in the text</label>
     <p class="sh">Sages’ names, weights and measures, and key terms are underlined in the Gemara (English and Hebrew), the shiur and on the daf page, as in the outline; tap one for the sage’s card, the conversion or the definition.</p>
+    <label class="tog" id="flipOpt"><input type="checkbox" id="flipTog"> English on the daf page (trial)</label>
+    <p class="sh">Double-click a line on the daf page and it lifts off the page and turns over to show its English. Double-click another line and the first turns back. Double-click the open one, or press Esc, to put it back.</p>
     <label class="tog" hidden><input type="checkbox" id="vcTog"> Color the Gemara by speaker</label>
     <p class="sh" hidden>Mishnah, baraita, questions, challenges, answers and verses in their own colors, in the text and on the daf. On a few dafim so far.</p>
    </div>
@@ -1282,7 +1297,7 @@ function drawDafSteps(){
 ['text','shiur'].forEach(id=>$(id).addEventListener('click',e=>{const b=e.target.closest('.dafstep button');if(b)crossDaf(+b.dataset.step,null,id)}));
 
 function showAmud(a,manual){
- if(!a||!D.images[a]||a===amudShown)return;amudShown=a;
+ if(!a||!D.images[a]||a===amudShown)return;amudShown=a;if(typeof flipClose==='function')flipClose();
  $('pageEl').src=D.images[a];$('pageEl').alt=tr('{0}, Vilna page',amudName(D,a));
  drawLayout(a);
  $('folio').textContent=amudName(D,a);
@@ -1720,7 +1735,7 @@ async function paintPageVoices(a){const svg=$('pageLay');svg.querySelectorAll('.
  if(out)svg.insertAdjacentHTML('afterbegin',`<g class="vcl">${out}</g>`)}
 $('textLinksTog').checked=!!prefs.textLinks;$('textLinksTog').onchange=()=>{prefs.textLinks=$('textLinksTog').checked;savePrefs();if(D)renderDaf(D)};
 // a sage's name in the text opens the sages panel, without moving the outline or the audio
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#text .ado-sage,#shiur .ado-sage');if(!b)return;
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#text .ado-sage,#shiur .ado-sage,.flipcard .ado-sage');if(!b)return;
  e.stopPropagation();e.preventDefault();openSage(+b.dataset.sage)},true);
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#text .ado-term,#shiur .ado-term');if(!b)return;
  e.stopPropagation();e.preventDefault();openGloss(+b.dataset.tterm)},true);
@@ -2418,7 +2433,7 @@ function pgFitW(){const b=$('pageImg');if(!b)return;if(!focusOn()){b.style.remov
  const img=$('pageEl'),a=img&&img.naturalWidth?img.naturalWidth/img.naturalHeight:.64,xr=parseFloat(getComputedStyle($('pageWrap')).paddingRight)||0;
  b.style.setProperty('--fitw',Math.min(b.clientWidth-4,(b.clientHeight-4)*a+xr)+'px')}
 addEventListener('resize',pgFitW);$('pageEl').addEventListener('load',pgFitW);
-function applyPage(z){const b=$('pageImg'),old=parseFloat(b.style.getPropertyValue('--pz'))||1;
+function applyPage(z){if(typeof flipClose==='function'&&flipCur)flipClose();const b=$('pageImg'),old=parseFloat(b.style.getPropertyValue('--pz'))||1;
  const cx=(b.scrollLeft+b.clientWidth/2)/old,cy=(b.scrollTop+b.clientHeight/2)/old;
  b.style.setProperty('--pz',z);b.classList.toggle('pan',z>1);
  b.scrollLeft=cx*z-b.clientWidth/2;b.scrollTop=cy*z-b.clientHeight/2;pgFit()}
@@ -2426,7 +2441,7 @@ function applyPage(z){const b=$('pageImg'),old=parseFloat(b.style.getPropertyVal
 (function pan(){const b=$('pageImg');let st=null;
  // On touch and pen, holding still for half a second is a long press: it opens the passage (Safari on iPhone and
  // iPad never sends contextmenu for one), and the release is then not a tap.
- b.addEventListener('pointerdown',e=>{if(e.button!==0||e.target.closest('#pageMg,.pgtog'))return;st={x:e.clientX,y:e.clientY,l:b.scrollLeft,t:b.scrollTop,moved:false};try{b.setPointerCapture(e.pointerId)}catch{}
+ b.addEventListener('pointerdown',e=>{if(e.button!==0||e.target.closest('#pageMg,.pgtog,.flipcard'))return;st={x:e.clientX,y:e.clientY,l:b.scrollLeft,t:b.scrollTop,moved:false};try{b.setPointerCapture(e.pointerId)}catch{}
   if(e.pointerType!=='mouse'&&!e.target.closest('.pgdot')){const s0=st;s0.timer=setTimeout(()=>{if(st!==s0||s0.moved)return;if(helpAt(s0.x,s0.y)){s0.long=true;longAt=Date.now();navigator.vibrate?.(15)}},500)}});
  b.addEventListener('pointermove',e=>{if(!st){if(e.pointerType==='mouse'&&!e.target.closest('#pageMg,.pgtog')){hover(e.clientX,e.clientY);if(!$('pageLay').classList.contains('off'))hoverWord(e.clientX,e.clientY)}return}
   if(!st.moved&&!st.long&&Math.hypot(e.clientX-st.x,e.clientY-st.y)>6){st.moved=true;clearTimeout(st.timer);b.classList.add('grabbing')}
@@ -2445,6 +2460,39 @@ function applyPage(z){const b=$('pageImg'),old=parseFloat(b.style.getPropertyVal
  b.addEventListener('pointerleave',()=>{if(!st){hovEl=null;drawHover(null);b.style.cursor='';hovWord='';$('pageLay').querySelectorAll('.whov').forEach(e=>e.remove())}});
  // wheel/trackpad scrolling of the page counts as the reader moving it
  b.addEventListener('wheel',()=>pageTapHold=Date.now()+1500,{passive:true})})();
+// ---------- English on the daf page (Settings → Text, trial) ----------
+// A double-click on a Gemara line lifts that piece of the page off as a card: its front is the scan cut out at the
+// line's place, and it turns over, growing to a readable size, to show the line's English. One card at a time:
+// another line turns the first back. Double-click the open card's line again, or Esc, to put it back.
+var flipCur=null;
+$('flipTog').checked=!!prefs.flipEn;$('flipTog').onchange=()=>{prefs.flipEn=$('flipTog').checked;savePrefs();if(!prefs.flipEn)flipClose()};
+function flipClose(){const c=flipCur;flipCur=null;if(!c)return;const el=c.el;el.classList.remove('open');
+ Object.assign(el.style,c.home);setTimeout(()=>el.classList.remove('lift'),450);setTimeout(()=>el.remove(),700)}
+function flipOpen(l){const L=layOf(amudShown),bs=L&&L.g[l],it=D&&(D.items||[]).find(x=>x.l===l);if(!bs||!bs.length||!it)return;
+ if(flipCur&&flipCur.l===l){flipClose();return}flipClose();
+ const wrap=$('pageWrap'),img=$('pageEl'),wr=wrap.getBoundingClientRect(),ir=img.getBoundingClientRect();
+ const x0=Math.min(...bs.map(b=>b[0])),y0=Math.min(...bs.map(b=>b[1])),x1=Math.max(...bs.map(b=>b[0]+b[2])),y1=Math.max(...bs.map(b=>b[1]+b[3]));
+ const pad=.004,fx=Math.max(0,x0-pad),fy=Math.max(0,y0-pad),fw=Math.min(1,x1+pad)-fx,fh=Math.min(1,y1+pad)-fy;
+ const ox=ir.left-wr.left,oy=ir.top-wr.top,home={left:ox+fx*ir.width+'px',top:oy+fy*ir.height+'px',width:fw*ir.width+'px',height:fh*ir.height+'px'};
+ const el=document.createElement('div');el.className='flipcard';el.dataset.l=l;Object.assign(el.style,home);
+ el.innerHTML=`<div class="flipin"><div class="ff front"></div><div class="ff back"><div class="fbh"><span>${esc(amudName(D,l.split('.')[0]))} · ${esc(tr('English'))}</span><button type="button" aria-label="${esc(tr('Close'))}" title="${esc(tr('Put it back'))}">×</button></div>${lineHtml(it).en||''}</div></div>`;
+ const fr=el.querySelector('.front');   // the scan, cut out at the line's place
+ Object.assign(fr.style,{backgroundImage:`url("${img.currentSrc||img.src}")`,backgroundSize:`${100/fw}% ${100/fh}%`,
+  backgroundPosition:`${fw<1?fx/(1-fw)*100:0}% ${fh<1?fy/(1-fh)*100:0}%`});
+ el.querySelector('.fbh button').onclick=e=>{e.stopPropagation();flipClose()};
+ wrap.append(el);flipCur={l,el,home};
+ // the open size: wide enough to read, as tall as its English needs (up to most of the view), kept on the page
+ const view=$('pageImg').getBoundingClientRect(),W=Math.min(Math.max(fw*ir.width,380),wr.width-16,view.width-24);
+ const back=el.querySelector('.back'),ms=back.cloneNode(true);   // measured flat, off the page, at the open width
+ Object.assign(ms.style,{position:'absolute',visibility:'hidden',transform:'none',inset:'auto',left:'-9999px',top:'0',width:W+'px',height:'auto'});el.append(ms);
+ const H=Math.min(ms.offsetHeight+2,view.height*.7);ms.remove();
+ let L0=ox+(fx+fw/2)*ir.width-W/2;L0=Math.max(8,Math.min(wr.width-W-8,L0));
+ let T0=oy+fy*ir.height;const vtop=$('pageImg').scrollTop,vh=view.height;T0=Math.max(vtop+8,Math.min(T0,vtop+vh-H-8));
+ el.getBoundingClientRect();el.classList.add('lift');
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{if(flipCur&&flipCur.el===el){el.classList.add('open');Object.assign(el.style,{left:L0+'px',top:T0+'px',width:W+'px',height:H+'px'})}}))}
+$('pageImg').addEventListener('dblclick',e=>{if(!prefs.flipEn||e.target.closest('.flipcard,#pageMg,.pgtog,.pgdot'))return;
+ const h=hitAt(e.clientX,e.clientY);if(h&&h.l!=null){e.preventDefault();getSelection&&getSelection().removeAllRanges();flipOpen(h.l)}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&flipCur)flipClose()});
 const outSlider=slider($('outFoot'),{label:tr('Outline text size'),steps:FONT_LEVELS,names:v=>FONT_LABELS[v],onInput:l=>{prefs.outSize=l;savePrefs();applyOut(l)}});
 // The text side's slider is font size for Gemara and shiur, zoom for the daf page (kept separately).
 let gemSlider=null;
@@ -2478,8 +2526,11 @@ function applyTerms(){const on=!!prefs.terms;$('optTerms').checked=on;$('terms')
 $('optTerms').onchange=()=>{prefs.terms=$('optTerms').checked;savePrefs();applyTerms()};applyTerms();
 function markTermSeg(){$('termSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.tm==='all')===!!prefs.allTerms)))}
 $('termSeg').onclick=e=>{const b=e.target.closest('[data-tm]');if(!b)return;prefs.allTerms=b.dataset.tm==='all';savePrefs();markTermSeg();if(D)renderDaf(D)};markTermSeg();
-function setLang(l){$('gem').dataset.lang=$('gem2').dataset.lang=l;document.querySelectorAll('.seg.lang button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.l===l)));prefs.lang=l;savePrefs()}
-document.querySelectorAll('.seg.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+function setLang(l){$('gem').dataset.lang=l;$('langSeg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.l===l)));prefs.lang=l;savePrefs()}
+// the Daf / Text window (the second pane) has its own language: English only until the reader picks another
+function setLang2(l){$('gem2').dataset.lang=l;$('langSeg2').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.l===l)));prefs.lang2=l;savePrefs()}
+$('langSeg').querySelectorAll('button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+$('langSeg2').querySelectorAll('button').forEach(b=>b.onclick=()=>setLang2(b.dataset.l));
 // The text side shows one of Daf / Gemara / Shiur (mode), and on wide screens optionally a second
 // beside it (mode2, in #gem2). Each view lives in one pane at a time: choosing the one the other
 // pane shows swaps them.
@@ -3317,7 +3368,7 @@ $('uiBtn').title=RTL?'Switch to the English interface':'מעבר לממשק בע
 $('uiBtn').onclick=()=>{prefs.ui=RTL?'en':'he';savePrefs();history.replaceState(null,'',location.pathname+(navAt?hashFor(navAt.t,navAt.n):''));location.reload()};
 if(prefs.left===true)setSide(true);
 if(prefs.rail===true)setRail(true);
-if(prefs.lang)setLang(prefs.lang);
+if(prefs.lang)setLang(prefs.lang);setLang2(prefs.lang2||'en');
 if(prefs.level){const b=document.querySelector(`#levels button[data-lv="${prefs.level}"]`);if(b)document.querySelectorAll('#levels button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))}
 if(prefs.pane)setPane(prefs.pane);
 applyView();
