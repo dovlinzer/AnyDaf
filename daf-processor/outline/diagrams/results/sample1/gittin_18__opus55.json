@@ -22,14 +22,22 @@
       "who": "Rav",
       "era": "amora",
       "line": "18a.4",
-      "text": "The three months are counted from when the get is given to her."
+      "text": "The three months are counted from when the get is given to her.",
+      "ph": [
+       2,
+       2
+      ]
      },
      "steps": [
       {
        "kind": "proof",
        "source": "baraita",
        "line": "18a.6",
-       "text": "A husband sent a get, and the agent was delayed three months on the way. Once it reaches her she must still wait three months. The time it spent on the road does not count."
+       "text": "A husband sent a get, and the agent was delayed three months on the way. Once it reaches her she must still wait three months. The time it spent on the road does not count.",
+       "ph": [
+        3,
+        9
+       ]
       }
      ],
      "outcome": "stands"
@@ -40,26 +48,42 @@
       "who": "Shmuel",
       "era": "amora",
       "line": "18a.4",
-      "text": "The three months are counted from when the get is written."
+      "text": "The three months are counted from when the get is written.",
+      "ph": [
+       3,
+       3
+      ]
      },
      "steps": [
       {
        "kind": "challenge",
        "who": "Rav Natan bar Hoshaya",
        "line": "18a.5",
-       "text": "Two women in one courtyard receive their gittin on the same day, but one get was written earlier. People will see that one is permitted to remarry and the other forbidden, which looks unreasonable."
+       "text": "Two women in one courtyard receive their gittin on the same day, but one get was written earlier. People will see that one is permitted to remarry and the other forbidden, which looks unreasonable.",
+       "ph": [
+        1,
+        3
+       ]
       },
       {
        "kind": "defense",
        "who": "Abaye",
        "line": "18a.5",
-       "text": "Each get bears its own date, and the date shows when each woman may remarry."
+       "text": "Each get bears its own date, and the date shows when each woman may remarry.",
+       "ph": [
+        5,
+        6
+       ]
       },
       {
        "kind": "proof",
        "source": "baraita",
        "line": "18a.7",
-       "text": "A husband left a get with a trustee and told him to give it only after three months. Once it is given, she may marry at once. The months it waited are already counted."
+       "text": "A husband left a get with a trustee and told him to give it only after three months. Once it is given, she may marry at once. The months it waited are already counted.",
+       "ph": [
+        2,
+        6
+       ]
       }
      ],
      "outcome": "stands"
@@ -97,13 +121,21 @@
      "who": "Rav",
      "line": "18a.10",
      "text": "Only once she has done **both**: collected part and established the rest as a debt. A baraita says this in so many words.",
-     "era": "amora"
+     "era": "amora",
+     "ph": [
+      1,
+      1
+     ]
     },
     {
      "who": "Shmuel",
      "line": "18a.10",
      "text": "**Either** step alone is enough. A baraita supports him: rape, defamation and seduction payments and a ketubah are canceled once a court ruling establishes them as a loan.",
-     "era": "amora"
+     "era": "amora",
+     "ph": [
+      2,
+      4
+     ]
     }
    ],
    "cases": [
@@ -112,11 +144,19 @@
      "outcomes": [
       {
        "text": "Not canceled",
-       "line": "18a.10"
+       "line": "18a.10",
+       "ph": [
+        3,
+        3
+       ]
       },
       {
        "text": "Canceled",
-       "line": "18a.10"
+       "line": "18a.10",
+       "ph": [
+        4,
+        4
+       ]
       }
      ]
     },
@@ -125,11 +165,19 @@
      "outcomes": [
       {
        "text": "Not canceled",
-       "line": "18a.10"
+       "line": "18a.10",
+       "ph": [
+        2,
+        2
+       ]
       },
       {
        "text": "Canceled",
-       "line": "18a.10"
+       "line": "18a.10",
+       "ph": [
+        3,
+        4
+       ]
       }
      ]
     }
@@ -153,20 +201,32 @@
     "kind": "mishnah",
     "line": "18a.15",
     "he": "רַבִּי שִׁמְעוֹן מַכְשִׁיר",
-    "text": "R. Shimon validates a get written by day and signed at night. How far does this reach?"
+    "text": "R. Shimon validates a get written by day and signed at night. How far does this reach?",
+    "ph": [
+     1,
+     1
+    ]
    },
    "positions": [
     {
      "who": "Reish Lakish",
      "line": "18a.16",
      "text": "Only when signed **immediately**, that same night. Over a longer delay he may have reconciled with her and been intimate, which would void the get.",
-     "era": "amora"
+     "era": "amora",
+     "ph": [
+      2,
+      4
+     ]
     },
     {
      "who": "R. Yochanan",
      "line": "18b.1",
      "text": "Even a delay of up to **ten days**. Had he reconciled with her, it would be publicly known.",
-     "era": "amora"
+     "era": "amora",
+     "ph": [
+      2,
+      5
+     ]
     }
    ],
    "cases": [
@@ -176,12 +236,20 @@
       {
        "text": "**Valid**",
        "tag": "valid",
-       "line": "18a.16"
+       "line": "18a.16",
+       "ph": [
+        2,
+        2
+       ]
       },
       {
        "text": "**Valid**",
        "tag": "valid",
-       "line": "18b.1"
+       "line": "18b.1",
+       "ph": [
+        3,
+        3
+       ]
       }
      ]
     },
@@ -191,12 +259,20 @@
       {
        "text": "**Invalid**",
        "tag": "invalid",
-       "line": "18a.16"
+       "line": "18a.16",
+       "ph": [
+        3,
+        4
+       ]
       },
       {
        "text": "**Valid**",
        "tag": "valid",
-       "line": "18b.1"
+       "line": "18b.1",
+       "ph": [
+        3,
+        3
+       ]
       }
      ]
     }
@@ -215,25 +291,41 @@
    "context": {
     "kind": "context",
     "line": "18b.3",
-    "text": "A Mishnah (66b) teaches that if a husband tells ten men to write a get, one writes and two sign. The dispute here must therefore be where he said \"all of you\" write it, so that all ten must sign."
+    "text": "A Mishnah (66b) teaches that if a husband tells ten men to write a get, one writes and two sign. The dispute here must therefore be where he said \"all of you\" write it, so that all ten must sign.",
+    "ph": [
+     3,
+     6
+    ]
    },
    "source": {
     "kind": "statement",
     "line": "18b.2",
-    "text": "The husband told ten men, \"All of you, write a get for my wife.\" In what capacity do the ten sign?"
+    "text": "The husband told ten men, \"All of you, write a get for my wife.\" In what capacity do the ten sign?",
+    "ph": [
+     1,
+     1
+    ]
    },
    "positions": [
     {
      "who": "R. Yochanan",
      "line": "18b.2",
      "text": "Two sign as **witnesses**; the rest sign only to fulfill the husband's **stipulation** that all of them sign.",
-     "era": "amora"
+     "era": "amora",
+     "ph": [
+      2,
+      4
+     ]
     },
     {
      "who": "Reish Lakish",
      "line": "18b.2",
      "text": "All ten sign as **witnesses**.",
-     "era": "amora"
+     "era": "amora",
+     "ph": [
+      5,
+      6
+     ]
     }
    ],
    "cases": [
@@ -243,12 +335,20 @@
       {
        "text": "**Valid**: two witnesses signed that day, and the stipulation was fulfilled later",
        "tag": "valid",
-       "line": "18b.4"
+       "line": "18b.4",
+       "ph": [
+        2,
+        5
+       ]
       },
       {
        "text": "**Invalid**: not all the witnesses signed on the day it was written",
        "tag": "invalid",
-       "line": "18b.4"
+       "line": "18b.4",
+       "ph": [
+        6,
+        6
+       ]
       }
      ]
     },
@@ -258,12 +358,20 @@
       {
        "text": "**Valid**: he signed only for the stipulation, and two valid witnesses remain",
        "tag": "valid",
-       "line": "18b.5"
+       "line": "18b.5",
+       "ph": [
+        2,
+        3
+       ]
       },
       {
        "text": "**Invalid**: one disqualified member voids a group of witnesses",
        "tag": "invalid",
-       "line": "18b.5"
+       "line": "18b.5",
+       "ph": [
+        4,
+        4
+       ]
       }
      ]
     }
@@ -298,22 +406,38 @@
       {
        "kind": "challenge",
        "line": "19a.2",
-       "text": "Reish Lakish limits R. Shimon's leniency to signing that same night, not up to ten days later."
+       "text": "Reish Lakish limits R. Shimon's leniency to signing that same night, not up to ten days later.",
+       "ph": [
+        1,
+        3
+       ]
       },
       {
        "kind": "defense",
        "line": "19a.2",
-       "text": "On how long the delay may be, he follows R. Yochanan, who allows up to ten days."
+       "text": "On how long the delay may be, he follows R. Yochanan, who allows up to ten days.",
+       "ph": [
+        4,
+        4
+       ]
       },
       {
        "kind": "challenge",
        "line": "19a.3",
-       "text": "R. Yochanan says only two are witnesses and the rest sign by stipulation, so R. Shimon's leniency would not even be needed."
+       "text": "R. Yochanan says only two are witnesses and the rest sign by stipulation, so R. Shimon's leniency would not even be needed.",
+       "ph": [
+        1,
+        3
+       ]
       },
       {
        "kind": "defense",
        "line": "19a.3",
-       "text": "On why the others sign, he follows Reish Lakish: all ten are witnesses, so the late signers matter."
+       "text": "On why the others sign, he follows Reish Lakish: all ten are witnesses, so the late signers matter.",
+       "ph": [
+        4,
+        4
+       ]
       }
      ],
      "outcome": "stands"

@@ -17,7 +17,11 @@
    "question": {
     "kind": "question",
     "line": "2b.11",
-    "text": "What does the word \"ways\" add here that \"matters\" would not?"
+    "text": "What does the word \"ways\" add here that \"matters\" would not?",
+    "ph": [
+     1,
+     1
+    ]
    },
    "tries": [
     {
@@ -25,25 +29,41 @@
      "answer": {
       "kind": "assumption",
       "line": "2b.11",
-      "text": "\"Ways\" reflects the subject of the Mishnah. Scripture calls intercourse a \"way,\" and money and a document also serve that union, so all three are called ways. Alternatively, the Mishnah follows R. Shimon: it is a man's \"way\" to pursue a woman, as an owner searches for his lost item."
+      "text": "\"Ways\" reflects the subject of the Mishnah. Scripture calls intercourse a \"way,\" and money and a document also serve that union, so all three are called ways. Alternatively, the Mishnah follows R. Shimon: it is a man's \"way\" to pursue a woman, as an owner searches for his lost item.",
+      "ph": [
+       2,
+       2
+      ]
      },
      "steps": [
       {
        "kind": "challenge",
        "source": "mishnah",
        "line": "2b.14",
-       "text": "Another Mishnah says \"a *zav* (a man with a genital discharge) is examined in seven ways.\" It has nothing to do with intercourse, so why not \"matters\"?"
+       "text": "Another Mishnah says \"a *zav* (a man with a genital discharge) is examined in seven ways.\" It has nothing to do with intercourse, so why not \"matters\"?",
+       "ph": [
+        1,
+        1
+       ]
       },
       {
        "kind": "defense",
        "line": "2b.14",
-       "text": "There \"ways\" teaches a natural process: excessive eating or drinking is the way to bring on a discharge."
+       "text": "There \"ways\" teaches a natural process: excessive eating or drinking is the way to bring on a discharge.",
+       "ph": [
+        2,
+        4
+       ]
       },
       {
        "kind": "challenge",
        "source": "mishnah",
        "line": "2b.15",
-       "text": "The Mishnah on the *etrog* says it is like a tree in three ways and like a vegetable in one way. Why not \"matters\"?"
+       "text": "The Mishnah on the *etrog* says it is like a tree in three ways and like a vegetable in one way. Why not \"matters\"?",
+       "ph": [
+        1,
+        1
+       ]
       },
       {
        "kind": "defense",
@@ -63,14 +83,22 @@
      "answer": {
       "kind": "shift",
       "line": "3a.3",
-      "text": "The word does not depend on the topic. Wherever the Mishnah draws a distinction between different cases it says \"ways,\" and where there is no distinction it says \"matters.\""
+      "text": "The word does not depend on the topic. Wherever the Mishnah draws a distinction between different cases it says \"ways,\" and where there is no distinction it says \"matters.\"",
+      "ph": [
+       1,
+       2
+      ]
      },
      "steps": [
       {
        "kind": "proof",
        "source": "mishnah",
        "line": "3a.3",
-       "text": "The *etrog* Mishnah ends with R. Eliezer's view that the *etrog* is like a tree \"in every matter.\" Where no distinction is drawn, the Mishnah says \"matter.\""
+       "text": "The *etrog* Mishnah ends with R. Eliezer's view that the *etrog* is like a tree \"in every matter.\" Where no distinction is drawn, the Mishnah says \"matter.\"",
+       "ph": [
+        3,
+        5
+       ]
       }
      ]
     }
@@ -101,13 +129,21 @@
      "answer": {
       "kind": "answer",
       "line": "3a.5",
-      "text": "It excludes the wedding canopy (*chuppah*): standing under it alone does not betroth."
+      "text": "It excludes the wedding canopy (*chuppah*): standing under it alone does not betroth.",
+      "ph": [
+       1,
+       1
+      ]
      },
      "steps": [
       {
        "kind": "challenge",
        "line": "3a.5",
-       "text": "Rav Huna holds, by an *a fortiori* inference, that *chuppah* does acquire a woman. In his view the number must exclude something else."
+       "text": "Rav Huna holds, by an *a fortiori* inference, that *chuppah* does acquire a woman. In his view the number must exclude something else.",
+       "ph": [
+        2,
+        2
+       ]
       }
      ]
     },
@@ -165,26 +201,42 @@
       {
        "kind": "challenge",
        "line": "3b.6",
-       "text": "Perhaps the money is paid to the daughter herself, not to her father."
+       "text": "Perhaps the money is paid to the daughter herself, not to her father.",
+       "ph": [
+        1,
+        1
+       ]
       },
       {
        "kind": "defense",
        "ref": "Deuteronomy 22:16",
        "he": "אֶת בִּתִּי נָתַתִּי לָאִישׁ הַזֶּה",
        "line": "3b.6",
-       "text": "The father is the one who receives the betrothal (\"I gave my daughter to this man\"), so the money is his and not hers."
+       "text": "The father is the one who receives the betrothal (\"I gave my daughter to this man\"), so the money is his and not hers.",
+       "ph": [
+        2,
+        4
+       ]
       },
       {
        "kind": "challenge",
        "line": "3b.7",
-       "text": "That may hold only for a minor, who cannot accept betrothal herself. A *na'arah* (a girl from twelve to twelve and a half) can accept betrothal, so she should be able to betroth herself and keep the money."
+       "text": "That may hold only for a minor, who cannot accept betrothal herself. A *na'arah* (a girl from twelve to twelve and a half) can accept betrothal, so she should be able to betroth herself and keep the money.",
+       "ph": [
+        1,
+        4
+       ]
       },
       {
        "kind": "defense",
        "ref": "Numbers 30:17",
        "he": "בִּנְעֻרֶיהָ בֵּית אָבִיהָ",
        "line": "3b.7",
-       "text": "\"In her youth, in her father's house\": everything a girl gains during her youth belongs to her father, including her betrothal money."
+       "text": "\"In her youth, in her father's house\": everything a girl gains during her youth belongs to her father, including her betrothal money.",
+       "ph": [
+        5,
+        6
+       ]
       }
      ],
      "outcome": "stands"
@@ -193,7 +245,11 @@
    "source": {
     "kind": "question",
     "line": "3b.4",
-    "text": "Where do we learn that a woman is acquired with money, and that when a father gives his daughter in betrothal the money is his?"
+    "text": "Where do we learn that a woman is acquired with money, and that when a father gives his daughter in betrothal the money is his?",
+    "ph": [
+     1,
+     1
+    ]
    }
   }
  ],

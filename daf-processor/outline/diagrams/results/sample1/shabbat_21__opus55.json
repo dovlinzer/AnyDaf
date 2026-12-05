@@ -23,7 +23,11 @@
       "who": "Rabba",
       "line": "21a.5",
       "text": "One may not light the mixture. Since the unfit oil may not be lit, no distinction is made for a mixture.",
-      "era": "amora"
+      "era": "amora",
+      "ph": [
+       5,
+       6
+      ]
      },
      "steps": [
       {
@@ -36,29 +40,49 @@
       {
        "kind": "defense",
        "line": "21a.7",
-       "text": "The nut served only to float the wick, not as fuel. The whole Tosefta is Rabban Shimon b. Gamliel's: wrapping the two together in order to burn them is forbidden, but using the unfit material as a float is permitted."
+       "text": "The nut served only to float the wick, not as fuel. The whole Tosefta is Rabban Shimon b. Gamliel's: wrapping the two together in order to burn them is forbidden, but using the unfit material as a float is permitted.",
+       "ph": [
+        3,
+        13
+       ]
       },
       {
        "kind": "challenge",
        "source": "statement",
        "who": "Rav",
        "line": "21a.8",
-       "text": "Rav Beruna, citing Rav, rules that one may add any amount of good oil to melted fat or dissolved fish innards and light with the mixture."
+       "text": "Rav Beruna, citing Rav, rules that one may add any amount of good oil to melted fat or dissolved fish innards and light with the mixture.",
+       "ph": [
+        1,
+        3
+       ]
       },
       {
        "kind": "defense",
        "line": "21a.8",
-       "text": "Melted fat and dissolved innards are drawn up by the wick on their own. They were banned only by decree, lest they be confused with fat and innards that are not melted. The decree did not cover them once good oil is added."
+       "text": "Melted fat and dissolved innards are drawn up by the wick on their own. They were banned only by decree, lest they be confused with fat and innards that are not melted. The decree did not cover them once good oil is added.",
+       "ph": [
+        4,
+        5
+       ]
       },
       {
        "kind": "challenge",
        "line": "21a.8",
-       "text": "Then let the Sages also forbid the mixture, lest one light melted fat with no oil added."
+       "text": "Then let the Sages also forbid the mixture, lest one light melted fat with no oil added.",
+       "ph": [
+        8,
+        8
+       ]
       },
       {
        "kind": "defense",
        "line": "21a.8",
-       "text": "The ban on melted fat is itself a decree, and the Sages do not add one decree to protect another."
+       "text": "The ban on melted fat is itself a decree, and the Sages do not add one decree to protect another.",
+       "ph": [
+        9,
+        10
+       ]
       }
      ],
      "outcome": "stands"
@@ -68,7 +92,11 @@
     "kind": "question",
     "who": "Abaye",
     "line": "21a.5",
-    "text": "May one add a small amount of good oil to an oil that is unfit for the Shabbat lamp, and light with the mixture? Or do we forbid it, for fear he will come to light the unfit oil by itself?"
+    "text": "May one add a small amount of good oil to an oil that is unfit for the Shabbat lamp, and light with the mixture? Or do we forbid it, for fear he will come to light the unfit oil by itself?",
+    "ph": [
+     2,
+     4
+    ]
    }
   },
   {
@@ -92,19 +120,31 @@
      "who": "Rav Huna",
      "line": "21a.12",
      "era": "amora",
-     "text": "(Explained by Rava) If it goes out, one **must relight** it, so it must burn well from the start. One **may use** its light, so on Shabbat one might adjust it."
+     "text": "(Explained by Rava) If it goes out, one **must relight** it, so it must burn well from the start. One **may use** its light, so on Shabbat one might adjust it.",
+     "ph": [
+      5,
+      7
+     ]
     },
     {
      "who": "Rav Chisda",
      "line": "21a.12",
      "era": "amora",
-     "text": "If it goes out, one **need not relight** it. But one **may use** its light, so on Shabbat one might adjust it in order to use the light."
+     "text": "If it goes out, one **need not relight** it. But one **may use** its light, so on Shabbat one might adjust it in order to use the light.",
+     "ph": [
+      8,
+      10
+     ]
     },
     {
      "who": "Rav",
      "line": "21b.1",
      "era": "amora",
-     "text": "(Explained by R. Yirmeya, also reported in R. Yochanan's name) One **need not relight** it, and one **may not use** its light, so there is no reason to adjust it."
+     "text": "(Explained by R. Yirmeya, also reported in R. Yochanan's name) One **need not relight** it, and one **may not use** its light, so there is no reason to adjust it.",
+     "ph": [
+      9,
+      11
+     ]
     }
    ],
    "cases": [
@@ -114,17 +154,29 @@
       {
        "text": "**Forbidden**",
        "tag": "forbidden",
-       "line": "21a.12"
+       "line": "21a.12",
+       "ph": [
+        2,
+        4
+       ]
       },
       {
        "text": "**Permitted**",
        "tag": "permitted",
-       "line": "21a.12"
+       "line": "21a.12",
+       "ph": [
+        2,
+        4
+       ]
       },
       {
        "text": "**Permitted**",
        "tag": "permitted",
-       "line": "21b.1"
+       "line": "21b.1",
+       "ph": [
+        2,
+        4
+       ]
       }
      ]
     },
@@ -134,17 +186,29 @@
       {
        "text": "**Forbidden**",
        "tag": "forbidden",
-       "line": "21a.12"
+       "line": "21a.12",
+       "ph": [
+        2,
+        4
+       ]
       },
       {
        "text": "**Forbidden**",
        "tag": "forbidden",
-       "line": "21a.12"
+       "line": "21a.12",
+       "ph": [
+        2,
+        4
+       ]
       },
       {
        "text": "**Permitted**",
        "tag": "permitted",
-       "line": "21b.1"
+       "line": "21b.1",
+       "ph": [
+        2,
+        4
+       ]
       }
      ]
     }
@@ -168,7 +232,11 @@
     "kind": "question",
     "source": "baraita",
     "line": "21b.3",
-    "text": "A baraita says the mitzva of the Hanukkah light runs from sunset until traffic leaves the market. That seems to mean the light must burn the whole time, so one who sees it go out must relight it."
+    "text": "A baraita says the mitzva of the Hanukkah light runs from sunset until traffic leaves the market. That seems to mean the light must burn the whole time, so one who sees it go out must relight it.",
+    "ph": [
+     1,
+     3
+    ]
    },
    "tries": [
     {
@@ -176,7 +244,11 @@
      "answer": {
       "kind": "answer",
       "line": "21b.3",
-      "text": "The baraita gives the window for lighting. One who did not light at sunset may still light until traffic ends."
+      "text": "The baraita gives the window for lighting. One who did not light at sunset may still light until traffic ends.",
+      "ph": [
+       4,
+       4
+      ]
      },
      "steps": []
     },
@@ -185,7 +257,11 @@
      "answer": {
       "kind": "answer",
       "line": "21b.3",
-      "text": "The baraita gives the measure of oil. One must put in enough to burn until traffic ends, but if the light goes out sooner, he need not relight it."
+      "text": "The baraita gives the measure of oil. One must put in enough to burn until traffic ends, but if the light goes out sooner, he need not relight it.",
+      "ph": [
+       5,
+       5
+      ]
      },
      "steps": [
       {
@@ -215,20 +291,32 @@
    "source": {
     "kind": "baraita",
     "line": "21b.5",
-    "text": "For the mehadrin min hamehadrin, the number of lights changes each night. Beit Shammai and Beit Hillel disagree on which way it changes."
+    "text": "For the mehadrin min hamehadrin, the number of lights changes each night. Beit Shammai and Beit Hillel disagree on which way it changes.",
+    "ph": [
+     4,
+     4
+    ]
    },
    "positions": [
     {
      "who": "Beit Shammai",
      "line": "21b.5",
      "era": "tanna",
-     "text": "Count **down** from eight. One explanation: the lights match the days still to come. The other: they follow the Sukkot bulls, which decrease each day. An elder in Sidon who followed Beit Shammai gave this second reason."
+     "text": "Count **down** from eight. One explanation: the lights match the days still to come. The other: they follow the Sukkot bulls, which decrease each day. An elder in Sidon who followed Beit Shammai gave this second reason.",
+     "ph": [
+      5,
+      7
+     ]
     },
     {
      "who": "Beit Hillel",
      "line": "21b.5",
      "era": "tanna",
-     "text": "Count **up** from one. One explanation: the lights match the days already passed. The other: in holiness one rises and does not descend. The Sidon elder who followed Beit Hillel gave this second reason."
+     "text": "Count **up** from one. One explanation: the lights match the days already passed. The other: in holiness one rises and does not descend. The Sidon elder who followed Beit Hillel gave this second reason.",
+     "ph": [
+      8,
+      10
+     ]
     }
    ],
    "cases": [
@@ -237,11 +325,19 @@
      "outcomes": [
       {
        "text": "8 lights",
-       "line": "21b.5"
+       "line": "21b.5",
+       "ph": [
+        6,
+        6
+       ]
       },
       {
        "text": "1 light",
-       "line": "21b.5"
+       "line": "21b.5",
+       "ph": [
+        9,
+        9
+       ]
       }
      ]
     },
@@ -250,11 +346,19 @@
      "outcomes": [
       {
        "text": "1 light",
-       "line": "21b.5"
+       "line": "21b.5",
+       "ph": [
+        9,
+        9
+       ]
       },
       {
        "text": "8 lights",
-       "line": "21b.5"
+       "line": "21b.5",
+       "ph": [
+        6,
+        6
+       ]
       }
      ]
     }
@@ -278,7 +382,11 @@
    "question": {
     "kind": "question",
     "line": "21b.12",
-    "text": "The camel owner could argue that the storekeeper should have placed the lamp higher than a camel and its rider. Why then is the storekeeper exempt?"
+    "text": "The camel owner could argue that the storekeeper should have placed the lamp higher than a camel and its rider. Why then is the storekeeper exempt?",
+    "ph": [
+     5,
+     6
+    ]
    },
    "tries": [
     {
@@ -287,13 +395,21 @@
       "kind": "answer",
       "who": "Ravina",
       "line": "21b.12",
-      "text": "(Citing Rabba) The mitzva is to place the Hanukkah lamp within ten handbreadths of the ground, so the storekeeper could not have placed it higher."
+      "text": "(Citing Rabba) The mitzva is to place the Hanukkah lamp within ten handbreadths of the ground, so the storekeeper could not have placed it higher.",
+      "ph": [
+       3,
+       4
+      ]
      },
      "steps": [
       {
        "kind": "challenge",
        "line": "21b.12",
-       "text": "The exemption does not prove this. It can be explained without any height requirement, so no rule about ten handbreadths can be learned from it."
+       "text": "The exemption does not prove this. It can be explained without any height requirement, so no rule about ten handbreadths can be learned from it.",
+       "ph": [
+        5,
+        5
+       ]
       }
      ]
     },
@@ -302,7 +418,11 @@
      "answer": {
       "kind": "answer",
       "line": "21b.12",
-      "text": "The lamp may be placed higher. But R. Yehuda did not want to require that, since too great a burden would lead people to give up the mitzva."
+      "text": "The lamp may be placed higher. But R. Yehuda did not want to require that, since too great a burden would lead people to give up the mitzva.",
+      "ph": [
+       7,
+       7
+      ]
      },
      "steps": []
     }

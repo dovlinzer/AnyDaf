@@ -18,7 +18,11 @@
     "kind": "baraita",
     "line": "16a.2",
     "he": "אֵין נִפְדִּין תְּמִימִין",
-    "text": "Offspring of an animal consecrated before its blemish \"may not be redeemed **unblemished**, and may not be dedicated as **any offering he desires**.\""
+    "text": "Offspring of an animal consecrated before its blemish \"may not be redeemed **unblemished**, and may not be dedicated as **any offering he desires**.\"",
+    "ph": [
+     1,
+     2
+    ]
    },
    "positions": [
     {
@@ -39,12 +43,20 @@
       {
        "text": "**May be redeemed**",
        "tag": "effective",
-       "line": "16a.2"
+       "line": "16a.2",
+       "ph": [
+        1,
+        1
+       ]
       },
       {
        "text": "**Cannot be redeemed**, even blemished",
        "tag": "not-effective",
-       "line": "16a.4"
+       "line": "16a.4",
+       "ph": [
+        2,
+        2
+       ]
       }
      ]
     }
@@ -63,7 +75,11 @@
    "context": {
     "kind": "baraita",
     "line": "16a.6",
-    "text": "An animal consecrated and later blemished makes an animal sacred if it is offered as its substitute (*temurah*). This holds both before and after the animal itself is redeemed."
+    "text": "An animal consecrated and later blemished makes an animal sacred if it is offered as its substitute (*temurah*). This holds both before and after the animal itself is redeemed.",
+    "ph": [
+     1,
+     1
+    ]
    },
    "key_point": "A substitute follows the status of the animal it replaced. The substitute of an ordinary offering needs redemption before it can be eaten, and this one cannot be redeemed.",
    "id": "bekhorot_16-d2",
@@ -74,7 +90,11 @@
       "who": "Rav Nachman",
       "line": "16a.6",
       "text": "A substitute made after the redemption must die. It cannot be offered, because its sanctity comes from a sanctity already pushed off the altar. It cannot be redeemed, because its sanctity is too weak to pass onto the redemption money.",
-      "era": "amora"
+      "era": "amora",
+      "ph": [
+       2,
+       5
+      ]
      },
      "steps": [
       {
@@ -125,7 +145,11 @@
      "answer": {
       "kind": "answer",
       "line": "16a.11",
-      "text": "It teaches that the substitute of a guilt offering is not offered but is left to graze until it becomes blemished."
+      "text": "It teaches that the substitute of a guilt offering is not offered but is left to graze until it becomes blemished.",
+      "ph": [
+       6,
+       6
+      ]
      },
      "steps": [
       {

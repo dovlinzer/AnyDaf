@@ -404,7 +404,7 @@
       // a position takes the color of who holds it (tanna'im purple, amora'im amber); a proof or a challenge from
       // a source names it in the label, in that source's color ("Challenge · Mishnah"), and keeps its own color
       const era = k === "position" && (b.era === "tanna" || b.era === "amora") ? ` ado-dera-${b.era}` : "";
-      return `<div class="ado-dbox ado-dk-${k}${era}${rej ? " ado-drej" : ""} ${cls}"${b.line ? ` data-line="${esc(b.line)}"` : ""}>${mk}<span class="ado-dkick">${kick}</span>${he}<span class="ado-dtext">${md(b.text)}</span>${assign}</div>`;
+      return `<div class="ado-dbox ado-dk-${k}${era}${rej ? " ado-drej" : ""} ${cls}"${b.line ? ` data-line="${esc(b.line)}"` : ""}${b.line && Array.isArray(b.ph) ? ` data-ph="${b.ph.map(Number).join("-")}"` : ""}>${mk}<span class="ado-dkick">${kick}</span>${he}<span class="ado-dtext">${md(b.text)}</span>${assign}</div>`;
     };
     const lineKind = (b) => { const k = kindOf(b); return (k === "challenge" || k === "refuted" || k === "deflection") ? " ado-dred" : (k === "answer" || k === "defense" || k === "proof") ? " ado-dgreen" : k === "deflection" ? " ado-dred" : k === "rule" ? " ado-druling" : ""; };
     const stub = (next) => `<div class="ado-dstub${next ? lineKind(next) : ""}"></div>`;

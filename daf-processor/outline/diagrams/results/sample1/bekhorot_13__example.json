@@ -49,7 +49,11 @@
       {
        "kind": "challenge",
        "line": "12b.13",
-       "text": "Then let the *bekhor* follow *challah*: the firstborn of a *shevi'it* animal should also be holy despite the burning."
+       "text": "Then let the *bekhor* follow *challah*: the firstborn of a *shevi'it* animal should also be holy despite the burning.",
+       "ph": [
+        1,
+        1
+       ]
       },
       {
        "kind": "defense",
@@ -76,20 +80,32 @@
    "source": {
     "kind": "mishnah",
     "line": "12b.16",
-    "text": "One designated a lamb to redeem his firstborn donkey, and then one of the two died before the lamb reached the kohen."
+    "text": "One designated a lamb to redeem his firstborn donkey, and then one of the two died before the lamb reached the kohen.",
+    "ph": [
+     1,
+     1
+    ]
    },
    "positions": [
     {
      "who": "R. Eliezer",
      "line": "12b.16",
      "era": "tanna",
-     "text": "The redemption is complete only when the kohen receives the lamb. This is like a firstborn son's 5 *sela'im*, which the father must replace if they are lost."
+     "text": "The redemption is complete only when the kohen receives the lamb. This is like a firstborn son's 5 *sela'im*, which the father must replace if they are lost.",
+     "ph": [
+      2,
+      3
+     ]
     },
     {
      "who": "The Rabbis",
      "line": "12b.16",
      "era": "tanna",
-     "text": "The donkey is redeemed as soon as the lamb is designated. This is like money that redeems *ma'aser sheni* (second tithe), which frees the produce once it is set aside."
+     "text": "The donkey is redeemed as soon as the lamb is designated. This is like money that redeems *ma'aser sheni* (second tithe), which frees the produce once it is set aside.",
+     "ph": [
+      4,
+      5
+     ]
     }
    ],
    "cases": [
@@ -99,12 +115,20 @@
       {
        "text": "**Must give the kohen another lamb**",
        "tag": "pays",
-       "line": "12b.16"
+       "line": "12b.16",
+       "ph": [
+        3,
+        3
+       ]
       },
       {
        "text": "**Owes nothing**; R. Yehoshua and R. Tzadok testified that the kohen gets nothing",
        "tag": "exempt",
-       "line": "12b.17"
+       "line": "12b.17",
+       "ph": [
+        1,
+        2
+       ]
       }
      ]
     },
@@ -114,12 +138,20 @@
       {
        "text": "The donkey is buried, and **the owner keeps the lamb**",
        "tag": "keeps",
-       "line": "12b.17"
+       "line": "12b.17",
+       "ph": [
+        3,
+        5
+       ]
       },
       {
        "text": "No burial is needed, and **the kohen takes the lamb**",
        "tag": "takes",
-       "line": "12b.17"
+       "line": "12b.17",
+       "ph": [
+        6,
+        6
+       ]
       }
      ]
     }
@@ -142,7 +174,11 @@
    "question": {
     "kind": "question",
     "line": "12b.18",
-    "text": "What is R. Eliezer's source for making the owner responsible for the lamb until the kohen receives it?"
+    "text": "What is R. Eliezer's source for making the owner responsible for the lamb until the kohen receives it?",
+    "ph": [
+     1,
+     2
+    ]
    },
    "tries": [
     {
@@ -153,7 +189,11 @@
       "line": "12b.18",
       "ref": "Numbers 18:15",
       "he": "אַךְ פָּדֹה תִפְדֶּה",
-      "text": "The verse sets the firstborn son beside the firstborn of an impure animal. A father must replace lost redemption money, so the donkey's owner must replace a lost lamb."
+      "text": "The verse sets the firstborn son beside the firstborn of an impure animal. A father must replace lost redemption money, so the donkey's owner must replace a lost lamb.",
+      "ph": [
+       3,
+       5
+      ]
      },
      "steps": [
       {
@@ -166,12 +206,20 @@
        "kind": "defense",
        "who": "Rav Yosef",
        "line": "12b.20",
-       "text": "It is buried because a firstborn son is buried, not because it is forbidden."
+       "text": "It is buried because a firstborn son is buried, not because it is forbidden.",
+       "ph": [
+        1,
+        1
+       ]
       },
       {
        "kind": "challenge",
        "line": "12b.20",
-       "text": "Every person is buried, not only a firstborn, so the comparison cannot be the source of a burial rule."
+       "text": "Every person is buried, not only a firstborn, so the comparison cannot be the source of a burial rule.",
+       "ph": [
+        2,
+        3
+       ]
       },
       {
        "kind": "challenge",
@@ -233,13 +281,21 @@
       "assign": [
        "validity after the fact",
        "the proper time"
+      ],
+      "ph": [
+       1,
+       2
       ]
      },
      "steps": [
       {
        "kind": "challenge",
        "line": "12b.26",
-       "text": "By the same reading, a son redeemed before 30 days would not be redeemed. Yet Rav rules that a son redeemed within 30 days is redeemed."
+       "text": "By the same reading, a son redeemed before 30 days would not be redeemed. Yet Rav rules that a son redeemed within 30 days is redeemed.",
+       "ph": [
+        3,
+        5
+       ]
       },
       {
        "kind": "defense",
@@ -267,17 +323,29 @@
        "who": "Rami bar Chama",
        "source": "baraita",
        "line": "13a.2",
-       "text": "A baraita says the mitzvah runs all 30 days, and after that he either redeems the donkey or breaks its neck (*arifah*). This sounds like a mitzvah to wait 30 days."
+       "text": "A baraita says the mitzvah runs all 30 days, and after that he either redeems the donkey or breaks its neck (*arifah*). This sounds like a mitzvah to wait 30 days.",
+       "ph": [
+        1,
+        4
+       ]
       },
       {
        "kind": "defense",
        "line": "13a.2",
-       "text": "It means the mitzvah to redeem runs through the 30 days."
+       "text": "It means the mitzvah to redeem runs through the 30 days.",
+       "ph": [
+        5,
+        5
+       ]
       },
       {
        "kind": "challenge",
        "line": "13a.3",
-       "text": "Then the baraita should say that after 30 days he either redeems it or transgresses. Instead it gives him a fresh choice between redemption and *arifah*."
+       "text": "Then the baraita should say that after 30 days he either redeems it or transgresses. Instead it gives him a fresh choice between redemption and *arifah*.",
+       "ph": [
+        1,
+        1
+       ]
       }
      ]
     },
@@ -291,6 +359,10 @@
       "assign": [
        "the Rabbis",
        "R. Eliezer"
+      ],
+      "ph": [
+       3,
+       4
       ]
      },
      "steps": []
@@ -316,7 +388,11 @@
    "question": {
     "kind": "question",
     "line": "13a.15",
-    "text": "What are \"their laws\"? Where do we learn that payment (*kesef*) acquires a gentile's animal, when a Jew's animal must be pulled?"
+    "text": "What are \"their laws\"? Where do we learn that payment (*kesef*) acquires a gentile's animal, when a Jew's animal must be pulled?",
+    "ph": [
+     1,
+     1
+    ]
    },
    "tries": [
     {
@@ -324,7 +400,11 @@
      "answer": {
       "kind": "answer",
       "line": "13a.16",
-      "text": "It is learned from buying the gentile himself. A Canaanite slave is compared to land, which money acquires, so a slave is bought with money. His property should be acquired with money all the more."
+      "text": "It is learned from buying the gentile himself. A Canaanite slave is compared to land, which money acquires, so a slave is bought with money. His property should be acquired with money all the more.",
+      "ph": [
+       2,
+       4
+      ]
      },
      "steps": [
       {
@@ -348,17 +428,29 @@
       {
        "kind": "challenge",
        "line": "13a.19",
-       "text": "Perhaps the verse means one cannot buy from a gentile at all."
+       "text": "Perhaps the verse means one cannot buy from a gentile at all.",
+       "ph": [
+        1,
+        2
+       ]
       },
       {
        "kind": "defense",
        "line": "13a.19",
-       "text": "One may buy the gentile himself as a slave, so one can certainly buy his property."
+       "text": "One may buy the gentile himself as a slave, so one can certainly buy his property.",
+       "ph": [
+        3,
+        6
+       ]
       },
       {
        "kind": "challenge",
        "line": "13a.20",
-       "text": "Perhaps buying from a gentile needs both money and pulling, or works by either one."
+       "text": "Perhaps buying from a gentile needs both money and pulling, or works by either one.",
+       "ph": [
+        1,
+        2
+       ]
       },
       {
        "kind": "defense",
@@ -401,13 +493,21 @@
      "answer": {
       "kind": "answer",
       "line": "13b.4",
-      "text": "It teaches that *ona'ah* (an overcharge) must be returned to a fellow Jew but not to a gentile."
+      "text": "It teaches that *ona'ah* (an overcharge) must be returned to a fellow Jew but not to a gentile.",
+      "ph": [
+       1,
+       2
+      ]
      },
      "steps": [
       {
        "kind": "challenge",
        "line": "13b.4",
-       "text": "\"A man shall not exploit his brother\" already excludes a gentile."
+       "text": "\"A man shall not exploit his brother\" already excludes a gentile.",
+       "ph": [
+        3,
+        3
+       ]
       },
       {
        "kind": "defense",
@@ -417,12 +517,20 @@
       {
        "kind": "challenge",
        "line": "13b.6",
-       "text": "This works only if robbing a gentile is forbidden. If robbing him is permitted, overcharging him needs no verse."
+       "text": "This works only if robbing a gentile is forbidden. If robbing him is permitted, overcharging him needs no verse.",
+       "ph": [
+        1,
+        3
+       ]
       },
       {
        "kind": "defense",
        "line": "13b.6",
-       "text": "Then if Ameimar holds that robbing a gentile is permitted, he must follow R. Yochanan."
+       "text": "Then if Ameimar holds that robbing a gentile is permitted, he must follow R. Yochanan.",
+       "ph": [
+        4,
+        5
+       ]
       }
      ]
     }

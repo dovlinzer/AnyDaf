@@ -1,0 +1,272 @@
+{
+ "daf": "bekhorot_16",
+ "spec": "bekhorot_16:opus55_medium",
+ "diagrams": [
+  {
+   "lines": {
+    "from": "16a.2",
+    "to": "16a.4"
+   },
+   "section": "s2",
+   "title": "Does the baraita's wording give the offspring a way out?",
+   "shape": "dispute",
+   "context": {
+    "kind": "context",
+    "text": "A baraita compares two kinds of redeemed consecrated animals. If the blemish came before the consecration, the offspring may be redeemed even unblemished and may be dedicated as any offering. If the consecration came before the blemish, the offspring are sacred. Rav Huna holds that these offspring have no remedy and are left to die."
+   },
+   "source": {
+    "kind": "baraita",
+    "line": "16a.2",
+    "he": "אֵין נִפְדִּין תְּמִימִין",
+    "text": "Offspring of an animal consecrated before its blemish \"may not be redeemed **unblemished**, and may not be dedicated as **any offering he desires**.\""
+   },
+   "positions": [
+    {
+     "who": "The Gemara's inference",
+     "line": "16a.3",
+     "text": "Each restriction implies its opposite. Blemished offspring may be redeemed, and the fetus may be dedicated as the same offering as its mother. So one dedicates it as the mother's offering and redeems it once it is blemished. This would refute Rav Huna."
+    },
+    {
+     "who": "Rav Huna",
+     "line": "16a.4",
+     "text": "Nothing can be inferred. The first clause said \"redeemed unblemished\" and \"any offering he desires,\" and the latter clause only repeats those phrases in the negative to match it."
+    }
+   ],
+   "cases": [
+    {
+     "label": "Offspring that later become blemished",
+     "outcomes": [
+      {
+       "text": "**May be redeemed**",
+       "tag": "effective",
+       "line": "16a.2"
+      },
+      {
+       "text": "**Cannot be redeemed**, even blemished",
+       "tag": "not-effective",
+       "line": "16a.4"
+      }
+     ]
+    }
+   ],
+   "key_point": "A negative rule implies its opposite only if its wording is deliberate. Wording repeated from a parallel clause for symmetry implies nothing.",
+   "id": "bekhorot_16-d1"
+  },
+  {
+   "lines": {
+    "from": "16a.6",
+    "to": "16a.9"
+   },
+   "section": "s6",
+   "title": "Why must a substitute made after redemption die?",
+   "shape": "contest",
+   "context": {
+    "kind": "baraita",
+    "line": "16a.6",
+    "text": "An animal consecrated and later blemished makes an animal sacred if it is offered as its substitute (*temurah*). This holds both before and after the animal itself is redeemed."
+   },
+   "key_point": "A substitute follows the status of the animal it replaced. The substitute of an ordinary offering needs redemption before it can be eaten, and this one cannot be redeemed.",
+   "id": "bekhorot_16-d2",
+   "positions": [
+    {
+     "position": {
+      "kind": "statement",
+      "who": "Rav Nachman",
+      "line": "16a.6",
+      "text": "A substitute made after the redemption must die. It cannot be offered, because its sanctity comes from a sanctity already pushed off the altar. It cannot be redeemed, because its sanctity is too weak to pass onto the redemption money.",
+      "era": "amora"
+     },
+     "steps": [
+      {
+       "kind": "challenge",
+       "who": "Rav Amram",
+       "line": "16a.7",
+       "text": "Let the owners eat it once it is blemished. A mishnah rules that the substitute of a firstborn or of an animal tithe, and its offspring forever, is eaten blemished by the owners without redemption."
+      },
+      {
+       "kind": "defense",
+       "who": "Abaye",
+       "line": "16a.8",
+       "text": "A substitute takes on the status of the animal it replaced. A firstborn or tithe is itself eaten blemished by its owners, so its substitute is too."
+      },
+      {
+       "kind": "defense",
+       "who": "Abaye",
+       "line": "16a.9",
+       "text": "This substitute counts as the substitute of an ordinary offering, and ordinary offerings are eaten only after redemption. Its sanctity is too weak to be redeemed, so it can never be eaten."
+      }
+     ],
+     "outcome": "stands"
+    }
+   ]
+  },
+  {
+   "lines": {
+    "from": "16a.10",
+    "to": "16a.14"
+   },
+   "section": "s9",
+   "title": "What does \"split hoof... impure\" teach?",
+   "shape": "search",
+   "context": {
+    "kind": "baraita",
+    "line": "16a.10",
+    "ref": "Leviticus 11:4",
+    "text": "A baraita supports Rav Nachman. The extra words \"of them that chew the cud... impure to you\" point to an animal with the signs of a kosher animal that is still forbidden: the substitute of a redeemed blemished offering, which dies. The five sin offerings left to die (*chamesh chata'ot metot*) are learned from the parallel phrase \"of them that have a split hoof... impure.\""
+   },
+   "question": {
+    "kind": "question",
+    "line": "16a.11",
+    "text": "A second baraita also reads the split-hoof phrase as the source for the five sin offerings left to die. But that law is a tradition from Sinai and needs no verse. So what does the phrase teach?"
+   },
+   "tries": [
+    {
+     "outcome": "rejected",
+     "answer": {
+      "kind": "answer",
+      "line": "16a.11",
+      "text": "It teaches that the substitute of a guilt offering is not offered but is left to graze until it becomes blemished."
+     },
+     "steps": [
+      {
+       "kind": "challenge",
+       "line": "16a.12",
+       "text": "That too is a tradition: wherever a sin offering is left to die, a guilt offering is left to graze. So no verse is needed for it."
+      }
+     ]
+    },
+    {
+     "outcome": "stands",
+     "answer": {
+      "kind": "answer",
+      "line": "16a.13",
+      "text": "The verse does speak of the five sin offerings, and both the verse and the tradition are needed. From the verse alone we would leave them to graze; the tradition teaches that they die. From the tradition alone, eating one would break only a general prohibition; the verse makes it a negative commandment, punishable by lashes."
+     },
+     "steps": []
+    },
+    {
+     "outcome": "stands",
+     "answer": {
+      "kind": "answer",
+      "line": "16a.14",
+      "text": "The phrase links the item learned from \"chew the cud\" (the substitutes) with the item learned from \"split hoof\" (the sin offerings). The sin offerings die, so the substitutes die as well."
+     },
+     "steps": []
+    }
+   ],
+   "key_point": "A verse that repeats a law already known by tradition must add something: a negative commandment for eating, or a link that extends the rule of death to the substitutes.",
+   "id": "bekhorot_16-d3"
+  },
+  {
+   "lines": {
+    "from": "16b.3",
+    "to": "16b.8"
+   },
+   "section": "s15",
+   "title": "Who owns a guaranteed-value flock?",
+   "shape": "contradiction",
+   "context": {
+    "kind": "context",
+    "text": "In a *tzon barzel* (\"iron flock\") deal, the recipient takes the animals to raise and guarantees their full value to the owner, even if they die or lose value, while the owner shares in the offspring."
+   },
+   "sides": [
+    {
+     "kind": "mishnah",
+     "line": "16b.3",
+     "text": "Our Mishnah: offspring of a flock a Jew took from a gentile on these terms are exempt from the firstborn. This suggests that until the gentile is paid, the flock is still his."
+    },
+    {
+     "kind": "mishnah",
+     "ref": "Bava Metzia 70b",
+     "line": "16b.4",
+     "text": "One may not take such a flock from a Jew, because it is a loan and the owner's share is interest (*ribbit*). This means the flock belongs to the recipient."
+    }
+   ],
+   "clash": "One Mishnah treats the flock as the owner's, the other as the recipient's.",
+   "clash_line": "16b.4",
+   "tries": [
+    {
+     "outcome": "rejected",
+     "answer": {
+      "kind": "answer",
+      "who": "Abaye",
+      "line": "16b.5",
+      "text": "The cases differ in who bears the risk. Here the gentile owner bears losses from accidents and drops in value, so the flock is his. In Bava Metzia the owner does not, so it is a loan."
+     },
+     "assign": [
+      "Owner bears accidents and depreciation",
+      "Owner bears no risk"
+     ],
+     "steps": [
+      {
+       "kind": "challenge",
+       "who": "Rava",
+       "line": "16b.6",
+       "text": "A deal in which the owner bears the risk is not *tzon barzel* at all. Also, both Mishnahs use the term without any qualification."
+      },
+      {
+       "kind": "challenge",
+       "who": "Rava",
+       "line": "16b.7",
+       "text": "Had such a distinction existed, the Mishnah in Bava Metzia would have permitted that form between Jews, instead of contrasting the Jew with the gentile."
+      }
+     ]
+    },
+    {
+     "outcome": "stands",
+     "answer": {
+      "kind": "answer",
+      "who": "Rava",
+      "line": "16b.8",
+      "text": "In both Mishnahs the recipient bears all the risk and owns the flock. The offspring are exempt because an unpaid gentile would seize the animal, or its offspring if the animal is gone. Any animal in which a gentile holds such a stake (\"the hand of a gentile is in the middle\") is exempt from the firstborn."
+     },
+     "steps": []
+    }
+   ],
+   "key_point": "The firstborn exemption does not require gentile ownership. The gentile's right to seize the animals for his debt is enough.",
+   "id": "bekhorot_16-d4"
+  }
+ ],
+ "skipped": [
+  {
+   "title": "What each \"principle of the matter\" clause adds",
+   "lines": {
+    "from": "15b.13",
+    "to": "16a.1"
+   },
+   "section": "s1",
+   "reason": "A short clarification. Each summary clause of the baraita adds one case (no liability for slaughtering outside; its milk is forbidden), with no argument."
+  },
+  {
+   "title": "Rav Huna's reading: liable for slaughtering outside",
+   "lines": {
+    "from": "16a.5",
+    "to": "16a.5"
+   },
+   "section": "s5",
+   "reason": "A single text variant with its explanation (a minor eye blemish, following R. Akiva). There is no back-and-forth."
+  },
+  {
+   "title": "How many generations of a gentile's flock are exempt?",
+   "lines": {
+    "from": "16a.15",
+    "to": "16b.1"
+   },
+   "section": "s13",
+   "reason": "A Mishnah listing rulings, with Rabban Shimon b. Gamliel's wider view. The Gemara's analysis follows separately."
+  },
+  {
+   "title": "A ewe that bears a goat-like young",
+   "lines": {
+    "from": "16b.2",
+    "to": "16b.2"
+   },
+   "section": "s14",
+   "reason": "A single Mishnah ruling with no discussion here."
+  }
+ ],
+ "problems": [
+  "#2 Does the baraita's wording give the offs position 1: era None",
+  "#2 Does the baraita's wording give the offs position 2: era None"
+ ]
+}

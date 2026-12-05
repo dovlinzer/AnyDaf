@@ -1,0 +1,219 @@
+{
+ "daf": "sanhedrin_6b",
+ "spec": "sanhedrin_6b:opus55",
+ "diagrams": [
+  {
+   "lines": {
+    "from": "6b.8",
+    "to": "6b.10"
+   },
+   "section": "s6",
+   "title": "Where is the charity in David's strict justice?",
+   "shape": "search",
+   "context": {
+    "kind": "context",
+    "line": "6b.7",
+    "text": "R. Yehoshua ben Korcha read \"David executed justice and charity\" as mediation, since strict justice alone has no charity in it. The first tanna, R. Eliezer b. R. Yosei HaGelili, forbids mediation, so he must read the verse differently."
+   },
+   "question": {
+    "kind": "question",
+    "line": "6b.8",
+    "text": "If David judged strictly and never mediated, in what way was his judgment also charity?",
+    "ref": "II Samuel 8:15",
+    "he": "וַיְהִי דָוִד עֹשֶׂה מִשְׁפָּט וּצְדָקָה"
+   },
+   "tries": [
+    {
+     "outcome": "rejected",
+     "answer": {
+      "kind": "answer",
+      "line": "6b.9",
+      "text": "The judge rules correctly. When a poor man is left owing more than he can pay, the judge pays for him out of his own house. That is justice for the winner, who gets his money back, and charity for the poor loser."
+     },
+     "steps": [
+      {
+       "kind": "challenge",
+       "who": "Rebbi",
+       "line": "6b.10",
+       "text": "The verse says David did this \"to all his people.\" Paying debts from his own pocket would be charity only to the poor, so the verse should have said \"to the poor.\""
+      }
+     ]
+    },
+    {
+     "outcome": "stands",
+     "answer": {
+      "kind": "answer",
+      "who": "Rebbi",
+      "line": "6b.10",
+      "text": "Even when the judge pays nothing himself, a correct ruling is charity to the loser too. It removes stolen property from his hands. So every judgment is justice to one side and charity to the other."
+     },
+     "steps": []
+    }
+   ],
+   "key_point": "For those who forbid mediation, the charity in a judgment lies either in the judge's own payment or, as Rebbi holds, in freeing the loser from holding what is not his.",
+   "id": "sanhedrin_6b-d1"
+  },
+  {
+   "lines": {
+    "from": "6b.15",
+    "to": "7a.2"
+   },
+   "section": "s17",
+   "title": "What does \"mediation is a mitzva\" mean?",
+   "shape": "dispute",
+   "context": {
+    "kind": "context",
+    "line": "6b.15",
+    "text": "Rav defines the verdict that ends all mediation as the judge saying \"So-and-so, you are liable; so-and-so, you are exonerated.\" Rav also rules like R. Yehoshua ben Korcha that mediation is a mitzva. Yet his own student Rav Huna simply asked litigants, \"Do you want judgment or compromise?\" So the Gemara asks what \"mitzva\" means, and how the three tannaitic views then differ."
+   },
+   "source": {
+    "kind": "baraita",
+    "line": "6b.15",
+    "text": "The Tosefta's views on whether a judge may steer litigants to compromise (*bitzua*): the first tanna, R. Yehoshua ben Korcha and R. Shimon ben Menasya."
+   },
+   "positions": [
+    {
+     "who": "R. Yehoshua ben Korcha",
+     "line": "7a.1",
+     "era": "tanna",
+     "text": "It is a **mitzva** for the judge to offer the litigants the choice: \"Do you want judgment or compromise?\""
+    },
+    {
+     "who": "First tanna",
+     "line": "7a.1",
+     "era": "tanna",
+     "text": "Offering compromise is **permitted but optional**, and it remains possible right up to the verdict."
+    },
+    {
+     "who": "R. Shimon ben Menasya",
+     "line": "7a.2",
+     "era": "tanna",
+     "text": "The judge may send them to compromise only **until he knows where the judgment leans**."
+    }
+   ],
+   "cases": [
+    {
+     "label": "Must the judge offer the option of compromise?",
+     "outcomes": [
+      {
+       "text": "**Yes, it is a mitzva**",
+       "tag": "applies",
+       "line": "7a.1"
+      },
+      {
+       "text": "**No, it is only permitted**",
+       "tag": "not-applies",
+       "line": "7a.1"
+      },
+      {
+       "text": "**No, it is only permitted**, and only before the judgment leans",
+       "tag": "not-applies",
+       "line": "6b.11"
+      }
+     ]
+    },
+    {
+     "label": "After hearing them, once the judge knows where the judgment leans",
+     "outcomes": [
+      {
+       "text": "Not addressed by the Gemara"
+      },
+      {
+       "text": "Compromise is still **permitted** until the verdict",
+       "tag": "permitted",
+       "line": "7a.2"
+      },
+      {
+       "text": "Suggesting compromise is **forbidden**",
+       "tag": "forbidden",
+       "line": "7a.2"
+      }
+     ]
+    }
+   ],
+   "rule": {
+    "kind": "rule",
+    "who": "Rav",
+    "line": "6b.15",
+    "text": "The *halakha* follows R. Yehoshua ben Korcha: the judge must offer the litigants the choice between strict judgment and compromise, as Rav Huna did."
+   },
+   "key_point": "The views differ on two points: whether offering compromise is a duty or only allowed, and whether it stays open until the verdict or closes once the judge sees where the case leans.",
+   "id": "sanhedrin_6b-d2"
+  }
+ ],
+ "skipped": [
+  {
+   "title": "Mediation needs three judges and ends at the verdict",
+   "lines": {
+    "from": "6a.10",
+    "to": "6b.1"
+   },
+   "section": "s2",
+   "reason": "Two short rulings from the Tosefta's first tanna, with no argument. Their meaning is drawn out in the Gemara's analysis at 6b.15–7a.2."
+  },
+  {
+   "title": "R. Eliezer b. R. Yosei HaGelili: mediation is forbidden",
+   "lines": {
+    "from": "6b.2",
+    "to": "6b.3"
+   },
+   "section": "s3",
+   "reason": "A single tannaitic statement with its verses and the contrast between Moshe and Aharon. It has no back-and-forth."
+  },
+  {
+   "title": "Other readings of \"botze'a berech\"",
+   "lines": {
+    "from": "6b.4",
+    "to": "6b.5"
+   },
+   "section": "s4",
+   "reason": "Two homiletic applications of the same verse to other subjects: stolen dough and Yehuda. This is a digression, not an argument."
+  },
+  {
+   "title": "R. Yehoshua ben Korcha: mediation is a mitzva",
+   "lines": {
+    "from": "6b.6",
+    "to": "6b.7"
+   },
+   "section": "s5",
+   "reason": "One tanna's position, supported by two parallel verses read the same way. There is no challenge or comparison to draw."
+  },
+  {
+   "title": "R. Shimon ben Menasya: mediate only before the judgment leans",
+   "lines": {
+    "from": "6b.11",
+    "to": "6b.11"
+   },
+   "section": "s9",
+   "reason": "A single tannaitic statement with its verse. How it differs from the first tanna is drawn in the diagram for 6b.15–7a.2."
+  },
+  {
+   "title": "Reish Lakish: when a judge may decline a case",
+   "lines": {
+    "from": "6b.12",
+    "to": "6b.12"
+   },
+   "section": "s11",
+   "reason": "A single amoraic ruling with its verse."
+  },
+  {
+   "title": "A student must speak up; witnesses must know before Whom they testify",
+   "lines": {
+    "from": "6b.13",
+    "to": "6b.13"
+   },
+   "section": "s12",
+   "reason": "A series of teachings, each resting on a verse. There is no argument to picture."
+  },
+  {
+   "title": "Judges: awe and reassurance",
+   "lines": {
+    "from": "6b.14",
+    "to": "6b.14"
+   },
+   "section": "s14",
+   "reason": "An exhortation built on verses, ending in a reassuring principle. It has no dispute or challenge."
+  }
+ ],
+ "problems": []
+}

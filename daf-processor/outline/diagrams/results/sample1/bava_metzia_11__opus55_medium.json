@@ -17,20 +17,32 @@
    "source": {
     "kind": "statement",
     "line": "10b.15",
-    "text": "There is no agency for a sin: when an agent sins at another's instruction, the agent is liable and the one who sent him is not. The two amoraim read this rule's reason differently."
+    "text": "There is no agency for a sin: when an agent sins at another's instruction, the agent is liable and the one who sent him is not. The two amoraim read this rule's reason differently.",
+    "ph": [
+     1,
+     1
+    ]
    },
    "positions": [
     {
      "who": "Ravina",
      "line": "10b.16",
      "kind": "position",
-     "text": "The sender escapes liability only when the agent is himself subject to the prohibition. An agent not bound by it acts fully for the sender."
+     "text": "The sender escapes liability only when the agent is himself subject to the prohibition. An agent not bound by it acts fully for the sender.",
+     "ph": [
+      1,
+      2
+     ]
     },
     {
      "who": "Rav Samma",
      "line": "10b.16",
      "kind": "position",
-     "text": "The sender escapes liability whenever the agent was free to do it or refuse, whether or not the prohibition binds the agent."
+     "text": "The sender escapes liability whenever the agent was free to do it or refuse, whether or not the prohibition binds the agent.",
+     "ph": [
+      6,
+      7
+     ]
     }
    ],
    "cases": [
@@ -40,12 +52,20 @@
       {
        "text": "The kohen is **liable**: the Israelite is not bound by the kohen's prohibition",
        "tag": "applies",
-       "line": "10b.16"
+       "line": "10b.16",
+       "ph": [
+        1,
+        2
+       ]
       },
       {
        "text": "The kohen is **not liable**: the Israelite could have refused",
        "tag": "not-applies",
-       "line": "10b.16"
+       "line": "10b.16",
+       "ph": [
+        3,
+        5
+       ]
       }
      ]
     },
@@ -55,12 +75,20 @@
       {
        "text": "The man is **liable**: women are not bound by this prohibition",
        "tag": "applies",
-       "line": "10b.16"
+       "line": "10b.16",
+       "ph": [
+        3,
+        4
+       ]
       },
       {
        "text": "The man is **not liable**: she could have refused",
        "tag": "not-applies",
-       "line": "10b.16"
+       "line": "10b.16",
+       "ph": [
+        3,
+        5
+       ]
       }
      ]
     }
@@ -207,7 +235,11 @@
       "kind": "answer",
       "who": "A sage in Sura",
       "line": "11b.4",
-      "text": "The tithes did not pass through a courtyard. Rabban Gamliel transferred them as movables along with the rented land (*kinyan agav*), which needs no one standing nearby. R. Zeira accepted this; R. Abba did not."
+      "text": "The tithes did not pass through a courtyard. Rabban Gamliel transferred them as movables along with the rented land (*kinyan agav*), which needs no one standing nearby. R. Zeira accepted this; R. Abba did not.",
+      "ph": [
+       3,
+       6
+      ]
      },
      "steps": [
       {

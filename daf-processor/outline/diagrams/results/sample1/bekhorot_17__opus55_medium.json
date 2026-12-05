@@ -13,7 +13,11 @@
    "context": {
     "kind": "mishnah",
     "line": "16b.9",
-    "text": "A Jew takes a gentile's flock as *tzon barzel* (an \"iron flock\": he guarantees the flock's full value to the gentile, who may seize animals if he is not paid). The offspring are exempt from the firstborn law. If he set the offspring in place of their mothers as the gentile's security, the offspring's offspring are exempt too. Rabban Shimon b. Gamliel: even ten generations are exempt."
+    "text": "A Jew takes a gentile's flock as *tzon barzel* (an \"iron flock\": he guarantees the flock's full value to the gentile, who may seize animals if he is not paid). The offspring are exempt from the firstborn law. If he set the offspring in place of their mothers as the gentile's security, the offspring's offspring are exempt too. Rabban Shimon b. Gamliel: even ten generations are exempt.",
+    "ph": [
+     1,
+     2
+    ]
    },
    "positions": [
     {
@@ -22,30 +26,50 @@
       "who": "Rav Huna",
       "era": "amora",
       "line": "16b.9",
-      "text": "In the ordinary case only the first generation of offspring is exempt. Their own young, the grandchildren of the flock, are obligated."
+      "text": "In the ordinary case only the first generation of offspring is exempt. Their own young, the grandchildren of the flock, are obligated.",
+      "ph": [
+       3,
+       4
+      ]
      },
      "steps": [
       {
        "kind": "challenge",
        "source": "mishnah",
        "line": "17a.1",
-       "text": "Rabban Shimon b. Gamliel says \"even ten generations,\" so the first tanna must already be counting generations. On Rav Huna's view the first tanna exempts only one generation, so \"even\" has nothing to build on."
+       "text": "Rabban Shimon b. Gamliel says \"even ten generations,\" so the first tanna must already be counting generations. On Rav Huna's view the first tanna exempts only one generation, so \"even\" has nothing to build on.",
+       "ph": [
+        1,
+        5
+       ]
       },
       {
        "kind": "defense",
        "line": "17a.1",
-       "text": "Rabban Shimon b. Gamliel is answering the clause where the offspring were set in place of their mothers. There the first tanna does exempt a second generation."
+       "text": "Rabban Shimon b. Gamliel is answering the clause where the offspring were set in place of their mothers. There the first tanna does exempt a second generation.",
+       "ph": [
+        6,
+        7
+       ]
       },
       {
        "kind": "challenge",
        "source": "mishnah",
        "line": "17a.3",
-       "text": "In another version the Mishnah reads \"they and their offspring are exempt,\" which sounds like two generations of young."
+       "text": "In another version the Mishnah reads \"they and their offspring are exempt,\" which sounds like two generations of young.",
+       "ph": [
+        1,
+        2
+       ]
       },
       {
        "kind": "defense",
        "line": "17a.3",
-       "text": "\"They\" are the original animals and \"their offspring\" the first generation. The grandchildren remain obligated."
+       "text": "\"They\" are the original animals and \"their offspring\" the first generation. The grandchildren remain obligated.",
+       "ph": [
+        3,
+        5
+       ]
       }
      ],
      "outcome": "stands"
@@ -56,7 +80,11 @@
       "who": "Rav Yehuda",
       "era": "amora",
       "line": "16b.9",
-      "text": "Even in the ordinary case the grandchildren of the flock are exempt as well. Only the great-grandchildren are obligated."
+      "text": "Even in the ordinary case the grandchildren of the flock are exempt as well. Only the great-grandchildren are obligated.",
+      "ph": [
+       5,
+       7
+      ]
      },
      "steps": [
       {
@@ -74,12 +102,20 @@
        "kind": "challenge",
        "source": "mishnah",
        "line": "17a.2",
-       "text": "The Mishnah says \"the offspring are exempt, and the offspring of the offspring are not.\""
+       "text": "The Mishnah says \"the offspring are exempt, and the offspring of the offspring are not.\"",
+       "ph": [
+        1,
+        3
+       ]
       },
       {
        "kind": "defense",
        "line": "17a.2",
-       "text": "Read it as \"they and their offspring\": the first generation and its young are both exempt."
+       "text": "Read it as \"they and their offspring\": the first generation and its young are both exempt.",
+       "ph": [
+        4,
+        5
+       ]
       }
      ],
      "outcome": "stands"
@@ -105,14 +141,22 @@
     "kind": "question",
     "who": "Rav Hoshaya",
     "line": "17a.5",
-    "text": "What obligation can R. Meir mean, when such an animal does not resemble its mother?"
+    "text": "What obligation can R. Meir mean, when such an animal does not resemble its mother?",
+    "ph": [
+     3,
+     3
+    ]
    },
    "tries": [
     {
      "answer": {
       "kind": "answer",
       "line": "17a.5",
-      "text": "The firstborn law."
+      "text": "The firstborn law.",
+      "ph": [
+       4,
+       4
+      ]
      },
      "steps": [
       {
@@ -121,7 +165,11 @@
        "ref": "Numbers 18:17",
        "he": "אַךְ בְּכוֹר שׁוֹר",
        "line": "17a.5",
-       "text": "R. Meir also reads \"the firstborn of an ox\" as requiring that both the mother and the firstborn be oxen, so the young must resemble its mother."
+       "text": "R. Meir also reads \"the firstborn of an ox\" as requiring that both the mother and the firstborn be oxen, so the young must resemble its mother.",
+       "ph": [
+        4,
+        4
+       ]
       }
      ],
      "outcome": "rejected"
@@ -130,7 +178,11 @@
      "answer": {
       "kind": "answer",
       "line": "17a.6",
-      "text": "Giving the first shearing of the wool to the priest."
+      "text": "Giving the first shearing of the wool to the priest.",
+      "ph": [
+       1,
+       1
+      ]
      },
      "steps": [
       {
@@ -138,7 +190,11 @@
        "source": "baraita",
        "ref": "Job 31:20",
        "line": "17a.6",
-       "text": "The school of R. Yishmael taught that sheep with tough fleece are exempt from the first shearing, since the verse speaks of fleece that warms. A goat-like young has tough hair."
+       "text": "The school of R. Yishmael taught that sheep with tough fleece are exempt from the first shearing, since the verse speaks of fleece that warms. A goat-like young has tough hair.",
+       "ph": [
+        2,
+        4
+       ]
       }
      ],
      "outcome": "rejected"
@@ -148,7 +204,11 @@
       "kind": "answer",
       "who": "Rabba",
       "line": "17a.7",
-      "text": "A ewe bore a goat-like young and the father was a goat. They disagree whether the father counts for the ban on slaughtering an animal and its young on one day: R. Meir counts him, the Rabbis do not."
+      "text": "A ewe bore a goat-like young and the father was a goat. They disagree whether the father counts for the ban on slaughtering an animal and its young on one day: R. Meir counts him, the Rabbis do not.",
+      "ph": [
+       3,
+       7
+      ]
      },
      "steps": [
       {
@@ -193,7 +253,11 @@
    "context": {
     "kind": "context",
     "line": "17a.13",
-    "text": "On the second reading, R. Meir counts a ewe born to a goat born to a ewe as a firstborn. R. Yochanan says R. Meir still agrees that the New Moon goat offering must be born of a goat."
+    "text": "On the second reading, R. Meir counts a ewe born to a goat born to a ewe as a firstborn. R. Yochanan says R. Meir still agrees that the New Moon goat offering must be born of a goat.",
+    "ph": [
+     1,
+     2
+    ]
    },
    "sources": [
     {
@@ -202,20 +266,32 @@
      "ref": "Numbers 28:15",
      "he": "אֶחָד",
      "line": "17a.13",
-     "text": "\"And one male goat\": the extra word \"one\" means a distinct goat, as goats have been since the six days of Creation."
+     "text": "\"And one male goat\": the extra word \"one\" means a distinct goat, as goats have been since the six days of Creation.",
+     "ph": [
+      2,
+      3
+     ]
     },
     {
      "kind": "verse",
      "ref": "Leviticus 22:27",
      "he": "שׁוֹר אוֹ כֶשֶׂב... אוֹ עֵז",
      "line": "17a.14",
-     "text": "\"A bull or a sheep\" excludes a crossbreed, and \"or a goat\" excludes an animal that resembles another species."
+     "text": "\"A bull or a sheep\" excludes a crossbreed, and \"or a goat\" excludes an animal that resembles another species.",
+     "ph": [
+      3,
+      3
+     ]
     }
    ],
    "rule": {
     "kind": "rule",
     "line": "17a.15",
-    "text": "An offering must come from an animal whose kind has not changed, even in an earlier generation."
+    "text": "An offering must come from an animal whose kind has not changed, even in an earlier generation.",
+    "ph": [
+     2,
+     6
+    ]
    },
    "why_all": "From Leviticus alone one might exclude only an animal whose odd look does not trace back to earlier generations. From Numbers alone one might apply the rule only to obligatory offerings, not gift offerings. So both are needed.",
    "key_point": "For offerings, even a change of kind generations back disqualifies the animal, whatever R. Meir holds for the firstborn.",
@@ -242,7 +318,11 @@
      "box": {
       "kind": "note",
       "line": "17a.16",
-      "text": "The Torah pairs wool with linen. Linen never changes, so only wool from an animal that has not changed counts."
+      "text": "The Torah pairs wool with linen. Linen never changes, so only wool from an animal that has not changed counts.",
+      "ph": [
+       4,
+       5
+      ]
      },
      "then": [
       {
@@ -252,7 +332,11 @@
         "ref": "Deuteronomy 22:11",
         "he": "לֹא תִלְבַּשׁ שַׁעַטְנֵז",
         "line": "17a.16",
-        "text": "One is not flogged for wearing its wool together with linen as forbidden mixtures (*kilayim*)."
+        "text": "One is not flogged for wearing its wool together with linen as forbidden mixtures (*kilayim*).",
+        "ph": [
+         1,
+         3
+        ]
        },
        "then": []
       },
@@ -284,7 +368,11 @@
         "ref": "Leviticus 23:37",
         "he": "זֶבַח וּנְסָכִים",
         "line": "17a.19",
-        "text": "Wine from a grapevine trained over a fig tree is unfit for libations: libations are paired with the offering, which must be unchanged."
+        "text": "Wine from a grapevine trained over a fig tree is unfit for libations: libations are paired with the offering, which must be unchanged.",
+        "ph": [
+         3,
+         6
+        ]
        },
        "then": [
         {
@@ -292,7 +380,11 @@
           "kind": "challenge",
           "who": "Ravina",
           "line": "17a.20",
-          "text": "Then flax trained over a shrub would also count as changed, and linen could no longer serve as the example of a material that never changes."
+          "text": "Then flax trained over a shrub would also count as changed, and linen could no longer serve as the example of a material that never changes.",
+          "ph": [
+           1,
+           5
+          ]
          },
          "then": [
           {
@@ -300,7 +392,11 @@
             "kind": "defense",
             "who": "Rav Ashi",
             "line": "17a.20",
-            "text": "The wine's scent changes, while the flax's scent does not, so the flax is not considered changed."
+            "text": "The wine's scent changes, while the flax's scent does not, so the flax is not considered changed.",
+            "ph": [
+             6,
+             7
+            ]
            },
            "then": []
           }
@@ -325,7 +421,11 @@
    "context": {
     "kind": "context",
     "line": "17b.1",
-    "text": "Twin males emerged at once. R. Yosei HaGelili gives both to the priest: events in Heaven's hands can coincide exactly, and all the more so what people do. The Rabbis hold that natural events cannot coincide exactly, so only one twin is a firstborn."
+    "text": "Twin males emerged at once. R. Yosei HaGelili gives both to the priest: events in Heaven's hands can coincide exactly, and all the more so what people do. The Rabbis hold that natural events cannot coincide exactly, so only one twin is a firstborn.",
+    "ph": [
+     2,
+     3
+    ]
    },
    "question": {
     "kind": "question",
@@ -339,13 +439,21 @@
       "kind": "proof",
       "source": "mishnah",
       "line": "17b.3",
-      "text": "A red line circled the altar at its middle, dividing blood for the upper half from blood for the lower half. If people could not mark the exact middle, priests would sometimes put blood on the wrong half."
+      "text": "A red line circled the altar at its middle, dividing blood for the upper half from blood for the lower half. If people could not mark the exact middle, priests would sometimes put blood on the wrong half.",
+      "ph": [
+       1,
+       4
+      ]
      },
      "steps": [
       {
        "kind": "deflection",
        "line": "17b.3",
-       "text": "The line was drawn a little wide, so it surely covered the middle."
+       "text": "The line was drawn a little wide, so it surely covered the middle.",
+       "ph": [
+        5,
+        5
+       ]
       }
      ],
      "outcome": "rejected"
@@ -355,14 +463,22 @@
       "kind": "proof",
       "source": "verse",
       "line": "17b.4",
-      "text": "The Torah gives exact measurements for the Temple vessels and the altar, which assumes they can be met."
+      "text": "The Torah gives exact measurements for the Temple vessels and the altar, which assumes they can be met.",
+      "ph": [
+       1,
+       1
+      ]
      },
      "steps": [
       {
        "kind": "deflection",
        "ref": "I Chronicles 28:19",
        "line": "17b.4",
-       "text": "There the Torah said \"make it,\" and a best effort is accepted."
+       "text": "There the Torah said \"make it,\" and a best effort is accepted.",
+       "ph": [
+        2,
+        4
+       ]
       }
      ],
      "outcome": "rejected"
@@ -373,14 +489,22 @@
       "source": "baraita",
       "who": "Rav Ketina",
       "line": "17b.5",
-      "text": "An impure earthenware oven broken into two equal halves leaves both halves impure, because exact halves are impossible. So people cannot measure exactly."
+      "text": "An impure earthenware oven broken into two equal halves leaves both halves impure, because exact halves are impossible. So people cannot measure exactly.",
+      "ph": [
+       2,
+       3
+      ]
      },
      "steps": [
       {
        "kind": "deflection",
        "who": "Rav Kahana",
        "line": "17b.5",
-       "text": "Earthenware is different: it breaks jaggedly, so its halves cannot be measured."
+       "text": "Earthenware is different: it breaks jaggedly, so its halves cannot be measured.",
+       "ph": [
+        5,
+        5
+       ]
       }
      ],
      "outcome": "rejected"

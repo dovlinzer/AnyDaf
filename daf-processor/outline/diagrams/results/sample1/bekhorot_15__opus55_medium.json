@@ -33,12 +33,20 @@
       {
        "kind": "challenge",
        "line": "15a.3",
-       "text": "Perhaps the Mishnah buries dead altar animals for a different reason: consecrated animals may not be redeemed to feed dogs. That reason does not depend on standing, so the Mishnah could also fit the Rabbis."
+       "text": "Perhaps the Mishnah buries dead altar animals for a different reason: consecrated animals may not be redeemed to feed dogs. That reason does not depend on standing, so the Mishnah could also fit the Rabbis.",
+       "ph": [
+        1,
+        2
+       ]
       },
       {
        "kind": "defense",
        "line": "15a.3",
-       "text": "If that were the reason, the Mishnah would have taught a *tereifah* (an animal with a fatal wound). A *tereifah* can still be stood before the kohen, yet it too would go to the dogs. The Mishnah chose a dead animal, which shows the reason is the need for standing."
+       "text": "If that were the reason, the Mishnah would have taught a *tereifah* (an animal with a fatal wound). A *tereifah* can still be stood before the kohen, yet it too would go to the dogs. The Mishnah chose a dead animal, which shows the reason is the need for standing.",
+       "ph": [
+        3,
+        4
+       ]
       }
      ]
     },
@@ -75,7 +83,11 @@
     "kind": "question",
     "who": "Rav Pappa",
     "line": "15a.9",
-    "text": "The ban on slaughtering an animal and its young on the same day (*oto ve'et beno*) does not apply to a gazelle or a hart. By the same comparison, it should not apply to disqualified consecrated animals either."
+    "text": "The ban on slaughtering an animal and its young on the same day (*oto ve'et beno*) does not apply to a gazelle or a hart. By the same comparison, it should not apply to disqualified consecrated animals either.",
+    "ph": [
+     2,
+     4
+    ]
    },
    "tries": [
     {
@@ -91,7 +103,11 @@
        "kind": "challenge",
        "who": "Rav Pappa",
        "line": "15a.11",
-       "text": "Fat is also forbidden in both non-sacred and consecrated animals. Yet the baraita still needed \"ach\" to keep the fat forbidden, so this argument cannot be enough."
+       "text": "Fat is also forbidden in both non-sacred and consecrated animals. Yet the baraita still needed \"ach\" to keep the fat forbidden, so this argument cannot be enough.",
+       "ph": [
+        2,
+        5
+       ]
       }
      ]
     },
@@ -143,7 +159,11 @@
    "context": {
     "kind": "mishnah",
     "line": "15a.20",
-    "text": "An animal consecrated before its blemish does not become fully non-sacred when it is redeemed: it may not be shorn or put to work."
+    "text": "An animal consecrated before its blemish does not become fully non-sacred when it is redeemed: it may not be shorn or put to work.",
+    "ph": [
+     1,
+     1
+    ]
    },
    "source": {
     "kind": "verse",
@@ -156,7 +176,11 @@
      "who": "The baraita",
      "line": "15a.20",
      "era": "tanna",
-     "text": "Each word limits: \"slaughter,\" not shearing; \"meat,\" not milk; \"eat,\" not feeding your dogs."
+     "text": "Each word limits: \"slaughter,\" not shearing; \"meat,\" not milk; \"eat,\" not feeding your dogs.",
+     "ph": [
+      2,
+      6
+     ]
     },
     {
      "who": "Some say",
@@ -172,7 +196,11 @@
       {
        "text": "**Forbidden**",
        "tag": "forbidden",
-       "line": "15a.20"
+       "line": "15a.20",
+       "ph": [
+        6,
+        6
+       ]
       },
       {
        "text": "**Permitted**",
@@ -196,12 +224,20 @@
    "context": {
     "kind": "context",
     "line": "15b.5",
-    "text": "An animal was consecrated, then blemished and redeemed. Offspring born before the redemption are sacred, though the Sages disagree whether they are offered or graze until they are blemished. Offspring conceived before the redemption but born after it are forbidden."
+    "text": "An animal was consecrated, then blemished and redeemed. Offspring born before the redemption are sacred, though the Sages disagree whether they are offered or graze until they are blemished. Offspring conceived before the redemption but born after it are forbidden.",
+    "ph": [
+     1,
+     1
+    ]
    },
    "question": {
     "kind": "question",
     "line": "15b.5",
-    "text": "What is to be done with the offspring born after the mother's redemption, which are neither usable nor clearly sacred?"
+    "text": "What is to be done with the offspring born after the mother's redemption, which are neither usable nor clearly sacred?",
+    "ph": [
+     1,
+     2
+    ]
    },
    "tries": [
     {
@@ -210,7 +246,11 @@
       "kind": "answer",
       "who": "Rav Huna",
       "line": "15b.6",
-      "text": "They are shut in a chamber to die. They cannot be offered, because their sanctity comes from the mother's deferred sanctity (*kedushah dechuyah*). They cannot be redeemed, because their sanctity is too weak to pass onto money."
+      "text": "They are shut in a chamber to die. They cannot be offered, because their sanctity comes from the mother's deferred sanctity (*kedushah dechuyah*). They cannot be redeemed, because their sanctity is too weak to pass onto money.",
+      "ph": [
+       2,
+       5
+      ]
      },
      "steps": []
     },
@@ -220,27 +260,43 @@
       "kind": "answer",
       "who": "The West, in the name of R. Chanina",
       "line": "15b.7",
-      "text": "Just before the mother is redeemed, the fetus is dedicated to the same offering as hers. The text is read as \"before the mother's redemption,\" since the offspring themselves cannot be redeemed."
+      "text": "Just before the mother is redeemed, the fetus is dedicated to the same offering as hers. The text is read as \"before the mother's redemption,\" since the offspring themselves cannot be redeemed.",
+      "ph": [
+       1,
+       4
+      ]
      },
      "steps": [
       {
        "kind": "note",
        "who": "R. Levi",
        "line": "15b.7",
-       "text": "They are not simply left alive because of a rabbinic decree: otherwise one might raise whole flocks of them."
+       "text": "They are not simply left alive because of a rabbinic decree: otherwise one might raise whole flocks of them.",
+       "ph": [
+        5,
+        6
+       ]
       },
       {
        "kind": "question",
        "who": "Ravina",
        "line": "15b.8",
-       "text": "May the fetus be dedicated to any offering the owner chooses?"
+       "text": "May the fetus be dedicated to any offering the owner chooses?",
+       "ph": [
+        1,
+        2
+       ]
       },
       {
        "kind": "statement",
        "who": "Rav Sheshet",
        "line": "15b.8",
        "ref": "Leviticus 27:26",
-       "text": "No. A *gezerah shavah* on \"within your gates\" links it to the firstborn, and no one may dedicate a firstborn as a different offering."
+       "text": "No. A *gezerah shavah* on \"within your gates\" links it to the firstborn, and no one may dedicate a firstborn as a different offering.",
+       "ph": [
+        3,
+        7
+       ]
       }
      ]
     }

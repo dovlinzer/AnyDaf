@@ -28,14 +28,22 @@
      "answer": {
       "kind": "answer",
       "line": "6b.9",
-      "text": "The judge rules correctly. When a poor man is left owing more than he can pay, the judge pays for him out of his own house. That is justice for the winner, who gets his money back, and charity for the poor loser."
+      "text": "The judge rules correctly. When a poor man is left owing more than he can pay, the judge pays for him out of his own house. That is justice for the winner, who gets his money back, and charity for the poor loser.",
+      "ph": [
+       1,
+       6
+      ]
      },
      "steps": [
       {
        "kind": "challenge",
        "who": "Rebbi",
        "line": "6b.10",
-       "text": "The verse says David did this \"to all his people.\" Paying debts from his own pocket would be charity only to the poor, so the verse should have said \"to the poor.\""
+       "text": "The verse says David did this \"to all his people.\" Paying debts from his own pocket would be charity only to the poor, so the verse should have said \"to the poor.\"",
+       "ph": [
+        2,
+        3
+       ]
       }
      ]
     },
@@ -45,7 +53,11 @@
       "kind": "answer",
       "who": "Rebbi",
       "line": "6b.10",
-      "text": "Even when the judge pays nothing himself, a correct ruling is charity to the loser too. It removes stolen property from his hands. So every judgment is justice to one side and charity to the other."
+      "text": "Even when the judge pays nothing himself, a correct ruling is charity to the loser too. It removes stolen property from his hands. So every judgment is justice to one side and charity to the other.",
+      "ph": [
+       4,
+       9
+      ]
      },
      "steps": []
     }
@@ -64,31 +76,51 @@
    "context": {
     "kind": "context",
     "line": "6b.15",
-    "text": "Rav defines the verdict that ends all mediation as the judge saying \"So-and-so, you are liable; so-and-so, you are exonerated.\" Rav also rules like R. Yehoshua ben Korcha that mediation is a mitzva. Yet his own student Rav Huna simply asked litigants, \"Do you want judgment or compromise?\" So the Gemara asks what \"mitzva\" means, and how the three tannaitic views then differ."
+    "text": "Rav defines the verdict that ends all mediation as the judge saying \"So-and-so, you are liable; so-and-so, you are exonerated.\" Rav also rules like R. Yehoshua ben Korcha that mediation is a mitzva. Yet his own student Rav Huna simply asked litigants, \"Do you want judgment or compromise?\" So the Gemara asks what \"mitzva\" means, and how the three tannaitic views then differ.",
+    "ph": [
+     1,
+     4
+    ]
    },
    "source": {
     "kind": "baraita",
     "line": "6b.15",
-    "text": "The Tosefta's views on whether a judge may steer litigants to compromise (*bitzua*): the first tanna, R. Yehoshua ben Korcha and R. Shimon ben Menasya."
+    "text": "The Tosefta's views on whether a judge may steer litigants to compromise (*bitzua*): the first tanna, R. Yehoshua ben Korcha and R. Shimon ben Menasya.",
+    "ph": [
+     5,
+     10
+    ]
    },
    "positions": [
     {
      "who": "R. Yehoshua ben Korcha",
      "line": "7a.1",
      "era": "tanna",
-     "text": "It is a **mitzva** for the judge to offer the litigants the choice: \"Do you want judgment or compromise?\""
+     "text": "It is a **mitzva** for the judge to offer the litigants the choice: \"Do you want judgment or compromise?\"",
+     "ph": [
+      1,
+      3
+     ]
     },
     {
      "who": "First tanna",
      "line": "7a.1",
      "era": "tanna",
-     "text": "Offering compromise is **permitted but optional**, and it remains possible right up to the verdict."
+     "text": "Offering compromise is **permitted but optional**, and it remains possible right up to the verdict.",
+     "ph": [
+      6,
+      7
+     ]
     },
     {
      "who": "R. Shimon ben Menasya",
      "line": "7a.2",
      "era": "tanna",
-     "text": "The judge may send them to compromise only **until he knows where the judgment leans**."
+     "text": "The judge may send them to compromise only **until he knows where the judgment leans**.",
+     "ph": [
+      2,
+      3
+     ]
     }
    ],
    "cases": [
@@ -98,17 +130,29 @@
       {
        "text": "**Yes, it is a mitzva**",
        "tag": "applies",
-       "line": "7a.1"
+       "line": "7a.1",
+       "ph": [
+        1,
+        3
+       ]
       },
       {
        "text": "**No, it is only permitted**",
        "tag": "not-applies",
-       "line": "7a.1"
+       "line": "7a.1",
+       "ph": [
+        4,
+        7
+       ]
       },
       {
        "text": "**No, it is only permitted**, and only before the judgment leans",
        "tag": "not-applies",
-       "line": "6b.11"
+       "line": "6b.11",
+       "ph": [
+        4,
+        5
+       ]
       }
      ]
     },
@@ -121,7 +165,11 @@
       {
        "text": "Compromise is still **permitted** until the verdict",
        "tag": "permitted",
-       "line": "7a.2"
+       "line": "7a.2",
+       "ph": [
+        2,
+        3
+       ]
       },
       {
        "text": "Suggesting compromise is **forbidden**",
@@ -135,7 +183,11 @@
     "kind": "rule",
     "who": "Rav",
     "line": "6b.15",
-    "text": "The *halakha* follows R. Yehoshua ben Korcha: the judge must offer the litigants the choice between strict judgment and compromise, as Rav Huna did."
+    "text": "The *halakha* follows R. Yehoshua ben Korcha: the judge must offer the litigants the choice between strict judgment and compromise, as Rav Huna did.",
+    "ph": [
+     5,
+     10
+    ]
    },
    "key_point": "The views differ on two points: whether offering compromise is a duty or only allowed, and whether it stays open until the verdict or closes once the judge sees where the case leans.",
    "id": "sanhedrin_6b-d2"

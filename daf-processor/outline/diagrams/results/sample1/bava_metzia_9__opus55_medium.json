@@ -52,12 +52,20 @@
       {
        "kind": "challenge",
        "line": "9a.7",
-       "text": "If the reverse method is excluded, the first tanna says the same thing as R. Yehuda."
+       "text": "If the reverse method is excluded, the first tanna says the same thing as R. Yehuda.",
+       "ph": [
+        1,
+        1
+       ]
       },
       {
        "kind": "defense",
        "line": "9a.7",
-       "text": "They differ on one reverse method, which the first tanna allows. Some say pulling a donkey is the one that fails, others say driving a camel."
+       "text": "They differ on one reverse method, which the first tanna allows. Some say pulling a donkey is the one that fails, others say driving a camel.",
+       "ph": [
+        2,
+        4
+       ]
       }
      ]
     }
@@ -81,7 +89,11 @@
    "question": {
     "kind": "question",
     "line": "9a.9",
-    "text": "If the rider is actively driving the donkey, he should acquire at least part of the reins attached to it. So the baraita's division needs explaining."
+    "text": "If the rider is actively driving the donkey, he should acquire at least part of the reins attached to it. So the baraita's division needs explaining.",
+    "ph": [
+     2,
+     2
+    ]
    },
    "tries": [
     {
@@ -89,7 +101,11 @@
      "answer": {
       "kind": "answer",
       "line": "9a.9",
-      "text": "Emend the baraita: the rider gets the donkey and half the reins, and the holder gets the other half."
+      "text": "Emend the baraita: the rider gets the donkey and half the reins, and the holder gets the other half.",
+      "ph": [
+       3,
+       4
+      ]
      },
      "steps": [
       {
@@ -120,7 +136,11 @@
       "kind": "answer",
       "who": "Rav Ashi",
       "line": "9a.13",
-      "text": "The rider gets the donkey and its halter, and the holder gets what is in his hand. The middle stretch of reins belongs to neither."
+      "text": "The rider gets the donkey and its halter, and the holder gets what is in his hand. The middle stretch of reins belongs to neither.",
+      "ph": [
+       2,
+       5
+      ]
      },
      "steps": []
     },
@@ -130,13 +150,21 @@
       "kind": "answer",
       "who": "R. Abbahu",
       "line": "9a.14",
-      "text": "Keep the text as taught: the holder gets all the reins, since he could pull them loose and draw them to himself."
+      "text": "Keep the text as taught: the holder gets all the reins, since he could pull them loose and draw them to himself.",
+      "ph": [
+       2,
+       2
+      ]
      },
      "steps": [
       {
        "kind": "challenge",
        "line": "9a.15",
-       "text": "A garment lies half on the ground and half on a pillar, and two people each lift one half. By this reasoning only the one lifting from the ground would acquire, since he could pull it all to himself. That cannot be the law, so R. Abbahu's view is an error."
+       "text": "A garment lies half on the ground and half on a pillar, and two people each lift one half. By this reasoning only the one lifting from the ground would acquire, since he could pull it all to himself. That cannot be the law, so R. Abbahu's view is an error.",
+       "ph": [
+        3,
+        7
+       ]
       }
      ]
     }
@@ -156,7 +184,11 @@
     "kind": "baraita",
     "line": "9a.16",
     "who": "R. Eliezer",
-    "text": "R. Eliezer: riding in the field or leading in the city acquires. The Gemara reads \"riding\" as driving with the feet, which is a second kind of leading, so the baraita does not prove that merely sitting acquires."
+    "text": "R. Eliezer: riding in the field or leading in the city acquires. The Gemara reads \"riding\" as driving with the feet, which is a second kind of leading, so the baraita does not prove that merely sitting acquires.",
+    "ph": [
+     1,
+     3
+    ]
    },
    "question": {
     "kind": "question",
@@ -170,7 +202,11 @@
       "kind": "answer",
       "who": "Rav Kahana",
       "line": "9a.17",
-      "text": "People do not normally ride in the city, so riding there is not an act of acquisition."
+      "text": "People do not normally ride in the city, so riding there is not an act of acquisition.",
+      "ph": [
+       2,
+       3
+      ]
      },
      "steps": [
       {
@@ -232,7 +268,11 @@
       {
        "kind": "challenge",
        "line": "9b.5",
-       "text": "Perhaps the vessels are acquired while the animal stands still."
+       "text": "Perhaps the vessels are acquired while the animal stands still.",
+       "ph": [
+        1,
+        1
+       ]
       },
       {
        "kind": "defense",
@@ -243,25 +283,41 @@
        "kind": "challenge",
        "who": "Rav Pappa and Rav Huna b. Rav Yehoshua",
        "line": "9b.7",
-       "text": "Fish jump into a moving boat. The boat would then be a mobile courtyard and its owner would not acquire the fish."
+       "text": "Fish jump into a moving boat. The boat would then be a mobile courtyard and its owner would not acquire the fish.",
+       "ph": [
+        1,
+        4
+       ]
       },
       {
        "kind": "defense",
        "who": "Rava",
        "line": "9b.7",
-       "text": "The boat itself is still; the water carries it."
+       "text": "The boat itself is still; the water carries it.",
+       "ph": [
+        5,
+        6
+       ]
       },
       {
        "kind": "challenge",
        "who": "Ravina",
        "line": "9b.8",
-       "text": "A husband throws a bill of divorce into the basket of a woman walking in the public domain. She would then not be divorced."
+       "text": "A husband throws a bill of divorce into the basket of a woman walking in the public domain. She would then not be divorced.",
+       "ph": [
+        2,
+        3
+       ]
       },
       {
        "kind": "defense",
        "who": "Rav Ashi",
        "line": "9b.8",
-       "text": "The basket itself is still; she walks beneath it."
+       "text": "The basket itself is still; she walks beneath it.",
+       "ph": [
+        4,
+        5
+       ]
       }
      ],
      "outcome": "stands"

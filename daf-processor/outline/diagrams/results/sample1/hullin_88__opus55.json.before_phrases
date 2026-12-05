@@ -1,0 +1,342 @@
+{
+ "daf": "hullin_88",
+ "spec": "hullin_88:opus55",
+ "diagrams": [
+  {
+   "lines": {
+    "from": "87b.10",
+    "to": "88a.3"
+   },
+   "section": "s3",
+   "title": "Are a corpse's liquids pure or impure?",
+   "shape": "contradiction",
+   "context": {
+    "kind": "context",
+    "text": "Liquids that come out of an impure person are often impure themselves. The question here is whether that holds for a corpse's tears, milk and other liquids, apart from its blood."
+   },
+   "sides": [
+    {
+     "kind": "baraita",
+     "ref": "Tosefta Oholot 4:5",
+     "line": "87b.10",
+     "text": "All liquids that come from a corpse, such as tears or milk, are pure, except its blood. Any liquid from it with a reddish tinge of blood imparts impurity in a tent."
+    },
+    {
+     "kind": "mishnah",
+     "ref": "Tevul Yom 2:1",
+     "line": "88a.1",
+     "text": "Liquids from one who immersed today are pure, like the liquids he touches. Liquids from all other impure sources, \"minor or major,\" have first-degree impurity, like the liquids those sources touch."
+    }
+   ],
+   "clash": "If the \"major\" sources in the Mishnah include a corpse, the Mishnah makes a corpse's liquids impure, while the baraita calls them pure.",
+   "clash_line": "88a.2",
+   "tries": [
+    {
+     "outcome": "stands",
+     "answer": {
+      "kind": "answer",
+      "line": "88a.2",
+      "text": "\"Minor\" means a creeping animal and \"major\" means a *zav* (a man with a flux). A corpse is not in the Mishnah's list at all."
+     },
+     "assign": [
+      "A corpse: all its liquids except blood are pure",
+      "A creeping animal and a zav: the liquids that come from them are impure"
+     ],
+     "steps": [
+      {
+       "kind": "challenge",
+       "line": "88a.3",
+       "text": "A corpse is the most severe source of impurity. Why would the Sages decree impurity on all of a zav's liquids but not on a corpse's?"
+      },
+      {
+       "kind": "defense",
+       "line": "88a.3",
+       "text": "People do not keep away from a zav, so the Sages decreed on all his liquids to keep people careful. People naturally keep away from a corpse, so no decree was needed."
+      }
+     ]
+    }
+   ],
+   "key_point": "A rabbinic decree is made where people would otherwise not be careful. A corpse needs none because people already avoid it.",
+   "id": "hullin_88-d1"
+  },
+  {
+   "lines": {
+    "from": "88a.4",
+    "to": "88a.6"
+   },
+   "section": "s6",
+   "title": "How much of the blood must be covered?",
+   "shape": "dispute",
+   "context": {
+    "kind": "context",
+    "text": "The Mishnah requires covering blood that spurted away from the rest and blood left on the knife. Two baraitot derive this from \"and he shall cover it,\" and each adds a sage who limits the rule."
+   },
+   "source": {
+    "kind": "verse",
+    "ref": "Leviticus 17:13",
+    "he": "דָּמוֹ",
+    "line": "88a.6",
+    "text": "\"He shall pour out **its blood** and cover it with earth.\" The three positions read \"its blood\" differently."
+   },
+   "positions": [
+    {
+     "who": "The Rabbis",
+     "line": "88a.6",
+     "text": "\"Its blood\" means **all** of its blood, so every bit must be covered."
+    },
+    {
+     "who": "R. Yehuda",
+     "line": "88a.6",
+     "text": "\"Its blood\" includes **even part** of its blood, so covering some of it fulfills the mitzva."
+    },
+    {
+     "who": "Rabban Shimon b. Gamliel",
+     "line": "88a.6",
+     "text": "\"Its blood\" means the **special** blood: the life-blood that flows as the animal dies."
+    }
+   ],
+   "cases": [
+    {
+     "label": "Blood that spurted away or stayed on the knife",
+     "outcomes": [
+      {
+       "text": "**Must be covered**",
+       "tag": "applies",
+       "line": "88a.4"
+      },
+      {
+       "text": "**Exempt** if other blood is there",
+       "tag": "not-applies",
+       "line": "88a.4"
+      },
+      {
+       "text": "**Exempt** once the life-blood was covered",
+       "tag": "not-applies",
+       "line": "88a.5"
+      }
+     ]
+    }
+   ],
+   "key_point": "All three agree that the verse decides the case. They disagree on how much of the blood \"its blood\" refers to.",
+   "id": "hullin_88-d2"
+  },
+  {
+   "lines": {
+    "from": "88a.10",
+    "to": "88b.4"
+   },
+   "section": "s12",
+   "title": "How \"cover it\" and \"with earth\" define the material",
+   "shape": "other",
+   "proposed": {
+    "name": "Inclusion and exclusion",
+    "description": "One phrase of a verse widens a law and another phrase narrows it. The verse is drawn on top. Below it, the widening phrase with what it brings in stands on one side and the narrowing phrase with what it keeps out on the other. The dividing criterion sits in the middle, with any challenge to the method and its answer beneath it."
+   },
+   "context": {
+    "kind": "mishnah",
+    "line": "88a.7",
+    "text": "Fine manure, fine sand, lime, and a brick or barrel lid that was crushed may be used to cover the blood. Coarse manure, coarse sand, an uncrushed brick, or a vessel turned over the blood may not."
+   },
+   "tree": [
+    {
+     "box": {
+      "kind": "verse",
+      "ref": "Leviticus 17:13",
+      "he": "וְכִסָּהוּ ... בֶּעָפָר",
+      "line": "88a.10",
+      "text": "\"And cover it with earth.\" The baraita reads the two phrases against each other."
+     },
+     "then": [
+      {
+       "box": {
+        "kind": "baraita",
+        "line": "88b.1",
+        "text": "\"And cover it\" brings in materials besides earth: fine manure, fine sand, crushed stones and potsherd, fine flax chaff, fine sawdust, lime, and crushed brick."
+       },
+       "then": []
+      },
+      {
+       "box": {
+        "kind": "baraita",
+        "line": "88b.1",
+        "text": "\"With earth\" keeps out stones, a vessel turned over the blood, coarse manure and sand, metal filings, uncrushed brick, flour and bran."
+       },
+       "then": []
+      },
+      {
+       "box": {
+        "kind": "answer",
+        "line": "88b.2",
+        "text": "Since the verse both includes and excludes, it includes whatever is a kind of earth and excludes whatever is not."
+       },
+       "then": [
+        {
+         "box": {
+          "kind": "challenge",
+          "line": "88b.3",
+          "text": "Read \"and cover it\" as a general term and \"with earth\" as a specific term. By the rule of *kelal u'ferat* (a general term followed by a specific one), only what the specific term names, earth itself, would be allowed."
+         },
+         "then": [
+          {
+           "box": {
+            "kind": "defense",
+            "who": "Rav Mari",
+            "line": "88b.4",
+            "text": "\"And cover it\" cannot be understood without \"with earth\" to explain what kind of covering is meant. A general term that needs its specific term is not read by that rule."
+           },
+           "then": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "key_point": "\"And cover it\" and \"with earth\" together allow anything that is a kind of earth, because this general term needs its specific term to be understood.",
+   "id": "hullin_88-d3"
+  },
+  {
+   "lines": {
+    "from": "88b.5",
+    "to": "88b.7"
+   },
+   "section": "s14",
+   "title": "Only material where sown seed sprouts?",
+   "shape": "other",
+   "proposed": {
+    "name": "Teaching under fire",
+    "description": "A single amora's teaching is challenged, defended from a source, and then a follow-up question on that source is answered. It is drawn as one vertical chain, with each reply placed directly under the step it answers."
+   },
+   "context": {
+    "kind": "context",
+    "text": "The Mishnah lets one cover the blood with fine sand, lime and similar materials. Rabban Shimon b. Gamliel allows whatever plants grow in."
+   },
+   "tree": [
+    {
+     "box": {
+      "kind": "statement",
+      "who": "Rav Nachman bar Rav Chisda",
+      "line": "88b.5",
+      "text": "Blood may be covered only with material in which seed that is sown will sprout."
+     },
+     "then": [
+      {
+       "box": {
+        "kind": "challenge",
+        "who": "Rava",
+        "line": "88b.5",
+        "text": "Rava called this an absurdity (*burkha*). The Mishnah and the baraita allow materials in which seed does not sprout."
+       },
+       "then": [
+        {
+         "box": {
+          "kind": "proof",
+          "source": "baraita",
+          "who": "Rav Nachman bar Yitzchak",
+          "line": "88b.6",
+          "text": "The teaching comes from a baraita. A traveler in the desert with nothing to cover the blood grinds a gold dinar and uses the powder; one on a ship burns his garment and uses the ashes. So desert sand, where seed does not sprout, does not qualify."
+         },
+         "then": [
+          {
+           "box": {
+            "kind": "question",
+            "line": "88b.7",
+            "text": "Ashes are called *afar* (earth) in Scripture, so they fit \"with earth.\" On what basis does ground gold count?"
+           },
+           "then": [
+            {
+             "box": {
+              "kind": "answer",
+              "who": "R. Zeira",
+              "ref": "Job 28:6",
+              "he": "וְעַפְרוֹת זָהָב לוֹ",
+              "line": "88b.7",
+              "text": "Scripture speaks of \"dust of gold,\" so gold powder is called afar."
+             },
+             "then": []
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "key_point": "A material qualifies either because it is earth in which seed sprouts or because Scripture calls it afar, as it does ashes and gold dust.",
+   "id": "hullin_88-d4"
+  }
+ ],
+ "skipped": [
+  {
+   "title": "When reddish blood plasma counts as blood",
+   "lines": {
+    "from": "87b.9",
+    "to": "87b.9"
+   },
+   "section": "s2",
+   "reason": "Three short statements, by R. Asi, R. Yirmeya of Difti and a baraita, each giving one law about plasma. There is no argument between them to draw."
+  },
+  {
+   "title": "Which materials may be used to cover the blood",
+   "lines": {
+    "from": "88a.7",
+    "to": "88a.7"
+   },
+   "section": "s10",
+   "reason": "A Mishnah that lists fit and unfit materials and ends with Rabban Shimon b. Gamliel's principle. It is a list of rulings, not an argument."
+  },
+  {
+   "title": "What counts as fine sand?",
+   "lines": {
+    "from": "88a.8",
+    "to": "88a.9"
+   },
+   "section": "s11",
+   "reason": "A short clarification: one definition, by the potter's standard, taught in two versions, with one practical difference for sand that crumbles in the hand."
+  },
+  {
+   "title": "Are ashes called earth?",
+   "lines": {
+    "from": "88b.8",
+    "to": "88b.8"
+   },
+   "section": "s16",
+   "reason": "A short baraita: Beit Shammai and Beit Hillel disagree whether ashes count as earth, with one verse and one reply. Too small to need a picture."
+  },
+  {
+   "title": "Materials the Sages added",
+   "lines": {
+    "from": "88b.9",
+    "to": "88b.9"
+   },
+   "section": "s17",
+   "reason": "A list of further materials added to the Mishnah's list."
+  },
+  {
+   "title": "Abraham's \"dust and ashes\" rewarded with two mitzvot",
+   "lines": {
+    "from": "88b.10",
+    "to": "88b.11"
+   },
+   "section": "s19",
+   "reason": "An aggadic teaching with a single brief question and answer about why covering the blood is not counted."
+  },
+  {
+   "title": "Abraham's \"thread nor shoe strap\" rewarded with two mitzvot",
+   "lines": {
+    "from": "88b.12",
+    "to": "89a.1"
+   },
+   "section": "s20",
+   "reason": "A single aggadic statement of Rava, whose discussion continues on the next daf."
+  }
+ ],
+ "problems": [
+  "#3 How much of the blood must be covered? position 1: era None",
+  "#3 How much of the blood must be covered? position 2: era None",
+  "#3 How much of the blood must be covered? position 3: era None"
+ ]
+}

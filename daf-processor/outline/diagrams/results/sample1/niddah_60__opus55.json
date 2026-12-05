@@ -20,7 +20,11 @@
     "kind": "question",
     "who": "Rav Sheshet",
     "line": "60a.3",
-    "text": "A baraita reads: the first tanna lets her blame a gentile, and R. Meir requires a gentile fit to menstruate. Does any tanna require, as Rav does, that the gentile has actually menstruated?"
+    "text": "A baraita reads: the first tanna lets her blame a gentile, and R. Meir requires a gentile fit to menstruate. Does any tanna require, as Rav does, that the gentile has actually menstruated?",
+    "ph": [
+     1,
+     2
+    ]
    },
    "tries": [
     {
@@ -37,7 +41,11 @@
        "source": "baraita",
        "who": "Rava",
        "line": "60a.5",
-       "text": "Another baraita says the first tanna does not allow blaming a gentile, while R. Meir does. So R. Meir is the lenient view, not the strict one."
+       "text": "Another baraita says the first tanna does not allow blaming a gentile, while R. Meir does. So R. Meir is the lenient view, not the strict one.",
+       "ph": [
+        1,
+        2
+       ]
       }
      ]
     },
@@ -47,18 +55,30 @@
       "kind": "shift",
       "who": "Rava",
       "line": "60a.5",
-      "text": "The first tanna allows blaming only a gentile who has already menstruated. R. Meir allows it for any gentile old enough to menstruate, even if she has not yet done so. Rav follows the first tanna."
+      "text": "The first tanna allows blaming only a gentile who has already menstruated. R. Meir allows it for any gentile old enough to menstruate, even if she has not yet done so. Rav follows the first tanna.",
+      "ph": [
+       4,
+       6
+      ]
      },
      "steps": [
       {
        "kind": "challenge",
        "line": "60a.5",
-       "text": "The first baraita has the first tanna allow blaming a gentile with no condition at all."
+       "text": "The first baraita has the first tanna allow blaming a gentile with no condition at all.",
+       "ph": [
+        3,
+        3
+       ]
       },
       {
        "kind": "defense",
        "line": "60a.5",
-       "text": "Read the first tanna there as \"provided she has menstruated,\" and R. Meir as \"fit to menstruate, even though she has not.\""
+       "text": "Read the first tanna there as \"provided she has menstruated,\" and R. Meir as \"fit to menstruate, even though she has not.\"",
+       "ph": [
+        4,
+        6
+       ]
       }
      ]
     }
@@ -88,13 +108,21 @@
      "who": "Rabban Shimon b. Gamliel",
      "line": "60a.7",
      "era": "tanna",
-     "text": "She may blame the borrower. \"Therefore\" the lender stays pure and the borrower is impure."
+     "text": "She may blame the borrower. \"Therefore\" the lender stays pure and the borrower is impure.",
+     "ph": [
+      3,
+      3
+     ]
     },
     {
      "who": "R. Yehuda HaNasi",
      "line": "60a.7",
      "era": "tanna",
-     "text": "She may not blame her. \"Therefore\" both are impure, not only the one wearing the garment when the stain was found (60a.11)."
+     "text": "She may not blame her. \"Therefore\" both are impure, not only the one wearing the garment when the stain was found (60a.11).",
+     "ph": [
+      4,
+      5
+     ]
     }
    ],
    "cases": [
@@ -104,12 +132,20 @@
       {
        "text": "**May blame her**: only the borrower is impure",
        "tag": "permitted",
-       "line": "60a.7"
+       "line": "60a.7",
+       "ph": [
+        1,
+        3
+       ]
       },
       {
        "text": "**May not blame her**: both are impure",
        "tag": "forbidden",
-       "line": "60a.7"
+       "line": "60a.7",
+       "ph": [
+        4,
+        5
+       ]
       }
      ]
     },
@@ -147,7 +183,11 @@
    "source": {
     "kind": "statement",
     "line": "60a.12",
-    "text": "One impure and one pure person walked on two paths, one of them over a buried corpse, and neither knows which path he took. May the impure path be assigned to the one already impure?"
+    "text": "One impure and one pure person walked on two paths, one of them over a buried corpse, and neither knows which path he took. May the impure path be assigned to the one already impure?",
+    "ph": [
+     2,
+     4
+    ]
    },
    "positions": [
     {
@@ -163,7 +203,11 @@
        "kind": "challenge",
        "who": "Rav Adda",
        "line": "60a.13",
-       "text": "R. Yehuda HaNasi refused only because the two women were alike, both presumed pure. The impure traveler loses nothing new by staying impure, so here R. Yehuda HaNasi would agree."
+       "text": "R. Yehuda HaNasi refused only because the two women were alike, both presumed pure. The impure traveler loses nothing new by staying impure, so here R. Yehuda HaNasi would agree.",
+       "ph": [
+        2,
+        3
+       ]
       },
       {
        "kind": "defense",
@@ -242,14 +286,22 @@
            "box": {
             "kind": "note",
             "line": "60a.21",
-            "text": "The baraita contradicts itself, and it is resolved three ways."
+            "text": "The baraita contradicts itself, and it is resolved three ways.",
+            "ph": [
+             1,
+             3
+            ]
            },
            "then": [
             {
              "box": {
               "kind": "answer",
               "line": "60a.21",
-              "text": "The first clause follows R. Yehuda HaNasi and the second follows Rabban Shimon b. Gamliel."
+              "text": "The first clause follows R. Yehuda HaNasi and the second follows Rabban Shimon b. Gamliel.",
+              "ph": [
+               4,
+               5
+              ]
              },
              "then": []
             },
@@ -276,7 +328,11 @@
            "box": {
             "kind": "challenge",
             "line": "60b.2",
-            "text": "On every resolution, Rabban Shimon b. Gamliel allows blaming a woman impure from a stain in some case, against R. Yehuda bar Livai."
+            "text": "On every resolution, Rabban Shimon b. Gamliel allows blaming a woman impure from a stain in some case, against R. Yehuda bar Livai.",
+            "ph": [
+             1,
+             1
+            ]
            },
            "then": [
             {
@@ -284,14 +340,22 @@
               "kind": "defense",
               "who": "Ravina",
               "line": "60b.2",
-              "text": "The second clause speaks of the lender, who now has a stain: she may blame it on the gentile borrower. It says nothing about a borrower impure from a stain."
+              "text": "The second clause speaks of the lender, who now has a stain: she may blame it on the gentile borrower. It says nothing about a borrower impure from a stain.",
+              "ph": [
+               2,
+               4
+              ]
              },
              "then": [
               {
                "box": {
                 "kind": "challenge",
                 "line": "60b.3",
-                "text": "But the clause names a borrower \"sitting out impurity from a stain.\""
+                "text": "But the clause names a borrower \"sitting out impurity from a stain.\"",
+                "ph": [
+                 1,
+                 1
+                ]
                },
                "then": [
                 {
@@ -299,7 +363,11 @@
                   "kind": "defense",
                   "who": "Ravina",
                   "line": "60b.3",
-                  "text": "Read it as a borrower sitting out her days of pure blood after childbirth. The lender with the stain may blame her or the gentile."
+                  "text": "Read it as a borrower sitting out her days of pure blood after childbirth. The lender with the stain may blame her or the gentile.",
+                  "ph": [
+                   2,
+                   3
+                  ]
                  },
                  "then": []
                 }

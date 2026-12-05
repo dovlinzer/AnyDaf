@@ -1,0 +1,303 @@
+{
+ "daf": "kiddushin_9",
+ "spec": "kiddushin_9:opus55_medium",
+ "diagrams": [
+  {
+   "lines": {
+    "from": "9a.7",
+    "to": "9a.10"
+   },
+   "section": "s8",
+   "title": "Why does the husband write the betrothal document?",
+   "shape": "search",
+   "context": {
+    "kind": "baraita",
+    "line": "9a.6",
+    "text": "Betrothal by document: the man writes to the girl's father, \"Your daughter is betrothed to me,\" on paper or a shard. This works even if the material is worth less than a *perutah* (the smallest coin), since the writing is what betroths her."
+   },
+   "question": {
+    "kind": "question",
+    "who": "R. Zeira bar Memel",
+    "line": "9a.7",
+    "text": "In a sale of land, the seller writes \"My field is sold to you.\" Here the husband, who is the one acquiring, writes the document. Why is betrothal different from a sale?"
+   },
+   "tries": [
+    {
+     "outcome": "rejected",
+     "answer": {
+      "kind": "answer",
+      "who": "Rava",
+      "line": "9a.8",
+      "text": "Each follows its own verse. \"And sells of his ancestral land\" makes a sale depend on the seller. \"If a man takes a wife\" makes betrothal depend on the husband.",
+      "ref": "Leviticus 25:25; Deuteronomy 22:13"
+     },
+     "steps": [
+      {
+       "kind": "challenge",
+       "line": "9a.9",
+       "ref": "Jeremiah 32:44; Deuteronomy 22:16",
+       "text": "\"Men shall buy fields\" makes a sale depend on the buyer. The Gemara rereads it as \"shall sell\" so that it fits the Torah's \"and sells.\" By the same method, \"takes\" could be reread as \"is given,\" to fit the father's words \"I gave my daughter to this man.\" Then betrothal too would depend on the giver."
+      }
+     ]
+    },
+    {
+     "outcome": "stands",
+     "answer": {
+      "kind": "answer",
+      "who": "Rava",
+      "line": "9a.10",
+      "text": "The verses prove nothing here. Both rules are received *halakha* (tradition), and the Sages only attached them to verses."
+     },
+     "steps": []
+    },
+    {
+     "outcome": "stands",
+     "answer": {
+      "kind": "answer",
+      "line": "9a.10",
+      "ref": "Jeremiah 32:11",
+      "text": "Alternatively, Jeremiah also says \"And I took the deed of purchase.\" The buyer receives the deed, so the seller writes it, and the verse about buying fields no longer points the other way."
+     },
+     "steps": []
+    }
+   ],
+   "key_point": "Who writes the document follows who the transaction centers on: the seller in a sale, the husband in betrothal. This rests either on the verses or on received tradition.",
+   "id": "kiddushin_9-d1"
+  },
+  {
+   "lines": {
+    "from": "9b.3",
+    "to": "9b.6"
+   },
+   "section": "s11",
+   "title": "Written for her, but without her knowledge: is she betrothed?",
+   "shape": "contest",
+   "context": {
+    "kind": "context",
+    "line": "9b.2",
+    "text": "Reish Lakish ruled that a betrothal document, like a bill of divorce, must be written for this particular woman. He learned this from \"she departs… and becomes,\" which compares becoming married to leaving a marriage. Now the document was written for her, but without her knowing."
+   },
+   "source": {
+    "kind": "verse",
+    "ref": "Deuteronomy 24:2",
+    "he": "וְיָצְאָה… וְהָיְתָה",
+    "line": "9b.3",
+    "text": "\"She departs… and becomes another man's\": becoming betrothed is compared to leaving by divorce. Rav Pappa explains how each side reads this comparison."
+   },
+   "positions": [
+    {
+     "position": {
+      "kind": "position",
+      "who": "Rava and Ravina",
+      "era": "amora",
+      "line": "9b.3",
+      "text": "She is betrothed. A bill of divorce must be written for her sake, but it needs no consent from her. So too, a betrothal document must be written for her sake but needs no consent from her."
+     },
+     "steps": [
+      {
+       "kind": "challenge",
+       "source": "mishnah",
+       "line": "9b.5",
+       "text": "A Mishnah (Bava Batra) says documents of betrothal and marriage are written only with the consent of both parties. This seems to require her consent to the writing."
+      },
+      {
+       "kind": "defense",
+       "line": "9b.6",
+       "text": "The Mishnah means documents of stipulation, which record what each family gives. Per Rav Giddel in Rav's name, such terms become binding by speech alone once the couple betroth. As money agreements, they need both sides' consent."
+      }
+     ],
+     "outcome": "stands"
+    },
+    {
+     "position": {
+      "kind": "position",
+      "who": "Rav Pappa and Rav Sherevya",
+      "era": "amora",
+      "line": "9b.4",
+      "text": "She is not betrothed. Divorce requires the consent of the one transferring, the husband. In betrothal the one transferring is the woman, so her consent is required."
+     },
+     "steps": [],
+     "outcome": "stands"
+    }
+   ],
+   "key_point": "Both sides use the same comparison of marriage to divorce. They differ on which feature carries over: that the woman's consent is not needed, or that the transferring party's consent is.",
+   "id": "kiddushin_9-d2"
+  },
+  {
+   "lines": {
+    "from": "9b.7",
+    "to": "9b.13"
+   },
+   "section": "s14",
+   "title": "Why is Rebbi's verse not enough for betrothal by intercourse?",
+   "shape": "other",
+   "proposed": {
+    "name": "challenge with competing defenses",
+    "description": "One claim is challenged, and several defenses are offered side by side. Each defense is drawn as its own branch, which either stands or ends with a refutation. The claim survives if at least one branch stands."
+   },
+   "context": {
+    "kind": "context",
+    "text": "The Mishnah says a woman is betrothed by money, by document, or by intercourse. Where does betrothal by intercourse come from?"
+   },
+   "tree": [
+    {
+     "box": {
+      "kind": "statement",
+      "who": "R. Yochanan",
+      "line": "9b.7",
+      "ref": "Deuteronomy 22:22",
+      "he": "בְּעֻלַת בַּעַל",
+      "text": "The verse says \"a married woman,\" literally \"one possessed by a husband.\" He becomes her husband through intercourse."
+     },
+     "then": [
+      {
+       "box": {
+        "kind": "question",
+        "who": "R. Zeira (or Reish Lakish)",
+        "line": "9b.7",
+        "ref": "Deuteronomy 24:1",
+        "he": "וּבְעָלָהּ",
+        "text": "Rebbi already learned it from \"when a man takes a woman and has intercourse with her.\" Why is another verse needed?"
+       },
+       "then": [
+        {
+         "box": {
+          "kind": "answer",
+          "line": "9b.8",
+          "text": "From Rebbi's verse alone one might think betrothal needs both: first money (\"takes\"), then intercourse. \"A married woman\" shows that intercourse alone betroths."
+         },
+         "then": [
+          {
+           "box": {
+            "kind": "challenge",
+            "who": "R. Abba bar Memel",
+            "line": "9b.10",
+            "text": "If both were needed, the Torah's betrothed young virgin, whose violator is stoned, could not exist. With money and intercourse she is no longer a virgin; with money alone she is not yet betrothed."
+           },
+           "then": [
+            {
+             "box": {
+              "kind": "defense",
+              "who": "The Rabbis before Abaye",
+              "line": "9b.10",
+              "text": "The betrothed man gave money and had anal intercourse with her, so she is betrothed and still a virgin."
+             },
+             "then": [
+              {
+               "box": {
+                "kind": "challenge",
+                "who": "Abaye",
+                "line": "9b.11",
+                "text": "Rebbi and the Rabbis disagree only about another man: in the baraita of ten men, Rebbi says only the first is stoned. All agree that the husband's anal intercourse makes her a non-virgin."
+               },
+               "then": [
+                {
+                 "box": {
+                  "kind": "refuted",
+                  "line": "9b.11",
+                  "text": "Her own husband's anal intercourse makes her a non-virgin by all views."
+                 },
+                 "then": []
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "box": {
+              "kind": "defense",
+              "who": "Rav Nachman bar Yitzchak",
+              "line": "9b.13",
+              "text": "She was betrothed by document. A bill of divorce ends a marriage with no further act, so a document also betroths completely, and she stays a virgin."
+             },
+             "then": []
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "key_point": "Rebbi's verse could be read as needing money plus intercourse, because a woman betrothed by document would still be a betrothed virgin. So R. Yochanan needs \"a married woman\" to show that intercourse alone betroths.",
+   "id": "kiddushin_9-d3"
+  }
+ ],
+ "skipped": [
+  {
+   "title": "'Give it to a poor person' is not acceptance",
+   "lines": {
+    "from": "8b.14",
+    "to": "8b.14"
+   },
+   "section": "s2",
+   "reason": "A single ruling with its reason: charity is her duty and his alike, so sending the bread to the poor person does not show she accepts the betrothal."
+  },
+  {
+   "title": "Doubled replies: 'Give, give', 'Give to drink', 'Throw, throw'",
+   "lines": {
+    "from": "8b.15",
+    "to": "9a.3"
+   },
+   "section": "s3",
+   "reason": "Three parallel incidents told straight through, each with the same one-line ruling: she is not betrothed."
+  },
+  {
+   "title": "A single 'Give': Ravina vs. Rav Sama bar Rakta",
+   "lines": {
+    "from": "9a.4",
+    "to": "9a.4"
+   },
+   "section": "s4",
+   "reason": "A bare two-line dispute with no reasoning, followed by a ruling that she is not betrothed. It is too small to need a picture."
+  },
+  {
+   "title": "Closing rulings on silk, the promised 100, and collateral",
+   "lines": {
+    "from": "9a.5",
+    "to": "9a.5"
+   },
+   "section": "s5",
+   "reason": "A list of rulings on earlier cases."
+  },
+  {
+   "title": "How betrothal by document is done",
+   "lines": {
+    "from": "9a.6",
+    "to": "9a.6"
+   },
+   "section": "s7",
+   "reason": "A baraita stated without discussion. It serves as the context for the next sugya."
+  },
+  {
+   "title": "Minor or adult: whose consent the document needs",
+   "lines": {
+    "from": "9a.11",
+    "to": "9a.12"
+   },
+   "section": "s9",
+   "reason": "Two parallel rulings by Rava in Rav Nachman's name, with no discussion."
+  },
+  {
+   "title": "Must a betrothal document be written for her sake?",
+   "lines": {
+    "from": "9a.13",
+    "to": "9b.2"
+   },
+   "section": "s10",
+   "reason": "Reish Lakish raises the question and resolves it himself with one verse. Nothing is challenged. Its ruling is the context of the next sugya."
+  },
+  {
+   "title": "What R. Yochanan learns from 'and has intercourse with her'",
+   "lines": {
+    "from": "9b.14",
+    "to": "9b.16"
+   },
+   "section": "s19",
+   "reason": "A short clarification: the verse excludes a Hebrew maidservant from acquisition by intercourse. The Gemara briefly explains why one might have thought otherwise."
+  }
+ ],
+ "problems": []
+}

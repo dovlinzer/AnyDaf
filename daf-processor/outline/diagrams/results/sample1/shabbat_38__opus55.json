@@ -29,7 +29,11 @@
       "who": "Rabba and Rav Yosef",
       "era": "amora",
       "line": "38a.2",
-      "text": "Read leniently. Only someone who cooks performs an act, so only he loses the food when he acts intentionally. Leaving a pot on the stove is no act, so the food may be eaten even if it was left there on purpose."
+      "text": "Read leniently. Only someone who cooks performs an act, so only he loses the food when he acts intentionally. Leaving a pot on the stove is no act, so the food may be eaten even if it was left there on purpose.",
+      "ph": [
+       2,
+       5
+      ]
      },
      "steps": [
       {
@@ -41,7 +45,11 @@
       {
        "kind": "refuted",
        "line": "38a.5",
-       "text": "The baraita fits their reading at no date, and their reading is left as a difficulty (*kashya*)."
+       "text": "The baraita fits their reading at no date, and their reading is left as a difficulty (*kashya*).",
+       "ph": [
+        8,
+        8
+       ]
       }
      ],
      "outcome": "refuted"
@@ -52,13 +60,21 @@
       "who": "Rav Nachman bar Yitzchak",
       "era": "amora",
       "line": "38a.2",
-      "text": "Read strictly. No one cooks on purpose and then pretends it was a mistake. But someone could leave a pot on purpose and claim he forgot it, so food left on the stove is forbidden even if it was left unwittingly."
+      "text": "Read strictly. No one cooks on purpose and then pretends it was a mistake. But someone could leave a pot on purpose and claim he forgot it, so food left on the stove is forbidden even if it was left unwittingly.",
+      "ph": [
+       6,
+       9
+      ]
      },
      "steps": [
       {
        "kind": "defense",
        "line": "38a.5",
-       "text": "The baraita, which permits food left unwittingly, comes from before the decree. His reading describes the law after the decree."
+       "text": "The baraita, which permits food left unwittingly, comes from before the decree. His reading describes the law after the decree.",
+       "ph": [
+        3,
+        4
+       ]
       },
       {
        "kind": "statement",
@@ -89,7 +105,11 @@
     {
      "kind": "baraita",
      "line": "38a.7",
-     "text": "The chapter's opening baraita. R. Meir: even Beit Hillel forbid leaving cooked food on the stove. R. Yehuda: Beit Hillel permit it."
+     "text": "The chapter's opening baraita. R. Meir: even Beit Hillel forbid leaving cooked food on the stove. R. Yehuda: Beit Hillel permit it.",
+     "ph": [
+      1,
+      2
+     ]
     },
     {
      "kind": "baraita",
@@ -105,7 +125,11 @@
      "answer": {
       "kind": "answer",
       "line": "38a.7",
-      "text": "R. Meir: the first baraita forbids leaving the food in the first place (*lechatchilah*). The second permits eating it once it has already been left."
+      "text": "R. Meir: the first baraita forbids leaving the food in the first place (*lechatchilah*). The second permits eating it once it has already been left.",
+      "ph": [
+       3,
+       4
+      ]
      },
      "assign": [
       "Whether one may leave the pot at the outset",
@@ -118,7 +142,11 @@
      "answer": {
       "kind": "answer",
       "line": "38a.7",
-      "text": "R. Yehuda: he permits leaving food on a stove whose coals were swept out or covered with ashes. He forbids it on a stove whose coals were not."
+      "text": "R. Yehuda: he permits leaving food on a stove whose coals were swept out or covered with ashes. He forbids it on a stove whose coals were not.",
+      "ph": [
+       5,
+       7
+      ]
      },
      "assign": [
       "A stove swept or covered with ashes",
@@ -147,32 +175,52 @@
     "kind": "mishnah",
     "line": "38a.10",
     "he": "אַף מַחְזִירִין",
-    "text": "Beit Hillel: \"one may **even return** it.\" The amoraim disagree about where the pot may have been in the meantime."
+    "text": "Beit Hillel: \"one may **even return** it.\" The amoraim disagree about where the pot may have been in the meantime.",
+    "ph": [
+     1,
+     1
+    ]
    },
    "positions": [
     {
      "who": "R. Tadai",
      "line": "38b.2",
      "kind": "position",
-     "text": "Only while the pot is still in his hand. Once he sets it on the ground, it may not be returned."
+     "text": "Only while the pot is still in his hand. Once he sets it on the ground, it may not be returned.",
+     "ph": [
+      2,
+      3
+     ]
     },
     {
      "who": "R. Yochanan (per R. Ami)",
      "line": "38b.2",
      "kind": "position",
-     "text": "Even after he has set it on the ground, it may be returned. R. Ami says R. Tadai's ruling was his own view, not the accepted law."
+     "text": "Even after he has set it on the ground, it may be returned. R. Ami says R. Tadai's ruling was his own view, not the accepted law.",
+     "ph": [
+      7,
+      8
+     ]
     },
     {
      "who": "Abaye (first version)",
      "line": "38b.3",
      "kind": "position",
-     "text": "A pot in his hand may be returned only if he meant to return it when he took it off. A pot on the ground may not be returned even then."
+     "text": "A pot in his hand may be returned only if he meant to return it when he took it off. A pot on the ground may not be returned even then.",
+     "ph": [
+      7,
+      10
+     ]
     },
     {
      "who": "Abaye (second version)",
      "line": "38b.4",
      "kind": "position",
-     "text": "A pot on the ground may be returned if he meant to return it. A pot in his hand may be returned even if he did not."
+     "text": "A pot on the ground may be returned if he meant to return it. A pot in his hand may be returned even if he did not.",
+     "ph": [
+      1,
+      6
+     ]
     }
    ],
    "cases": [
@@ -182,22 +230,38 @@
       {
        "text": "**Forbidden**",
        "tag": "forbidden",
-       "line": "38b.2"
+       "line": "38b.2",
+       "ph": [
+        3,
+        3
+       ]
       },
       {
        "text": "**Permitted**",
        "tag": "permitted",
-       "line": "38b.2"
+       "line": "38b.2",
+       "ph": [
+        8,
+        8
+       ]
       },
       {
        "text": "**Forbidden**",
        "tag": "forbidden",
-       "line": "38b.3"
+       "line": "38b.3",
+       "ph": [
+        9,
+        10
+       ]
       },
       {
        "text": "**Permitted**",
        "tag": "permitted",
-       "line": "38b.4"
+       "line": "38b.4",
+       "ph": [
+        4,
+        4
+       ]
       }
      ]
     },
@@ -207,22 +271,38 @@
       {
        "text": "**Permitted** (no condition stated)",
        "tag": "permitted",
-       "line": "38b.2"
+       "line": "38b.2",
+       "ph": [
+        3,
+        3
+       ]
       },
       {
        "text": "**Permitted**",
        "tag": "permitted",
-       "line": "38b.2"
+       "line": "38b.2",
+       "ph": [
+        6,
+        6
+       ]
       },
       {
        "text": "**Forbidden**",
        "tag": "forbidden",
-       "line": "38b.3"
+       "line": "38b.3",
+       "ph": [
+        10,
+        10
+       ]
       },
       {
        "text": "**Permitted**",
        "tag": "permitted",
-       "line": "38b.4"
+       "line": "38b.4",
+       "ph": [
+        4,
+        4
+       ]
       }
      ]
     }
@@ -250,7 +330,11 @@
       "who": "Rav Yosef",
       "era": "amora",
       "line": "38b.6",
-      "text": "\"Inside\" and \"on top\" mean exactly that, so leaning a pot against the outside of a *tanur* is permitted."
+      "text": "\"Inside\" and \"on top\" mean exactly that, so leaning a pot against the outside of a *tanur* is permitted.",
+      "ph": [
+       2,
+       5
+      ]
      },
      "steps": [
       {
@@ -258,24 +342,40 @@
        "who": "Abaye",
        "source": "mishnah",
        "line": "38b.6",
-       "text": "A *kupach* lit with wood is forbidden \"like a *tanur*\" but would be permitted \"like a stove.\" This cannot mean placing the pot on top of an untreated fire, which is forbidden even on a stove. So it must mean leaning, and leaning against a *tanur* is forbidden."
+       "text": "A *kupach* lit with wood is forbidden \"like a *tanur*\" but would be permitted \"like a stove.\" This cannot mean placing the pot on top of an untreated fire, which is forbidden even on a stove. So it must mean leaning, and leaning against a *tanur* is forbidden.",
+       "ph": [
+        6,
+        14
+       ]
       },
       {
        "kind": "defense",
        "who": "Rav Adda bar Ahava",
        "line": "38b.7",
-       "text": "The Mishnah speaks of a *kupach* swept and covered with ashes. A stove in that state may have a pot on top; a *tanur* may not, even when swept and covered. So the clause is about placing on top, not leaning."
+       "text": "The Mishnah speaks of a *kupach* swept and covered with ashes. A stove in that state may have a pot on top; a *tanur* may not, even when swept and covered. So the clause is about placing on top, not leaning.",
+       "ph": [
+        1,
+        7
+       ]
       },
       {
        "kind": "challenge",
        "source": "baraita",
        "line": "38b.7",
-       "text": "A baraita says one may not lean a pot against a *tanur* even when it is lit with straw. One may lean a pot against a *kupach* lit with straw, but not against one lit with wood."
+       "text": "A baraita says one may not lean a pot against a *tanur* even when it is lit with straw. One may lean a pot against a *kupach* lit with straw, but not against one lit with wood.",
+       "ph": [
+        9,
+        15
+       ]
       },
       {
        "kind": "refuted",
        "line": "38b.7",
-       "text": "The baraita forbids leaning against a *tanur*, as Abaye says."
+       "text": "The baraita forbids leaning against a *tanur*, as Abaye says.",
+       "ph": [
+        9,
+        12
+       ]
       }
      ],
      "outcome": "refuted"
@@ -286,14 +386,22 @@
       "who": "Abaye",
       "era": "amora",
       "line": "38b.6",
-      "text": "Even leaning a pot against a *tanur* is forbidden."
+      "text": "Even leaning a pot against a *tanur* is forbidden.",
+      "ph": [
+       13,
+       14
+      ]
      },
      "steps": [
       {
        "kind": "proof",
        "source": "baraita",
        "line": "38b.7",
-       "text": "The baraita teaches in accordance with Abaye: no leaning against a *tanur*, even one lit with straw, and certainly not placing a pot on top of it or inside it."
+       "text": "The baraita teaches in accordance with Abaye: no leaning against a *tanur*, even one lit with straw, and certainly not placing a pot on top of it or inside it.",
+       "ph": [
+        9,
+        12
+       ]
       }
      ],
      "outcome": "stands"

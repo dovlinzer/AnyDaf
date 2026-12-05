@@ -559,6 +559,10 @@ body.focus #swin:not(.big){width:min(50vw,calc(100vw - 100px));height:calc(100% 
 html[lang="he"] .item.dhl,html[lang="he"] .quote.dhl{box-shadow:inset -4px 0 0 var(--dhl)}
 .lay .g.dhl{fill:color-mix(in srgb,var(--dhl) 30%,transparent)}
 .lay .dhlp{fill:none;stroke:var(--dhl);stroke-width:2;stroke-linecap:square;vector-effect:non-scaling-stroke}
+/* a box tied to a phrase: the line keeps only its bar, and the phrase itself is marked */
+.item.dhl.dhlph,.quote.dhl.dhlph{background:none}
+::highlight(dph){background-color:color-mix(in srgb,var(--dhl) 26%,transparent)}
+.lay .dhlw{fill:color-mix(in srgb,var(--dhl) 30%,transparent);stroke:var(--dhl);stroke-width:1.5;vector-effect:non-scaling-stroke}
 .ado-diagram .ado-dbox[data-line],.ado-diagram .ado-dout[data-line]{cursor:pointer}
 .ado-diagram .ado-dbox[data-line]:hover{box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 35%,transparent)}
 .ado-diagram .ado-dbox.dsel,.ado-diagram .ado-dout.dsel{box-shadow:0 0 0 2.5px var(--c)}
@@ -3138,37 +3142,59 @@ function markAudio(l,o){document.querySelectorAll('.aud').forEach(x=>x.classList
 // A click on a box in an argument diagram: each text pane in view goes to the line the box comes from,
 // and the line is marked there (and on the daf page). The audio and the outline stay where they are.
 let dhlLine=null;
-function markDiagramLine(l,o){document.querySelectorAll('.dhl').forEach(x=>x.classList.remove('dhl'));$('pageLay').querySelectorAll('.dhlp').forEach(e=>e.remove());
- dhlLine=l?{l,o}:null;if(!l)return;
- const i=itemOrd.indexOf(o);if(i>=0)itemEls[i].classList.add('dhl');
- const q=audQuote(o);if(q)q.classList.add('dhl');
+// A box tied to a phrase of its line (data-ph="2-3", diagram_phrase_pass.py): the line keeps its bar, and just those
+// words are marked, in the Gemara's Hebrew and English, the shiur's quote and on the scan.
+function dgPhrase(l,ph){if(!ph||!D)return null;const it=(D.items||[]).find(x=>x.l===l);if(!it||!it.ph||!it.ph.length)return null;
+ const [a,b]=ph;if(!(a>=1&&b>=a&&b<=it.ph.length))return null;let w=0,w0=0,w1=0;
+ it.ph.forEach((p,k)=>{const n=(p[0].match(HWRE)||[]).length;if(k===a-1)w0=w;w+=n;if(k===b-1)w1=w});
+ const en=it.ph.slice(a-1,b).map(p=>p[1].replace(/\*+/g,'').replace(/\s+/g,' ').trim());return {it,w0,w1,en}}
+function heRange(el,w0,w1){const t=el.textContent;let m,k=0,s=-1,e=-1;HWRE.lastIndex=0;
+ while((m=HWRE.exec(t))){if(k===w0)s=m.index;if(k===w1-1){e=m.index+m[0].length;break}k++}return s>=0&&e>s?rangeChars(el,s,e):null}
+function enRanges(el,pieces){const t=el.textContent,flat=t.replace(/\s+/g,' ');const out=[];let from=0;
+ for(const p of pieces){if(!p)continue;const at=flat.indexOf(p,from);if(at<0)continue;
+  // map the collapsed-space position back to the text's own
+  const map=[];for(let i=0,j=0;i<t.length;i++){if(/\s/.test(t[i])&&i&&/\s/.test(t[i-1]))continue;map[j++]=i}
+  out.push(rangeChars(el,map[at],map[at+p.length-1]+1));from=at+p.length}return out}
+function markDiagramLine(l,o,ph){document.querySelectorAll('.dhl,.dhlph').forEach(x=>x.classList.remove('dhl','dhlph'));$('pageLay').querySelectorAll('.dhlp,.dhlw').forEach(e=>e.remove());setHl('dph',[]);
+ dhlLine=l?{l,o,ph}:null;if(!l)return;
+ const P=dgPhrase(l,ph),rs=[];
+ const i=itemOrd.indexOf(o);if(i>=0){const el=itemEls[i];el.classList.add('dhl');if(P){el.classList.add('dhlph');
+   const he=el.querySelector('.he'),en=el.querySelector('.en');if(he)rs.push(heRange(he,P.w0,P.w1));if(en)rs.push(...enRanges(en,P.en))}}
+ const q=audQuote(o);if(q){q.classList.add('dhl');if(P){q.classList.add('dhlph');const qh=q.querySelector('.q-he');
+   if(qh){const lw=(P.it.he.match(HWRE)||[]).map(hwKey),qw=(qh.textContent.match(HWRE)||[]).map(hwKey),f=qw.slice(0,3),
+    at=f.length?Math.max(0,lw.findIndex((_,j)=>f.every((x,y)=>lw[j+y]===x))):0;rs.push(heRange(qh,Math.max(0,P.w0-at),Math.min(qw.length,P.w1-at)))}}}
+ setHl('dph',rs);
  const L=layOf(amudShown);
  // an amud whose line positions are only approximate: no mark on the scan (it would land in the wrong place), and
  // the note above the page says why for a few seconds
  if(L&&L.rough){if(visibleModes().includes('page')&&l.split('.')[0]===amudShown){const n=$('layNote');n.textContent=tr('Line positions on this amud are approximate, so the line isn’t marked on the page.');
    n.classList.add('flash');clearTimeout(n._t);n._t=setTimeout(()=>{n.classList.remove('flash');n.textContent=tr('Line positions on this amud are approximate.')},4000)}return}
- const rs=$('pageLay').querySelectorAll(`rect.g[data-l="${CSS.escape(l)}"]`);rs.forEach(r=>r.classList.add('dhl'));
- if(rs.length&&L&&L.g[l])$('pageLay').appendChild(outlinePath(L.g[l],'dhlp'))}
+ const gs=$('pageLay').querySelectorAll(`rect.g[data-l="${CSS.escape(l)}"]`);
+ if(P&&L&&L.w&&L.w[l]){const rows=[];for(const w of L.w[l]){let x0=1e9,x1=-1;for(let k=2;k<w.length;k+=3)if(w[k+2]>=P.w0&&w[k+2]<P.w1){x0=Math.min(x0,w[k]);x1=Math.max(x1,w[k]+w[k+1])}
+   if(x1>0)rows.push([x0,w[0],x1-x0,w[1]])}
+  if(rows.length){$('pageLay').insertAdjacentHTML('beforeend',rows.map(b=>wordRect(b,'dhlw')).join(''));return}}
+ gs.forEach(r=>r.classList.add('dhl'));
+ if(gs.length&&L&&L.g[l])$('pageLay').appendChild(outlinePath(L.g[l],'dhlp'))}
 // A box on another daf (a sugya that runs on): that daf opens, and the box and its line are marked there.
 let pendingDhl=null;
 function dgMark(b,c){document.querySelectorAll('.ado-diagram .dsel').forEach(x=>x.classList.remove('dsel'));if(b)b.classList.add('dsel');
  if(c)document.documentElement.style.setProperty('--dhl',c)}
 function dgAfterLoad(){const p=pendingDhl;pendingDhl=null;if(!p||!D)return;const o=D.order[p.l];if(o==null)return;
- const b=[...document.querySelectorAll(`.ado-diagram [data-line="${CSS.escape(p.l)}"]`)].find(x=>x.offsetParent);dgMark(b,p.c);
+ const b=[...document.querySelectorAll(`.ado-diagram [data-line="${CSS.escape(p.l)}"]`)].find(x=>x.offsetParent&&(x.dataset.ph||'')===(p.ph||[]).join('-'))||[...document.querySelectorAll(`.ado-diagram [data-line="${CSS.escape(p.l)}"]`)].find(x=>x.offsetParent);dgMark(b,p.c);
  if(b)b.scrollIntoView({block:'center'});textHold=Date.now()+2500;outHold=Date.now()+2000;
- visibleModes().forEach(m=>paneToLine(m,p.l,o,false));markDiagramLine(p.l,o);setTimeout(()=>markDiagramLine(p.l,o),600)}
+ visibleModes().forEach(m=>paneToLine(m,p.l,o,false));markDiagramLine(p.l,o,p.ph);setTimeout(()=>markDiagramLine(p.l,o,p.ph),600)}
 document.addEventListener('click',e=>{const b=e.target.closest('.ado-diagram .ado-dbox[data-line],.ado-diagram .ado-dout[data-line]');if(!b||!D)return;
- const l=b.dataset.line,o=D.order[l],c=getComputedStyle(b).getPropertyValue('--c').trim();
+ const l=b.dataset.line,o=D.order[l],c=getComputedStyle(b).getPropertyValue('--c').trim(),ph=b.dataset.ph?b.dataset.ph.split('-').map(Number):null;
  // a line on another daf, or on an amud this daf only shows at its edge (its page isn't this daf's): open that daf
  const am=l.split('.')[0],offPage=o!=null&&visibleModes().includes('page')&&!(D.images||{})[am];
  if(o==null||offPage){const n=parseInt(l,10);if(!n||!navAt||n===navAt.n){if(o==null)return}else{e.stopPropagation();e.preventDefault();
-  pendingDhl={l,c};goDaf(navAt.t,n,navAt.v);return}}
+  pendingDhl={l,c,ph};goDaf(navAt.t,n,navAt.v);return}}
  if(o==null)return;
  e.stopPropagation();e.preventDefault();
  dgMark(b,c);
  const go=()=>{textHold=Date.now()+2500;outHold=Date.now()+2000;
-  visibleModes().forEach(m=>paneToLine(m,l,o,false));markDiagramLine(l,o);
-  if(visibleModes().includes('page'))$('pageEl').complete?setTimeout(()=>markDiagramLine(l,o),60):$('pageEl').addEventListener('load',()=>markDiagramLine(l,o),{once:true})};
+  visibleModes().forEach(m=>paneToLine(m,l,o,false));markDiagramLine(l,o,ph);
+  if(visibleModes().includes('page'))$('pageEl').complete?setTimeout(()=>markDiagramLine(l,o,ph),60):$('pageEl').addEventListener('load',()=>markDiagramLine(l,o,ph),{once:true})};
  // on a phone (or with the outline alone) the text side is hidden: bring it into view first
  if(curView()==='outline'){textHold=Date.now()+2500;setView('text');requestAnimationFrame(()=>requestAnimationFrame(go))}else go()},true);
 // Bring the line into the reading band of the side in view (a third of the way down), and leave

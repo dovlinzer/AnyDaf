@@ -1,0 +1,263 @@
+{
+ "daf": "yevamot_33",
+ "spec": "yevamot_33:opus55",
+ "diagrams": [
+  {
+   "lines": {
+    "from": "33a.1",
+    "to": "33b.4"
+   },
+   "section": "s1",
+   "title": "What do R. Chiyya and bar Kappara disagree about?",
+   "shape": "search",
+   "context": {
+    "kind": "context",
+    "text": "R. Chiyya and bar Kappara each swore to what Rebbi taught about three cases. The cases are a non-priest who served in the Temple on Shabbat, a blemished priest who served while impure, and a non-priest who ate a bird-offering killed by pinching (*melikah*). R. Chiyya swore Rebbi said one is liable on two counts. Bar Kappara swore he said only one count. The question behind the cases is whether a second prohibition takes effect on one that already exists."
+   },
+   "question": {
+    "kind": "question",
+    "line": "33a.1",
+    "text": "What principle divides them?"
+   },
+   "tries": [
+    {
+     "outcome": "rejected",
+     "answer": {
+      "kind": "answer",
+      "line": "33a.1",
+      "text": "They disagree about R. Yosei's view of a broader prohibition (*issur kolel*) added to an existing one. R. Chiyya says R. Yosei counts two. Bar Kappara says R. Yosei counts one."
+     },
+     "steps": [
+      {
+       "kind": "challenge",
+       "line": "33a.3",
+       "text": "This fits the first two cases. The non-priest became forbidden to do labor when Shabbat came, and the blemished priest became forbidden to eat holy food when he became impure. But the pinched bird becomes forbidden to a non-priest and forbidden as a carcass at the same instant, so it is not an *issur kolel* at all."
+      }
+     ]
+    },
+    {
+     "outcome": "rejected",
+     "answer": {
+      "kind": "answer",
+      "line": "33a.4",
+      "text": "They disagree about R. Yosei's view of two prohibitions that take effect simultaneously."
+     },
+     "steps": [
+      {
+       "kind": "challenge",
+       "line": "33a.5",
+       "text": "In the first two cases the prohibitions came one after the other, not at the same moment."
+      },
+      {
+       "kind": "defense",
+       "line": "33a.5",
+       "text": "They can be made simultaneous. A boy grows two hairs, becoming an adult, on Shabbat, so the non-priest and Shabbat prohibitions arrive together. Or a priest cuts off his finger with an impure knife and becomes blemished and impure at once."
+      },
+      {
+       "kind": "challenge",
+       "line": "33a.7",
+       "text": "R. Chiyya could explain bar Kappara's oath: Rebbi taught bar Kappara R. Shimon's view. Bar Kappara would have no such explanation, and he would have to say R. Chiyya swore falsely."
+      }
+     ]
+    },
+    {
+     "outcome": "stands",
+     "answer": {
+      "kind": "answer",
+      "line": "33a.8",
+      "text": "They disagree about R. Shimon. R. Shimon normally holds that no prohibition takes effect on another. The question is whether he concedes two counts when both prohibitions arise simultaneously."
+     },
+     "steps": [
+      {
+       "kind": "challenge",
+       "line": "33a.8",
+       "text": "R. Chiyya needed an oath because he made a new claim about R. Shimon. Bar Kappara only repeated R. Shimon's known view, so why would he swear? The Gemara leaves this as a difficulty."
+      },
+      {
+       "kind": "challenge",
+       "line": "33a.9",
+       "text": "On R. Chiyya's view, bar Kappara's report fits neither R. Shimon nor R. Yosei. Was bar Kappara lying?"
+      },
+      {
+       "kind": "defense",
+       "line": "33a.10",
+       "text": "He was mistaken, not lying. Rebbi taught him only the two sequential cases, exempt by R. Shimon as *issur kolel*. Bar Kappara added the similar pinched-bird case, saw it could only be simultaneous, and wrongly concluded that all the cases were simultaneous and exempt."
+      },
+      {
+       "kind": "proof",
+       "source": "baraita",
+       "line": "33b.3",
+       "text": "A baraita gives R. Yosei's two counts and R. Shimon's one count only for the non-priest on Shabbat and the blemished impure priest. It leaves out the pinched bird. R. Yosei would surely count two there, so it was left out because R. Shimon counts two when prohibitions are simultaneous. This refutes bar Kappara."
+      }
+     ]
+    }
+   ],
+   "key_point": "R. Shimon rejects a prohibition taking effect on an existing one when they come in sequence, but he concedes two counts when both arise at the same instant.",
+   "id": "yevamot_33-d1"
+  },
+  {
+   "lines": {
+    "from": "33b.5",
+    "to": "33b.8"
+   },
+   "section": "s10",
+   "title": "How did the non-priest violate Shabbat by serving?",
+   "shape": "answers",
+   "context": {
+    "kind": "baraita",
+    "line": "33b.3",
+    "text": "According to R. Yosei, a non-priest who served in the Temple on Shabbat is liable both for serving as a non-priest and for desecrating Shabbat."
+   },
+   "question": {
+    "kind": "question",
+    "line": "33b.5",
+    "text": "Which service carries the Shabbat liability? Slaughter by a non-priest is valid, so it is permitted on Shabbat. Receiving and carrying the blood is mere moving. Burning on the altar is only a negative prohibition (*lav*) according to R. Yosei, not a sin-offering offense."
+   },
+   "tries": [
+    {
+     "outcome": "stands",
+     "answer": {
+      "kind": "answer",
+      "who": "Rav Acha bar Yaakov",
+      "line": "33b.7",
+      "text": "He slaughtered the High Priest's bull on Yom Kippur. This follows the view that this slaughter is invalid when anyone else does it, so he is not permitted to perform it."
+     },
+     "steps": [
+      {
+       "kind": "challenge",
+       "line": "33b.7",
+       "text": "Then a common priest would be liable too. Why does the baraita speak of a non-priest?"
+      },
+      {
+       "kind": "defense",
+       "line": "33b.7",
+       "text": "\"Non-priest\" (*zar*) here means anyone who is an outsider to this service, meaning anyone other than the High Priest."
+      }
+     ]
+    },
+    {
+     "outcome": "stands",
+     "answer": {
+      "kind": "answer",
+      "who": "Rav Ashi",
+      "line": "33b.8",
+      "text": "The baraita does not count sin-offerings or lashes. It only counts the prohibitions violated, so burning counts even though it is only a *lav*. The count matters for whether he is buried among the completely wicked."
+     },
+     "steps": []
+    }
+   ],
+   "key_point": "The baraita's count can be about the number of prohibitions violated, not about the penalties, so even a lighter Shabbat violation counts.",
+   "id": "yevamot_33-d2"
+  },
+  {
+   "lines": {
+    "from": "33b.11",
+    "to": "33b.13"
+   },
+   "section": "s16",
+   "title": "Were the brides switched on purpose or by accident?",
+   "shape": "contest",
+   "context": {
+    "kind": "mishnah",
+    "line": "33b.9",
+    "text": "Two men betrothed two women, and at the wedding canopy \"they switched\" (*hechlifu*) the brides. Each man is liable for a married woman and possibly more. The women are separated from their husbands for three months, and minors who cannot bear children return to their husbands at once."
+   },
+   "key_point": "The sin-offerings and the women's return to their husbands both require an accidental switch, so the Mishnah reads \"they were switched.\"",
+   "id": "yevamot_33-d3",
+   "positions": [
+    {
+     "position": {
+      "kind": "answer",
+      "who": "Rav Yehuda",
+      "he": "הוּחְלְפוּ",
+      "line": "33b.11",
+      "text": "Read *huchlafu*, \"they were switched\": the brides were exchanged by accident.",
+      "era": "amora"
+     },
+     "steps": [
+      {
+       "kind": "proof",
+       "source": "mishnah",
+       "line": "33b.12",
+       "text": "Minors are returned to their husbands at once. A woman who sinned deliberately could not return, so the switch must have been accidental."
+      },
+      {
+       "kind": "deflection",
+       "line": "33b.12",
+       "text": "This proves nothing. The seduction of a minor counts as rape, and a woman who was raped may return to an Israelite husband."
+      },
+      {
+       "kind": "proof",
+       "source": "mishnah",
+       "line": "33b.13",
+       "text": "Adult women are separated for three months only in case they are pregnant, which implies they may return afterward. That is possible only if the switch was accidental. This proof stands."
+      }
+     ],
+     "outcome": "stands"
+    }
+   ],
+   "source": {
+    "kind": "question",
+    "line": "33b.11",
+    "text": "\"They switched\" suggests a deliberate act. Would the Mishnah deal with such wicked men? Also, R. Chiyya counts sixteen sin-offerings here, but a deliberate sin brings no offering."
+   }
+  },
+  {
+   "lines": {
+    "from": "34a.1",
+    "to": "34a.6"
+   },
+   "section": "s14",
+   "title": "Does R. Meir's view fit R. Yehoshua's exemption?",
+   "shape": "answers",
+   "context": {
+    "kind": "context",
+    "line": "34a.2",
+    "who": "Rav Yehuda citing Rav",
+    "text": "The Mishnah lets prohibitions take effect on existing ones in every form: broader, expanded, and simultaneous. That is R. Meir's view. A baraita has him count four sin-offerings and a guilt-offering for one act of eating: an impure person eats leftover (*notar*) holy fat on Yom Kippur. R. Meir adds a fifth if it was Shabbat and he carried the food in his mouth."
+   },
+   "question": {
+    "kind": "question",
+    "line": "34a.5",
+    "text": "The men meant to perform a mitzva, marrying their own wives, and erred. R. Yehoshua exempts from a sin-offering one who errs while doing a mitzva. Whose view does R. Meir's teaching follow?"
+   },
+   "tries": [
+    {
+     "outcome": "stands",
+     "answer": {
+      "kind": "answer",
+      "line": "34a.5",
+      "text": "It follows R. Eliezer, who obligates a sin-offering even for an error made while doing a mitzva."
+     },
+     "steps": []
+    },
+    {
+     "outcome": "stands",
+     "answer": {
+      "kind": "answer",
+      "line": "34a.6",
+      "text": "It can follow R. Yehoshua too. He exempts only where the mitzva is pressed for time, as with a circumciser who mixed up babies on Shabbat. Marrying a wife has no fixed time, so even R. Yehoshua obligates a sin-offering."
+     },
+     "steps": []
+    }
+   ],
+   "key_point": "R. Yehoshua's exemption for erring in a mitzva may apply only when the mitzva's time presses, which a wedding night does not.",
+   "id": "yevamot_33-d4"
+  }
+ ],
+ "skipped": [
+  {
+   "title": "Mishnah: brides switched at the wedding canopy",
+   "lines": {
+    "from": "33b.9",
+    "to": "33b.10"
+   },
+   "section": "s15",
+   "reason": "The Mishnah lists rulings: up to four prohibitions, a three-month separation, minors returned at once, and priests' daughters disqualified from *teruma*. It has no argument to diagram."
+  }
+ ],
+ "problems": [
+  "#1 What do R. Chiyya and bar Kappara disagr context: long box (458 chars)",
+  "#1 What do R. Chiyya and bar Kappara disagr: 13 boxes"
+ ]
+}

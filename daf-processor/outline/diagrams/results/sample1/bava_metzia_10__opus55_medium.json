@@ -59,20 +59,32 @@
       "who": "R. Yochanan",
       "era": "amora",
       "line": "10a.12",
-      "text": "The other person does acquire when someone lifts a find for him."
+      "text": "The other person does acquire when someone lifts a find for him.",
+      "ph": [
+       1,
+       2
+      ]
      },
      "steps": [
       {
        "kind": "challenge",
        "source": "mishnah",
        "line": "10a.12",
-       "text": "In our Mishnah the pedestrian lifted the item for the rider, yet he keeps it."
+       "text": "In our Mishnah the pedestrian lifted the item for the rider, yet he keeps it.",
+       "ph": [
+        3,
+        3
+       ]
       },
       {
        "kind": "defense",
        "line": "10a.12",
        "he": "תְּנָהּ לִי… זְכָהּ לִי",
-       "text": "The rider only said \"give it to me,\" not \"acquire it for me.\" So nothing was acquired for him until the item reached his hands."
+       "text": "The rider only said \"give it to me,\" not \"acquire it for me.\" So nothing was acquired for him until the item reached his hands.",
+       "ph": [
+        4,
+        5
+       ]
       }
      ],
      "outcome": "stands"
@@ -103,7 +115,11 @@
       "who": "Reish Lakish, citing Abba Kohen Bardela",
       "line": "10a.14",
       "text": "The four cubits around a person acquire ownerless items for him everywhere. The Sages enacted this so that people would not come to quarrel.",
-      "era": "amora"
+      "era": "amora",
+      "ph": [
+       1,
+       4
+      ]
      },
      "steps": [
       {
@@ -179,13 +195,21 @@
      "who": "Abba Kohen Bardela (cited by Reish Lakish)",
      "era": "tanna",
      "line": "10b.8",
-     "text": "A courtyard acquires as the owner's **agent**. A minor cannot appoint an agent, so she has no courtyard."
+     "text": "A courtyard acquires as the owner's **agent**. A minor cannot appoint an agent, so she has no courtyard.",
+     "ph": [
+      4,
+      6
+     ]
     },
     {
      "who": "R. Yannai (cited by R. Yochanan)",
      "era": "amora",
      "line": "10b.8",
-     "text": "A courtyard acquires as an extension of the owner's **hand**. A minor has a hand, so she has a courtyard."
+     "text": "A courtyard acquires as an extension of the owner's **hand**. A minor has a hand, so she has a courtyard.",
+     "ph": [
+      1,
+      3
+     ]
     }
    ],
    "cases": [
@@ -195,12 +219,20 @@
       {
        "text": "**Not acquired**",
        "tag": "not-acquired",
-       "line": "10b.7"
+       "line": "10b.7",
+       "ph": [
+        2,
+        3
+       ]
       },
       {
        "text": "**She acquires**",
        "tag": "acquires",
-       "line": "10b.7"
+       "line": "10b.7",
+       "ph": [
+        5,
+        6
+       ]
       }
      ]
     },
@@ -210,12 +242,20 @@
       {
        "text": "**Not acquired**",
        "tag": "not-acquired",
-       "line": "10b.7"
+       "line": "10b.7",
+       "ph": [
+        2,
+        3
+       ]
       },
       {
        "text": "**She acquires**",
        "tag": "acquires",
-       "line": "10b.7"
+       "line": "10b.7",
+       "ph": [
+        5,
+        6
+       ]
       }
      ]
     }

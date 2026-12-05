@@ -13,12 +13,20 @@
    "context": {
     "kind": "baraita",
     "line": "4b.10",
-    "text": "The baraita has derived that a woman is betrothed with money. It now reads \"and engages in intercourse with her\" (Deuteronomy 24:1) as teaching that she can also be betrothed through intercourse."
+    "text": "The baraita has derived that a woman is betrothed with money. It now reads \"and engages in intercourse with her\" (Deuteronomy 24:1) as teaching that she can also be betrothed through intercourse.",
+    "ph": [
+     1,
+     1
+    ]
    },
    "question": {
     "kind": "question",
     "line": "4b.10",
-    "text": "Why does the Torah need to state this? It seems it could be derived by logic alone."
+    "text": "Why does the Torah need to state this? It seems it could be derived by logic alone.",
+    "ph": [
+     2,
+     2
+    ]
    },
    "tries": [
     {
@@ -26,24 +34,40 @@
      "answer": {
       "kind": "answer",
       "line": "4b.10",
-      "text": "A *kal va'chomer* (an inference from a lesser case to a greater one): a *yevamah* (a childless widow bound to her husband's brother) cannot be acquired with money, yet she is acquired through intercourse. An ordinary woman, who can be acquired with money, should then certainly be acquired through intercourse."
+      "text": "A *kal va'chomer* (an inference from a lesser case to a greater one): a *yevamah* (a childless widow bound to her husband's brother) cannot be acquired with money, yet she is acquired through intercourse. An ordinary woman, who can be acquired with money, should then certainly be acquired through intercourse.",
+      "ph": [
+       3,
+       5
+      ]
      },
      "steps": [
       {
        "kind": "challenge",
        "line": "4b.11",
-       "text": "A Hebrew maidservant is acquired with money but not through intercourse. So being acquirable with money does not imply being acquirable through intercourse."
+       "text": "A Hebrew maidservant is acquired with money but not through intercourse. So being acquirable with money does not imply being acquirable through intercourse.",
+       "ph": [
+        1,
+        2
+       ]
       },
       {
        "kind": "defense",
        "line": "4b.11",
-       "text": "The maidservant is acquired as a servant, not for marriage. An ordinary woman is acquired for marriage, so the inference still holds for her."
+       "text": "The maidservant is acquired as a servant, not for marriage. An ordinary woman is acquired for marriage, so the inference still holds for her.",
+       "ph": [
+        3,
+        5
+       ]
       },
       {
        "kind": "challenge",
        "who": "Rav Ashi",
        "line": "4b.13",
-       "text": "The inference fails at its source. The *yevamah* is already bound to the brother-in-law and waiting for him, so intercourse only completes a bond that exists. An ordinary woman has no such bond, so intercourse might not be enough for her."
+       "text": "The inference fails at its source. The *yevamah* is already bound to the brother-in-law and waiting for him, so intercourse only completes a bond that exists. An ordinary woman has no such bond, so intercourse might not be enough for her.",
+       "ph": [
+        1,
+        2
+       ]
       }
      ]
     },
@@ -53,7 +77,11 @@
       "kind": "answer",
       "line": "4b.13",
       "text": "Since the inference from the *yevamah* can be refuted, the verse \"and engages in intercourse with her\" is needed to teach that intercourse betroths.",
-      "he": "וּבְעָלָהּ"
+      "he": "וּבְעָלָהּ",
+      "ph": [
+       3,
+       3
+      ]
      },
      "steps": []
     }
@@ -76,7 +104,11 @@
    "question": {
     "kind": "question",
     "line": "5a.1",
-    "text": "What is the source that a document can betroth a woman?"
+    "text": "What is the source that a document can betroth a woman?",
+    "ph": [
+     1,
+     1
+    ]
    },
    "tries": [
     {
@@ -84,7 +116,11 @@
      "answer": {
       "kind": "answer",
       "line": "5a.1",
-      "text": "A *kal va'chomer*: money cannot divorce a woman, yet it betroths her. A document can divorce her, so it should certainly be able to betroth her."
+      "text": "A *kal va'chomer*: money cannot divorce a woman, yet it betroths her. A document can divorce her, so it should certainly be able to betroth her.",
+      "ph": [
+       2,
+       4
+      ]
      },
      "steps": [
       {
@@ -100,24 +136,40 @@
       "kind": "answer",
       "line": "5a.3",
       "he": "וְיָצְאָה וְהָיְתָה",
-      "text": "\"She leaves and becomes another man's wife\" (Deuteronomy 24:2) compares entering marriage to leaving it. Since leaving is done with a document, entering can be done with a document too."
+      "text": "\"She leaves and becomes another man's wife\" (Deuteronomy 24:2) compares entering marriage to leaving it. Since leaving is done with a document, entering can be done with a document too.",
+      "ph": [
+       1,
+       4
+      ]
      },
      "steps": [
       {
        "kind": "challenge",
        "line": "5a.3",
-       "text": "Compare in the other direction as well: since entering marriage is done with money, leaving should also be possible with money."
+       "text": "Compare in the other direction as well: since entering marriage is done with money, leaving should also be possible with money.",
+       "ph": [
+        5,
+        7
+       ]
       },
       {
        "kind": "defense",
        "who": "Abaye",
        "line": "5a.4",
-       "text": "People would say that the same money binds and releases, as if the advocate became the prosecutor. The medium that brings them together should not also separate them."
+       "text": "People would say that the same money binds and releases, as if the advocate became the prosecutor. The medium that brings them together should not also separate them.",
+       "ph": [
+        1,
+        3
+       ]
       },
       {
        "kind": "challenge",
        "line": "5a.4",
-       "text": "The same objection applies to a document: a document would then both release and bind."
+       "text": "The same objection applies to a document: a document would then both release and bind.",
+       "ph": [
+        4,
+        6
+       ]
       },
       {
        "kind": "defense",
@@ -145,7 +197,11 @@
    "question": {
     "kind": "question",
     "line": "5a.6",
-    "text": "What verse teaches that a woman is divorced only with a document and not with money?"
+    "text": "What verse teaches that a woman is divorced only with a document and not with money?",
+    "ph": [
+     1,
+     1
+    ]
    },
    "tries": [
     {
@@ -155,13 +211,21 @@
       "who": "Rava",
       "line": "5a.6",
       "he": "וְכָתַב לָהּ",
-      "text": "\"And he writes her a scroll of severance\" (Deuteronomy 24:3): she is divorced through writing, and not through money."
+      "text": "\"And he writes her a scroll of severance\" (Deuteronomy 24:3): she is divorced through writing, and not through money.",
+      "ph": [
+       1,
+       3
+      ]
      },
      "steps": [
       {
        "kind": "challenge",
        "line": "5a.6",
-       "text": "The verse could instead mean that she is divorced through writing but not betrothed through writing."
+       "text": "The verse could instead mean that she is divorced through writing but not betrothed through writing.",
+       "ph": [
+        4,
+        5
+       ]
       },
       {
        "kind": "defense",
@@ -212,7 +276,11 @@
    "question": {
     "kind": "question",
     "line": "5a.12",
-    "text": "Why does the Torah write all three modes, instead of leaving one to be derived from what the other two share?"
+    "text": "Why does the Torah write all three modes, instead of leaving one to be derived from what the other two share?",
+    "ph": [
+     1,
+     2
+    ]
    },
    "tries": [
     {
@@ -220,13 +288,21 @@
      "answer": {
       "kind": "answer",
       "line": "5a.12",
-      "text": "Leave out the document and derive it from money and intercourse."
+      "text": "Leave out the document and derive it from money and intercourse.",
+      "ph": [
+       3,
+       3
+      ]
      },
      "steps": [
       {
        "kind": "challenge",
        "line": "5a.12",
-       "text": "Money and intercourse both give her great benefit. A document gives her none."
+       "text": "Money and intercourse both give her great benefit. A document gives her none.",
+       "ph": [
+        4,
+        4
+       ]
       }
      ]
     },
@@ -235,13 +311,21 @@
      "answer": {
       "kind": "answer",
       "line": "5a.13",
-      "text": "Leave out intercourse and derive it from money and a document."
+      "text": "Leave out intercourse and derive it from money and a document.",
+      "ph": [
+       1,
+       1
+      ]
      },
      "steps": [
       {
        "kind": "challenge",
        "line": "5a.13",
-       "text": "Money and documents acquire in many areas of law. Intercourse acquires nothing outside marriage."
+       "text": "Money and documents acquire in many areas of law. Intercourse acquires nothing outside marriage.",
+       "ph": [
+        2,
+        2
+       ]
       }
      ]
     },
@@ -250,23 +334,39 @@
      "answer": {
       "kind": "answer",
       "line": "5a.14",
-      "text": "Leave out money and derive it from intercourse and a document."
+      "text": "Leave out money and derive it from intercourse and a document.",
+      "ph": [
+       1,
+       1
+      ]
      },
      "steps": [
       {
        "kind": "challenge",
        "line": "5a.14",
-       "text": "Intercourse and documents both work against her will: the brother-in-law acquires a *yevamah* by intercourse, and a *get* divorces without her consent."
+       "text": "Intercourse and documents both work against her will: the brother-in-law acquires a *yevamah* by intercourse, and a *get* divorces without her consent.",
+       "ph": [
+        2,
+        2
+       ]
       },
       {
        "kind": "defense",
        "line": "5a.15",
-       "text": "Money also works against her will: a father sells his daughter as a Hebrew maidservant without her consent."
+       "text": "Money also works against her will: a father sells his daughter as a Hebrew maidservant without her consent.",
+       "ph": [
+        1,
+        1
+       ]
       },
       {
        "kind": "challenge",
        "line": "5a.15",
-       "text": "In marriage, money never works against her will, so the difference remains."
+       "text": "In marriage, money never works against her will, so the difference remains.",
+       "ph": [
+        2,
+        2
+       ]
       }
      ]
     }
@@ -290,7 +390,11 @@
     "kind": "question",
     "who": "Rav Huna",
     "line": "5a.16",
-    "text": "Can *chuppah*, which is stronger than money in some respect, betroth a woman on its own, as money does?"
+    "text": "Can *chuppah*, which is stronger than money in some respect, betroth a woman on its own, as money does?",
+    "ph": [
+     1,
+     2
+    ]
    },
    "tries": [
     {
@@ -299,7 +403,11 @@
       "kind": "assumption",
       "who": "Rav Huna",
       "line": "5a.16",
-      "text": "Money does not let a non-priest's daughter betrothed to a priest eat *terumah*, yet it betroths. *Chuppah* lets her eat *terumah*, so it should certainly betroth."
+      "text": "Money does not let a non-priest's daughter betrothed to a priest eat *terumah*, yet it betroths. *Chuppah* lets her eat *terumah*, so it should certainly betroth.",
+      "ph": [
+       3,
+       5
+      ]
      },
      "steps": [
       {
@@ -321,7 +429,11 @@
       {
        "kind": "challenge",
        "line": "5b.1",
-       "text": "Money has a special power: it redeems consecrated property and second tithe."
+       "text": "Money has a special power: it redeems consecrated property and second tithe.",
+       "ph": [
+        2,
+        2
+       ]
       },
       {
        "kind": "defense",
@@ -331,7 +443,11 @@
       {
        "kind": "challenge",
        "line": "5b.3",
-       "text": "Money and intercourse both give her great benefit, which *chuppah* does not."
+       "text": "Money and intercourse both give her great benefit, which *chuppah* does not.",
+       "ph": [
+        1,
+        2
+       ]
       },
       {
        "kind": "defense",
@@ -341,13 +457,21 @@
       {
        "kind": "challenge",
        "line": "5b.5",
-       "text": "All three modes work against her will somewhere, and *chuppah* does not."
+       "text": "All three modes work against her will somewhere, and *chuppah* does not.",
+       "ph": [
+        1,
+        2
+       ]
       },
       {
        "kind": "defense",
        "who": "Rav Huna",
        "line": "5b.5",
-       "text": "In marriage, money never works against her will, and it still betroths."
+       "text": "In marriage, money never works against her will, and it still betroths.",
+       "ph": [
+        3,
+        3
+       ]
       },
       {
        "kind": "challenge",
@@ -397,13 +521,21 @@
      "kind": "baraita",
      "who": "Rav Pappa",
      "line": "5b.11",
-     "text": "The first clause gives the reason as \"he gave and he said.\" So if he gave and she said, she is not betrothed."
+     "text": "The first clause gives the reason as \"he gave and he said.\" So if he gave and she said, she is not betrothed.",
+     "ph": [
+      1,
+      3
+     ]
     },
     {
      "kind": "baraita",
      "who": "Rav Pappa",
      "line": "5b.11",
-     "text": "The last clause gives the failure as \"she gave and she said.\" So if he gave and she said, she is betrothed."
+     "text": "The last clause gives the failure as \"she gave and she said.\" So if he gave and she said, she is betrothed.",
+     "ph": [
+      4,
+      7
+     ]
     }
    ],
    "clash": "The two clauses of the baraita imply opposite rulings when he gives the money and she says the words.",
@@ -433,7 +565,11 @@
      "answer": {
       "kind": "answer",
       "line": "5b.13",
-      "text": "The last clause means: when he gives and she speaks, it counts as if she gave and spoke, so she is not betrothed."
+      "text": "The last clause means: when he gives and she speaks, it counts as if she gave and spoke, so she is not betrothed.",
+      "ph": [
+       1,
+       6
+      ]
      },
      "steps": []
     },
@@ -442,7 +578,11 @@
      "answer": {
       "kind": "answer",
       "line": "5b.13",
-      "text": "The baraita has three cases: he gives and speaks, betrothed; she gives and speaks, not betrothed; he gives and she speaks, it is uncertain, and by rabbinic law we treat it as a possible betrothal."
+      "text": "The baraita has three cases: he gives and speaks, betrothed; she gives and speaks, not betrothed; he gives and she speaks, it is uncertain, and by rabbinic law we treat it as a possible betrothal.",
+      "ph": [
+       7,
+       11
+      ]
      },
      "steps": []
     }
@@ -468,7 +608,11 @@
     "kind": "question",
     "who": "Rav Pappa",
     "line": "5b.16",
-    "text": "Shmuel's valid formulas do not say \"to me,\" so they do not state who she is betrothed to. Why are they effective?"
+    "text": "Shmuel's valid formulas do not say \"to me,\" so they do not state who she is betrothed to. Why are they effective?",
+    "ph": [
+     1,
+     1
+    ]
    },
    "tries": [
     {
@@ -477,7 +621,11 @@
       "kind": "assumption",
       "who": "Rav Pappa",
       "line": "5b.16",
-      "text": "Shmuel holds that *yadayim she'einan mochiot* (incomplete expressions, clear only from context) are valid."
+      "text": "Shmuel holds that *yadayim she'einan mochiot* (incomplete expressions, clear only from context) are valid.",
+      "ph": [
+       2,
+       2
+      ]
      },
      "steps": [
       {
@@ -493,13 +641,21 @@
      "answer": {
       "kind": "shift",
       "line": "5b.18",
-      "text": "Shmuel's case is one where he did say \"to me\": \"you are betrothed to me.\""
+      "text": "Shmuel's case is one where he did say \"to me\": \"you are betrothed to me.\"",
+      "ph": [
+       1,
+       1
+      ]
      },
      "steps": [
       {
        "kind": "challenge",
        "line": "5b.18",
-       "text": "Then the first formulas are obvious, and Shmuel teaches nothing new."
+       "text": "Then the first formulas are obvious, and Shmuel teaches nothing new.",
+       "ph": [
+        2,
+        2
+       ]
       },
       {
        "kind": "defense",

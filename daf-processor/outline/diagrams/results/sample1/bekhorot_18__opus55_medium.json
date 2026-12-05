@@ -13,27 +13,43 @@
    "context": {
     "kind": "context",
     "line": "18a.7",
-    "text": "A ewe giving birth for the first time bore two males whose heads came out together. One of them is a firstborn, but no one knows which. R. Tarfon says the priest chooses the better lamb, because the healthier one presumably came out first. R. Akiva says \"they assess between them.\""
+    "text": "A ewe giving birth for the first time bore two males whose heads came out together. One of them is a firstborn, but no one knows which. R. Tarfon says the priest chooses the better lamb, because the healthier one presumably came out first. R. Akiva says \"they assess between them.\"",
+    "ph": [
+     1,
+     2
+    ]
    },
    "source": {
     "kind": "mishnah",
     "who": "R. Akiva",
     "line": "18a.8",
     "he": "מְשַׁמְּנִין בֵּינֵיהֶן",
-    "text": "\"They assess (*meshamenin*) between them.\" R. Chiyya bar Abba and R. Yochanan read the phrase differently."
+    "text": "\"They assess (*meshamenin*) between them.\" R. Chiyya bar Abba and R. Yochanan read the phrase differently.",
+    "ph": [
+     1,
+     1
+    ]
    },
    "positions": [
     {
      "who": "R. Chiyya bar Abba",
      "line": "18a.8",
      "kind": "position",
-     "text": "Read plainly: both lambs are valued, and the priest and the owner split the value between them."
+     "text": "Read plainly: both lambs are valued, and the priest and the owner split the value between them.",
+     "ph": [
+      1,
+      1
+     ]
     },
     {
      "who": "R. Yochanan",
      "line": "18a.9",
      "kind": "position",
-     "text": "The better lamb's extra fat (*shumman*) is what lies \"between them.\" The owner tells the priest to prove the better lamb is the firstborn, so the priest takes the leaner one."
+     "text": "The better lamb's extra fat (*shumman*) is what lies \"between them.\" The owner tells the priest to prove the better lamb is the firstborn, so the priest takes the leaner one.",
+     "ph": [
+      5,
+      5
+     ]
     }
    ],
    "cases": [
@@ -43,12 +59,20 @@
       {
        "text": "Priest and owner **divide** the value",
        "tag": "divides",
-       "line": "18a.8"
+       "line": "18a.8",
+       "ph": [
+        1,
+        3
+       ]
       },
       {
        "text": "The owner **keeps** the better lamb; the priest gets the leaner",
        "tag": "keeps",
-       "line": "18a.8"
+       "line": "18a.8",
+       "ph": [
+        2,
+        3
+       ]
       }
      ]
     },
@@ -58,12 +82,20 @@
       {
        "text": "They should **divide** the survivor too",
        "tag": "divides",
-       "line": "18a.9"
+       "line": "18a.9",
+       "ph": [
+        1,
+        6
+       ]
       },
       {
        "text": "The owner **keeps** the survivor unless the priest brings proof",
        "tag": "keeps",
-       "line": "18a.9"
+       "line": "18a.9",
+       "ph": [
+        1,
+        4
+       ]
       }
      ]
     }
@@ -82,13 +114,21 @@
    "context": {
     "kind": "context",
     "line": "18a.10",
-    "text": "Of the two males, the priest gets one, and the owner keeps the other. It must graze until it is blemished, and then the owner may slaughter and eat it. When he does, must he give the priestly gifts (*matanot*: foreleg, jaws, maw) from it?"
+    "text": "Of the two males, the priest gets one, and the owner keeps the other. It must graze until it is blemished, and then the owner may slaughter and eat it. When he does, must he give the priestly gifts (*matanot*: foreleg, jaws, maw) from it?",
+    "ph": [
+     1,
+     1
+    ]
    },
    "source": {
     "kind": "mishnah",
     "line": "18a.10",
     "he": "וְחַיָּיב בְּמַתָּנוֹת, וְרַבִּי יוֹסֵי פּוֹטֵר",
-    "text": "The owner must give the priestly gifts from the lamb he keeps. R. Yosei exempts him."
+    "text": "The owner must give the priestly gifts from the lamb he keeps. R. Yosei exempts him.",
+    "ph": [
+     1,
+     2
+    ]
    },
    "positions": [
     {
@@ -96,7 +136,11 @@
      "line": "18a.10",
      "kind": "position",
      "era": "tanna",
-     "text": "Obligated, because the priest has a claim either way. If the kept lamb is the firstborn, all of it is his. If it is not, he is owed its gifts."
+     "text": "Obligated, because the priest has a claim either way. If the kept lamb is the firstborn, all of it is his. If it is not, he is owed its gifts.",
+     "ph": [
+      3,
+      9
+     ]
     },
     {
      "who": "R. Yosei (per Rava)",
@@ -113,12 +157,20 @@
       {
        "text": "**Must give** the gifts",
        "tag": "applies",
-       "line": "18a.12"
+       "line": "18a.12",
+       "ph": [
+        1,
+        1
+       ]
       },
       {
        "text": "**Must give** the gifts: his exemption rests on the exchange, not on a decree against shearing and work",
        "tag": "applies",
-       "line": "18a.12"
+       "line": "18a.12",
+       "ph": [
+        1,
+        1
+       ]
       }
      ]
     },
@@ -128,12 +180,20 @@
       {
        "text": "**Exempt**: the priest has no either-way claim, and R. Meir does not obligate merely so the gifts are not forgotten",
        "tag": "not-applies",
-       "line": "18b.3"
+       "line": "18b.3",
+       "ph": [
+        3,
+        6
+       ]
       },
       {
        "text": "**Exempt**",
        "tag": "not-applies",
-       "line": "18b.3"
+       "line": "18b.3",
+       "ph": [
+        1,
+        2
+       ]
       }
      ]
     }
@@ -152,13 +212,21 @@
    "context": {
     "kind": "context",
     "line": "18b.8",
-    "text": "One of the two lambs died, and no one knows whether the survivor is the firstborn. R. Tarfon says they divide it. R. Akiva says the claimant must bring proof. R. Chiyya compares R. Tarfon to a shepherd holding two people's sheep, and R. Akiva to a homeowner holding one deposited sheep among his own. Rava (or Rav Pappa) says both parables are agreed by all."
+    "text": "One of the two lambs died, and no one knows whether the survivor is the firstborn. R. Tarfon says they divide it. R. Akiva says the claimant must bring proof. R. Chiyya compares R. Tarfon to a shepherd holding two people's sheep, and R. Akiva to a homeowner holding one deposited sheep among his own. Rava (or Rav Pappa) says both parables are agreed by all.",
+    "ph": [
+     1,
+     1
+    ]
    },
    "source": {
     "kind": "mishnah",
     "line": "18b.8",
     "he": "הַמּוֹצִיא מֵחֲבֵירוֹ עָלָיו הָרְאָיָה",
-    "text": "One lamb died. R. Tarfon: they divide the survivor. R. Akiva: the burden of proof is on the one who claims from another."
+    "text": "One lamb died. R. Tarfon: they divide the survivor. R. Akiva: the burden of proof is on the one who claims from another.",
+    "ph": [
+     1,
+     2
+    ]
    },
    "positions": [
     {
@@ -166,7 +234,11 @@
      "line": "18b.11",
      "kind": "position",
      "era": "tanna",
-     "text": "The owner quietly transfers part of his courtyard to the priest who shepherds there, so the priest can acquire the firstborn, because the owner wants the mitzva done with his property. Both sides then hold the lamb, as with a shepherd between two owners."
+     "text": "The owner quietly transfers part of his courtyard to the priest who shepherds there, so the priest can acquire the firstborn, because the owner wants the mitzva done with his property. Both sides then hold the lamb, as with a shepherd between two owners.",
+     "ph": [
+      2,
+      6
+     ]
     },
     {
      "who": "R. Akiva",
@@ -183,12 +255,20 @@
       {
        "text": "They **divide** the survivor",
        "tag": "divides",
-       "line": "18b.10"
+       "line": "18b.10",
+       "ph": [
+        1,
+        3
+       ]
       },
       {
        "text": "They **divide** the survivor",
        "tag": "divides",
-       "line": "18b.10"
+       "line": "18b.10",
+       "ph": [
+        1,
+        3
+       ]
       }
      ]
     },
@@ -198,7 +278,11 @@
       {
        "text": "Priest and owner **divide** the survivor",
        "tag": "divides",
-       "line": "18b.11"
+       "line": "18b.11",
+       "ph": [
+        1,
+        3
+       ]
       },
       {
        "text": "The owner **keeps** it unless the priest proves it is the firstborn",

@@ -1,0 +1,206 @@
+{
+ "daf": "bekhorot_14",
+ "spec": "bekhorot_14:opus55_medium",
+ "diagrams": [
+  {
+   "lines": {
+    "from": "13b.7",
+    "to": "13b.14"
+   },
+   "section": "s1",
+   "title": "How do the scrap-metal baraita's two clauses fit together?",
+   "shape": "answers",
+   "context": {
+    "kind": "baraita",
+    "line": "13b.7",
+    "text": "Someone buys scrap gold and silver from gentiles and finds an idol among it. If he pulled it (*meshikhah*, taking possession by drawing it to himself) before paying, he may give the idol back. If he pulled it after paying, he must throw it into the Dead Sea. The first answer (13b.8) is that the gentile agreed to have the sale judged by Jewish law, under which pulling acquires, even after payment."
+   },
+   "question": {
+    "kind": "question",
+    "line": "13b.9",
+    "text": "If pulling acquires, the buyer in the first clause already owns the idol. Why may he still give it back?"
+   },
+   "tries": [
+    {
+     "outcome": "stands",
+     "answer": {
+      "kind": "answer",
+      "who": "Abaye",
+      "line": "13b.9",
+      "text": "The first clause is a *mekach ta'ut* (a mistaken purchase). He never meant to buy an idol, so the sale is void."
+     },
+     "steps": [
+      {
+       "kind": "challenge",
+       "who": "Rava",
+       "line": "13b.9",
+       "text": "The buyer who paid first also never meant to buy an idol. That sale is just as mistaken, yet he may not give the idol back."
+      },
+      {
+       "kind": "defense",
+       "who": "Abaye",
+       "line": "13b.11",
+       "text": "A buyer who has not yet paid has no reason to inspect the goods, so his mistake voids the sale. A buyer who has already paid should have inspected before pulling. Since he did not, he cannot claim a mistake."
+      }
+     ]
+    },
+    {
+     "outcome": "stands",
+     "answer": {
+      "kind": "answer",
+      "who": "Rava",
+      "line": "13b.10",
+      "text": "Both sales are mistaken. The difference is how they look. Before any money is paid, giving the idol back does not look like an idol in a Jew's possession. Once he has paid, it looks like the Jew's idol, so he must destroy it rather than return it."
+     },
+     "steps": []
+    },
+    {
+     "outcome": "stands",
+     "answer": {
+      "kind": "answer",
+      "who": "Rav Ashi",
+      "line": "13b.12",
+      "text": "The sale is under gentile law, where only money acquires. Pulling does nothing in either clause. The second clause says \"pulled\" only to match the wording of the first."
+     },
+     "steps": []
+    },
+    {
+     "outcome": "stands",
+     "answer": {
+      "kind": "answer",
+      "who": "Ravina",
+      "line": "13b.13",
+      "text": "Under Jewish law pulling acquires in both clauses. In the first clause he neither paid nor pulled, and \"returns\" means he backs out of his spoken agreement. Backing out of one's word is bad faith only between Jews, who rely on each other's word, not with gentiles, who are not assumed to keep theirs."
+     },
+     "steps": []
+    }
+   ],
+   "key_point": "Each reading keeps one act, money or pulling, as what acquires, and explains the difference between the clauses by something else: a mistaken purchase, appearance, idle wording, or backing out of a spoken deal.",
+   "id": "bekhorot_14-d1"
+  },
+  {
+   "lines": {
+    "from": "14b.4",
+    "to": "14b.13"
+   },
+   "section": "s18",
+   "title": "Why does Devarim 17:1 teach the private altar?",
+   "shape": "contest",
+   "context": {
+    "kind": "mishnah",
+    "line": "14b.4",
+    "text": "The Mishnah rules that one who slaughters outside the Temple an animal that was blemished before it was consecrated is exempt, since it has only *kedushat damim* (its value is holy, not its body)."
+   },
+   "key_point": "Each animal that is holy despite a blemish already has its own source barring it from the altar, so Devarim 17:1 is free to forbid a blemished animal on a private altar.",
+   "id": "bekhorot_14-d2",
+   "positions": [
+    {
+     "position": {
+      "kind": "statement",
+      "who": "R. Elazar",
+      "line": "14b.4",
+      "text": "In the Mishnah, read \"liable\" instead of \"exempt.\" It speaks of offering an animal blemished before consecration on a *bamat yachid* (a private altar, in the era when such altars were permitted). He receives lashes.",
+      "era": "amora"
+     },
+     "steps": [
+      {
+       "kind": "proof",
+       "who": "R. Elazar",
+       "ref": "Deuteronomy 17:1",
+       "he": "לֹא תִזְבַּח לַה׳ אֱלֹהֶיךָ שׁוֹר וָשֶׂה",
+       "line": "14b.5",
+       "text": "\"You shall not sacrifice to the Lord an ox or a sheep\" with a blemish. The public altar already has its own verse (Leviticus 22:22), so this verse must teach the private altar.",
+       "source": "verse"
+      },
+      {
+       "kind": "challenge",
+       "line": "14b.6",
+       "text": "Apply the verse to a firstborn instead. Since a firstborn is holy even when blemished, one might think it may also be offered blemished."
+      },
+      {
+       "kind": "defense",
+       "line": "14b.7",
+       "ref": "Deuteronomy 15:21",
+       "text": "The firstborn has its own explicit verse: \"lame or blind… you shall not sacrifice it.\""
+      },
+      {
+       "kind": "challenge",
+       "line": "14b.8",
+       "text": "Apply it to animal tithe. The tithe is holy even when blemished (\"he shall not inquire whether good or bad\"), so one might think it may be offered blemished."
+      },
+      {
+       "kind": "defense",
+       "line": "14b.9",
+       "text": "The tithe is learned from the firstborn through the shared word \"passing\" (a *gezera shava*), so it needs no verse of its own."
+      },
+      {
+       "kind": "challenge",
+       "line": "14b.10",
+       "text": "Apply it to a *temurah* (an animal substituted for an offering). A substitute becomes holy even when blemished, so one might think it may be offered blemished."
+      },
+      {
+       "kind": "defense",
+       "line": "14b.11",
+       "ref": "Leviticus 27:10",
+       "text": "\"It and its substitute\" compares the substitute to the original offering. The original may not be offered blemished, so neither may the substitute."
+      },
+      {
+       "kind": "challenge",
+       "who": "R. Zeira",
+       "line": "14b.12",
+       "text": "Apply it to the offspring of offerings. Offspring are holy even when blemished, through their mother, so one might think they may be offered blemished."
+      },
+      {
+       "kind": "defense",
+       "who": "Rava",
+       "line": "14b.13",
+       "source": "baraita",
+       "ref": "Deuteronomy 12:26",
+       "text": "The school of R. Yishmael already taught this. \"Your sacred items\" means substitutes, \"which you have\" means offspring, and \"your vows\" compares them to a vowed offering, which may not be offered blemished."
+      }
+     ],
+     "outcome": "stands"
+    }
+   ]
+  }
+ ],
+ "skipped": [
+  {
+   "title": "Blemish before consecration versus consecration before blemish",
+   "lines": {
+    "from": "14a.1",
+    "to": "14a.4"
+   },
+   "section": "s8",
+   "reason": "The Mishnah lists rulings for two contrasting cases. There is no argument to diagram."
+  },
+  {
+   "title": "Kedushat damim exempts from bekhor and the gifts",
+   "lines": {
+    "from": "14a.5",
+    "to": "14a.5"
+   },
+   "section": "s12",
+   "reason": "A single inference from the Mishnah's wording."
+  },
+  {
+   "title": "Does the shearing ban support R. Eliezer?",
+   "lines": {
+    "from": "14a.6",
+    "to": "14a.7"
+   },
+   "section": "s13",
+   "reason": "A short proposed support that is turned aside at once. It is too small to need a picture."
+  },
+  {
+   "title": "Offspring of a blemished consecrated animal",
+   "lines": {
+    "from": "14a.8",
+    "to": "14b.3"
+   },
+   "section": "s14",
+   "reason": "Short clarifications: which case the Mishnah means, and a question settled directly by a baraita, with a note that this supports Rava."
+  }
+ ],
+ "problems": []
+}

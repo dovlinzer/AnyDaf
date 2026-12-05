@@ -1,0 +1,161 @@
+{
+ "daf": "bava_metzia_2",
+ "spec": "bava_metzia_2:opus55_medium",
+ "diagrams": [
+  {
+   "lines": {
+    "from": "2a.5",
+    "to": "2b.3"
+   },
+   "section": "s6",
+   "title": "Why both \"I found it\" and \"All of it is mine\"?",
+   "shape": "search",
+   "context": {
+    "kind": "mishnah",
+    "line": "2a.1",
+    "text": "Two people come to court holding a garment. Each says \"I found it,\" and each says \"All of it is mine.\" Each swears he owns no less than half, and they divide it."
+   },
+   "question": {
+    "kind": "question",
+    "line": "2a.5",
+    "text": "The Mishnah gives each litigant two statements, \"I found it\" and \"All of it is mine.\" One statement should have been enough."
+   },
+   "tries": [
+    {
+     "outcome": "rejected",
+     "answer": {
+      "kind": "answer",
+      "line": "2a.5",
+      "text": "It is one claim: each says \"I found it, and so all of it is mine.\""
+     },
+     "steps": [
+      {
+       "kind": "defense",
+       "line": "2a.6",
+       "text": "Both halves are needed. \"I found it\" alone could mean \"I saw it first,\" as if sight alone acquired it. Adding \"All of it is mine\" shows he claims to have picked it up, so sight does not acquire."
+      },
+      {
+       "kind": "challenge",
+       "who": "Rabbenai",
+       "line": "2a.7",
+       "text": "\"And you have found it\" (Deuteronomy 22:3) already means the item came into his hands, so \"found\" cannot mean \"saw.\""
+      },
+      {
+       "kind": "defense",
+       "line": "2a.8",
+       "text": "That is the verse's meaning. The Mishnah uses everyday speech, where people say \"I found it\" as soon as they spot something."
+      },
+      {
+       "kind": "defense",
+       "line": "2a.9",
+       "text": "\"All of it is mine\" alone would not do either. The Mishnah first raises the finding case with \"I found it\" and then adds \"All of it is mine.\" This superfluous wording teaches that sight does not acquire."
+      },
+      {
+       "kind": "challenge",
+       "line": "2a.10",
+       "text": "The Mishnah opens each statement with its own \"this one says … and that one says.\" That marks two separate claims, not one compound claim."
+      }
+     ]
+    },
+    {
+     "outcome": "stands",
+     "answer": {
+      "kind": "answer",
+      "who": "Rav Pappa",
+      "line": "2a.11",
+      "text": "These are two cases. In the first clause both found the garment. In the second clause both say they bought it from a seller."
+     },
+     "steps": [
+      {
+       "kind": "note",
+       "line": "2b.2",
+       "text": "Both cases are needed because a person talks himself into the claim differently in each. With a found item he thinks, \"My fellow loses nothing he had before.\" With a purchase he thinks, \"We both paid; I need it now, and he can go buy another.\" From either case alone one might think the oath applies only there."
+      },
+      {
+       "kind": "challenge",
+       "line": "2b.3",
+       "text": "In a purchase, the court can simply ask the seller whose money he took."
+      },
+      {
+       "kind": "defense",
+       "line": "2b.3",
+       "text": "The seller took money from both: from one willingly, and from the other against his will. He does not know which was which."
+      }
+     ]
+    }
+   ],
+   "key_point": "The Mishnah's two claims are two cases, a find and a purchase, and each is needed because the oath works on a person who has talked himself into his claim, and that happens differently in each case.",
+   "id": "bava_metzia_2-d1"
+  },
+  {
+   "lines": {
+    "from": "2b.7",
+    "to": "3a.1"
+   },
+   "section": "s12",
+   "title": "Can the Mishnah's oath fit Sumakhos?",
+   "shape": "search",
+   "context": {
+    "kind": "context",
+    "text": "The Mishnah divides the garment, but only after each side swears. Sumakhos holds that property of uncertain ownership is divided without an oath. The Rabbis hold that the claimant must bring proof, but they can still accept the Mishnah: where only one side holds the item, the claimant must prove his claim, and where both grasp it, as here, they divide it with an oath."
+   },
+   "question": {
+    "kind": "question",
+    "line": "2b.10",
+    "text": "Sumakhos divides without an oath even where neither party holds the item. Here both are holding it, so he should divide without an oath all the more. Then the Mishnah, which requires an oath, cannot follow him."
+   },
+   "tries": [
+    {
+     "outcome": "stands",
+     "answer": {
+      "kind": "answer",
+      "line": "2b.11",
+      "text": "Sumakhos divides without an oath only when both claims are uncertain (*shema*, \"perhaps\"). When each claims with certainty (*bari*), as in the Mishnah, he too requires an oath."
+     },
+     "steps": []
+    },
+    {
+     "outcome": "rejected",
+     "answer": {
+      "kind": "answer",
+      "line": "2b.13",
+      "text": "Rabba bar Rav Huna holds that Sumakhos divides even when both claims are certain (2b.12). By that view, Sumakhos divides without an oath only where each party has a *derara de'mamona*, a stake in the item apart from his claim. Here neither has one beyond his claim, so they must swear."
+     },
+     "steps": [
+      {
+       "kind": "challenge",
+       "line": "3a.1",
+       "text": "Where each has a stake, the item surely belongs entirely to one of them, and yet Sumakhos divides without an oath. Here the garment may truly belong to both, so dividing without an oath should apply all the more."
+      }
+     ]
+    }
+   ],
+   "key_point": "Sumakhos's rule of dividing without an oath is limited, either to uncertain claims or to parties with a stake in the item, and the second limit is challenged because dividing the garment may match the truth better than dividing in his own case.",
+   "id": "bava_metzia_2-d2"
+  }
+ ],
+ "skipped": [
+  {
+   "title": "Mishnah: two holding a garment swear and divide",
+   "lines": {
+    "from": "2a.1",
+    "to": "2a.4"
+   },
+   "section": "s1",
+   "reason": "The Mishnah is a list of rulings (both claim all, one claims all and one half, two on an animal, admission or witnesses). There is no argument to draw; the Gemara's sugyot that follow build on it."
+  },
+  {
+   "title": "Can the Mishnah follow Ben Nannas?",
+   "lines": {
+    "from": "2b.4",
+    "to": "2b.6"
+   },
+   "section": "s11",
+   "reason": "This is a short exchange: one suggestion (Ben Nannas forbids an oath that is certainly false) and one rejection (here both may have lifted the garment together, so both oaths may be true). It is too small to need a picture."
+  }
+ ],
+ "problems": [
+  "#4 Can the Mishnah's oath fit Sumakhos? question: Gemara idiom or banned word: 'all the more'",
+  "#4 Can the Mishnah's oath fit Sumakhos? try 2 step: Gemara idiom or banned word: 'all the more'"
+ ]
+}

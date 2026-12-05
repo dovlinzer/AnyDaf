@@ -24,13 +24,21 @@
      "who": "R. Tarfon",
      "line": "19a.3",
      "era": "tanna",
-     "text": "He is unsure whether an animal that is a firstborn in only one way (*bekhor le'davar echad*) counts as a firstborn, so he treats both animals as doubtful firstborns."
+     "text": "He is unsure whether an animal that is a firstborn in only one way (*bekhor le'davar echad*) counts as a firstborn, so he treats both animals as doubtful firstborns.",
+     "ph": [
+      2,
+      4
+     ]
     },
     {
      "who": "R. Akiva",
      "line": "19a.3",
      "era": "tanna",
-     "text": "He is certain that a firstborn in only one way is not a firstborn. The first animal did not open the womb, and the second had another born before it."
+     "text": "He is certain that a firstborn in only one way is not a firstborn. The first animal did not open the womb, and the second had another born before it.",
+     "ph": [
+      5,
+      6
+     ]
     }
    ],
    "cases": [
@@ -39,11 +47,19 @@
      "outcomes": [
       {
        "text": "They must graze until they get a blemish, and then the owner may eat them",
-       "line": "19a.2"
+       "line": "19a.2",
+       "ph": [
+        3,
+        4
+       ]
       },
       {
        "text": "Neither is a firstborn, so the owner may use them as ordinary animals",
-       "line": "19a.2"
+       "line": "19a.2",
+       "ph": [
+        6,
+        6
+       ]
       }
      ]
     }
@@ -68,12 +84,20 @@
     {
      "kind": "baraita",
      "line": "19a.5",
-     "text": "First clause: a male born after a female is excluded by \"that which opens the womb,\" not by \"firstborn.\" This implies that a firstborn in one way (first male, though not first to open the womb) is called a firstborn."
+     "text": "First clause: a male born after a female is excluded by \"that which opens the womb,\" not by \"firstborn.\" This implies that a firstborn in one way (first male, though not first to open the womb) is called a firstborn.",
+     "ph": [
+      1,
+      2
+     ]
     },
     {
      "kind": "baraita",
      "line": "19a.5",
-     "text": "Last clause: an animal born through the womb after a caesarean sibling is excluded by \"firstborn.\" This implies that a firstborn in one way (first to open the womb, though not first born) is not called a firstborn."
+     "text": "Last clause: an animal born through the womb after a caesarean sibling is excluded by \"firstborn.\" This implies that a firstborn in one way (first to open the womb, though not first born) is not called a firstborn.",
+     "ph": [
+      4,
+      5
+     ]
     }
    ],
    "clash": "Rav Sherevya to Abaye: one clause implies that a firstborn in one way counts as a firstborn, and the other implies that it does not.",
@@ -99,19 +123,31 @@
       "kind": "answer",
       "who": "Ravina",
       "line": "19b.1",
-      "text": "A firstborn in one way is called a firstborn. The last clause learns its exclusion from the fact that the word \"firstborn\" is extra: a male born after a female is already excluded by \"opens the womb,\" so \"firstborn\" must exclude the animal born after a caesarean sibling."
+      "text": "A firstborn in one way is called a firstborn. The last clause learns its exclusion from the fact that the word \"firstborn\" is extra: a male born after a female is already excluded by \"opens the womb,\" so \"firstborn\" must exclude the animal born after a caesarean sibling.",
+      "ph": [
+       3,
+       3
+      ]
      },
      "steps": [
       {
        "kind": "challenge",
        "who": "Rav Acha of Difti",
        "line": "19b.3",
-       "text": "Suppose a female is born by caesarean section and then a male through the womb. That male is both the first male and the first to open the womb, and one extra word cannot exclude both this case and the case of a caesarean male. Yet the baraita treats him as not a firstborn."
+       "text": "Suppose a female is born by caesarean section and then a male through the womb. That male is both the first male and the first to open the womb, and one extra word cannot exclude both this case and the case of a caesarean male. Yet the baraita treats him as not a firstborn.",
+       "ph": [
+        1,
+        2
+       ]
       },
       {
        "kind": "refuted",
        "line": "19b.3",
-       "text": "The Gemara concludes that the baraita must be read as Abaye reads it."
+       "text": "The Gemara concludes that the baraita must be read as Abaye reads it.",
+       "ph": [
+        3,
+        3
+       ]
       }
      ]
     }

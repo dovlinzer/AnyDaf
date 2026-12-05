@@ -18,7 +18,11 @@
    "question": {
     "kind": "question",
     "line": "13b.9",
-    "text": "If pulling acquires, the buyer in the first clause already owns the idol. Why may he still give it back?"
+    "text": "If pulling acquires, the buyer in the first clause already owns the idol. Why may he still give it back?",
+    "ph": [
+     1,
+     1
+    ]
    },
    "tries": [
     {
@@ -27,14 +31,22 @@
       "kind": "answer",
       "who": "Abaye",
       "line": "13b.9",
-      "text": "The first clause is a *mekach ta'ut* (a mistaken purchase). He never meant to buy an idol, so the sale is void."
+      "text": "The first clause is a *mekach ta'ut* (a mistaken purchase). He never meant to buy an idol, so the sale is void.",
+      "ph": [
+       2,
+       2
+      ]
      },
      "steps": [
       {
        "kind": "challenge",
        "who": "Rava",
        "line": "13b.9",
-       "text": "The buyer who paid first also never meant to buy an idol. That sale is just as mistaken, yet he may not give the idol back."
+       "text": "The buyer who paid first also never meant to buy an idol. That sale is just as mistaken, yet he may not give the idol back.",
+       "ph": [
+        3,
+        5
+       ]
       },
       {
        "kind": "defense",
@@ -89,7 +101,11 @@
    "context": {
     "kind": "mishnah",
     "line": "14b.4",
-    "text": "The Mishnah rules that one who slaughters outside the Temple an animal that was blemished before it was consecrated is exempt, since it has only *kedushat damim* (its value is holy, not its body)."
+    "text": "The Mishnah rules that one who slaughters outside the Temple an animal that was blemished before it was consecrated is exempt, since it has only *kedushat damim* (its value is holy, not its body).",
+    "ph": [
+     1,
+     1
+    ]
    },
    "key_point": "Each animal that is holy despite a blemish already has its own source barring it from the altar, so Devarim 17:1 is free to forbid a blemished animal on a private altar.",
    "id": "bekhorot_14-d2",
@@ -100,7 +116,11 @@
       "who": "R. Elazar",
       "line": "14b.4",
       "text": "In the Mishnah, read \"liable\" instead of \"exempt.\" It speaks of offering an animal blemished before consecration on a *bamat yachid* (a private altar, in the era when such altars were permitted). He receives lashes.",
-      "era": "amora"
+      "era": "amora",
+      "ph": [
+       2,
+       3
+      ]
      },
      "steps": [
       {
@@ -110,12 +130,20 @@
        "he": "לֹא תִזְבַּח לַה׳ אֱלֹהֶיךָ שׁוֹר וָשֶׂה",
        "line": "14b.5",
        "text": "\"You shall not sacrifice to the Lord an ox or a sheep\" with a blemish. The public altar already has its own verse (Leviticus 22:22), so this verse must teach the private altar.",
-       "source": "verse"
+       "source": "verse",
+       "ph": [
+        4,
+        7
+       ]
       },
       {
        "kind": "challenge",
        "line": "14b.6",
-       "text": "Apply the verse to a firstborn instead. Since a firstborn is holy even when blemished, one might think it may also be offered blemished."
+       "text": "Apply the verse to a firstborn instead. Since a firstborn is holy even when blemished, one might think it may also be offered blemished.",
+       "ph": [
+        1,
+        2
+       ]
       },
       {
        "kind": "defense",
@@ -126,7 +154,11 @@
       {
        "kind": "challenge",
        "line": "14b.8",
-       "text": "Apply it to animal tithe. The tithe is holy even when blemished (\"he shall not inquire whether good or bad\"), so one might think it may be offered blemished."
+       "text": "Apply it to animal tithe. The tithe is holy even when blemished (\"he shall not inquire whether good or bad\"), so one might think it may be offered blemished.",
+       "ph": [
+        1,
+        2
+       ]
       },
       {
        "kind": "defense",
@@ -136,7 +168,11 @@
       {
        "kind": "challenge",
        "line": "14b.10",
-       "text": "Apply it to a *temurah* (an animal substituted for an offering). A substitute becomes holy even when blemished, so one might think it may be offered blemished."
+       "text": "Apply it to a *temurah* (an animal substituted for an offering). A substitute becomes holy even when blemished, so one might think it may be offered blemished.",
+       "ph": [
+        1,
+        2
+       ]
       },
       {
        "kind": "defense",
@@ -148,7 +184,11 @@
        "kind": "challenge",
        "who": "R. Zeira",
        "line": "14b.12",
-       "text": "Apply it to the offspring of offerings. Offspring are holy even when blemished, through their mother, so one might think they may be offered blemished."
+       "text": "Apply it to the offspring of offerings. Offspring are holy even when blemished, through their mother, so one might think they may be offered blemished.",
+       "ph": [
+        1,
+        2
+       ]
       },
       {
        "kind": "defense",

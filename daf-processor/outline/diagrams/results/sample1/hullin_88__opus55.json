@@ -19,13 +19,21 @@
      "kind": "baraita",
      "ref": "Tosefta Oholot 4:5",
      "line": "87b.10",
-     "text": "All liquids that come from a corpse, such as tears or milk, are pure, except its blood. Any liquid from it with a reddish tinge of blood imparts impurity in a tent."
+     "text": "All liquids that come from a corpse, such as tears or milk, are pure, except its blood. Any liquid from it with a reddish tinge of blood imparts impurity in a tent.",
+     "ph": [
+      1,
+      2
+     ]
     },
     {
      "kind": "mishnah",
      "ref": "Tevul Yom 2:1",
      "line": "88a.1",
-     "text": "Liquids from one who immersed today are pure, like the liquids he touches. Liquids from all other impure sources, \"minor or major,\" have first-degree impurity, like the liquids those sources touch."
+     "text": "Liquids from one who immersed today are pure, like the liquids he touches. Liquids from all other impure sources, \"minor or major,\" have first-degree impurity, like the liquids those sources touch.",
+     "ph": [
+      4,
+      6
+     ]
     }
    ],
    "clash": "If the \"major\" sources in the Mishnah include a corpse, the Mishnah makes a corpse's liquids impure, while the baraita calls them pure.",
@@ -46,12 +54,20 @@
       {
        "kind": "challenge",
        "line": "88a.3",
-       "text": "A corpse is the most severe source of impurity. Why would the Sages decree impurity on all of a zav's liquids but not on a corpse's?"
+       "text": "A corpse is the most severe source of impurity. Why would the Sages decree impurity on all of a zav's liquids but not on a corpse's?",
+       "ph": [
+        1,
+        3
+       ]
       },
       {
        "kind": "defense",
        "line": "88a.3",
-       "text": "People do not keep away from a zav, so the Sages decreed on all his liquids to keep people careful. People naturally keep away from a corpse, so no decree was needed."
+       "text": "People do not keep away from a zav, so the Sages decreed on all his liquids to keep people careful. People naturally keep away from a corpse, so no decree was needed.",
+       "ph": [
+        4,
+        7
+       ]
       }
      ]
     }
@@ -76,23 +92,39 @@
     "ref": "Leviticus 17:13",
     "he": "דָּמוֹ",
     "line": "88a.6",
-    "text": "\"He shall pour out **its blood** and cover it with earth.\" The three positions read \"its blood\" differently."
+    "text": "\"He shall pour out **its blood** and cover it with earth.\" The three positions read \"its blood\" differently.",
+    "ph": [
+     2,
+     2
+    ]
    },
    "positions": [
     {
      "who": "The Rabbis",
      "line": "88a.6",
-     "text": "\"Its blood\" means **all** of its blood, so every bit must be covered."
+     "text": "\"Its blood\" means **all** of its blood, so every bit must be covered.",
+     "ph": [
+      1,
+      2
+     ]
     },
     {
      "who": "R. Yehuda",
      "line": "88a.6",
-     "text": "\"Its blood\" includes **even part** of its blood, so covering some of it fulfills the mitzva."
+     "text": "\"Its blood\" includes **even part** of its blood, so covering some of it fulfills the mitzva.",
+     "ph": [
+      3,
+      4
+     ]
     },
     {
      "who": "Rabban Shimon b. Gamliel",
      "line": "88a.6",
-     "text": "\"Its blood\" means the **special** blood: the life-blood that flows as the animal dies."
+     "text": "\"Its blood\" means the **special** blood: the life-blood that flows as the animal dies.",
+     "ph": [
+      5,
+      5
+     ]
     }
    ],
    "cases": [
@@ -102,17 +134,29 @@
       {
        "text": "**Must be covered**",
        "tag": "applies",
-       "line": "88a.4"
+       "line": "88a.4",
+       "ph": [
+        2,
+        3
+       ]
       },
       {
        "text": "**Exempt** if other blood is there",
        "tag": "not-applies",
-       "line": "88a.4"
+       "line": "88a.4",
+       "ph": [
+        4,
+        6
+       ]
       },
       {
        "text": "**Exempt** once the life-blood was covered",
        "tag": "not-applies",
-       "line": "88a.5"
+       "line": "88a.5",
+       "ph": [
+        5,
+        7
+       ]
       }
      ]
     }
@@ -135,7 +179,11 @@
    "context": {
     "kind": "mishnah",
     "line": "88a.7",
-    "text": "Fine manure, fine sand, lime, and a brick or barrel lid that was crushed may be used to cover the blood. Coarse manure, coarse sand, an uncrushed brick, or a vessel turned over the blood may not."
+    "text": "Fine manure, fine sand, lime, and a brick or barrel lid that was crushed may be used to cover the blood. Coarse manure, coarse sand, an uncrushed brick, or a vessel turned over the blood may not.",
+    "ph": [
+     2,
+     8
+    ]
    },
    "tree": [
     {
@@ -144,14 +192,22 @@
       "ref": "Leviticus 17:13",
       "he": "וְכִסָּהוּ ... בֶּעָפָר",
       "line": "88a.10",
-      "text": "\"And cover it with earth.\" The baraita reads the two phrases against each other."
+      "text": "\"And cover it with earth.\" The baraita reads the two phrases against each other.",
+      "ph": [
+       1,
+       3
+      ]
      },
      "then": [
       {
        "box": {
         "kind": "baraita",
         "line": "88b.1",
-        "text": "\"And cover it\" brings in materials besides earth: fine manure, fine sand, crushed stones and potsherd, fine flax chaff, fine sawdust, lime, and crushed brick."
+        "text": "\"And cover it\" brings in materials besides earth: fine manure, fine sand, crushed stones and potsherd, fine flax chaff, fine sawdust, lime, and crushed brick.",
+        "ph": [
+         4,
+         7
+        ]
        },
        "then": []
       },
@@ -218,7 +274,11 @@
       "kind": "statement",
       "who": "Rav Nachman bar Rav Chisda",
       "line": "88b.5",
-      "text": "Blood may be covered only with material in which seed that is sown will sprout."
+      "text": "Blood may be covered only with material in which seed that is sown will sprout.",
+      "ph": [
+       1,
+       2
+      ]
      },
      "then": [
       {
@@ -226,7 +286,11 @@
         "kind": "challenge",
         "who": "Rava",
         "line": "88b.5",
-        "text": "Rava called this an absurdity (*burkha*). The Mishnah and the baraita allow materials in which seed does not sprout."
+        "text": "Rava called this an absurdity (*burkha*). The Mishnah and the baraita allow materials in which seed does not sprout.",
+        "ph": [
+         3,
+         3
+        ]
        },
        "then": [
         {
@@ -242,7 +306,11 @@
            "box": {
             "kind": "question",
             "line": "88b.7",
-            "text": "Ashes are called *afar* (earth) in Scripture, so they fit \"with earth.\" On what basis does ground gold count?"
+            "text": "Ashes are called *afar* (earth) in Scripture, so they fit \"with earth.\" On what basis does ground gold count?",
+            "ph": [
+             1,
+             3
+            ]
            },
            "then": [
             {
@@ -252,7 +320,11 @@
               "ref": "Job 28:6",
               "he": "וְעַפְרוֹת זָהָב לוֹ",
               "line": "88b.7",
-              "text": "Scripture speaks of \"dust of gold,\" so gold powder is called afar."
+              "text": "Scripture speaks of \"dust of gold,\" so gold powder is called afar.",
+              "ph": [
+               4,
+               5
+              ]
              },
              "then": []
             }

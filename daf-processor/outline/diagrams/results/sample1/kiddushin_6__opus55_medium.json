@@ -18,7 +18,11 @@
     "kind": "question",
     "line": "6a.5",
     "he": "״חֲרוּפָתִי״ מַהוּ",
-    "text": "Does saying \"my espoused one\" effect betrothal, and on what basis?"
+    "text": "Does saying \"my espoused one\" effect betrothal, and on what basis?",
+    "ph": [
+     1,
+     1
+    ]
    },
    "tries": [
     {
@@ -28,13 +32,21 @@
       "kind_note": null,
       "line": "6a.5",
       "source": "baraita",
-      "text": "She is betrothed because in Judea a betrothed woman is called a *charufah*."
+      "text": "She is betrothed because in Judea a betrothed woman is called a *charufah*.",
+      "ph": [
+       3,
+       4
+      ]
      },
      "steps": [
       {
        "kind": "challenge",
        "line": "6a.5",
-       "text": "Judea is not most of the world. A rule that applies everywhere cannot rest on the way people speak in one region."
+       "text": "Judea is not most of the world. A rule that applies everywhere cannot rest on the way people speak in one region.",
+       "ph": [
+        5,
+        5
+       ]
       }
      ]
     },
@@ -45,13 +57,21 @@
       "line": "6a.6",
       "ref": "Leviticus 19:20",
       "he": "וְהִיא שִׁפְחָה נֶחֱרֶפֶת לְאִישׁ",
-      "text": "She is betrothed because the Torah calls a betrothed maidservant \"espoused to a man.\" Judean usage is added only as further support."
+      "text": "She is betrothed because the Torah calls a betrothed maidservant \"espoused to a man.\" Judean usage is added only as further support.",
+      "ph": [
+       1,
+       2
+      ]
      },
      "steps": [
       {
        "kind": "challenge",
        "line": "6a.6",
-       "text": "If a verse establishes the rule, the usage of one region adds nothing as support."
+       "text": "If a verse establishes the rule, the usage of one region adds nothing as support.",
+       "ph": [
+        4,
+        4
+       ]
       }
      ]
     },
@@ -60,7 +80,11 @@
      "answer": {
       "kind": "shift",
       "line": "6a.6",
-      "text": "The baraita refers to someone who says \"espoused\" in Judea. She is betrothed there, because in Judea that is the ordinary word for a betrothed woman."
+      "text": "The baraita refers to someone who says \"espoused\" in Judea. She is betrothed there, because in Judea that is the ordinary word for a betrothed woman.",
+      "ph": [
+       6,
+       7
+      ]
      },
      "steps": []
     }
@@ -83,7 +107,11 @@
    "question": {
     "kind": "question",
     "line": "6a.7",
-    "text": "In what situation is the man using these phrases? Either way, the question seems to have no point."
+    "text": "In what situation is the man using these phrases? Either way, the question seems to have no point.",
+    "ph": [
+     1,
+     1
+    ]
    },
    "tries": [
     {
@@ -91,13 +119,21 @@
      "answer": {
       "kind": "answer",
       "line": "6a.7",
-      "text": "He was not talking with her about betrothal or divorce at all."
+      "text": "He was not talking with her about betrothal or divorce at all.",
+      "ph": [
+       1,
+       1
+      ]
      },
      "steps": [
       {
        "kind": "challenge",
        "line": "6a.7",
-       "text": "Then she has no way of knowing that these vague phrases mean betrothal."
+       "text": "Then she has no way of knowing that these vague phrases mean betrothal.",
+       "ph": [
+        2,
+        2
+       ]
       }
      ]
     },
@@ -106,7 +142,11 @@
      "answer": {
       "kind": "answer",
       "line": "6a.7",
-      "text": "He was talking with her about her betrothal or divorce."
+      "text": "He was talking with her about her betrothal or divorce.",
+      "ph": [
+       3,
+       3
+      ]
      },
      "steps": [
       {
@@ -148,20 +188,32 @@
    "context": {
     "kind": "mishnah",
     "line": "6a.11",
-    "text": "A man was talking with a woman about her betrothal or divorce, and then handed her betrothal money or a bill of divorce without saying what it was. R. Yosi: that is enough. R. Yehuda: he must state what it is for."
+    "text": "A man was talking with a woman about her betrothal or divorce, and then handed her betrothal money or a bill of divorce without saying what it was. R. Yosi: that is enough. R. Yehuda: he must state what it is for.",
+    "ph": [
+     1,
+     4
+    ]
    },
    "source": {
     "kind": "mishnah",
     "line": "6a.11",
     "he": "רַבִּי יוֹסֵי אוֹמֵר: דַּיּוֹ",
-    "text": "R. Yosi rules that handing it over **without explanation is enough**. The sages below disagree on how closely the act must follow the conversation."
+    "text": "R. Yosi rules that handing it over **without explanation is enough**. The sages below disagree on how closely the act must follow the conversation.",
+    "ph": [
+     3,
+     4
+    ]
    },
    "positions": [
     {
      "who": "Rabbi (so too Shmuel and R. Oshaya)",
      "line": "6a.12",
      "era": "tanna",
-     "text": "This holds only if they are **still discussing that same issue** when he hands it over."
+     "text": "This holds only if they are **still discussing that same issue** when he hands it over.",
+     "ph": [
+      6,
+      6
+     ]
     },
     {
      "who": "R. Elazar b. R. Shimon",
@@ -177,7 +229,11 @@
       {
        "text": "**Not effective**",
        "tag": "not-effective",
-       "line": "6a.12"
+       "line": "6a.12",
+       "ph": [
+        6,
+        6
+       ]
       },
       {
        "text": "**Effective**, as long as the new topic is related",
@@ -207,7 +263,11 @@
    "question": {
     "kind": "question",
     "line": "6b.8",
-    "text": "What is the \"benefit of the loan\" that betroths her?"
+    "text": "What is the \"benefit of the loan\" that betroths her?",
+    "ph": [
+     1,
+     1
+    ]
    },
    "tries": [
     {
@@ -215,13 +275,21 @@
      "answer": {
       "kind": "answer",
       "line": "6b.8",
-      "text": "He lent her 4 to be repaid as 5, and betroths her by waiving the extra 1."
+      "text": "He lent her 4 to be repaid as 5, and betroths her by waiving the extra 1.",
+      "ph": [
+       2,
+       2
+      ]
      },
      "steps": [
       {
        "kind": "challenge",
        "line": "6b.8",
-       "text": "That is outright interest, not a way around it. Waiving the extra coin also only cancels a debt she owes, just like betrothing with the loan itself, which does not work."
+       "text": "That is outright interest, not a way around it. Waiving the extra coin also only cancels a debt she owes, just like betrothing with the loan itself, which does not work.",
+       "ph": [
+        3,
+        4
+       ]
       }
      ]
     },
@@ -268,14 +336,22 @@
       {
        "kind": "challenge",
        "line": "6b.12",
-       "text": "Either a gift that must be returned counts as a gift or it does not. Then all four cases should work, or none should."
+       "text": "Either a gift that must be returned counts as a gift or it does not. Then all four cases should work, or none should.",
+       "ph": [
+        2,
+        5
+       ]
       },
       {
        "kind": "challenge",
        "line": "6b.13",
        "source": "statement",
        "who": "Rava",
-       "text": "Rava himself ruled that a man who receives an *etrog* on condition he return it fulfills the mitzva if he returns it. So in Rava's view such a gift is a real gift."
+       "text": "Rava himself ruled that a man who receives an *etrog* on condition he return it fulfills the mitzva if he returns it. So in Rava's view such a gift is a real gift.",
+       "ph": [
+        2,
+        5
+       ]
       }
      ]
     },
@@ -285,14 +361,22 @@
       "kind": "shift",
       "who": "Rav Ashi",
       "line": "6b.14",
-      "text": "It works in every case except betrothal. Money handed over to be returned is a form of *chalifin* (acquisition by exchange), and a woman cannot be acquired by *chalifin*."
+      "text": "It works in every case except betrothal. Money handed over to be returned is a form of *chalifin* (acquisition by exchange), and a woman cannot be acquired by *chalifin*.",
+      "ph": [
+       2,
+       3
+      ]
      },
      "steps": [
       {
        "kind": "note",
        "who": "Rav Huna Mar b. Rav Nechemya",
        "line": "6b.14",
-       "text": "This is how Rava's ruling was reported in his name: like Rav Ashi, not like the first version."
+       "text": "This is how Rava's ruling was reported in his name: like Rav Ashi, not like the first version.",
+       "ph": [
+        4,
+        5
+       ]
       }
      ]
     }
