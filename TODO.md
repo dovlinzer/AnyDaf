@@ -54,6 +54,19 @@ daf's terms link to master entries from the start. Not built; awaiting the autho
 
 ## For the author
 
+### Reviews waiting on the author (rounded up 2026-12-05)
+- [ ] **Phrase flip cards** (pilot, 41 dafim, 1,741 lines): https://claude.ai/artifact/4yUxtEUrMufbrU1C8TKqRM. Gates the full-Shas phrase run (~$110–115).
+- [ ] **Vilna margin sources, final review**: https://claude.ai/artifact/H4pX3MnYF563M4biZ1KvzC. 14 cards answered (2026-11-09), the rest open; then fold into corrections and redeploy.
+- [ ] **Live-text daf layouts**: the viewer (https://claude.ai/artifact/MughvYTo5uHpJA3CCVpL87); Claude first diagnoses the Dec. rerun's regressions (Moed Katan 29a, Yevamot 103a, ~10 clean pages), then the author approves before the full rerun + R2 upload.
+- [ ] **Daf summaries** (41, drafted by hand, `outline/daf_summaries.json`) and the **hand-written quizzes** (Kiddushin 2–12, BM 2–11).
+- [ ] **Sugya diagrams** on the 41 sample dafim (on the site), before folding them into the outline pass.
+- [ ] **Chart tags**: the untagged cells left in `tag_questions` (doubtful / conditional / two-outcome); map or approve new tags.
+- [ ] **Word glossary**: the ~90 common Aramaic words (`COMMON` in app.html).
+- [ ] **Sages**: the panel on a few dafim, the 7 regions in `overrides.json`, `outline/sages/tiers_review.md` and `audit.md`.
+- [ ] **Hebrew outlines** (Kiddushin 2–12, BM 2–11): author + an Israeli reader.
+- [ ] Testers' A/B votes -> effort level; then the outline design questions below.
+- [ ] Report `daf-processor/outline/sefaria_corrections.md` to Sefaria.
+
 - [x] **Model review finished** (2026-09-24): Opus 5.5. Findings so far are recorded in CLAUDE.md and will go into the prompt together.
       Review page: https://claude.ai/artifact/Er6eCeed7H8dEUTef61RPH
 - [ ] **Review the glossary pilot**: are the definitions accurate enough to become master
