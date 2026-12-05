@@ -1389,7 +1389,7 @@ function markLayout(s){const L=layOf(amudShown);if(!L||!s)return;const on=o=>s.a
  $('pageLay').querySelectorAll('.secp,.secm').forEach(e=>e.remove());
  const bs=Object.entries(L.g).filter(([l])=>on(D.order[l])).flatMap(([,b])=>b);if(!bs.length||prefs.secMark==='off')return;
  const rows=rowHulls(bs);if(prefs.secMark!=='marks'){$('pageLay').prepend(outlinePath(rows,'secp'));return}
- $('pageLay').insertAdjacentHTML('beforeend',cornerMarks(rows,'secm',.03))}
+ $('pageLay').insertAdjacentHTML('beforeend',cornerMarks(rows,'secm',.022))}
 // Stay on the amud in view when the section is on it; otherwise its first amud with live text.
 function pageAmudFor(s){const inRange=a=>{const L=layOf(a);return L&&Object.keys(L.g).some(l=>{const o=D.order[l];return o!=null&&o>=s.a&&o<=s.b})};
  if(amudShown&&inRange(amudShown))return amudShown;
@@ -1451,9 +1451,10 @@ function drawHover(h){const svg=$('pageLay');svg.querySelectorAll('.hovp').forEa
  if(prefs.secMark!=='marks'){svg.appendChild(outlinePath(bs,cls));return}
  svg.insertAdjacentHTML('beforeend',cornerMarks(rowHulls(bs),cls,.018))}   // follows Settings → "The outline’s section on the daf page"
 // two corner brackets: top right of the first printed row (the Hebrew starts at the right), bottom left of the last
-function cornerMarks(rows,cls,w){rows=[...rows].sort((a,b)=>a[1]-b[1]);const f=rows[0],e=rows[rows.length-1],o=.004;
- const x1=f[0]+f[2]+o,y1=f[1]-o*.6,x0=e[0]-o,y0=e[1]+e[3]+o*.6;
- return `<path class="${cls}" d="M${x1-w} ${y1}H${x1}V${y1+f[3]*1.5}"/><path class="${cls}" d="M${x0+w} ${y0}H${x0}V${y0-e[3]*1.5}"/>`}
+function cornerMarks(rows,cls,w){rows=[...rows].sort((a,b)=>a[1]-b[1]);const f=rows[0],e=rows[rows.length-1],o=.002;
+ // inside the row's own height, so neither bracket reaches into the line above or below
+ const x1=f[0]+f[2]+o,y1=f[1]+f[3]*.12,x0=e[0]-o,y0=e[1]+e[3]*.88;
+ return `<path class="${cls}" d="M${x1-w} ${y1}H${x1}V${y1+f[3]*.9}"/><path class="${cls}" d="M${x0+w} ${y0}H${x0}V${y0-e[3]*.9}"/>`}
 // Margin sources beside the scan: one stack of dots per Gemara line that has sources, at the line's
 // first printed row; lines starting on the same row share a stack.
 var xrPage=null;   // var: drawLayout can run before this line
