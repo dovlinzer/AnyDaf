@@ -1595,9 +1595,9 @@ const FW={};
 function fwMake(k,title){if(FW[k])return FW[k];const w=document.createElement('section');w.className='fwin fw-'+k;w.hidden=true;
  w.innerHTML=`<div class="fwh"><b>${esc(tr(title))}</b><button type="button" data-d="left" title="${esc(tr('Dock on the left'))}">⇤</button><button type="button" data-d="right" title="${esc(tr('Dock on the right'))}">⇥</button><button type="button" data-d="x" aria-label="${esc(tr('Close'))}">×</button></div><div class="fwb"></div><div class="fwgrip" role="separator" aria-orientation="vertical" aria-label="${esc(tr('Resize the window'))}" title="${esc(tr('Drag to resize · double-click to reset'))}"></div>`;
  document.body.append(w);FW[k]=w;
- let st=(prefs.fw||{})[k]||{};w._dock=st.dock||null;w._dw=st.dw||null;if(w._dock){w.classList.add('docked');w.dataset.dock=w._dock;w._dw=w._dw||dockW()}
+ let st=(prefs.fw||{})[k]||{};w._k=k;w._dock=st.dock||null;w._dw=st.dw||null;if(w._dock){w.classList.add('docked');w.dataset.dock=w._dock;w._dw=w._dw||dockW(k)}
  // no saved place, or a saved one too small to use: a quarter of the width, the full height, where no other window is
- if(!(st.w>=300&&st.h>=300)){const d=fwDefault();st={...st,...d}}
+ if(!(st.w>=300&&st.h>=300)){const d=fwDefault(k);st={...st,...d}}
  Object.assign(w.style,{left:st.x+'px',top:st.y+'px',width:st.w+'px',height:st.h+'px'});
  const save=()=>{const r=w.getBoundingClientRect();prefs.fw=prefs.fw||{};prefs.fw[k]={x:Math.round(r.left),y:Math.round(r.top),w:Math.round(r.width),h:Math.round(r.height),dock:w._dock,dw:w._dw||null,open:!w.hidden};savePrefs()};
  w._save=save;
@@ -1618,24 +1618,28 @@ function fwMake(k,title){if(FW[k])return FW[k];const w=document.createElement('s
    up=()=>{grip.removeEventListener('pointermove',mv);grip.removeEventListener('pointerup',up);w.classList.remove('sizing');
     w._dw=Math.round(w.getBoundingClientRect().width);save()};
   grip.addEventListener('pointermove',mv);grip.addEventListener('pointerup',up)});
- grip.addEventListener('dblclick',()=>{w._dw=dockW();fwLayoutDocks();save()});
+ grip.addEventListener('dblclick',()=>{w._dw=dockW(k);fwLayoutDocks();save()});
  new ResizeObserver(()=>{if(!w.hidden)clearTimeout(w._rt),w._rt=setTimeout(save,300)}).observe(w);
  w.addEventListener('pointerdown',()=>{if(!w._dock)front(w)},true);   // a docked window stays under the floating ones
  return w}
 var zTop=100;
 // docking snaps to a quarter of the width (300-480px) the first time, then to the width the reader last dragged it to;
 // undocking returns the window to a floating size
-const dockW=()=>Math.round(Math.max(300,Math.min(480,innerWidth*.25)));
+// a window's default width: a quarter of the page; the visuals wider, so a sugya diagram's columns, a chart and a
+// picture fill it at full size (author, 2026-12-05) instead of stacking into one column
+const FW_VIS=new Set(['visuals','charts','pictures','diagrams']);
+const visW=()=>Math.round(Math.max(300,Math.min(680,innerWidth*.45)));
+const dockW=k=>FW_VIS.has(k)?visW():Math.round(Math.max(300,Math.min(480,innerWidth*.25)));
 // a new window: a quarter of the width, from below the bar to the bottom, at the right (beside the strip), else the
 // left, else further in, whichever overlaps the open windows least
-function fwDefault(){const top=Math.round($('main').getBoundingClientRect().top||61),wd=dockW(),R0=innerWidth-74,
+function fwDefault(k){const top=Math.round($('main').getBoundingClientRect().top||61),wd=dockW(k),R0=innerWidth-74,
   xs=[R0-wd,0,R0-2*wd,wd,Math.round((R0-wd)/2)].filter(x=>x>=0),
   open=Object.values(FW).filter(w=>!w.hidden).map(w=>w.getBoundingClientRect()),
   ov=x=>open.reduce((t,r)=>t+Math.max(0,Math.min(x+wd,r.right)-Math.max(x,r.left)),0);
  const x=xs.reduce((b,x)=>ov(x)<ov(b)?x:b,xs[0]);return{x,y:top,w:wd,h:innerHeight-top}}
 function fwDock(w,side){w._dock=side;w.classList.toggle('docked',!!side);w.dataset.dock=side||'';
- if(side)w._dw=w._dw||dockW();
- else{const d=fwDefault(),r=w.getBoundingClientRect();Object.assign(w.style,{height:d.h+'px',width:d.w+'px',top:d.y+'px',left:Math.min(r.left,innerWidth-74-d.w)+'px'})}
+ if(side)w._dw=w._dw||dockW(w._k);
+ else{const d=fwDefault(w._k),r=w.getBoundingClientRect();Object.assign(w.style,{height:d.h+'px',width:d.w+'px',top:d.y+'px',left:Math.min(r.left,innerWidth-74-d.w)+'px'})}
  fwLayoutDocks()}
 // docked windows stand beside the page from below the bar to the bottom, and the page makes room for them
 function fwLayoutDocks(){const top=$('main').getBoundingClientRect().top;let L=0,R=0;
@@ -2697,9 +2701,10 @@ const narrow=matchMedia('(max-width:860px),(max-height:500px) and (pointer:coars
 const ENTRY_TEXT=!/italmud\./i.test(location.hostname);
 let phoneView=!prefs.layout?'text':'outline',textMoved=false,noOutline=false;
 // A first visit opens on Daf, the daf page in the middle, with Links in the text on (author, 2026-12-03)
+if(!prefs.visW2){prefs.visW2=1;Object.keys(prefs.fw||{}).forEach(k=>{if(FW_VIS.has(k)){const f=prefs.fw[k];delete f.w;delete f.dw}});savePrefs()}
 if(!prefs.layout&&!prefs.nav){prefs.layout='text';
  // and with two windows open beside the daf: the outline on the left, the visuals on the right (just left of the tool strip)
- {const t=Math.round(($('main').getBoundingClientRect().top||61)+84),h=Math.max(300,innerHeight-t-16),ow=Math.round(innerWidth*.22),vw=Math.round(innerWidth*.27);
+ {const t=Math.round(($('main').getBoundingClientRect().top||61)+84),h=Math.max(300,innerHeight-t-16),ow=Math.round(innerWidth*.22),vw=visW();
   prefs.fw=prefs.fw||{};prefs.fw.study={open:false};prefs.fw.outline={x:0,y:t,w:ow,h,open:true};prefs.fw.visuals={x:innerWidth-74-8-vw,y:t-24,w:vw,h:h+24,open:true}}
  if(prefs.textLinks==null){prefs.textLinks=true;$('textLinksTog').checked=true}if(!prefs.pane)prefs.pane='page';savePrefs()}
 if(!prefs.layout){prefs.layout=prefs.nav||!ENTRY_TEXT?'both':'text';

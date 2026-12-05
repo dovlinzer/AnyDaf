@@ -216,16 +216,17 @@
   --dg-question:var(--vc-question,#D9636E);--dg-challenge:var(--vc-challenge,#D01F1F);--dg-answer:var(--vc-answer,#2E8B3A);
   --dg-amora:var(--vc-statement,#B7791F);--dg-rule:var(--vc-ruling,#3A4352)}
 .ado .ado-dhead{font:600 14px/1.35 var(--ado-sans);padding:0 2px 10px}
-.ado .ado-dbody{background:var(--ado-panel);border:1px solid var(--ado-line);border-radius:6px;padding:14px}
+.ado .ado-dbody{background:var(--ado-panel);border:1px solid var(--ado-line);border-radius:6px;padding:14px;
+  font-size:clamp(11px,2.7cqw,14px)}   /* shrinks with a narrow panel (14px at 520px wide, never under 11), so the columns hold before they stack */
 .ado .ado-dbody>.ado-dbox,.ado .ado-dbody>.ado-dnote,.ado .ado-dbody>.ado-dcol{max-width:600px;margin-inline:auto}
 .ado .ado-dbox{--c:var(--dg-amora);position:relative;border:1.5px solid var(--c);border-radius:9px;padding:8px 11px 9px;
-  background:color-mix(in srgb,var(--c) var(--dg-tint),var(--ado-panel));font-size:14px;line-height:1.45;min-width:0}
-.ado .ado-dkick{display:block;font:700 10.5px/1.4 var(--ado-sans);letter-spacing:.06em;text-transform:uppercase;color:var(--c);margin-bottom:2px}
+  background:color-mix(in srgb,var(--c) var(--dg-tint),var(--ado-panel));font-size:1em;line-height:1.45;min-width:0}
+.ado .ado-dkick{display:block;font:700 .75em/1.4 var(--ado-sans);letter-spacing:.06em;text-transform:uppercase;color:var(--c);margin-bottom:2px}
 .ado .ado-dkick:empty{display:none}
 .ado .ado-dwho{color:var(--ado-ink);letter-spacing:.03em}
 .ado .ado-dref{color:var(--ado-muted);font-weight:600;text-transform:none;letter-spacing:0}
-.ado .ado-dord{display:inline-block;min-width:1.5em;height:1.5em;line-height:1.5em;margin-inline-end:6px;border-radius:999px;text-align:center;letter-spacing:0;font-size:10px;color:var(--ado-muted);border:1px solid color-mix(in srgb,var(--ado-muted) 45%,transparent);vertical-align:1px}
-.ado .ado-dhe{display:block;font:500 16px/1.5 var(--ado-hebrew);text-align:right;margin-bottom:2px}
+.ado .ado-dord{display:inline-block;min-width:1.5em;height:1.5em;line-height:1.5em;margin-inline-end:6px;border-radius:999px;text-align:center;letter-spacing:0;font-size:.95em;color:var(--ado-muted);border:1px solid color-mix(in srgb,var(--ado-muted) 45%,transparent);vertical-align:1px}
+.ado .ado-dhe{display:block;font:500 1.143em/1.5 var(--ado-hebrew);text-align:right;margin-bottom:2px}
 .ado .ado-dtext{display:block}
 .ado .ado-dk-context{--c:var(--dg-ctx);border-color:transparent;background:color-mix(in srgb,var(--dg-ctx) 9%,var(--ado-panel))}
 .ado .ado-dk-mishnah{--c:var(--dg-mishnah)}.ado .ado-dk-baraita,.ado .ado-dk-position{--c:var(--dg-source)}.ado .ado-dk-proof{--c:var(--dg-answer)}
@@ -237,8 +238,8 @@
 .ado .ado-dmark{position:absolute;top:-9px;inset-inline-end:10px;width:19px;height:19px;border-radius:50%;display:grid;place-items:center;
   font:700 11.5px var(--ado-sans);color:var(--ado-panel)}
 .ado .ado-dmark-ok{background:var(--dg-answer)}.ado .ado-dmark-no{background:var(--dg-challenge)}
-.ado .ado-dassign{margin:6px 0 0;padding-inline-start:16px;font-size:13px}
-.ado .ado-dnote{border:1.5px dashed var(--ado-line);border-radius:9px;padding:7px 11px;color:var(--ado-muted);font-size:13.5px;margin-top:12px}
+.ado .ado-dassign{margin:6px 0 0;padding-inline-start:16px;font-size:.929em}
+.ado .ado-dnote{border:1.5px dashed var(--ado-line);border-radius:9px;padding:7px 11px;color:var(--ado-muted);font-size:.964em;margin-top:12px}
 .ado .ado-dnote .ado-dkick{color:var(--ado-muted)}
 .ado .ado-dstub{width:2px;height:16px;background:var(--ado-line);margin:0 auto;flex:none}
 .ado .ado-dred{background:var(--dg-challenge)}.ado .ado-dgreen{background:var(--dg-answer)}
@@ -250,11 +251,11 @@
 .ado .ado-dsplit::before{top:0}.ado .ado-djoin::after{bottom:0}
 .ado .ado-dsplit>.ado-dcol::before,.ado .ado-djoin>.ado-dcol::after{content:"";display:block;width:2px;height:16px;background:var(--ado-line);margin:-16px auto 0;flex:none}
 .ado .ado-djoin{padding-bottom:16px}.ado .ado-djoin>.ado-dcol::after{margin:0 auto -16px}
-.ado .ado-dend{align-self:center;font:700 10.5px var(--ado-sans);letter-spacing:.06em;text-transform:uppercase;color:var(--ado-muted);
+.ado .ado-dend{align-self:center;font:700 .75em var(--ado-sans);letter-spacing:.06em;text-transform:uppercase;color:var(--ado-muted);
   padding:3px 9px;border:1.5px solid var(--ado-line);border-radius:999px}
 .ado .ado-dend-no{color:var(--dg-challenge);border-color:var(--dg-challenge)}.ado .ado-dend-ok{color:var(--dg-answer);border-color:var(--dg-answer)}
-.ado .ado-dcase{font:600 11px/1.35 var(--ado-sans);letter-spacing:.06em;text-transform:uppercase;color:var(--ado-muted);text-align:center;margin:2px 0 0}
-.ado .ado-dout{--c:var(--dg-rule);border-radius:999px;padding:5px 12px;text-align:center;font-weight:600;font-size:13px;border:1.5px solid var(--c);
+.ado .ado-dcase{font:600 .786em/1.35 var(--ado-sans);letter-spacing:.06em;text-transform:uppercase;color:var(--ado-muted);text-align:center;margin:2px 0 0}
+.ado .ado-dout{--c:var(--dg-rule);border-radius:999px;padding:5px 12px;text-align:center;font-weight:600;font-size:.929em;border:1.5px solid var(--c);
   color:var(--c);background:color-mix(in srgb,var(--c) var(--dg-tint),var(--ado-panel))}
 .ado .ado-dtie{width:0;height:10px;border-inline-start:2px dotted color-mix(in srgb,var(--dg-rule) 55%,transparent);margin:0 auto;flex:none}
 .ado .ado-dfill{flex:1 1 auto;min-height:8px}
@@ -288,7 +289,7 @@
 .ado .ado-dlist>.ado-dcol{border-inline-start:2px solid var(--ado-line);padding-inline-start:10px}
 .ado .ado-dkey{margin:10px 2px 0;font:500 15px/1.5 var(--ado-serif)}
 .ado .ado-dkey b{font:600 10.5px var(--ado-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ado-muted);margin-inline-end:8px}
-@container (max-width:540px){
+@container (max-width:380px){
   .ado .ado-dvs{grid-template-columns:minmax(0,1fr)}.ado .ado-dvsm{height:30px}.ado .ado-dvsr,.ado .ado-dvsd{display:none}
   .ado .ado-dvsm::after{content:"↕";position:absolute;inset:0;display:grid;place-items:center;color:var(--dg-challenge);font-size:20px;line-height:1}
   .ado .ado-dcols{grid-template-columns:minmax(0,1fr);gap:12px}
