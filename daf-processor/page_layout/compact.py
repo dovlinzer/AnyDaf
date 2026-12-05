@@ -6,7 +6,7 @@ the full result in out/.
      "w": {Gemara label: [[y, h, x, w, i, x, w, i, ...], ...]},  its printed words, a row per
                                                   printed line: in ten-thousandths of the page, each
                                                   word's x and width and its place in the line
-                                                  (Wikisource's count, which matches Sefaria's)
+                                                  (Sefaria's count: `renumber` maps Wikisource's, where an abbreviation is one word)
      "c": [{who, on, boxes, dh, text, w}],        Rashi / Tosafot comments: the Gemara label each
                                                   glosses, its boxes, opening words, full text, words
      "rough": bool}
@@ -23,6 +23,41 @@ from . import fetch
 OUT = fetch.HERE / "out"     # page_layout.run's results (not imported from run, which needs numpy)
 
 COMMENTATORS = (("rashi", "Rashi"), ("tosafot", "Tosafot"))
+
+
+HWORD = re.compile(r"[\u05D0-\u05EA][\u05D0-\u05EA\u0591-\u05C7\"'\u05F3\u05F4]*")   # app.html's HWRE
+TEXT_NAMES = {"Rosh HaShanah": "Rosh Hashanah", "Ta’anit": "Taanit"}
+_TEXT = {}
+
+
+def _key(t):
+    return re.sub(r"[^\u05D0-\u05EA]", "", t)
+
+
+def sefaria_words(tractate, amud):
+    """{Gemara label: [Sefaria's words]} for the amud, from daf_text/ (empty when it isn't there)."""
+    name = TEXT_NAMES.get(tractate, tractate)
+    if name not in _TEXT:
+        p = fetch.HERE.parent / "daf_text" / f"{name}.json"
+        _TEXT[name] = json.loads(p.read_text(encoding="utf-8"))["amudim"] if p.exists() else {}
+    segs = (_TEXT[name].get(amud) or {}).get("segments") or []
+    return {f"{amud}.{x['n']}": HWORD.findall(x.get("he") or "") for x in segs}
+
+
+def renumber(printed, sef):
+    """{printed word number: Sefaria word number}. Words that match line up; in a stretch that doesn't
+    (an abbreviation against its written-out words), each printed word gets its share, in order."""
+    import difflib
+    ks = sorted(printed)
+    a, b = [_key(printed[k]) for k in ks], [_key(t) for t in sef]
+    out, pi, pj = {}, 0, 0
+    for i, j_, n in difflib.SequenceMatcher(None, a, b, autojunk=False).get_matching_blocks():
+        for k in range(pi, i):                # the unmatched stretch before this block
+            out[ks[k]] = pj + ((k - pi) * (j_ - pj)) // max(1, i - pi) if j_ > pj else max(0, pj - 1)
+        for k in range(n):
+            out[ks[i + k]] = j_ + k
+        pi, pj = i + n, j_ + n
+    return out
 
 
 def site_layout(tractate: str, amud: str) -> dict | None:
@@ -52,6 +87,21 @@ def site_layout(tractate: str, amud: str) -> dict | None:
                 r += [k4(b[0], W), k4(b[2], W), i]
             out.append(r)
         return out
+    # The printed words are numbered as Wikisource's text has them, where an abbreviation (ת"ש, דא"ר)
+    # is one word; Sefaria writes it out (תא שמע, דאמר רבי). Renumber them to Sefaria's words, which the
+    # site counts (phrase cards, word lookup).
+    sef = sefaria_words(tractate, amud)
+    printed = {}
+    for line in j.get("gemara") or []:
+        for w in line["words"]:
+            toks = w.get("toks") or []
+            if len(toks) == 1:
+                printed.setdefault(toks[0][0], {})[toks[0][1]] = w.get("text", "")
+    for ref in words:
+        if ref in printed and ref in sef:
+            m = renumber(printed[ref], sef[ref])
+            for wl in words[ref].values():
+                wl[:] = [(b, m.get(i, i)) for b, i in wl]
     gw = {ref: rows(ref) for ref in g if ref in words}
     # Full comment texts from Sefaria's Vilna edition (page_layout's own cache), for this amud and
     # the previous one, since a comment can run over from it; split at the dibbur ha'matchil.

@@ -242,6 +242,7 @@ daf's terms link to master entries from the start. Not built; awaiting the autho
 
 ## Research
 
+- [ ] **R2 layouts: renumbered word places.** `compact.renumber` (2026-12-05) maps printed words to Sefaria's word count; the site's own dafim have it, the R2 copies (dafim without an outline) don't until `upload_r2.py` runs, which waits on the layout-rerun review.
 - [ ] **Live-text daf image** (`daf-processor/page_layout/`, started 2026-09-24 from the author's POC):
       Sefaria text aligned to the apps' own Vilna scans by word widths (no OCR, no API cost,
       ~1 s/amud). Every word box carries its Sefaria ref, so a Gemara segment ('13a.4') or comment
