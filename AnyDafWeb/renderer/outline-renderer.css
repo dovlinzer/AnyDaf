@@ -316,18 +316,13 @@
 .ado .ado-dlist>.ado-dcol{border-inline-start:2px solid var(--ado-line);padding-inline-start:10px}
 .ado .ado-dkey{margin:10px 2px 0;font:500 15px/1.5 var(--ado-serif)}
 .ado .ado-dkey b{font:600 10.5px var(--ado-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ado-muted);margin-inline-end:8px}
-/* four or more columns in a narrow diagram: two rows of two, so the later columns use the room under the earlier ones */
-@container (max-width:700px){
-  .ado .ado-dn4,.ado .ado-dn5{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px;padding-top:0}
-  .ado .ado-dn4::before,.ado .ado-dn5::before,.ado .ado-dn4>.ado-dcol::before,.ado .ado-dn5>.ado-dcol::before{display:none}
-  .ado .ado-dn4>.ado-dcol,.ado .ado-dn5>.ado-dcol{border-top:2px solid var(--ado-line);padding-top:10px}
-}
-@container (max-width:500px){.ado .ado-dn3{grid-template-columns:minmax(0,1fr);gap:12px;padding:0}
-  .ado .ado-dn3::before,.ado .ado-dn3>.ado-dcol::before{display:none}.ado .ado-dn3>.ado-dcol{border-inline-start:2px solid var(--ado-line);padding-inline-start:10px}}
+/* columns never narrower than ~190px: a diagram with more columns than fit scrolls sideways, keeping them side by side */
+.ado .ado-dbody{overflow-x:auto}
+.ado .ado-dcols{min-width:calc(var(--n) * 190px + (var(--n) - 1) * 14px)}
 @container (max-width:380px){
   .ado .ado-dvs{grid-template-columns:minmax(0,1fr)}.ado .ado-dvsm{height:30px}.ado .ado-dvsr,.ado .ado-dvsd{display:none}
   .ado .ado-dvsm::after{content:"↕";position:absolute;inset:0;display:grid;place-items:center;color:var(--dg-challenge);font-size:20px;line-height:1}
-  .ado .ado-dcols{grid-template-columns:minmax(0,1fr);gap:12px}
+  .ado .ado-dcols{grid-template-columns:minmax(0,1fr);gap:12px;min-width:0}
   .ado .ado-dsplit,.ado .ado-djoin{padding:0}
   .ado .ado-dsplit::before,.ado .ado-djoin::after,.ado .ado-dsplit>.ado-dcol::before,.ado .ado-djoin>.ado-dcol::after{display:none}
   .ado .ado-dsplit>.ado-dcol,.ado .ado-djoin>.ado-dcol{border-inline-start:2px solid var(--ado-line);padding-inline-start:10px}
