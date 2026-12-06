@@ -3968,6 +3968,10 @@ body.helpleft #helpGrip{left:auto;right:-4px}
 .hmenu .hmsub{font:600 11px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);padding:10px 10px 3px;border-top:1px solid var(--line);margin-top:4px}
 .hmenu .hmwalks button{padding:5px 10px}
 .hmenu .hmwalks button b{font-weight:500}
+.hmenu a.hmabout{display:block;padding:7px 10px;border-radius:8px;text-decoration:none;color:var(--ink);font:14px/1.35 var(--sans);border-top:1px solid var(--line);margin-top:4px;border-top-left-radius:0;border-top-right-radius:0}
+.hmenu a.hmabout:hover,.hmenu a.hmabout:focus-visible{background:var(--grey-soft,#f0f0f3);outline:0}
+.hmenu a.hmabout b{display:block;font-weight:600;color:var(--blue)}
+.hmenu a.hmabout span{display:block;color:var(--muted);font-size:12.5px}
 .hmenu .hnew{padding:8px 10px;border-top:1px solid var(--line)}
 .hmenu .hnew b{color:var(--ink)}
 .hmenu .hnew .d{color:var(--muted);font-size:12px;margin-left:6px}
@@ -4130,7 +4134,8 @@ function menuMain(){const unseen=WHATSNEW.some(n=>!(prefs.newSeen||{})[n.id]);
  return `<button type="button" role="menuitem" data-m="guide"><b>User’s guide</b><span>Read about any part of the site</span></button>
  <button type="button" role="menuitem" data-m="tour"><b>Take the tour</b><span>Each part of the page, one at a time</span></button>
  <button type="button" role="menuitem" data-m="new"><b>What’s new${unseen?'<i class="hdot"></i>':''}</b><span>Recent features</span></button>
- <div class="hmsub">Walkthroughs: one feature, step by step</div><div class="hmwalks">${walkBtns()}</div>`}
+ <div class="hmsub">Walkthroughs: one feature, step by step</div><div class="hmwalks">${walkBtns()}</div>
+ <a class="hmabout" role="menuitem" href="https://www.yctorah.org/the-yct-difference/" target="_blank" rel="noopener"><b>About YCT</b><span>Yeshivat Chovevei Torah, which makes the Illustrated Talmud</span></a>`}
 function menuNew(){prefs.newSeen=Object.fromEntries(WHATSNEW.map(n=>[n.id,1]));savePrefs();updNew();
  return `<button type="button" data-m="back"><b>‹ Help</b></button>`+WHATSNEW.map(n=>`<div class="hnew"><b>${esc(n.t)}</b><span class="d">${esc(n.d)}</span><p>${esc(n.x)}</p>${n.walk?`<button type="button" data-walk="${n.walk}">Walk me through it</button>`:''}</div>`).join('')}
 function placeMenu(){const r=B.getBoundingClientRect();M.style.top=r.bottom+8+'px';M.style.right=Math.max(8,innerWidth-r.right)+'px'}
