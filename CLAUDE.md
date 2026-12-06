@@ -2049,7 +2049,19 @@ cold instance, 2–4 s after. Every chart, illustration and diagram has a downlo
 it): PNG (2x) or a one-page vector PDF from `api/pdf?only=...`, and for illustrations an SVG made in the browser
 with the sprite symbols it uses (`downloadSvg`). Test locally: `CHROME_PATH=<Chrome> PRINT_BASE=http://localhost:7830
 PRINT_PATH=/print.html` and call the handler from node (python's server has no clean URLs or functions).
-Not yet: Word and PowerPoint export; Hebrew wording in the print window.
+**Word and PowerPoint (same day):** the print window's Format switch (PDF / Word / PowerPoint, remembered in
+`prefs.print.fmt`) sends `fmt=docx|pptx`. The function loads the same print page, reads its content in order with
+`window.__model()` (print.html: blocks of text runs with bold, italic and color as shown, skipping whatever is
+hidden; charts as table cells; pictures and diagrams marked `data-shot` on the drawing / diagram body), photographs
+each picture and diagram at 2x, and builds the file with `prototype/lib/export-docx.js` (`docx`: real headings,
+bullets, charts as Word tables, Gemara as a two-column table, Hebrew paragraphs and tables right to left, logo in
+the header, page numbers) or `prototype/lib/export-pptx.js` (`pptxgenjs`, required as CommonJS: its ES build fails
+on Vercel; 16:9, a master with the logo, a slide per daf, outline sections split at ~1,000 characters a slide,
+charts as PowerPoint tables (autoPage), each picture and diagram on its own slide, a question to a slide, answers at
+the end; no Gemara text on slides). The build copies `prototype/lib/` to the site. Measured live: Word for one daf
+with everything 12 s; PowerPoint for three dafim (143 slides) 27 s; the function's limit is 60 s. Checked with
+Quick Look previews (`qlmanage -p -o DIR file`), not in PowerPoint itself.
+Not yet: diagrams as editable PowerPoint shapes (they're images); Hebrew wording in the print window.
 
 #### Session history
 `AnyDafWeb/SESSION_LOG.md` is a dated index of the long Sept–Dec 2026 build session ("iTalmud web build"): topics, decisions, and which CLAUDE.md section records each. New features go in their own sessions, named for the topic.

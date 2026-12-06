@@ -190,4 +190,69 @@ try{
 }catch(e){doc.innerHTML=`<p class="none">Couldn't prepare this: ${esc(e.message)}</p>`;window.__error=e.message}
 window.__ready=true;
 })();
+// For Word and PowerPoint (api/pdf.js fmt=docx|pptx): the page's content in reading order, as blocks of text
+// runs (bold, italic, color as shown) plus charts as tables; pictures and diagrams are marked data-shot=N for the
+// server to photograph. Hidden things (another detail level, shiur insights off) are skipped, as on paper.
+window.__model=function(){
+ const out=[];let shot=0;
+ const hidden=el=>{const s=getComputedStyle(el);return s.display==='none'||s.visibility==='hidden'};
+ const hex=c=>{const m=c.match(/\d+(\.\d+)?/g);if(!m)return null;const [r,g,b]=m.map(Number);
+  if(r<70&&g<70&&b<90)return null;return [r,g,b].map(x=>Math.round(x).toString(16).padStart(2,'0')).join('').toUpperCase()};
+ const SKIP='.ado-badges,svg,button:not(.ado-term):not(.ado-sage),.ado-amud,.ado-flag,.ado-dlbtn,.dlbtn,.ado-keyl,script,style';
+ function runs(el,skip){const rs=[];
+  (function go(n){if(n.nodeType===3){let t=n.nodeValue.replace(/\s+/g,' ');if(!t)return;
+    const p=n.parentElement,s=getComputedStyle(p);const r={t,b:+s.fontWeight>=600||undefined,i:s.fontStyle==='italic'||undefined,c:hex(s.color)||undefined};
+    const l=rs[rs.length-1];if(l&&l.b===r.b&&l.i===r.i&&l.c===r.c)l.t+=t;else rs.push(r);return}
+   if(n.nodeType!==1||n.matches(SKIP+(skip?','+skip:''))||hidden(n))return;
+   if(n.tagName==='BR'){rs.push({t:'\n'});return}
+   n.childNodes.forEach(go)})(el);
+  if(rs.length){rs[0].t=rs[0].t.replace(/^\s+/,'');rs[rs.length-1].t=rs[rs.length-1].t.replace(/\s+$/,'')}
+  return rs.filter(r=>r.t)}
+ const text=el=>el?runs(el).map(r=>r.t).join(''):'';
+ const amudOf=el=>{const a=el&&el.querySelector('.ado-amud');return a?a.textContent.trim():''};
+ function walk(el){
+  if(el.nodeType!==1||hidden(el))return;
+  if(el.matches('header.cover'))return;
+  if(el.matches('.daf')){const h1=el.querySelector(':scope>h1');
+   out.push({t:'daf',title:(h1.childNodes[0]||{}).textContent||'',he:text(h1.querySelector('.he')),rtl:el.dir==='rtl'});
+   [...el.children].forEach(c=>{if(!c.matches('h1'))walk(c)});return}
+  if(el.matches('p.sum')){out.push({t:'sum',r:runs(el)});return}
+  if(el.matches('h2.part')){out.push({t:'part',text:text(el)});return}
+  if(el.matches('.ado-amudline,.gem .ab')){out.push({t:'amud',text:text(el)});return}
+  if(el.matches('.ado-head')){const sec=el.closest('.ado-node,.ado-vsec');const m=sec&&sec.className.match(/ado-l(\d)/);
+   out.push({t:'h',lv:m?+m[1]:3,r:runs(el.querySelector('.ado-t')||el),amud:amudOf(el)});return}
+  if(el.matches('.ado-vpath')){out.push({t:'path',r:runs(el)});return}
+  if(el.matches('.ado-gist')){out.push({t:'gist',r:runs(el)});return}
+  if(el.matches('.ado-cont,.ado-cnote,.credit')){out.push({t:'note',r:runs(el)});return}
+  if(el.matches('.ado-chartw')){const tb=el.querySelector('table');if(!tb)return;
+   const cap=tb.querySelector('caption');
+   const rows=[...tb.querySelectorAll('tr')].map(tr=>[...tr.children].map(c=>({r:runs(c),h:c.tagName==='TH'})));
+   out.push({t:'table',num:text(cap&&cap.querySelector('.ado-num')),title:cap?text(cap).replace(text(cap.querySelector('.ado-num')),'').trim():'',rows});
+   el.querySelectorAll('.ado-cnote').forEach(n=>out.push({t:'note',r:runs(n)}));return}
+  if(el.matches('.ado-ill,.ado-diagram')){(el.querySelector('.ado-art,.ado-dbody')||el).dataset.shot=String(++shot);
+   const num=text(el.querySelector('.ado-num'));
+   const title=el.matches('.ado-ill')?text(el.querySelector('.ado-ihead')).replace(num,'').trim():text(el.querySelector('.ado-dtitle')).replace(num,'').trim();
+   out.push({t:'img',shot,kind:el.matches('.ado-ill')?'ill':'diagram',num,title,cap:el.matches('.ado-ill')?runs(el.querySelector('figcaption')||document.createElement('i')):[]});return}
+  if(el.matches('li')&&el.closest('.ado')&&!el.closest('ol.quiz')){
+   out.push({t:'li',r:runs(el,'ul,ol'),shiur:el.matches('.ado-shiur')||undefined,lv:el.parentElement.closest('li')?1:0});
+   el.querySelectorAll(':scope>ul>li,:scope>ol>li').forEach(walk);return}
+  if(el.matches('.ado-sum h3,.ado-sumsec>h3')){out.push({t:'h',lv:4,r:runs(el)});return}
+  if(el.matches('.ado-debq')){out.push({t:'gist',r:runs(el)});return}
+  if(el.matches('.ado-debo,.ado-see')){out.push({t:'note',r:runs(el)});return}
+  if(el.matches('dl.terms,dl.ado-sumterms')){const dts=[...el.querySelectorAll('dt')];
+   dts.forEach(dt=>{const dd=dt.nextElementSibling;out.push({t:'term',r:runs(dt),d:dd?runs(dd,'.od'):[],od:dd&&dd.querySelector('.od')?runs(dd.querySelector('.od')):[]})});return}
+  if(el.matches('.gem .ln')){out.push({t:'gem',he:text(el.querySelector('.he')),en:runs(el.querySelector('.en')||document.createElement('i')),rtlEn:!!(el.querySelector('.en[dir=rtl]'))});return}
+  if(el.matches('ol.quiz')){let n=+el.getAttribute('start')||1;
+   el.querySelectorAll(':scope>li').forEach(li=>{out.push({t:'q',n:n++,r:runs(li,'ol'),opts:[...li.querySelectorAll('ol>li')].map(o=>runs(o))})});return}
+  if(el.matches('.answers')){out.push({t:'part',text:text(el.querySelector('h2')),answers:true});
+   el.querySelectorAll('ol>li').forEach(li=>out.push({t:'ans',n:+li.getAttribute('value'),r:runs(li)}));return}
+  if(el.matches('p')){const r=runs(el);if(r.length)out.push({t:'p',r});return}
+  if(el.matches('h3,h4')){out.push({t:'h',lv:4,r:runs(el)});return}
+  [...el.children].forEach(walk);
+ }
+ walk(document.getElementById('doc'));
+ const cover=document.querySelector('header.cover');
+ return {title:document.title,what:cover?text(cover.querySelector('.bs')):'',parts:cover?(cover.querySelector('.bw').childNodes[0]||{}).textContent||'':'',blocks:out,shots:shot};
+};
+
 </script>

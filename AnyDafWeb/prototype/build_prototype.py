@@ -772,6 +772,9 @@ def main():
     for f in (HERE / "api").glob("*.js"):
         (out / "api" / f.name).write_text(f.read_text(encoding="utf-8"), encoding="utf-8")
     # Print / export (api/pdf.js): its packages, and the print page it opens in a headless browser
+    (out / "lib").mkdir(exist_ok=True)            # api/pdf.js's Word and PowerPoint builders
+    for f in (HERE / "lib").glob("*.js"):
+        (out / "lib" / f.name).write_text(f.read_text(encoding="utf-8"), encoding="utf-8")
     (out / "package.json").write_text((HERE / "site-package.json").read_text(encoding="utf-8"), encoding="utf-8")
     ph = (HERE / "print.html").read_text(encoding="utf-8")
     ph = (ph.replace("__RENDERER_CSS__", (r / "outline-renderer.css").read_text(encoding="utf-8"))

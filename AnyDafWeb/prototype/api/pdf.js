@@ -5,7 +5,8 @@
 //
 // Query: k=key[,key,key] (data files, at most 3), amud=11a, inc=outline,charts,ills,diagrams,summary,
 // terms,gemara,quiz, level=1..3, shiur=0|1, paper=letter|a4, orient=portrait|landscape,
-// fmt=pdf|png, only=charts:2 (one visual), name=file name.
+// fmt=pdf|png|docx|pptx (Word and PowerPoint: lib/export-docx.js, lib/export-pptx.js), only=charts:2
+// (one visual, png or pdf), name=file name.
 // Locally (tests): CHROME_PATH=<a Chrome binary> PRINT_BASE=http://localhost:7830 PRINT_PATH=/print.html
 const KINDS = new Set(["outline", "charts", "ills", "diagrams", "summary", "terms", "gemara", "quiz"]);
 
@@ -47,7 +48,7 @@ module.exports = async (req, res) => {
   const inc = String(q.inc || "outline,charts,ills,diagrams,summary").split(",").filter((x) => KINDS.has(x));
   const amud = /^\d{1,3}[ab]$/.test(String(q.amud || "")) ? String(q.amud) : "";
   const only = /^(charts|ills|diagrams):\d{1,3}$/.test(String(q.only || "")) ? String(q.only) : "";
-  const fmt = q.fmt === "png" ? "png" : "pdf";
+  const fmt = ["png", "docx", "pptx"].includes(q.fmt) ? q.fmt : "pdf";
   const paper = q.paper === "a4" ? "A4" : "Letter";
   const landscape = q.orient === "landscape";
   const level = Math.min(3, Math.max(1, parseInt(q.level, 10) || 2));
@@ -64,7 +65,7 @@ module.exports = async (req, res) => {
   try {
     const b = await browser();
     page = await b.newPage();
-    await page.setViewport({ width: only ? 1500 : (landscape ? 1100 : 816), height: 1000, deviceScaleFactor: fmt === "png" ? 2 : 1 });
+    await page.setViewport({ width: only ? 1500 : (fmt === "pptx" || landscape ? 1100 : 816), height: 1000, deviceScaleFactor: fmt === "pdf" ? 1 : 2 });
     await page.goto(url, { waitUntil: "networkidle0", timeout: 30000 });
     await page.waitForFunction("window.__ready === true", { timeout: 30000 });
     const err = await page.evaluate("window.__error || ''");
@@ -73,7 +74,28 @@ module.exports = async (req, res) => {
       return;
     }
     let body, type;
-    if (only) {
+    if (!only && (fmt === "docx" || fmt === "pptx")) {
+      // Word / PowerPoint: the page's content in order (print.html window.__model), with each picture and
+      // diagram photographed at twice the size; charts go in as real tables
+      const model = await page.evaluate("window.__model()");
+      const shots = {};
+      for (const b of model.blocks) {
+        if (b.t !== "img") continue;
+        const el = await page.$(`[data-shot="${b.shot}"]`);
+        const box = el && await el.boundingBox();
+        if (!box) continue;
+        shots[b.shot] = { data: Buffer.from(await el.screenshot({ type: "png" })), w: box.width, h: box.height };
+      }
+      const logoUrl = await logo(base);
+      const logoBuf = logoUrl ? Buffer.from(logoUrl.split(",")[1], "base64") : null;
+      if (fmt === "docx") {
+        body = await require("../lib/export-docx.js")(model, shots, { paper, landscape, logo: logoBuf });
+        type = "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+      } else {
+        body = await require("../lib/export-pptx.js")(model, shots, { logo: logoBuf });
+        type = "application/vnd.openxmlformats-officedocument.presentationml.presentation";
+      }
+    } else if (only) {
       const el = await page.$("#visual");
       const box = await el.boundingBox();
       if (fmt === "png") {
