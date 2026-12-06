@@ -413,16 +413,33 @@
     const chain = (bs, opts = []) => bs.map((b, i) => (i ? stub(b) : "") + box(b, opts[i] || {})).join("");
     const cols = (items, cls) => items.length === 1 ? `<div class="ado-dcol">${items[0]}</div>`
       : `<div class="ado-dcols ${cls}" style="--n:${items.length}">${items.map((x) => `<div class="ado-dcol">${x}</div>`).join("")}</div>`;
+    // a column as a thread: the head box (an answer, a position), and under it, indented, what is aimed at it; a
+    // reply to one of those (a deflection of a proof, a defense against a challenge, an answer to a question)
+    // sits indented again under the box it answers. Worked out from the kinds: a deflection answers the
+    // nearest proof above it, a defense or an answer the nearest challenge or question; the rest aim at the head.
+    const thread = (bs, opts) => {
+      const nodes = bs.map((b, i) => ({ b, i, kids: [] }));
+      const back = (i, kinds) => { for (let j = i - 1; j >= 1; j--) if (kinds.includes(kindOf(bs[j]))) return nodes[j]; return null; };
+      for (let i = 1; i < bs.length; i++) {
+        const k = kindOf(bs[i]);
+        const par = k === "deflection" ? back(i, ["proof"]) : k === "defense" || k === "answer" ? back(i, ["challenge", "question"]) : null;
+        (par || nodes[0]).kids.push(nodes[i]);
+      }
+      const tone = (b) => { const k = kindOf(b); return ["challenge", "refuted", "deflection", "clash"].includes(k) ? " ado-dt-red" : ["answer", "defense", "proof"].includes(k) ? " ado-dt-green" : ""; };
+      const render = (n) => box(n.b, opts[n.i] || {}) + (n.kids.length
+        ? `<div class="ado-dkids">${n.kids.map((c) => `<div class="ado-dkid${tone(c.b)}">${render(c)}</div>`).join("")}</div>` : "");
+      return render(nodes[0]);
+    };
     // one attempt: its answer, then the challenges and defenses on it, and how it ends
     const tryCol = (t) => {
       const bs = [t.answer, ...(t.steps || [])].filter(Boolean);
       const out = t.outcome || "stands";
-      const opts = bs.map((_, i) => (i === bs.length - 1 && out === "stands") ? { mark: "ok" } : {});
+      const opts = bs.map((_, i) => (i === 0 && out === "stands") ? { mark: "ok" } : {});   // the answer that stands carries the ✓
       // a rejected answer is still an answer (or an assumption): "Answer · Rejected"
       if (out === "rejected") opts[0] = { ...opts[0], rej: true, mark: "no", label: `${D[kindOf(bs[0])] || D.answer} · <span class="ado-drejw">${D.rejected}</span>` };
       const end = out === "rejected" ? `${stub({ kind: "challenge" })}<span class="ado-dend ado-dend-no">${D.dead}</span>`
         : out === "open" ? `${stub()}<span class="ado-dend">${D.open}</span>` : "";
-      return chain(bs, opts) + end;
+      return thread(bs, opts) + end;
     };
     // a proposed shape's tree: one child continues the chain, two or three sit side by side, more stack as a list
     const tree = (nodes) => {
@@ -475,7 +492,7 @@
             : out === "open" ? `${stub()}<span class="ado-dend">${D.open}</span>` : "";
           // a statement or an answer tested on its own (one column) keeps its own label; its color still says who holds it
           const pk = (p.position || {}).kind, own = pk && pk !== "position" && D[pk];
-          return box({ ...p.position, kind: "position" }, own ? { label: D[pk] } : {}) + (steps.length ? stub(steps[0]) + chain(steps) : "") + end;
+          return thread([{ ...p.position, kind: "position" }, ...steps], [own ? { label: D[pk] } : {}]) + end;
         };
         body = (d.source ? box(d.source) + stub() : "") + cols((d.positions || []).map(col), "ado-dsplit");
         break;

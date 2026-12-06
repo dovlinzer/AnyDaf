@@ -252,6 +252,12 @@
 .ado .ado-dnote{border:1.5px dashed var(--ado-line);border-radius:9px;padding:7px 11px;color:var(--ado-muted);font-size:.964em;margin-top:12px}
 .ado .ado-dnote .ado-dkick{color:var(--ado-muted)}
 .ado .ado-dstub{width:2px;height:16px;background:var(--ado-line);margin:0 auto;flex:none}
+.ado .ado-dkids{display:flex;flex-direction:column;gap:9px;margin-top:9px;margin-inline-start:12px}
+.ado .ado-dkid{position:relative;padding-inline-start:16px;--sp:color-mix(in srgb,var(--ado-muted) 55%,transparent)}
+.ado .ado-dkid::before{content:"";position:absolute;inset-inline-start:0;top:-9px;bottom:-9px;border-inline-start:2px solid var(--sp)}
+.ado .ado-dkid:last-child::before{bottom:auto;height:calc(19px + .5em)}
+.ado .ado-dkid::after{content:"";position:absolute;inset-inline-start:0;top:calc(10px + .5em);width:16px;border-top:2px solid var(--tc,var(--sp))}
+.ado .ado-dt-red{--tc:var(--dg-challenge)}.ado .ado-dt-green{--tc:var(--dg-answer)}
 .ado .ado-dred{background:var(--dg-challenge)}.ado .ado-dgreen{background:var(--dg-answer)}
 .ado .ado-dcols{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:14px;position:relative}
 .ado .ado-dcol{display:flex;flex-direction:column;min-width:0}
