@@ -1,0 +1,10 @@
+{
+  "name": "anydaf-outlines-site",
+  "private": true,
+  "description": "Written into the site by build_prototype.py: the server functions' packages (api/pdf.js)",
+  "engines": { "node": "22.x" },
+  "dependencies": {
+    "@sparticuz/chromium": "^158.0.0",
+    "puppeteer-core": "^26.0.0"
+  }
+}

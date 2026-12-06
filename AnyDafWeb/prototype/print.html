@@ -1,0 +1,193 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Illustrated Talmud</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Public+Sans:wght@400;500;600&family=Frank+Ruhl+Libre:wght@400;500;700&family=Assistant:wght@400;600;700&display=swap">
+<!-- The paper version of one to three dafim (or one amud), for api/pdf.js to turn into a PDF in a
+     headless browser on the server; the running header, footer and page size come from there.
+     Query: k=key,key (data files), amud=11a, inc=outline,charts,ills,diagrams,summary,terms,gemara,quiz,
+     level=1..3, shiur=0|1, only=charts:2 (one visual, for the image downloads). Sets window.__ready. -->
+<style>
+:root{--panel:#fff;--ink:#1A1F2E;--muted:#5B6478;--line:#DCE0EA;--blue:#1B3A8A;--teal:#2C6A6E;--amber:#9A6212;--amber-soft:#FBF1DF;--grey-soft:#EEF0F4;--link:#6B4FA0;--term:#E4EAF8;--l2:#3A62A8;
+--serif:"Newsreader",Georgia,"Times New Roman",serif;--sans:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--hebrew:"Frank Ruhl Libre","Times New Roman",serif;color-scheme:light}
+__RENDERER_CSS__
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:#fff;color:var(--ink);font:11pt/1.5 var(--sans)}
+[hidden]{display:none!important}
+img{max-width:100%}
+.doc{max-width:none}
+/* page 1: the brand and what this is */
+.cover{display:flex;align-items:center;gap:14px;border-bottom:2px solid var(--blue);padding-bottom:10px;margin-bottom:18px}
+.cover img{height:46px;width:auto}
+.cover .bt{font:600 20pt/1.1 var(--serif);color:var(--blue)}
+.cover .bs{font:500 11pt/1.3 var(--sans);color:var(--muted);margin-top:3px}
+.cover .bw{margin-inline-start:auto;text-align:end;font:500 9pt/1.4 var(--sans);color:var(--muted)}
+.daf+.daf{break-before:page}
+.daf>h1{font:600 18pt/1.2 var(--serif);color:var(--ink);margin:0 0 4px}
+.daf>h1 .he{font-family:var(--hebrew);font-weight:500;color:var(--muted);margin-inline-start:10px}
+.sum{font:12pt/1.5 var(--serif);margin:0 0 14px;color:var(--ink)}
+.sum b{font-family:var(--sans);font-size:10pt;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+h2.part{font:600 13pt/1.3 var(--sans);color:var(--teal);border-bottom:1px solid var(--line);padding-bottom:3px;margin:22px 0 10px;break-after:avoid}
+.none{color:var(--muted);font-style:italic}
+/* the outline on paper: everything open, no buttons */
+.ado{font-size:10.5pt}
+.ado .ado-fold,.ado .ado-foldbar,.ado .ado-ret,.ado .ado-sumtog,.ado .ado-flag,.ado .ado-dscr,.ado .ado-glance,.ado .ado-vmk,.ado .ado-dall,.dlbtn{display:none!important}
+.ado .ado-body,.ado .ado-sumbody{display:block!important}
+.ado .ado-term,.ado .ado-sage{all:unset;font:inherit;color:inherit}
+.ado .ado-term{font-style:italic}
+.ado .ado-chart,.ado .ado-art,.ado .ado-dbody{overflow:visible!important}
+.ado .ado-chartw,.ado .ado-ill,.ado .ado-diagram{break-inside:avoid}
+.ado .ado-head{break-after:avoid}
+.ado li,.ado .ado-gist{break-inside:avoid}
+.ado.hide-charts .ado-chartw,.ado.hide-ills .ado-ill,.ado.hide-diagrams .ado-diagram{display:none!important}
+.ado .ado-sum{border:0;padding:0;margin-top:0}
+/* key terms, Gemara, quiz */
+dl.terms{margin:0}
+dl.terms dt{font-weight:600;margin-top:8px;break-after:avoid}
+dl.terms dt .h{font-family:var(--hebrew);font-weight:500;color:var(--muted);margin-inline-start:8px}
+dl.terms dd{margin:2px 0 0;break-inside:avoid}
+dl.terms dd .od{color:var(--muted);font-size:10pt;margin-top:2px}
+.gem .ln{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:6px 0;border-top:1px solid var(--grey-soft);break-inside:avoid}
+.gem .ln .he{font:13pt/1.6 var(--hebrew);direction:rtl;text-align:right;margin:0}
+.gem .ln .en{margin:0;color:#3a3f4c}
+.gem .ln .en b,.gem .ln .en strong{color:var(--ink)}
+.gem .ab{font:600 10pt var(--sans);color:var(--muted);margin:12px 0 2px}
+.gem.solo .ln{grid-template-columns:1fr}
+.credit{font-size:8.5pt;color:var(--muted);margin-top:8px}
+ol.quiz{padding-inline-start:22px}
+ol.quiz>li{margin:0 0 12px;break-inside:avoid}
+ol.quiz ol{list-style:upper-alpha;margin:4px 0 0;padding-inline-start:22px}
+ol.quiz ol li{margin:1px 0}
+.answers{break-before:page}
+.answers li{margin:0 0 6px;break-inside:avoid}
+/* [dir=rtl] blocks: Hebrew outlines */
+.daf[dir=rtl]{font-family:var(--hebrew)}
+/* one visual alone, for an image download */
+body.single{padding:16px;width:max-content;max-width:1400px}
+body.single .ado{width:max-content;max-width:1400px}
+body.single .ado .ado-chartw,body.single .ado .ado-ill,body.single .ado .ado-diagram{margin:0}
+body.single .ado .ado-ill{width:760px}
+/* a diagram sizes itself to its container (container query), so it gets a set width; a wide one gets more */
+body.single .ado .ado-diagram{width:980px}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">__SPRITE__</svg>
+<div class="doc" id="doc"><p class="none">Preparing…</p></div>
+<script>
+__RENDERER_JS__
+</script>
+<script>
+(async function(){
+const Q=new URLSearchParams(location.search);
+const $=id=>document.getElementById(id);
+const {md,esc}=AnyDafOutline;
+const keys=(Q.get('k')||'').split(',').filter(k=>/^[a-z0-9_]+$/i.test(k)).slice(0,3);
+const amud=/^\d{1,3}[ab]$/.test(Q.get('amud')||'')?Q.get('amud'):null;
+const inc=new Set((Q.get('inc')||'outline,charts,ills,diagrams,summary').split(','));
+const level=Math.min(3,Math.max(1,+Q.get('level')||2));
+const withShiur=Q.get('shiur')!=='0';
+const only=(Q.get('only')||'').match(/^(charts|ills|diagrams):(\d+)$/);
+const doc=$('doc');
+const plain=t=>String(t||'').replace(/ \([^)]*\)$/,'');
+const W={en:{terms:'Key terms',gem:'The Gemara',quiz:'Quiz',ans:'Answers',noout:'There is no outline for this daf yet.',vis:'Charts, illustrations and diagrams',novis:'No charts, illustrations or diagrams here.',on:'On this daf',amud:'Amud',sum:'Discussion of'},
+ he:{terms:'מונחי מפתח',gem:'הגמרא',quiz:'שאלות לחזרה',ans:'תשובות',noout:'לדף זה עדיין אין מתווה.',vis:'טבלאות, איורים ותרשימים',novis:'אין כאן טבלאות, איורים או תרשימים.',on:'בדף זה',amud:'עמוד',sum:'דיון ב'}};
+// A section stays when its lines touch the amud; its children are filtered the same way. A section with no
+// lines of its own stays when its parent does.
+function forAmud(outline,order,am){
+ const own=Object.entries(order).filter(([l])=>l.split('.')[0]===am).map(([,i])=>i);
+ if(!own.length)return outline;
+ const lo=Math.min(...own),hi=Math.max(...own);
+ const cut=ns=>(ns||[]).map(n=>{const t=n.text||{},a=order[t.from],b=order[t.to];
+   const has=a!=null&&b!=null,hit=has&&a<=hi&&b>=lo;const kids=cut(n.children);
+   if(hit||(!has&&kids.length)||kids.length)return {...n,children:kids};return null}).filter(Boolean);
+ return {...outline,sections:cut(outline.sections),daf_summary:null};
+}
+// a fixed shuffle per question, so the right answer (always first in the data) isn't always A
+function shuffled(opts,seed){const a=opts.map((o,i)=>({o,i}));let s=seed*9301+49297;
+ for(let i=a.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const answers=[];let qn=0;
+function renderDaf(d,host){
+ const he=!!(d.outline&&d.outline.lang==='he'),w=he?W.he:W.en;
+ const sec=document.createElement('section');sec.className='daf';if(he){sec.dir='rtl';sec.lang='he'}
+ const dafNo=parseInt(String(d.base||d.key).match(/(\d+)b?$/)[1]);
+ const ownAm=(d.amudim||[]).filter(a=>parseInt(a)===dafNo);
+ const am=amud&&ownAm.includes(amud)?amud:null;
+ const title=plain(d.title).replace(/ \((?:no shiur)\)$/,'')+(am?am.slice(-1):'');
+ const heName=d.tractateHe&&d.amudHe?`${d.tractateHe} ${am?d.amudHe[am]:(d.amudHe[ownAm[0]]||'').replace(/[.:]$/,'')}`:'';
+ let h=`<h1>${esc(title)}${heName?`<span class="he" lang="he">${esc(heName)}</span>`:''}</h1>`;
+ const sm=!am&&inc.has('summary')&&((d.outline&&d.outline.daf_summary&&d.outline.daf_summary.summary)||d.summary||'');
+ if(sm)h+=`<p class="sum">${md(sm).replace(/^(Discussions? of:)/,'<b>$1</b>')}</p>`;
+ sec.innerHTML=h;host.appendChild(sec);
+ const vk=['charts','ills','diagrams'].filter(k=>inc.has(k));
+ if(d.outline&&(inc.has('outline')||vk.length)){
+  const outline=am?forAmud(d.outline,d.order,am):d.outline;
+  const terms=(d.keyTerms||[]).filter(t=>!t.more);
+  const box=document.createElement('div');box.dataset.level=String(level);
+  if(!withShiur)box.dataset.noShiur='';
+  AnyDafOutline.render(box,{outline,keyTerms:terms,sages:d.sages||[],glance:false,collapsible:false});
+  box.querySelectorAll('.ado-sumbody').forEach(x=>x.hidden=false);
+  if(!inc.has('summary')||am)box.querySelectorAll('.ado-sum').forEach(x=>x.remove());
+  if(inc.has('outline')){
+   ['charts','ills','diagrams'].forEach(k=>box.classList.toggle('hide-'+k,!inc.has(k)));
+   sec.appendChild(box);
+  }else{
+   const hold=document.createElement('div');hold.style.display='none';hold.appendChild(box);sec.appendChild(hold);
+   const v=document.createElement('div');sec.insertAdjacentHTML('beforeend',`<h2 class="part">${w.vis}</h2>`);sec.appendChild(v);
+   AnyDafOutline.visuals(v,box,{kinds:vk,lang:outline.lang,empty:w.novis});hold.remove();
+  }
+ }else if(inc.has('outline')||vk.length){sec.insertAdjacentHTML('beforeend',`<p class="none">${w.noout}</p>`)}
+ if(inc.has('terms')){const terms=(d.keyTerms||[]).filter(t=>!t.more);
+  if(terms.length)sec.insertAdjacentHTML('beforeend',`<h2 class="part">${w.terms}</h2><dl class="terms">${terms.map(t=>
+   `<dt><i>${esc(t.term)}</i>${t.hebrew?`<span class="h" lang="he">${esc(t.hebrew)}</span>`:''}</dt><dd>${md(t.definition||'')}${t.on_this_daf?`<div class="od"><b>${w.on}:</b> ${md(t.on_this_daf)}</div>`:''}</dd>`).join('')}</dl>`)}
+ if(inc.has('gemara')){
+  const lines=(d.items||[]).filter(it=>!it.ctx&&(am?it.l.split('.')[0]===am:ownAm.includes(it.l.split('.')[0])));
+  let last='',g='';
+  for(const it of lines){const a=it.l.split('.')[0];if(a!==last){g+=`<p class="ab">${esc(he?(d.amudHe||{})[a]||a:`${w.amud} ${a}`)}</p>`;last=a}
+   const tx=he?(it.hx||''):(it.en||'');
+   g+=`<div class="ln"><p class="he" lang="he">${esc(it.he||'')}</p>${tx?`<p class="en"${he?' dir="rtl" lang="he"':''}>${md(tx)}</p>`:''}</div>`}
+  if(g)sec.insertAdjacentHTML('beforeend',`<h2 class="part">${w.gem}</h2><div class="gem">${g}</div><p class="credit">${he?'הביאור: ביאור הרב שטיינזלץ, מהדורת ויליאם דוידסון, ספריא (CC BY-NC).':'Hebrew and English: The William Davidson Talmud, Sefaria (CC BY-NC).'}</p>`)}
+ if(inc.has('quiz')&&(d.quiz||[]).length){
+  const qs=d.quiz.filter(q=>!am||!q.line||q.line.split('.')[0]===am);
+  if(qs.length){const start=qn+1;
+   sec.insertAdjacentHTML('beforeend',`<h2 class="part">${w.quiz}</h2><ol class="quiz" start="${start}">${qs.map(q=>{qn++;
+    const o=shuffled(q.options||[],qn);const right=o.findIndex(x=>x.i===0);
+    answers.push({n:qn,letter:String.fromCharCode(65+right),text:q.options[0],why:q.why,he});
+    return `<li>${md(q.q)}<ol>${o.map(x=>`<li>${md(x.o)}</li>`).join('')}</ol></li>`}).join('')}</ol>`)}}
+ return sec;
+}
+// Diagrams on paper: no sideways scrolling, so a diagram wider than the page is shrunk to fit.
+function fitWide(root){
+ root.querySelectorAll('.ado-diagram,.ado-chartw').forEach(f=>{const inner=f.querySelector('.ado-dbody,.ado-chart')||f;
+  const full=inner.scrollWidth,room=f.clientWidth;if(full>room+2&&room>0)inner.style.zoom=String(room/full)})}
+try{
+ const data=await Promise.all(keys.map(k=>fetch(`data/${k}.json`).then(r=>{if(!r.ok)throw new Error(k+': '+r.status);return r.json()})));
+ if(!data.length)throw new Error('No daf chosen');
+ doc.innerHTML='';
+ if(only){
+  document.body.classList.add('single');
+  const d=data[0],box=document.createElement('div');box.dataset.level='3';
+  AnyDafOutline.render(box,{outline:d.outline,keyTerms:(d.keyTerms||[]).filter(t=>!t.more),sages:d.sages||[],glance:false,collapsible:false});
+  const el=box.querySelectorAll(AnyDafOutline.VIS[only[1]])[+only[2]];
+  if(!el)throw new Error('No such visual');
+  const wrap=document.createElement('div');wrap.className='ado';wrap.dir=box.dir||'ltr';wrap.id='visual';wrap.appendChild(el);doc.appendChild(wrap);
+  if(el.matches('.ado-diagram')){const b=el.querySelector('.ado-dbody');if(b&&b.scrollWidth>b.clientWidth+2)el.style.width=Math.min(1400,980+b.scrollWidth-b.clientWidth)+'px'}
+  document.title=(plain(d.title)+' '+(el.querySelector('.ado-num')||{}).textContent||'').trim();
+ }else{
+  const first=data[0],lastD=data[data.length-1],n0=parseInt(String(first.base||first.key).match(/(\d+)b?$/)[1]),n1=parseInt(String(lastD.base||lastD.key).match(/(\d+)b?$/)[1]);
+  const what=amud&&data.length===1?`${first.tractate} ${amud}`:data.length>1?`${first.tractate} ${n0}–${n1}`:plain(first.title);
+  const parts=[inc.has('outline')&&'Outline',inc.has('charts')&&'Charts',inc.has('ills')&&'Illustrations',inc.has('diagrams')&&'Diagrams',inc.has('gemara')&&'Gemara',inc.has('terms')&&'Key terms',inc.has('quiz')&&'Quiz'].filter(Boolean);
+  doc.insertAdjacentHTML('beforeend',`<header class="cover"><img src="brand/yct-logo-color.png" alt="Yeshivat Chovevei Torah"><div><div class="bt">Illustrated Talmud</div><div class="bs">${esc(what)}</div></div><div class="bw">${esc(parts.join(' · '))}<br>italmud.com</div></header>`);
+  document.title=`Illustrated Talmud – ${what}`;
+  data.forEach(d=>renderDaf(d,doc));
+  if(answers.length){const he=answers.every(a=>a.he),w=he?W.he:W.en;
+   doc.insertAdjacentHTML('beforeend',`<section class="answers"${he?' dir="rtl" lang="he"':''}><h2 class="part">${w.ans}</h2><ol>${answers.map(a=>`<li value="${a.n}"><b>${a.letter}.</b> ${md(a.text)}${a.why?` <span style="color:var(--muted)">${md(a.why)}</span>`:''}</li>`).join('')}</ol></section>`)}
+ }
+ await document.fonts.ready;
+ await Promise.all([...document.images].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r})));
+ fitWide(doc);
+ window.__title=document.title;
+}catch(e){doc.innerHTML=`<p class="none">Couldn't prepare this: ${esc(e.message)}</p>`;window.__error=e.message}
+window.__ready=true;
+})();
+</script>

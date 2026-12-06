@@ -771,11 +771,20 @@ def main():
     (out / "api").mkdir(exist_ok=True)            # Vercel functions: page scans, SoundCloud tracks
     for f in (HERE / "api").glob("*.js"):
         (out / "api" / f.name).write_text(f.read_text(encoding="utf-8"), encoding="utf-8")
+    # Print / export (api/pdf.js): its packages, and the print page it opens in a headless browser
+    (out / "package.json").write_text((HERE / "site-package.json").read_text(encoding="utf-8"), encoding="utf-8")
+    ph = (HERE / "print.html").read_text(encoding="utf-8")
+    ph = (ph.replace("__RENDERER_CSS__", (r / "outline-renderer.css").read_text(encoding="utf-8"))
+            .replace("__RENDERER_JS__", (r / "outline-renderer.js").read_text(encoding="utf-8"))
+            .replace("__SPRITE__", (DP / "outline" / "sprite.svg").read_text(encoding="utf-8")))
+    check_scripts(ph, "print.html")
+    (out / "print.html").write_text(ph, encoding="utf-8")
     (out / "pages.json").write_text(json.dumps(pages_index(pages), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     if args.feedback:
         html = html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex, nofollow">', 1)
         (out / "vercel.json").write_text(json.dumps({
             "headers": [{"source": "/(.*)", "headers": [{"key": "X-Robots-Tag", "value": "noindex, nofollow"}]}],
+            "functions": {"api/pdf.js": {"memory": 2048, "maxDuration": 60}},
             "cleanUrls": True}, indent=1))
     (out / "reference.html").write_text(reference_page(html), encoding="utf-8")
     (out / "sages.html").write_text(sages_page(html), encoding="utf-8")

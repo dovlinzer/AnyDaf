@@ -781,6 +781,22 @@ dialog.fb ul{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:6px;max-h
 dialog.fb li{font-size:13px;background:var(--ground);border-radius:6px;padding:6px 8px}
 dialog.fb li b{font-weight:600}
 dialog.fb .fine{font-size:12px;color:var(--muted);margin:8px 0 0}
+/* Print or download (api/pdf.js) */
+dialog.fb .prrow{display:flex;align-items:center;gap:8px;margin:4px 0}
+dialog.fb .prrow select{width:auto;min-width:6.5rem;padding:4px 8px}
+dialog.fb label.prc{display:inline-flex;align-items:center;gap:6px;margin:0;font:400 14px var(--sans);color:var(--ink);white-space:nowrap}
+dialog.fb label.prc input{width:auto;margin:0}
+dialog.fb .prrow label.prc{min-width:7.5rem}
+dialog.fb .prto{color:var(--muted);font-size:13px}
+dialog.fb .prchk{display:flex;flex-wrap:wrap;gap:6px 16px;margin:4px 0}
+/* a download button on each chart, illustration and diagram (top corner, on hover; always on touch screens) */
+.ado-chartw,.ado-ill,.ado-diagram{position:relative}
+.dlbtn{position:absolute;top:6px;inset-inline-end:6px;z-index:2;width:28px;height:28px;display:grid;place-items:center;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--muted);cursor:pointer;opacity:0;transition:opacity .15s;padding:0}
+.ado-chartw:hover>.dlbtn,.ado-ill:hover>.dlbtn,.ado-diagram:hover>.dlbtn,.dlbtn:focus-visible{opacity:1}
+@media (hover:none){.dlbtn{opacity:.85}}
+.dlbtn:hover{color:var(--blue);border-color:var(--blue)}
+.ado-diagram>.dlbtn{top:auto;bottom:6px}
+#dlMenu{position:fixed;z-index:60}
 #fbText{min-height:140px;font:12.5px/1.45 ui-monospace,Menlo,monospace}
 /* Two text panes side by side (wide screens): outline, pane, pane; or the two panes alone. The
    contents column stays closed while they are open (its list is at the top of the outline). */
@@ -861,6 +877,7 @@ __SPRITE__
   <button class="btn tool" id="practiceBtn" aria-pressed="false" title="Quizzes and games on this daf" hidden>Quizzes &amp; Games</button>
   <button class="btn tool" id="resBtn" aria-pressed="false" title="Articles, teshuvot and shiurim from the YCT Torah Library on this daf">Resources</button>
  </div>
+ <button class="barbtn" id="printBtn" type="button" aria-label="Print or download as PDF" title="Print or download as PDF"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M7 9V3.5h10V9"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v6.5H7z"/></svg></button>
  <button class="barbtn" id="refMenuBtn" type="button" aria-label="Reference: key terms, sages, measures, resources" title="Key terms, sages, measures and resources" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v13"/></svg></button>
  <div class="hmenu" id="refMenu" role="menu" aria-label="Reference" hidden></div>
  <button class="refbtn" hidden id="refBtn" type="button" aria-label="Reference: weights, measures and money" title="Reference: weights, measures and money"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="2.5" y="8" width="19" height="8" rx="1.5" fill="currentColor"/><path d="M6 8v4M9 8v3M12 8v4M15 8v3M18 8v4" stroke="var(--panel)" stroke-width="1.4"/></svg></button>
@@ -1046,6 +1063,23 @@ __SPRITE__
  <header id="rwinBar"><h2 id="rwinTitle">Resources</h2><button type="button" id="rwinClose" aria-label="Close resources">×</button></header>
  <div class="rlist" id="rlist" aria-live="polite"></div>
 </div>
+<dialog class="fb" id="prDlg"><form method="dialog" id="prForm">
+ <h3>Print or download</h3><p class="where" id="prWhere"></p>
+ <label>What to print</label>
+ <div class="prrow"><label class="prc"><input type="radio" name="prWhat" value="amud"> This amud</label><select id="prAmud" aria-label="Amud"></select></div>
+ <div class="prrow"><label class="prc"><input type="radio" name="prWhat" value="daf" checked> This daf</label></div>
+ <div class="prrow"><label class="prc"><input type="radio" name="prWhat" value="range"> Dafim</label><select id="prFrom" aria-label="From daf"></select><span class="prto">to</span><select id="prTo" aria-label="To daf"></select></div>
+ <p class="fine" id="prRangeNote">Up to three dafim at a time.</p>
+ <label>Include</label>
+ <div class="prchk"><label class="prc"><input type="checkbox" data-inc="outline" checked> Outline</label><label class="prc"><input type="checkbox" data-inc="charts" checked> Charts</label><label class="prc"><input type="checkbox" data-inc="ills" checked> Illustrations</label><label class="prc"><input type="checkbox" data-inc="diagrams" checked> Sugya diagrams</label></div>
+ <div class="prchk"><label class="prc"><input type="checkbox" data-inc="summary" checked> Daf summary</label><label class="prc"><input type="checkbox" data-inc="terms"> Key terms</label><label class="prc"><input type="checkbox" data-inc="gemara"> Gemara text</label><label class="prc"><input type="checkbox" data-inc="quiz"> Quiz, answers at the end</label></div>
+ <p class="fine">The outline prints at the detail level you have chosen in Settings, with or without the shiur insights as shown.</p>
+ <div class="two"><div><label for="prPaper">Paper</label><select id="prPaper"><option value="letter">Letter</option><option value="a4">A4</option></select></div>
+ <div><label for="prOrient">Orientation</label><select id="prOrient"><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></div></div>
+ <p class="msg" id="prMsg" hidden></p>
+ <div class="row"><button class="btn" value="cancel" formnovalidate>Close</button><button class="btn" id="prGo" value="go" aria-pressed="true">Download PDF</button></div>
+</form></dialog>
+<div class="hmenu" id="dlMenu" role="menu" aria-label="Download" hidden></div>
 <dialog class="fb" id="fbDlg"><form method="dialog" id="fbForm">
  <h3>Send a note on this outline</h3><p class="where" id="fbWhere"></p>
  <label for="fbKind">What kind of note</label>
@@ -1276,6 +1310,7 @@ function renderDaf(d){
   view=AnyDafOutline.render($('outline'),{outline:d.outline,keyTerms:terms,onTerm:i=>openGloss(i),onSection:id=>setCurrent(id,true),glanceDepth:gd,onGlanceDepth:onDepth,
    glanceOpen:prefs.glanceOpen===true,onGlanceOpen:o=>{prefs.glanceOpen=o;savePrefs()},
    sages:d.sages||[],onSage:i=>openSage(i),collapsible:prefs.collapse!==false,measures:muOut});
+  stampVisuals(d);
   railView=AnyDafOutline.glance($('rail'),d.outline,{onSection:id=>setCurrent(id,true),depth:gd,onDepth});
   // Open all / Collapse all sit under the title and summary, above the outline's first line
   $('outHead').querySelectorAll('.ado-foldbar').forEach(x=>x.remove());
@@ -3655,6 +3690,89 @@ if(prefs.left===true)setSide(true);
 if(prefs.rail===true)setRail(true);
 if(prefs.lang)setLang(prefs.lang);setLang2(prefs.lang2||'en');
 if(prefs.level){const b=document.querySelector(`#levels button[data-lv="${prefs.level}"]`);if(b)document.querySelectorAll('#levels button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))}
+// ── Print or download (api/pdf.js makes the file on the server from print.html; no print dialog) ──
+// Each chart, illustration and diagram in the outline is stamped with its kind and place (data-vi="charts:2"),
+// which copies in the visuals panel and windows keep, and gets a download button.
+function stampVisuals(d){const o=$('outline');if(!o)return;
+ Object.entries(AnyDafOutline.VIS).forEach(([k,sel])=>o.querySelectorAll(sel).forEach((el,i)=>{el.dataset.vi=`${k}:${i}`;el.dataset.vk=d.key||'';
+  if(!el.querySelector(':scope>.dlbtn'))el.insertAdjacentHTML('beforeend',`<button type="button" class="dlbtn" aria-label="${tr('Download')}" title="${tr('Download')}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button>`)}))}
+const PDF_API='api/pdf';
+const fileSlug=s=>String(s).replace(/[’']/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'').toLowerCase();
+async function fetchFile(params,name,onMsg){
+ const r=await fetch(`${PDF_API}?${new URLSearchParams(params)}`);
+ if(!r.ok){let m=r.status+'';try{m=(await r.json()).error||m}catch{}throw new Error(m)}
+ const blob=await r.blob(),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+ setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}
+// the download menu on a visual
+{const M=$('dlMenu');let at=null;
+ const close=()=>{M.hidden=true;at=null};
+ document.addEventListener('click',e=>{const b=e.target.closest('.dlbtn');if(!b)return;e.stopPropagation();e.preventDefault();
+  const f=b.closest('[data-vi]');if(!f)return;if(at===f){close();return}at=f;
+  const kind=f.dataset.vi.split(':')[0],num=(f.querySelector('.ado-num')||{}).textContent||'';
+  M.innerHTML=`<div class="hmsub" style="border:0;margin:0">${esc(tr('Download'))} ${esc(num)}</div>`+
+   `<button type="button" data-f="png"><b>${tr('Image (PNG)')}</b><span>${tr('For slides, documents and worksheets')}</span></button>`+
+   (kind==='ills'?`<button type="button" data-f="svg"><b>${tr('Drawing (SVG)')}</b><span>${tr('To edit the shapes and labels, in Illustrator, Inkscape or Figma')}</span></button>`:'')+
+   `<button type="button" data-f="pdf"><b>${tr('PDF')}</b><span>${tr('Sharp at any size; opens in Illustrator to edit')}</span></button><p class="msg" id="dlMsg" hidden style="margin:6px 10px;font-size:12.5px;color:var(--muted)"></p>`;
+  M.hidden=false;const r=b.getBoundingClientRect(),w=Math.min(300,innerWidth-24);
+  M.style.width=w+'px';M.style.left=Math.max(12,Math.min(innerWidth-w-12,r.right-w))+'px';M.style.top=Math.min(innerHeight-220,r.bottom+6)+'px'},true);
+ document.addEventListener('pointerdown',e=>{if(!M.hidden&&!e.target.closest('#dlMenu,.dlbtn'))close()},true);
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&!M.hidden)close()});
+ M.onclick=async e=>{const b=e.target.closest('[data-f]');if(!b||!at)return;const f=at,fmt=b.dataset.f;
+  const num=((f.querySelector('.ado-num')||{}).textContent||f.dataset.vi).trim();
+  const name=fileSlug(`${(D&&D.title||'').replace(/ \([^)]*\)$/,'')} ${num}`)||'visual';
+  if(fmt==='svg'){downloadSvg(f,name);close();return}
+  const msg=$('dlMsg');msg.hidden=false;msg.textContent=tr('Preparing…');
+  try{await fetchFile({k:f.dataset.vk,only:f.dataset.vi,fmt,name},`${name}.${fmt}`);close()}
+  catch(err){msg.textContent=tr("Couldn't make the file: {0}",err.message)}}}
+// an illustration as a stand-alone SVG: its drawing plus the shared figures (sprite) it uses
+function downloadSvg(f,name){const src=f.querySelector('.ado-art svg');if(!src)return;
+ const svg=src.cloneNode(true);svg.setAttribute('xmlns','http://www.w3.org/2000/svg');svg.setAttribute('xmlns:xlink','http://www.w3.org/1999/xlink');
+ if(!svg.getAttribute('width')&&svg.viewBox&&svg.viewBox.baseVal){svg.setAttribute('width',svg.viewBox.baseVal.width);svg.setAttribute('height',svg.viewBox.baseVal.height)}
+ // every id the drawing points at (<use href="#lamb">, fill="url(#g1)"), and what those point at in turn
+ const need=new Set(),defs=document.createElementNS('http://www.w3.org/2000/svg','defs');
+ const scan=el=>{(el.outerHTML.match(/(?:href="#|url\(#)([^")]+)/g)||[]).forEach(m=>{const id=m.replace(/^(?:href="#|url\(#)/,'');
+  if(!need.has(id)&&!svg.querySelector('#'+CSS.escape(id))){need.add(id);const x=document.getElementById(id);if(x){defs.appendChild(x.cloneNode(true));scan(x)}}})};
+ scan(svg);if(defs.childNodes.length)svg.insertBefore(defs,svg.firstChild);
+ const st=document.createElementNS('http://www.w3.org/2000/svg','style');st.textContent='text{font-family:"Public Sans",Helvetica,Arial,sans-serif}';svg.insertBefore(st,svg.firstChild);
+ const blob=new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n'+new XMLSerializer().serializeToString(svg)],{type:'image/svg+xml'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name+'.svg';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}
+// the Print window
+{const dlg=$('prDlg');
+ const ownAmudim=d=>(d.amudim||[]).filter(a=>parseInt(a)===navAt.n);
+ // the outline file for a daf: the version being read when that daf has it, else the daf's first
+ const keyFor=(t,n)=>{const l=OUT_BY[t+'|'+n]||[];const v=navAt&&navAt.v;return (l.find(x=>verLabel(x)===v)||l[0]||{}).key};
+ const near=()=>{const out=[];if(!navAt)return out;for(let n=navAt.n-2;n<=navAt.n+2;n++)if(keyFor(navAt.t,n))out.push(n);return out};
+ const fillTo=()=>{const from=+$('prFrom').value,ns=[];for(let n=from;n<=from+2&&keyFor(navAt.t,n);n++)ns.push(n);
+  const keep=+$('prTo').value;$('prTo').innerHTML=ns.map(n=>`<option value="${n}">${esc(dafName(navAt.t,n))}</option>`).join('');
+  $('prTo').value=String(ns.includes(keep)?keep:ns[ns.length-1])};
+ const saved=()=>prefs.print||{};
+ $('printBtn').onclick=()=>{if(!D||!D.outline||D.outline.visOnly||!navAt){alert(tr('Printing needs a daf with an outline.'));return}
+  const am=ownAmudim(D);$('prAmud').innerHTML=am.map(a=>`<option value="${a}">${esc(amudName(D,a))}</option>`).join('');
+  const sh=amudShown&&am.includes(amudShown)?amudShown:am[0];if(sh)$('prAmud').value=sh;
+  dlg.querySelector('[value="amud"]').disabled=$('prAmud').disabled=!am.length;
+  const ns=near();$('prFrom').innerHTML=ns.map(n=>`<option value="${n}">${esc(dafName(navAt.t,n))}</option>`).join('');$('prFrom').value=String(navAt.n);fillTo();
+  const r=dlg.querySelector('[value="range"]');r.disabled=$('prFrom').disabled=$('prTo').disabled=ns.length<2;
+  const s=saved();if(s.inc)dlg.querySelectorAll('[data-inc]').forEach(c=>c.checked=s.inc.includes(c.dataset.inc));
+  $('prPaper').value=s.paper||'letter';$('prOrient').value=s.orient||'portrait';
+  $('prWhere').textContent=D.title.replace(/ \((M|H|HE|V2)\)$/,'');$('prMsg').hidden=true;$('prGo').disabled=false;
+  dlg.showModal()};
+ $('prFrom').onchange=()=>{fillTo();dlg.querySelector('[value="range"]').checked=true};
+ $('prTo').onchange=$('prAmud').onchange=e=>{dlg.querySelector(e.target.id==='prAmud'?'[value="amud"]':'[value="range"]').checked=true};
+ $('prForm').addEventListener('submit',async e=>{if(e.submitter&&e.submitter.value!=='go')return;e.preventDefault();
+  const what=dlg.querySelector('[name="prWhat"]:checked').value,inc=[...dlg.querySelectorAll('[data-inc]:checked')].map(c=>c.dataset.inc);
+  const msg=$('prMsg');msg.className='msg';msg.hidden=false;
+  if(!['outline','charts','ills','diagrams','terms','gemara','quiz'].some(k=>inc.includes(k))){msg.className='msg err';msg.textContent=tr('Choose at least one thing to print.');return}
+  prefs.print={inc,paper:$('prPaper').value,orient:$('prOrient').value};savePrefs();
+  let keys=[D.key],label=D.title.replace(/ \([^)]*\)$/,''),amud='';
+  if(what==='amud'){amud=$('prAmud').value;label=amudName(D,amud)}
+  if(what==='range'){const a=+$('prFrom').value,b=+$('prTo').value;keys=[];for(let n=a;n<=b;n++)keys.push(keyFor(navAt.t,n));label=`${navAt.t} ${a}${b>a?'-'+b:''}`}
+  const name=fileSlug('Illustrated Talmud '+label);
+  const params={k:keys.join(','),inc:inc.join(','),level:String(prefs.level||2),shiur:$('optShiur').checked?'1':'0',paper:$('prPaper').value,orient:$('prOrient').value,name};
+  if(amud)params.amud=amud;
+  msg.textContent=tr('Preparing your PDF… this can take up to half a minute.');$('prGo').disabled=true;
+  try{await fetchFile(params,name+'.pdf');msg.textContent=tr('Downloaded.');setTimeout(()=>dlg.open&&dlg.close(),900)}
+  catch(err){msg.className='msg err';msg.textContent=tr("Couldn't make the file: {0}",err.message)}
+  finally{$('prGo').disabled=false}})}
 if(prefs.pane)setPane(prefs.pane);
 applyView();
 
