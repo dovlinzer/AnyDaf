@@ -2044,7 +2044,7 @@ opens `print.html` (`prototype/print.html`, built with the renderer and sprite; 
 only) in headless Chromium and returns the PDF with the logo and "Illustrated Talmud" in a running header and
 page numbers in the footer. Outline off = the renderer's `visuals()` view; one amud = sections whose lines touch
 it (`forAmud`); a diagram or chart wider than the page is shrunk (`fitWide`). About 6 s for the first request on a
-cold instance, 2–4 s after. Every chart, illustration and diagram has a download button (`.dlbtn`, stamped
+cold instance, 2–4 s after. Every chart, illustration and diagram has a "Download" pill, always shown (top corner of a chart or picture; in a diagram's header beside "Color the sugya"; icon only under 420px; it was a hover-only icon until the author couldn't find it) (`.dlbtn`, stamped
 `data-vi="charts:2"` + `data-vk` by `stampVisuals` after render, so copies in the visuals panel and windows keep
 it): PNG (2x) or a one-page vector PDF from `api/pdf?only=...`, and for illustrations an SVG made in the browser
 with the sprite symbols it uses (`downloadSvg`). Test locally: `CHROME_PATH=<Chrome> PRINT_BASE=http://localhost:7830

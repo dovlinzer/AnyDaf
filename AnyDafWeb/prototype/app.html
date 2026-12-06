@@ -803,11 +803,12 @@ dialog.fb.busy.done .spin,dialog.fb.busy.err .spin{display:none}
 dialog.fb .prfmt{display:inline-flex}dialog.fb .prfmt button{padding:5px 14px}
 /* a download button on each chart, illustration and diagram (top corner, on hover; always on touch screens) */
 .ado-chartw,.ado-ill,.ado-diagram{position:relative}
-.dlbtn{position:absolute;top:6px;inset-inline-end:6px;z-index:2;width:28px;height:28px;display:grid;place-items:center;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--muted);cursor:pointer;opacity:0;transition:opacity .15s;padding:0}
-.ado-chartw:hover>.dlbtn,.ado-ill:hover>.dlbtn,.ado-diagram:hover>.dlbtn,.dlbtn:focus-visible{opacity:1}
-@media (hover:none){.dlbtn{opacity:.85}}
-.dlbtn:hover{color:var(--blue);border-color:var(--blue)}
-.ado-diagram>.dlbtn{top:auto;bottom:6px}
+.dlbtn{position:absolute;top:8px;inset-inline-end:8px;z-index:2;display:inline-flex;align-items:center;gap:5px;font:500 12px/1 var(--sans);padding:4px 9px;border:1px solid var(--line);border-radius:99px;background:var(--panel);color:var(--ink);cursor:pointer;white-space:nowrap}
+.dlbtn:hover,.dlbtn:focus-visible{color:var(--blue);border-color:var(--blue)}
+.ado-chartw .ado-chart caption,.ado-ill .ado-ihead{padding-inline-end:108px}
+.ado-dhead>.dlbtn{position:static;flex:none}
+.dlbtn svg{width:13px!important;height:13px!important;min-width:0!important;max-width:none;display:inline!important;flex:none;margin:0}
+@container (max-width:420px){.dlbtn .dll{display:none}.ado-chartw .ado-chart caption,.ado-ill .ado-ihead{padding-inline-end:44px}}
 #dlMenu{position:fixed;z-index:60}
 #fbText{min-height:140px;font:12.5px/1.45 ui-monospace,Menlo,monospace}
 /* Two text panes side by side (wide screens): outline, pane, pane; or the two panes alone. The
@@ -3715,7 +3716,10 @@ if(prefs.level){const b=document.querySelector(`#levels button[data-lv="${prefs.
 // which copies in the visuals panel and windows keep, and gets a download button.
 function stampVisuals(d){const o=$('outline');if(!o)return;
  Object.entries(AnyDafOutline.VIS).forEach(([k,sel])=>o.querySelectorAll(sel).forEach((el,i)=>{el.dataset.vi=`${k}:${i}`;el.dataset.vk=d.key||'';
-  if(!el.querySelector(':scope>.dlbtn'))el.insertAdjacentHTML('beforeend',`<button type="button" class="dlbtn" aria-label="${tr('Download')}" title="${tr('Download')}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button>`)}))}
+  // a "Download" pill in each one's top corner (a diagram's in its header, beside "Color the sugya")
+  if(el.querySelector('.dlbtn'))return;
+  const btn=`<button type="button" class="dlbtn" title="${tr('Download as an image or PDF')}"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span class="dll">${tr('Download')}</span></button>`;
+  const head=el.querySelector('.ado-dhead');if(head)head.insertAdjacentHTML('beforeend',btn);else el.insertAdjacentHTML('beforeend',btn)}))}
 const PDF_API='api/pdf';
 const fileSlug=s=>String(s).replace(/[’']/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'').toLowerCase();
 async function fetchFile(params,name,onMsg){
