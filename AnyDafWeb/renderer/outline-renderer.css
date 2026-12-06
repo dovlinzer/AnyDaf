@@ -329,13 +329,14 @@
 .ado .ado-dsee{display:inline-block;margin-top:6px;margin-inline-end:4px;font:600 11px/1 var(--ado-sans);letter-spacing:.04em;padding:4px 8px;border:none;border-radius:6px;background:color-mix(in srgb,var(--ado-muted) 14%,var(--ado-panel));color:var(--ado-muted);cursor:pointer}
 .ado .ado-dsee:hover{background:color-mix(in srgb,var(--ado-muted) 24%,var(--ado-panel));color:var(--ado-ink)}
 .ado .ado-dcols{min-width:calc(var(--n) * 190px + (var(--n) - 1) * 14px)}
+/* only with "Stack diagram columns on narrow screens" (a .ado-stack ancestor): otherwise a narrow diagram keeps its layout and scrolls */
 @container (max-width:380px){
-  .ado .ado-dvs{grid-template-columns:minmax(0,1fr)}.ado .ado-dvsm{height:30px}.ado .ado-dvsr,.ado .ado-dvsd{display:none}
-  .ado .ado-dvsm::after{content:"↕";position:absolute;inset:0;display:grid;place-items:center;color:var(--dg-challenge);font-size:20px;line-height:1}
-  .ado .ado-dcols{grid-template-columns:minmax(0,1fr);gap:12px;min-width:0}
-  .ado .ado-dsplit,.ado .ado-djoin{padding:0}
-  .ado .ado-dsplit::before,.ado .ado-djoin::after,.ado .ado-dsplit>.ado-dcol::before,.ado .ado-djoin>.ado-dcol::after{display:none}
-  .ado .ado-dsplit>.ado-dcol,.ado .ado-djoin>.ado-dcol{border-inline-start:2px solid var(--ado-line);padding-inline-start:10px}
-  .ado .ado-dwide{display:none}.ado .ado-dnarrow{display:block}.ado .ado-dnarrow .ado-dcase{text-align:start;margin:8px 0 4px}
+  .ado-stack .ado .ado-dvs{grid-template-columns:minmax(0,1fr)}.ado-stack .ado .ado-dvsm{height:30px}.ado-stack .ado .ado-dvsr,.ado-stack .ado .ado-dvsd{display:none}
+  .ado-stack .ado .ado-dvsm::after{content:"↕";position:absolute;inset:0;display:grid;place-items:center;color:var(--dg-challenge);font-size:20px;line-height:1}
+  .ado-stack .ado .ado-dcols{grid-template-columns:minmax(0,1fr);gap:12px;min-width:0}
+  .ado-stack .ado .ado-dsplit,.ado-stack .ado .ado-djoin{padding:0}
+  .ado-stack .ado .ado-dsplit::before,.ado-stack .ado .ado-djoin::after,.ado-stack .ado .ado-dsplit>.ado-dcol::before,.ado-stack .ado .ado-djoin>.ado-dcol::after{display:none}
+  .ado-stack .ado .ado-dsplit>.ado-dcol,.ado-stack .ado .ado-djoin>.ado-dcol{border-inline-start:2px solid var(--ado-line);padding-inline-start:10px}
+  .ado-stack .ado .ado-dwide{display:none}.ado-stack .ado .ado-dnarrow{display:block}.ado-stack .ado .ado-dnarrow .ado-dcase{text-align:start;margin:8px 0 4px}
 }
 @media (max-width:600px){.ado .ado-diagram{margin-inline-start:6px;padding:8px}.ado .ado-dbody{padding:10px}}
