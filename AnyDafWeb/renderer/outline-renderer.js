@@ -347,11 +347,13 @@
     en: { diagram: "Sugya diagram", context: "Context", mishnah: "Mishnah", baraita: "Baraita", verse: "Verse", statement: "Statement",
           question: "Question", challenge: "Challenge", answer: "Answer", defense: "Defense", rule: "The rule", note: "Note",
           proof: "Proof", position: "Position", clash: "Contradiction", dead: "Refuted", open: "Left open", key: "Key point",
-          rejected: "Rejected", why: "Why all are needed", proposed: "New shape", refuted: "Position refuted", deflection: "Deflection", stands: "Stands", assumption: "Assumption", shift: "New understanding" },
+          rejected: "Rejected", why: "Why all are needed", proposed: "New shape", refuted: "Position refuted", deflection: "Deflection", stands: "Stands", assumption: "Assumption", shift: "New understanding",
+          colorAll: "Color the sugya", colorAllTip: "Mark every box’s words in the Gemara, each in its box’s color" },
     he: { diagram: "תרשים סוגיה", context: "רקע", mishnah: "משנה", baraita: "ברייתא", verse: "פסוק", statement: "מימרא",
           question: "שאלה", challenge: "קושיה", answer: "תשובה", defense: "יישוב", rule: "הדין", note: "הערה",
           proof: "ראיה", position: "שיטה", clash: "סתירה", dead: "נדחה", open: "תיקו", key: "הנקודה", rejected: "נדחה",
-          why: "למה צריך את כולם", proposed: "צורה חדשה", refuted: "השיטה נדחתה", deflection: "דחייה", stands: "עומדת", assumption: "הנחה", shift: "הבנה חדשה" },
+          why: "למה צריך את כולם", proposed: "צורה חדשה", refuted: "השיטה נדחתה", deflection: "דחייה", stands: "עומדת", assumption: "הנחה", shift: "הבנה חדשה",
+          colorAll: "צביעת הסוגיה", colorAllTip: "סימון המילים של כל תיבה בגמרא, כל אחת בצבע שלה" },
   };
   const DG_KINDS = ["context", "mishnah", "baraita", "verse", "statement", "question", "challenge", "answer", "defense", "rule", "note", "proof", "position", "clash", "refuted", "deflection", "assumption", "shift"];
   // "21b.6" -> a number that sorts in text order
@@ -489,7 +491,7 @@
     // the ruling a sugya ends in, drawn apart from the argument (no line), unless the shape already joins it in
     if (d.rule && d.shape !== "sources") body += `<div class="ado-druleap"></div>` + box({ kind: "rule", ...d.rule });
     return `<figure class="ado-diagram" data-shape="${esc(d.shape || "other")}"${d.id ? ` data-diagram="${esc(d.id)}"` : ""}>
-      <div class="ado-dhead"><span class="ado-num">${D.diagram}${num ? " " + num : ""}</span>${md(d.title || "")}</div>
+      <div class="ado-dhead"><span class="ado-dtitle"><span class="ado-num">${D.diagram}${num ? " " + num : ""}</span>${md(d.title || "")}</span><button type="button" class="ado-dall" aria-pressed="false" title="${D.colorAllTip}"><span class="ado-dalldots" aria-hidden="true"><i></i><i></i><i></i></span>${D.colorAll}</button></div>
       <div class="ado-dbody">${ctx}${body}</div>
       ${d.key_point ? `<p class="ado-dkey"><b>${D.key}</b>${md(d.key_point)}</p>` : ""}
     </figure>`;

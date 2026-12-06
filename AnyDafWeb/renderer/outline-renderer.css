@@ -216,6 +216,15 @@
   --dg-question:var(--vc-question,#D9636E);--dg-challenge:var(--vc-challenge,#D01F1F);--dg-answer:var(--vc-answer,#2E8B3A);
   --dg-amora:var(--vc-statement,#B7791F);--dg-rule:var(--vc-ruling,#3A4352)}
 .ado .ado-dhead{font:600 14px/1.35 var(--ado-sans);padding:0 2px 10px}
+.ado .ado-dhead{display:flex;align-items:flex-start;gap:10px}
+.ado .ado-dtitle{flex:1;min-width:0}
+.ado .ado-dall{flex:none;display:inline-flex;align-items:center;gap:5px;font:500 12px/1 var(--ado-sans);padding:4px 9px;border:1px solid #c9cfdc;border-radius:99px;background:#fff;color:#3b4660;cursor:pointer;white-space:nowrap}
+.ado .ado-dall:hover{border-color:#8f9bb8}
+.ado .ado-dall[aria-pressed="true"]{background:#1B3A8A;border-color:#1B3A8A;color:#fff}
+.ado .ado-dalldots{display:inline-flex;gap:2px}
+.ado .ado-dalldots i{width:6px;height:6px;border-radius:50%;display:block}
+.ado .ado-dalldots i:nth-child(1){background:#C2410C}.ado .ado-dalldots i:nth-child(2){background:#15803D}.ado .ado-dalldots i:nth-child(3){background:#2B6CB0}
+@container (max-width:380px){.ado .ado-dhead{flex-wrap:wrap}}
 .ado .ado-dbody{background:var(--ado-panel);border:1px solid var(--ado-line);border-radius:6px;padding:14px;
   font-size:clamp(11px,2.7cqw,14px)}   /* shrinks with a narrow panel (14px at 520px wide, never under 11), so the columns hold before they stack */
 .ado .ado-dbody>.ado-dbox,.ado .ado-dbody>.ado-dnote,.ado .ado-dbody>.ado-dcol{max-width:600px;margin-inline:auto}

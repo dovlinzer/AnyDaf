@@ -566,6 +566,7 @@ html[lang="he"] .item.dhl,html[lang="he"] .quote.dhl{box-shadow:inset -4px 0 0 v
 .ado-diagram .ado-dbox[data-line],.ado-diagram .ado-dout[data-line]{cursor:pointer}
 .ado-diagram .ado-dbox[data-line]:hover{box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 35%,transparent)}
 .ado-diagram .ado-dbox.dsel,.ado-diagram .ado-dout.dsel{box-shadow:0 0 0 2.5px var(--c)}
+.lay .dallw{fill:color-mix(in srgb,var(--dc) 26%,transparent);stroke:none;pointer-events:none}
 .text,.shiur{touch-action:manipulation}   /* taps are quick (no double-tap zoom delay) */
 .pfh{font:600 11.5px var(--sans);border:1px solid var(--teal);color:var(--teal);background:var(--panel);border-radius:999px;padding:2px 10px;cursor:pointer;margin-top:6px}
 .pl{font:500 11px var(--sans);color:var(--teal);background:none;border:1px solid var(--teal-line);border-radius:999px;padding:1px 8px;cursor:pointer;margin-inline-start:6px;vertical-align:middle}
@@ -1257,7 +1258,7 @@ function renderDaf(d){
   if(b.t==='h2')return `<h2>${md(b.x)}</h2>`;if(b.t==='h3')return `<h3>${md(b.x)}</h3>`;if(b.t==='hr')return '<hr>';
   if(b.t==='q')return b.pairs.map(q=>`<div class="quote" data-o="${q.o??-1}"><span class="q-lab">${esc(q.l||'')}</span>${(en=>{const h=LINKS()?heLinks(q.he,en):null;return `<p class="q-he" lang="he">${h?h.html:esc(q.he)}</p><p class="q-en">${en}</p>`})(sl(mu(md(q.en),q.he)))}</div>`).join('');
   return `<p>${sl(mu(md(b.x)))}</p>`}).join(''):'<p>There is no written shiur for this daf yet.</p>';
- quoteEls=[...document.querySelectorAll('#shiur .quote')].filter(q=>+q.dataset.o>=0);
+ quoteEls=[...document.querySelectorAll('#shiur .quote')].filter(q=>+q.dataset.o>=0);if(dgAll)setTimeout(paintSugya,0);
  decorateXrefs(d);if(amudShown)drawPageLinks(amudShown);
  // Outline
  // Settings "Key terms / All terms on the daf": the rest of the daf's terms (marked `more`) join the glossary and the links
@@ -1386,7 +1387,7 @@ function drawLayout(a){const L=layOf(a),svg=$('pageLay');closePop();hovEl=null;
  svg.innerHTML=Object.entries(L.g).map(([l,bs])=>bs.map(b=>r(b,'g',`data-l="${esc(l)}"`)).join('')).join('')
   +L.c.map((c,i)=>c.boxes.map(b=>r(b,'c',`data-c="${i}"`)).join('')).join('');
  if(current)markLayout(secs.find(x=>x.id===current));
- paintPageVoices(a);drawPageLinks(a)}
+ paintPageVoices(a);drawPageLinks(a);if(dgAll)paintSugya()}
 function markLayout(s){const L=layOf(amudShown);if(!L||!s)return;const on=o=>s.a!=null&&o!=null&&o>=s.a&&o<=s.b;
  $('pageLay').querySelectorAll('rect.g,rect.c').forEach(el=>{const l=el.dataset.l??L.c[+el.dataset.c].on;el.classList.toggle('on',on(D.order[l]))});
  $('pageLay').querySelectorAll('.secp,.secm').forEach(e=>e.remove());
@@ -3175,6 +3176,41 @@ function markDiagramLine(l,o,ph){document.querySelectorAll('.dhl,.dhlph').forEac
   if(rows.length){$('pageLay').insertAdjacentHTML('beforeend',rows.map(b=>wordRect(b,'dhlw')).join(''));return}}
  gs.forEach(r=>r.classList.add('dhl'));
  if(gs.length&&L&&L.g[l])$('pageLay').appendChild(outlinePath(L.g[l],'dhlp'))}
+// "Color the sugya" (the button in a diagram's header): every box's phrase (or line) is marked at once, each in its box's
+// color, in the Gemara, the shiur and on the daf page; a click on one box still marks it on top. One diagram at a time.
+let dgAll=null;const dgAllCols=new Map();
+const dgKey=f=>f.dataset.diagram||(f.querySelector('.ado-dhead')||f).textContent.trim();
+function dgAllHl(c){if(!dgAllCols.has(c)){const i=dgAllCols.size;dgAllCols.set(c,i);const st=document.createElement('style');
+  st.textContent=`::highlight(dall${i}){background-color:color-mix(in srgb,${c} 24%,transparent)}`;document.head.appendChild(st)}return 'dall'+dgAllCols.get(c)}
+function paintSugya(){if(window.CSS&&CSS.highlights)for(const k of [...CSS.highlights.keys()])if(k.startsWith('dall'))CSS.highlights.delete(k);
+ $('pageLay').querySelectorAll('.dallw').forEach(e=>e.remove());
+ const figs=dgAll?[...document.querySelectorAll('.ado-diagram')].filter(f=>dgKey(f)===dgAll):[];
+ document.querySelectorAll('.ado-dall').forEach(b=>b.setAttribute('aria-pressed',String(figs.includes(b.closest('.ado-diagram')))));
+ if(!figs.length){dgAll=null;return}
+ if(!D||!window.CSS||!CSS.highlights||typeof Highlight==='undefined')return;
+ const by=new Map(),L=layOf(amudShown),rects=[];
+ const add=(c,r)=>{if(!r)return;const n=dgAllHl(c);(by.get(n)||by.set(n,[]).get(n)).push(r)};
+ const whole=el=>{const t=el.textContent.replace(/\s+$/,'');return t?rangeChars(el,0,t.length):null};
+ const seen=new Set();
+ for(const b of figs[0].querySelectorAll('[data-line]')){const l=b.dataset.line,o=D.order[l];if(o==null)continue;
+  const ph=b.dataset.ph?b.dataset.ph.split('-').map(Number):null,c=getComputedStyle(b).getPropertyValue('--c').trim()||'#B7791F';
+  const k=l+'|'+(b.dataset.ph||'');if(seen.has(k))continue;seen.add(k);
+  const P=dgPhrase(l,ph),i=itemOrd.indexOf(o);
+  if(i>=0){const el=itemEls[i],he=el.querySelector('.he'),en=el.querySelector('.en');
+   if(P){if(he)add(c,heRange(he,P.w0,P.w1));if(en)enRanges(en,P.en).forEach(r=>add(c,r))}else{if(he)add(c,whole(he));if(en)add(c,whole(en))}}
+  const q=audQuote(o),qh=q&&q.querySelector('.q-he');
+  if(qh){if(P){const lw=(P.it.he.match(HWRE)||[]).map(hwKey),qw=(qh.textContent.match(HWRE)||[]).map(hwKey),f=qw.slice(0,3),
+    at=f.length?Math.max(0,lw.findIndex((_,j)=>f.every((x,y)=>lw[j+y]===x))):0;add(c,heRange(qh,Math.max(0,P.w0-at),Math.min(qw.length,P.w1-at)))}else add(c,whole(qh))}
+  if(!L||L.rough||l.split('.')[0]!==amudShown)continue;
+  let rows=[];
+  if(P&&L.w&&L.w[l])for(const w of L.w[l]){let x0=1e9,x1=-1;for(let k=2;k<w.length;k+=3)if(w[k+2]>=P.w0&&w[k+2]<P.w1){x0=Math.min(x0,w[k]);x1=Math.max(x1,w[k]+w[k+1])}
+   if(x1>0)rows.push([x0/1e4,w[0]/1e4,(x1-x0)/1e4,w[1]/1e4])}
+  if(!rows.length&&L.g[l])rows=rowHulls(L.g[l]);
+  rows.forEach(r=>rects.push(`<rect class="dallw" style="--dc:${c}" x="${r[0]-.0012}" y="${r[1]-.0007}" width="${r[2]+.0024}" height="${r[3]+.0014}" rx=".002"/>`))}
+ for(const [n,rs] of by){const h=new Highlight(...rs);h.priority=-1;CSS.highlights.set(n,h)}
+ if(rects.length)$('pageLay').insertAdjacentHTML('afterbegin',rects.join(''))}
+document.addEventListener('click',e=>{const b=e.target.closest('.ado-diagram .ado-dall');if(!b)return;e.stopPropagation();e.preventDefault();
+ const k=dgKey(b.closest('.ado-diagram'));dgAll=dgAll===k?null:k;paintSugya()},true);
 // A box on another daf (a sugya that runs on): that daf opens, and the box and its line are marked there.
 let pendingDhl=null;
 function dgMark(b,c){document.querySelectorAll('.ado-diagram .dsel').forEach(x=>x.classList.remove('dsel'));if(b)b.classList.add('dsel');
