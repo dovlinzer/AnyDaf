@@ -74,22 +74,22 @@
      },
      "steps": [
       {
-       "kind": "answer",
+       "kind": "defense",
        "line": "38a.5",
        "text": "The baraita, which permits food left unwittingly, comes from before the decree. His reading describes the law after the decree.",
        "ph": [
         3,
         4
        ],
-       "re": 0,
-       "kind_was": "defense"
+       "re": 0
       },
       {
-       "kind": "statement",
+       "kind": "proof",
        "who": "Rav",
        "line": "38a.6",
        "text": "The decree: at first, one who forgot a pot was treated like one who cooks, so he could eat the food if he had acted unwittingly. Once many people left pots on purpose and said they had forgotten, the Sages penalized even those who really forgot.",
-       "re": 1
+       "re": 1,
+       "kind_was": "statement"
       }
      ],
      "outcome": "stands"
@@ -370,7 +370,7 @@
        "re": 1
       },
       {
-       "kind": "proof",
+       "kind": "challenge",
        "source": "baraita",
        "line": "38b.7",
        "text": "A baraita says one may not lean a pot against a *tanur* even when it is lit with straw. One may lean a pot against a *kupach* lit with straw, but not against one lit with wood.",
@@ -378,8 +378,7 @@
         9,
         15
        ],
-       "re": 0,
-       "kind_was": "challenge"
+       "re": 0
       },
       {
        "kind": "refuted",
@@ -415,7 +414,8 @@
        "ph": [
         8,
         12
-       ]
+       ],
+       "re": 0
       }
      ],
      "outcome": "stands"

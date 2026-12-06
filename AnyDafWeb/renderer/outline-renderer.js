@@ -347,15 +347,15 @@
     en: { diagram: "Sugya diagram", context: "Context", mishnah: "Mishnah", baraita: "Baraita", verse: "Verse", statement: "Statement",
           question: "Question", challenge: "Challenge", answer: "Answer", defense: "Defense", rule: "The rule", note: "Note",
           proof: "Proof", position: "Position", clash: "Contradiction", dead: "Refuted", open: "Left open", key: "Key point",
-          rejected: "Rejected", why: "Why all are needed", proposed: "New shape", refuted: "Position refuted", deflection: "Deflection", stands: "Stands", assumption: "Assumption", shift: "New understanding",
+          rejected: "Rejected", why: "Why all are needed", proposed: "New shape", refuted: "Position refuted", deflection: "Deflection", stands: "Stands", assumption: "Assumption", shift: "New understanding", reasoning: "Reasoning",
           colorAll: "Color the sugya", colorAllTip: "Mark every box’s words in the Gemara, each in its box’s color" },
     he: { diagram: "תרשים סוגיה", context: "רקע", mishnah: "משנה", baraita: "ברייתא", verse: "פסוק", statement: "מימרא",
           question: "שאלה", challenge: "קושיה", answer: "תשובה", defense: "יישוב", rule: "הדין", note: "הערה",
           proof: "ראיה", position: "שיטה", clash: "סתירה", dead: "נדחה", open: "תיקו", key: "הנקודה", rejected: "נדחה",
-          why: "למה צריך את כולם", proposed: "צורה חדשה", refuted: "השיטה נדחתה", deflection: "דחייה", stands: "עומדת", assumption: "הנחה", shift: "הבנה חדשה",
+          why: "למה צריך את כולם", proposed: "צורה חדשה", refuted: "השיטה נדחתה", deflection: "דחייה", stands: "עומדת", assumption: "הנחה", shift: "הבנה חדשה", reasoning: "סברה",
           colorAll: "צביעת הסוגיה", colorAllTip: "סימון המילים של כל תיבה בגמרא, כל אחת בצבע שלה" },
   };
-  const DG_KINDS = ["context", "mishnah", "baraita", "verse", "statement", "question", "challenge", "answer", "defense", "rule", "note", "proof", "position", "clash", "refuted", "deflection", "assumption", "shift"];
+  const DG_KINDS = ["context", "mishnah", "baraita", "verse", "statement", "question", "challenge", "answer", "defense", "rule", "note", "proof", "position", "clash", "refuted", "deflection", "assumption", "shift", "reasoning"];
   // "21b.6" -> a number that sorts in text order
   const dgLineKey = (l) => { const m = /^(\d+)([ab])\.(\d+)/.exec(l || ""); return m ? (+m[1] * 2 + (m[2] === "b")) * 1000 + +m[3] : null; };
   // When the picture groups a diagram's main steps out of the Gemara's order (e.g. proofs sorted into
@@ -408,7 +408,7 @@
       const era = k === "position" && (b.era === "tanna" || b.era === "amora") ? ` ado-dera-${b.era}` : "";
       return `<div class="ado-dbox ado-dk-${k}${era}${rej ? " ado-drej" : ""} ${cls}"${b.line ? ` data-line="${esc(b.line)}"` : ""}${b.line && Array.isArray(b.ph) ? ` data-ph="${b.ph.map(Number).join("-")}"` : ""}>${mk}<span class="ado-dkick">${kick}</span>${he}<span class="ado-dtext">${md(b.text)}</span>${assign}</div>`;
     };
-    const lineKind = (b) => { const k = kindOf(b); return (k === "challenge" || k === "refuted" || k === "deflection") ? " ado-dred" : (k === "answer" || k === "defense" || k === "proof") ? " ado-dgreen" : k === "deflection" ? " ado-dred" : k === "rule" ? " ado-druling" : ""; };
+    const lineKind = (b) => { const k = kindOf(b); return (k === "challenge" || k === "refuted" || k === "deflection") ? " ado-dred" : (k === "answer" || k === "defense" || k === "proof" || k === "reasoning") ? " ado-dgreen" : k === "deflection" ? " ado-dred" : k === "rule" ? " ado-druling" : ""; };
     const stub = (next) => `<div class="ado-dstub${next ? lineKind(next) : ""}"></div>`;
     const chain = (bs, opts = []) => bs.map((b, i) => (i ? stub(b) : "") + box(b, opts[i] || {})).join("");
     const cols = (items, cls) => items.length === 1 ? `<div class="ado-dcol">${items[0]}</div>`
@@ -428,7 +428,7 @@
         const par = k === "deflection" ? back(i, ["proof"]) : k === "defense" || k === "answer" ? back(i, ["challenge", "question"]) : null;
         (par || nodes[0]).kids.push(nodes[i]);
       }
-      const tone = (b) => { const k = kindOf(b); return ["challenge", "refuted", "deflection", "clash"].includes(k) ? " ado-dt-red" : ["answer", "defense", "proof"].includes(k) ? " ado-dt-green" : ""; };
+      const tone = (b) => { const k = kindOf(b); return ["challenge", "refuted", "deflection", "clash"].includes(k) ? " ado-dt-red" : ["answer", "defense", "proof", "reasoning"].includes(k) ? " ado-dt-green" : ""; };
       const render = (n) => box(n.b, opts[n.i] || {}) + (n.kids.length
         ? `<div class="ado-dkids">${n.kids.map((c) => `<div class="ado-dkid${tone(c.b)}">${render(c)}</div>`).join("")}</div>` : "");
       return render(nodes[0]);

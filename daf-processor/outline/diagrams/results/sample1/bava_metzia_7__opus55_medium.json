@@ -155,10 +155,12 @@
      },
      "steps": [
       {
-       "kind": "note",
+       "kind": "challenge",
        "who": "The Rabbis",
        "line": "7b.11",
-       "text": "The Rabbis reply that even during the marriage the husband may have paid her in bundles of money and taken the ketubah back."
+       "text": "The Rabbis reply that even during the marriage the husband may have paid her in bundles of money and taken the ketubah back.",
+       "re": 0,
+       "kind_was": "note"
       }
      ]
     },
@@ -224,7 +226,8 @@
        "ph": [
         2,
         2
-       ]
+       ],
+       "re": 0
       }
      ]
     },
@@ -304,7 +307,7 @@
      },
      "steps": [
       {
-       "kind": "proof",
+       "kind": "challenge",
        "source": "mishnah",
        "line": "7b.19",
        "text": "Two people holding a garment divide it. Cutting the garment in two would ruin it.",
@@ -312,7 +315,8 @@
         2,
         3
        ],
-       "re": 0
+       "re": 0,
+       "kind_was": "proof"
       },
       {
        "kind": "deflection",
@@ -321,7 +325,7 @@
        "re": 1
       },
       {
-       "kind": "proof",
+       "kind": "challenge",
        "source": "statement",
        "who": "Rava",
        "line": "8a.2",
@@ -330,7 +334,8 @@
         1,
         3
        ],
-       "re": 0
+       "re": 0,
+       "kind_was": "proof"
       },
       {
        "kind": "deflection",
@@ -343,7 +348,7 @@
        "re": 3
       },
       {
-       "kind": "proof",
+       "kind": "challenge",
        "source": "mishnah",
        "line": "8a.3",
        "text": "Two people riding an animal divide it. A kosher animal could be slaughtered and its meat shared, but cutting up a non-kosher animal leaves nothing of value.",
@@ -351,7 +356,8 @@
         1,
         4
        ],
-       "re": 0
+       "re": 0,
+       "kind_was": "proof"
       }
      ],
      "outcome": "stands"

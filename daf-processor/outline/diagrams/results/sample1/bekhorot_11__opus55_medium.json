@@ -177,7 +177,8 @@
        "kind": "challenge",
        "who": "Ravina",
        "line": "11a.9",
-       "text": "The *halakha* follows R. Yehuda against R. Shimon. The unattributed Mishnah also follows R. Yehuda: it has a doubtful firstborn donkey redeemed and the lamb kept. Reish Lakish would then be ruling against both."
+       "text": "The *halakha* follows R. Yehuda against R. Shimon. The unattributed Mishnah also follows R. Yehuda: it has a doubtful firstborn donkey redeemed and the lamb kept. Reish Lakish would then be ruling against both.",
+       "re": 0
       }
      ]
     },
@@ -195,14 +196,16 @@
      },
      "steps": [
       {
-       "kind": "note",
+       "kind": "proof",
        "who": "Rav Nachman son of Rav Yosef",
        "line": "11a.10",
        "text": "In practice he redeemed a firstborn donkey with boiled vegetables worth its value.",
        "ph": [
         4,
         4
-       ]
+       ],
+       "re": 0,
+       "kind_was": "note"
       }
      ]
     }
@@ -255,7 +258,8 @@
        "source": "baraita",
        "who": "Rav Nachman",
        "line": "11a.14",
-       "text": "A baraita: one who steals an unredeemed firstborn donkey pays double to the owner, since the owner will have it after redemption. This must be R. Yehuda's view, because for R. Shimon the owner has it even now. Double payment applies to theft \"from the man's house,\" never to theft from *hekdesh*. So the donkey is not like *hekdesh*."
+       "text": "A baraita: one who steals an unredeemed firstborn donkey pays double to the owner, since the owner will have it after redemption. This must be R. Yehuda's view, because for R. Shimon the owner has it even now. Double payment applies to theft \"from the man's house,\" never to theft from *hekdesh*. So the donkey is not like *hekdesh*.",
+       "re": 0
       }
      ]
     },
@@ -338,7 +342,8 @@
        "ph": [
         3,
         7
-       ]
+       ],
+       "re": 0
       }
      ]
     }

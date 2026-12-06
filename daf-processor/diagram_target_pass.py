@@ -22,7 +22,7 @@ HERE = Path(__file__).parent
 DIAG = HERE / "outline" / "diagrams"
 MODEL, PRICE = "claude-sonnet-5-5", (1.5, 7.5)      # batch $/M in, out
 POLL = 30
-KINDS = ["proof", "challenge", "defense", "deflection", "answer", "question", "statement", "assumption", "shift", "refuted"]
+KINDS = ["proof", "reasoning", "challenge", "defense", "deflection", "answer", "question", "statement", "assumption", "shift", "refuted"]
 
 
 def files(run):
@@ -47,7 +47,7 @@ def boxtxt(b):
 def prompt(dd):
     out = []
     for di, d in enumerate(dd, 1):
-        cols = [(ci, bs) for ci, bs in columns(d) if len(bs) > 2 and bs[0]]
+        cols = [(ci, bs) for ci, bs in columns(d) if len(bs) > 1 and bs[0]]
         if not cols:
             continue
         out.append(f"\nDIAGRAM d{di}: {d.get('title', '')}")
@@ -71,7 +71,10 @@ answers. For every step after the head, say which earlier box IN THE SAME COLUMN
 - a deflection turns aside a proof; a defense answers a challenge; an answer answers a question or challenge;
 - give the box it actually engages, judged from the content, not just the nearest one above.
 Also, only where a step's kind is plainly wrong for what it does, give a better kind from: {", ".join(KINDS)}.
-(E.g. a "defense" with no challenge before it that gives the head's reasoning is a "proof" aimed at the head.)
+Kinds: "proof" is support from a source (a Mishnah, baraita, verse or a sage's teaching); "reasoning" is a logical
+argument backing a claim with no source ("if he meant X he would not need to say so, so he means Y"); "defense"
+only answers a challenge. So a "defense" or "proof" that is really an argument from logic, with no challenge before
+it, is "reasoning".
 Reply with JSON only: {{"d1c1b2": {{"re": "d1c1b1"}}, "d1c1b3": {{"re": "d1c1b0", "kind": "proof"}}, ...}} with an entry
 for every step (not the heads)."""
 

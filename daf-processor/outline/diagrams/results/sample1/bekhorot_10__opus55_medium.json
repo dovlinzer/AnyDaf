@@ -64,7 +64,7 @@
        "source": "mishnah",
        "line": "10a.11",
        "text": "This one cannot be assigned to R. Shimon. Its closing clause quotes him separately: the camel, hare, rock badger and pig need no intent because they have some kosher signs. So its opening clause is the Rabbis.",
-       "re": 2
+       "re": 3
       }
      ]
     },
@@ -101,11 +101,10 @@
        "re": 2
       },
       {
-       "kind": "defense",
+       "kind": "note",
        "line": "10b.8",
        "text": "Then R. Eliezer would say the same even if the crow was killed without intending to slaughter it. That is so; the practice slaughter is mentioned only because of Nimos.",
-       "re": 3,
-       "kind_was": "note"
+       "re": 3
       }
      ]
     }
@@ -143,7 +142,8 @@
       {
        "kind": "challenge",
        "line": "10b.12",
-       "text": "The later clause speaks of the living donkey: it may not be killed with a reed, sickle, ax or saw, and shearing it or working it is forbidden, with R. Shimon permitting. So the first clause must be about after death."
+       "text": "The later clause speaks of the living donkey: it may not be killed with a reed, sickle, ax or saw, and shearing it or working it is forbidden, with R. Shimon permitting. So the first clause must be about after death.",
+       "re": 0
       }
      ]
     },
@@ -156,9 +156,11 @@
      },
      "steps": [
       {
-       "kind": "defense",
+       "kind": "reasoning",
        "line": "10b.14",
-       "text": "Both are needed. From value alone, R. Shimon might be thought to forbid using the body. From the body alone, R. Yehuda might be thought to permit benefit from its value."
+       "text": "Both are needed. From value alone, R. Shimon might be thought to forbid using the body. From the body alone, R. Yehuda might be thought to permit benefit from its value.",
+       "re": 0,
+       "kind_was": "defense"
       }
      ]
     }

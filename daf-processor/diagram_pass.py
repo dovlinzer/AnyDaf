@@ -46,7 +46,7 @@ PILOT = ["bava_metzia_3:example", "bava_metzia_11:opus55_medium", "bekhorot_13:e
 
 SHAPES = ["search", "answers", "dispute", "sources", "contradiction", "contest", "other"]
 KINDS = ["context", "mishnah", "baraita", "verse", "statement", "question", "challenge", "answer", "defense",
-         "rule", "note", "proof", "position", "refuted", "deflection", "assumption", "shift"]
+         "rule", "note", "proof", "position", "refuted", "deflection", "assumption", "shift", "reasoning"]
 OUTCOMES = ["stands", "rejected", "open"]
 from outline_pass import OUTCOME_TAGS  # the charts' closed outcome list
 
@@ -77,7 +77,7 @@ A sugya is one self-contained discussion: a question and the attempts to answer 
 
 ## The shapes and their slots
 
-Every box is {"kind": ..., "text": ..., "who": optional sage or group, "he": optional short Hebrew quote, "ref": optional verse or source reference, "line": the line label it comes from}. Kinds: context, mishnah, baraita, verse, statement (an amora's teaching), question, challenge, answer, defense (an answer to a challenge on an answer), rule (a halakhic ruling: what the law is), note, proof (a source brought in support of a position or claim; add "source": "mishnah" | "baraita" | "verse" | "statement" for what it is; a challenge drawn from a source gets the same `source`), deflection (a reply that shows a proof does not prove the point: "here we are dealing with...", "that is a special rule"), position (one side's view in a dispute; add "era": "tanna" or "amora" for who holds it), assumption (a working assumption the Gemara starts from, often unstated as an answer: "the Mishnah is like R. Chiyya's first teaching"), shift (the new understanding the Gemara moves to once a challenge knocks its assumption out: "rather, it is like his other teaching"), refuted (the end of a position the Gemara refutes outright: one short sentence saying what knocked it out; in a tree it closes that position's branch). Keep the two endings apart: "refuted" says how the argument ended, "rule" says what the law is. The site colors each kind; a sage's name goes in `who`, never in the text's opening words.
+Every box is {"kind": ..., "text": ..., "who": optional sage or group, "he": optional short Hebrew quote, "ref": optional verse or source reference, "line": the line label it comes from}. Kinds: context, mishnah, baraita, verse, statement (an amora's teaching), question, challenge, answer, defense (an answer to a challenge on an answer; only after a challenge), reasoning (a logical argument backing a claim, with no source and no challenge before it: "if it meant X, it would not need to say so; so it means Y"), rule (a halakhic ruling: what the law is), note, proof (a source brought in support of a position or claim; add "source": "mishnah" | "baraita" | "verse" | "statement" for what it is; a challenge drawn from a source gets the same `source`), deflection (a reply that shows a proof does not prove the point: "here we are dealing with...", "that is a special rule"), position (one side's view in a dispute; add "era": "tanna" or "amora" for who holds it), assumption (a working assumption the Gemara starts from, often unstated as an answer: "the Mishnah is like R. Chiyya's first teaching"), shift (the new understanding the Gemara moves to once a challenge knocks its assumption out: "rather, it is like his other teaching"), refuted (the end of a position the Gemara refutes outright: one short sentence saying what knocked it out; in a tree it closes that position's branch). Keep the two endings apart: "refuted" says how the argument ended, "rule" says what the law is. The site colors each kind; a sage's name goes in `who`, never in the text's opening words.
 
 1. **search**: one question, two or three attempts to answer it; at least one attempt is knocked out (a dead end) or the question is left open.
    {"shape": "search", "question": box, "tries": [try, ...]}
@@ -322,7 +322,7 @@ def check(spec, data):
             if (p.get("position") or {}).get("era") not in ("tanna", "amora"):
                 probs.append(f"{w} column {j + 1}: era {(p.get('position') or {}).get('era')!r}")
             for st in p.get("steps") or []:
-                check_box(st, f"{w} column {j + 1} step", labs, probs, ["challenge", "defense", "proof", "deflection", "refuted", "statement", "note"])
+                check_box(st, f"{w} column {j + 1} step", labs, probs, ["challenge", "defense", "proof", "reasoning", "deflection", "refuted", "statement", "note"])
             if p.get("outcome") not in ("stands", "refuted", "open"):
                 probs.append(f"{w} column {j + 1}: outcome {p.get('outcome')!r}")
         for j, p in enumerate(s.get("positions") or [] if sh != "contest" else []):

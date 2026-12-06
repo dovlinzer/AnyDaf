@@ -46,7 +46,8 @@
        "ph": [
         5,
         5
-       ]
+       ],
+       "re": 0
       }
      ]
     },
@@ -71,7 +72,8 @@
        "ph": [
         4,
         4
-       ]
+       ],
+       "re": 0
       }
      ]
     },
@@ -133,7 +135,8 @@
        "ph": [
         2,
         2
-       ]
+       ],
+       "re": 0
       }
      ]
     },
@@ -158,7 +161,8 @@
        "ph": [
         4,
         4
-       ]
+       ],
+       "re": 0
       }
      ]
     },
@@ -171,9 +175,11 @@
      },
      "steps": [
       {
-       "kind": "note",
+       "kind": "reasoning",
        "line": "6a.10",
-       "text": "An odd phrase may signal that he changed the subject and meant to hire her for work, so it is less clear than silence. Whether these phrases betroth is left unresolved (*teiku*)."
+       "text": "An odd phrase may signal that he changed the subject and meant to hire her for work, so it is less clear than silence. Whether these phrases betroth is left unresolved (*teiku*).",
+       "re": 0,
+       "kind_was": "note"
       }
      ]
     }
@@ -297,7 +303,8 @@
        "ph": [
         3,
         4
-       ]
+       ],
+       "re": 0
       }
      ]
     },
@@ -356,7 +363,7 @@
        "re": 0
       },
       {
-       "kind": "challenge",
+       "kind": "answer",
        "line": "6b.13",
        "source": "statement",
        "who": "Rava",
@@ -365,7 +372,8 @@
         2,
         5
        ],
-       "re": 1
+       "re": 1,
+       "kind_was": "challenge"
       }
      ]
     },
@@ -383,14 +391,16 @@
      },
      "steps": [
       {
-       "kind": "note",
+       "kind": "statement",
        "who": "Rav Huna Mar b. Rav Nechemya",
        "line": "6b.14",
        "text": "This is how Rava's ruling was reported in his name: like Rav Ashi, not like the first version.",
        "ph": [
         4,
         5
-       ]
+       ],
+       "re": 0,
+       "kind_was": "note"
       }
      ]
     }

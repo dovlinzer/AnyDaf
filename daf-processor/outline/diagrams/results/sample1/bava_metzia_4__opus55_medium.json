@@ -32,7 +32,8 @@
        "kind": "proof",
        "source": "mishnah",
        "line": "4a.15",
-       "text": "In the garment Mishnah, the half each person holds is plainly his, as if the other had said \"here you are.\" Yet the Mishnah still has him swear on the other half."
+       "text": "In the garment Mishnah, the half each person holds is plainly his, as if the other had said \"here you are.\" Yet the Mishnah still has him swear on the other half.",
+       "re": 0
       }
      ],
      "outcome": "stands"
@@ -177,16 +178,18 @@
        "re": 0
       },
       {
-       "kind": "defense",
+       "kind": "deflection",
        "line": "4b.8",
        "text": "Admitting 2 is also exempt. R. Akiva speaks of 3 only to reject R. Shimon b. Elazar's view that this is a partial admission.",
-       "re": 1
+       "re": 1,
+       "kind_was": "defense"
       },
       {
-       "kind": "defense",
+       "kind": "reasoning",
        "line": "4b.9",
        "text": "This reading is the reasonable one. If admitting 2 obligated an oath, any borrower would say 3 to count as returning a lost item and escape the oath, so R. Akiva could not exempt 3.",
-       "re": 2
+       "re": 2,
+       "kind_was": "defense"
       }
      ],
      "outcome": "stands"

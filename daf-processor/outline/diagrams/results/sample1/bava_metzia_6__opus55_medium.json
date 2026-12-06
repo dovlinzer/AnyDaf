@@ -109,11 +109,10 @@
        "re": 0
       },
       {
-       "kind": "statement",
+       "kind": "defense",
        "line": "6a.4",
        "text": "Conclusion: suspicion about money does not make a person suspect about oaths.",
-       "re": 0,
-       "kind_was": "defense"
+       "re": 0
       }
      ],
      "outcome": "stands"
@@ -155,7 +154,8 @@
       {
        "kind": "challenge",
        "line": "6a.6",
-       "text": "If he is sure he is owed, he could swear in good conscience, so the oath tells us nothing. He might as well take it without an oath."
+       "text": "If he is sure he is owed, he could swear in good conscience, so the oath tells us nothing. He might as well take it without an oath.",
+       "re": 0
       }
      ]
     },
@@ -275,11 +275,10 @@
        "re": 1
       },
       {
-       "kind": "challenge",
+       "kind": "refuted",
        "line": "7a.1",
        "text": "The tithe baraita shows that a priest who seizes such an animal must give it back.",
-       "re": 0,
-       "kind_was": "refuted"
+       "re": 0
       }
      ],
      "outcome": "refuted"
@@ -313,23 +312,21 @@
        "re": 1
       },
       {
-       "kind": "shift",
+       "kind": "defense",
        "who": "Abaye",
        "line": "6b.8",
        "text": "Abaye takes this back. If a counted animal jumps back into the pen, the whole pen is exempt, although an either-way count would work there too, by Rava's rule that a count fit to reach ten exempts the animals counted.",
-       "re": 2,
-       "kind_was": "defense"
+       "re": 2
       },
       {
-       "kind": "challenge",
+       "kind": "defense",
        "line": "7a.1",
        "text": "The Torah requires a certain tenth, not a doubtful one. So the doubtful firstborns in the pen must belong to the owner outright.",
        "ph": [
         2,
         3
        ],
-       "re": 2,
-       "kind_was": "defense"
+       "re": 0
       }
      ],
      "outcome": "stands"

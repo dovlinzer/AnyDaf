@@ -271,14 +271,16 @@
      },
      "steps": [
       {
-       "kind": "note",
+       "kind": "statement",
        "who": "R. Yochanan",
        "line": "21b.4",
        "text": "Traffic ends when the Tadmor merchants leave. They sold kindling wood and were the last to leave the market.",
        "ph": [
         2,
         3
-       ]
+       ],
+       "re": 0,
+       "kind_was": "note"
       }
      ]
     }
@@ -423,7 +425,8 @@
        "ph": [
         7,
         7
-       ]
+       ],
+       "re": 0
       }
      ]
     },

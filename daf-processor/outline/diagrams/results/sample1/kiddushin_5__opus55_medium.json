@@ -133,7 +133,8 @@
        "ph": [
         1,
         2
-       ]
+       ],
+       "re": 0
       }
      ]
     },
@@ -258,19 +259,17 @@
      },
      "steps": [
       {
-       "kind": "statement",
+       "kind": "note",
        "who": "The Rabbis",
        "line": "5a.10",
        "text": "The Rabbis use \"severance\" to require a *get* that cuts the tie completely. \"On condition that you never drink wine\" is not a severance; a condition lasting thirty days is.",
-       "re": 0,
-       "kind_was": "note"
+       "re": 0
       },
       {
-       "kind": "statement",
+       "kind": "note",
        "line": "5a.11",
        "text": "R. Yosei HaGelili learns the requirement of complete severance from the longer form *keritut* instead of *karet*. The Rabbis do not read anything into that difference.",
-       "re": 1,
-       "kind_was": "note"
+       "re": 1
       }
      ]
     }
@@ -319,7 +318,8 @@
        "ph": [
         4,
         4
-       ]
+       ],
+       "re": 0
       }
      ]
     },
@@ -342,7 +342,8 @@
        "ph": [
         2,
         2
-       ]
+       ],
+       "re": 0
       }
      ]
     },
@@ -434,7 +435,8 @@
        "kind": "challenge",
        "who": "Ulla",
        "line": "5a.17",
-       "text": "By Torah law a betrothed woman does eat *terumah*: she is the priest's \"acquisition of his money.\" The Sages forbade it only so she would not share *terumah* wine with her siblings in her father's house."
+       "text": "By Torah law a betrothed woman does eat *terumah*: she is the priest's \"acquisition of his money.\" The Sages forbade it only so she would not share *terumah* wine with her siblings in her father's house.",
+       "re": 0
       }
      ]
     },
@@ -518,7 +520,7 @@
        "who": "Rava",
        "line": "5b.7",
        "text": "*Chuppah* completes a marriage only after a betrothal. That cannot teach what *chuppah* does without a betrothal.",
-       "re": 0
+       "re": 8
       },
       {
        "kind": "defense",
@@ -594,7 +596,8 @@
        "ph": [
         2,
         2
-       ]
+       ],
+       "re": 0
       }
      ]
     },
@@ -670,7 +673,8 @@
        "kind": "challenge",
        "source": "mishnah",
        "line": "5b.17",
-       "text": "One who says \"I shall be\" is a nazirite, and Shmuel limited this to a case where a nazirite was passing in front of him. Without that, \"I shall be\" might mean a fast, so Shmuel does not accept incomplete expressions."
+       "text": "One who says \"I shall be\" is a nazirite, and Shmuel limited this to a case where a nazirite was passing in front of him. Without that, \"I shall be\" might mean a fast, so Shmuel does not accept incomplete expressions.",
+       "re": 0
       }
      ]
     },
