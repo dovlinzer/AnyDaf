@@ -73,6 +73,16 @@ ol.quiz ol li{margin:1px 0}
 .answers li{margin:0 0 6px;break-inside:avoid}
 /* [dir=rtl] blocks: Hebrew outlines */
 .daf[dir=rtl]{font-family:var(--hebrew)}
+/* new parts start on a page of their own: the Gemara, the shiur, the visuals after the outline */
+h2.part.np{break-before:page;margin-top:0}
+.ado .ado-vref{font:italic 10pt var(--sans);color:var(--muted);margin:4px 0 8px}
+/* a diagram too long for one page, cut between its boxes into slices; later slices say they continue */
+.dslice{break-inside:avoid;position:relative}
+.ado .ado-dhead{position:static}
+.dslice+.dslice{margin-top:0}
+.dcont{font:600 8.5pt var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 4px;break-after:avoid}
+.ado .ado-chart tr{break-inside:avoid}
+.ado .ado-chartw.cbreak,.ado .ado-diagram.cbreak{break-inside:auto}
 /* one visual alone, for an image download */
 body.single{padding:16px;width:max-content;max-width:1400px}
 body.single .ado{width:max-content;max-width:1400px}
@@ -97,10 +107,18 @@ const inc=new Set((Q.get('inc')||'outline,charts,ills,diagrams,summary').split('
 const level=Math.min(3,Math.max(1,+Q.get('level')||2));
 const withShiur=Q.get('shiur')!=='0';
 const only=(Q.get('only')||'').match(/^(charts|ills|diagrams):(\d+)$/);
+// visuals: in the outline where they come up, or after it (vis=after); together in the daf's order or by kind (grp=type)
+const visAfter=Q.get('vis')==='after',byType=Q.get('grp')==='type';
+// the page: what the PDF will be (paper, orientation), so each visual can be fitted to it; fit=0 for Word and
+// PowerPoint, where only the orientation choice is recorded and nothing is shrunk
+const paperA4=Q.get('paper')==='a4',land=Q.get('orient')==='landscape',fitOn=Q.get('fit')!=='0';
+const PP=paperA4?[793.7,1122.5]:[816,1056],MG={t:72,b:57.6,l:52.8,r:52.8};
+const geo=l=>{const [w,h]=l?[PP[1],PP[0]]:PP;return {W:Math.floor(w-MG.l-MG.r),H:Math.floor(h-MG.t-MG.b-6),land:l}};
+const G=[geo(land),geo(!land)];
 const doc=$('doc');
 const plain=t=>String(t||'').replace(/ \([^)]*\)$/,'');
-const W={en:{terms:'Key terms',gem:'The Gemara',quiz:'Quiz',ans:'Answers',noout:'There is no outline for this daf yet.',vis:'Charts, illustrations and diagrams',novis:'No charts, illustrations or diagrams here.',on:'On this daf',amud:'Amud',sum:'Discussion of'},
- he:{terms:'מונחי מפתח',gem:'הגמרא',quiz:'שאלות לחזרה',ans:'תשובות',noout:'לדף זה עדיין אין מתווה.',vis:'טבלאות, איורים ותרשימים',novis:'אין כאן טבלאות, איורים או תרשימים.',on:'בדף זה',amud:'עמוד',sum:'דיון ב'}};
+const W={en:{terms:'Key terms',gem:'The Gemara',quiz:'Quiz',ans:'Answers',noout:'There is no outline for this daf yet.',vis:'Charts, illustrations and diagrams',charts:'Charts',ills:'Illustrations',diagrams:'Sugya diagrams',after:'(after the outline)',novis:'No charts, illustrations or diagrams here.',on:'On this daf',amud:'Amud',sum:'Discussion of'},
+ he:{terms:'מונחי מפתח',gem:'הגמרא',quiz:'שאלות לחזרה',ans:'תשובות',noout:'לדף זה עדיין אין מתווה.',vis:'טבלאות, איורים ותרשימים',charts:'טבלאות',ills:'איורים',diagrams:'תרשימי סוגיה',after:'(אחרי המתווה)',novis:'אין כאן טבלאות, איורים או תרשימים.',on:'בדף זה',amud:'עמוד',sum:'דיון ב'}};
 // A section stays when its lines touch the amud; its children are filtered the same way. A section with no
 // lines of its own stays when its parent does.
 function forAmud(outline,order,am){
@@ -137,13 +155,24 @@ function renderDaf(d,host){
   AnyDafOutline.render(box,{outline,keyTerms:terms,sages:d.sages||[],glance:false,collapsible:false});
   box.querySelectorAll('.ado-sumbody').forEach(x=>x.hidden=false);
   if(!inc.has('summary')||am)box.querySelectorAll('.ado-sum').forEach(x=>x.remove());
+  // the visuals on their own: one part in the daf's order, or a part for each kind
+  const visParts=(np)=>{const groups=byType&&vk.length>1?vk.map(k=>[k]):[vk];let first=true;
+   for(const ks of groups){const v=document.createElement('div');
+    AnyDafOutline.visuals(v,box,{kinds:ks,lang:outline.lang,empty:w.novis});
+    if(groups.length>1&&!v.querySelector('.ado-vsec'))continue;
+    sec.insertAdjacentHTML('beforeend',`<h2 class="part${np&&first?' np':''}">${groups.length>1?w[ks[0]]:w.vis}</h2>`);sec.appendChild(v);first=false}};
   if(inc.has('outline')){
-   ['charts','ills','diagrams'].forEach(k=>box.classList.toggle('hide-'+k,!inc.has(k)));
+   ['charts','ills','diagrams'].forEach(k=>box.classList.toggle('hide-'+k,!inc.has(k)||(visAfter&&vk.length>0)));
    sec.appendChild(box);
+   if(visAfter&&vk.length){
+    // a pointer where each one was: "Chart 2: …, after the outline"
+    box.querySelectorAll(vk.map(k=>AnyDafOutline.VIS[k]).join(',')).forEach(f=>{const n=f.querySelector('.ado-num');
+     f.insertAdjacentHTML('beforebegin',`<p class="ado-vref">${esc((n?n.textContent:'')+' ')}${w.after}</p>`)});
+    visParts(true);
+   }
   }else{
    const hold=document.createElement('div');hold.style.display='none';hold.appendChild(box);sec.appendChild(hold);
-   const v=document.createElement('div');sec.insertAdjacentHTML('beforeend',`<h2 class="part">${w.vis}</h2>`);sec.appendChild(v);
-   AnyDafOutline.visuals(v,box,{kinds:vk,lang:outline.lang,empty:w.novis});hold.remove();
+   visParts(false);hold.remove();
   }
  }else if(inc.has('outline')||vk.length){sec.insertAdjacentHTML('beforeend',`<p class="none">${w.noout}</p>`)}
  if(inc.has('terms')){const terms=(d.keyTerms||[]).filter(t=>!t.more);
@@ -155,7 +184,7 @@ function renderDaf(d,host){
   for(const it of lines){const a=it.l.split('.')[0];if(a!==last){g+=`<p class="ab">${esc(he?(d.amudHe||{})[a]||a:`${w.amud} ${a}`)}</p>`;last=a}
    const tx=he?(it.hx||''):(it.en||'');
    g+=`<div class="ln"><p class="he" lang="he">${esc(it.he||'')}</p>${tx?`<p class="en"${he?' dir="rtl" lang="he"':''}>${md(tx)}</p>`:''}</div>`}
-  if(g)sec.insertAdjacentHTML('beforeend',`<h2 class="part">${w.gem}</h2><div class="gem">${g}</div><p class="credit">${he?'הביאור: ביאור הרב שטיינזלץ, מהדורת ויליאם דוידסון, ספריא (CC BY-NC).':'Hebrew and English: The William Davidson Talmud, Sefaria (CC BY-NC).'}</p>`)}
+  if(g)sec.insertAdjacentHTML('beforeend',`<h2 class="part np">${w.gem}</h2><div class="gem">${g}</div><p class="credit">${he?'הביאור: ביאור הרב שטיינזלץ, מהדורת ויליאם דוידסון, ספריא (CC BY-NC).':'Hebrew and English: The William Davidson Talmud, Sefaria (CC BY-NC).'}</p>`)}
  if(inc.has('shiur')&&!he){
   // the shiur's blocks; for one amud, from its amud marker to the next (anything before the first marker
   // belongs to the first marker's amud)
@@ -167,7 +196,7 @@ function renderDaf(d,host){
    if(b.t==='hr')return '<hr>';
    if(b.t==='q')return b.pairs.map(q=>`<div class="sq"><p class="he" lang="he">${esc(q.he||'')}</p><p class="en">${md(q.en||'')}</p></div>`).join('');
    return `<p>${md(b.x||'')}</p>`}).join('');
-  sec.insertAdjacentHTML('beforeend',`<h2 class="part">The shiur</h2>`+(h?`<div class="shiur">${h}</div>`:`<p class="none">There is no written shiur for this daf yet.</p>`))}
+  sec.insertAdjacentHTML('beforeend',`<h2 class="part np">The shiur</h2>`+(h?`<div class="shiur">${h}</div>`:`<p class="none">There is no written shiur for this daf yet.</p>`))}
  if(inc.has('quiz')&&(d.quiz||[]).length){
   const qs=d.quiz.filter(q=>!am||!q.line||q.line.split('.')[0]===am);
   if(qs.length){const start=qn+1;
@@ -178,9 +207,56 @@ function renderDaf(d,host){
  return sec;
 }
 // Diagrams on paper: no sideways scrolling, so a diagram wider than the page is shrunk to fit.
-function fitWide(root){
- root.querySelectorAll('.ado-diagram,.ado-chartw').forEach(f=>{const inner=f.querySelector('.ado-dbody,.ado-chart')||f;
-  const full=inner.scrollWidth,room=f.clientWidth;if(full>room+2&&room>0)inner.style.zoom=String(room/full)})}
+// Each chart, illustration and diagram is fitted to the page before the PDF is made. It is tried on a page of
+// the reader's orientation and on one turned the other way; the one that needs fewer pages, or (same count) shows
+// it clearly larger, wins, and a turned one gets a page of its own (CSS named page "flip"). It is shrunk to fit one
+// page, but not below a floor (text must stay readable); past that a diagram is cut into slices in the gaps
+// between its boxes, and a chart breaks between rows (its header row repeats).
+const MIN={charts:.75,ills:.3,diagrams:.65};
+function kindOf(f){return f.matches('.ado-chartw')?'charts':f.matches('.ado-ill')?'ills':'diagrams'}
+function measure(f,W){f.style.zoom='';f.style.width=W+'px';
+ const inner=f.querySelector('.ado-dbody,.ado-chart,.ado-art')||f;
+ const pad=f.offsetWidth-inner.clientWidth;
+ return {w:Math.max(W,inner.scrollWidth+pad),h:f.getBoundingClientRect().height}}
+function fitVisuals(root){
+ const docLeft=root.getBoundingClientRect().left;
+ const figs=[...root.querySelectorAll('.ado-chartw,.ado-ill,.ado-diagram')].filter(f=>f.offsetParent);
+ for(const f of figs){
+  const k=kindOf(f),indent=Math.max(0,f.getBoundingClientRect().left-docLeft);
+  f.style.marginInlineStart='0';f.style.maxWidth='none';
+  const opts=G.map((g,i)=>{const W=g.W-indent,m=measure(f,W);const sw=Math.min(1,W/m.w),s=Math.min(sw,g.H/m.h);
+   // a little too tall for one page at the floor: shrink a bit more rather than carry a sliver onto the next page
+   const floor=m.h*Math.min(sw,MIN[k])/g.H<1.2?MIN[k]*0.85:MIN[k];
+   const scale=s>=floor?s:Math.min(sw,MIN[k]);return {i,g,W,scale,pages:Math.max(1,Math.ceil(m.h*scale/g.H-0.02))}});
+  let b=opts[0];const o=opts[1];
+  if(o.pages<b.pages||(o.pages===b.pages&&o.scale>b.scale+0.12))b=o;
+  if(b.i===1)f.dataset.flip='1';
+  if(!fitOn){f.style.width='';f.style.marginInlineStart='';f.style.maxWidth='';continue}
+  // laid out wider and shrunk back with zoom, so the result is exactly the page's width at most
+  let sc=b.scale;const set=()=>{f.style.width=(b.W/sc)+'px';f.style.zoom=String(sc)};set();
+  if(b.pages===1)for(let n=0;n<4;n++){const h=f.getBoundingClientRect().height;if(h<=b.g.H*0.98)break;if(sc*b.g.H*0.97/h<MIN[k]*0.85){b.pages=2;break}sc*=b.g.H*0.97/h;set()}
+  if(b.i===1)f.classList.add('pg-flip');
+  if(b.pages>1){if(k==='diagrams')sliceDiagram(f,b.g.H*0.96);else f.classList.add('cbreak')}
+ }
+}
+// cut a long diagram where no box is cut: gaps between the boxes' vertical extents, as late as fits each page
+function sliceDiagram(f,PH){
+ const top=f.getBoundingClientRect().top,total=f.getBoundingClientRect().height,z=+f.style.zoom||1;
+ const iv=[...f.querySelectorAll('.ado-dbox,.ado-dend,.ado-dnote,.ado-dhead,.ado-dkey,.ado-dout,.ado-dcase,.ado-dsee')]
+  .map(e=>{const r=e.getBoundingClientRect();return [r.top-top,r.bottom-top]}).filter(([a,b])=>b>a).sort((x,y)=>x[0]-y[0]);
+ const merged=[];for(const [a,b] of iv){const l=merged[merged.length-1];if(l&&a<=l[1]+1)l[1]=Math.max(l[1],b);else merged.push([a,b])}
+ const gaps=[];for(let i=1;i<merged.length;i++)gaps.push((merged[i-1][1]+merged[i][0])/2);
+ const cuts=[0];let pos=0;const label=(f.querySelector('.ado-num')||{}).textContent||'';
+ while(total-pos>PH){const cap=PH-(cuts.length>1?22:0);
+  const ok=gaps.filter(y=>y>pos+cap*0.35&&y<=pos+cap);const c=ok.length?ok[ok.length-1]:pos+cap;cuts.push(c);pos=c}
+ cuts.push(total);
+ const frag=document.createDocumentFragment();
+ for(let i=0;i<cuts.length-1;i++){const sl=document.createElement('div');sl.className='dslice'+(f.classList.contains('pg-flip')?' pg-flip':'');
+  if(i)sl.insertAdjacentHTML('beforeend',`<p class="dcont">${esc(label)}, continued</p>`);
+  const box=document.createElement('div');box.style.height=(cuts[i+1]-cuts[i])+'px';box.style.overflow='hidden';box.style.padding='0 40px';box.style.margin='0 -40px';
+  const c=f.cloneNode(true);c.classList.remove('pg-flip');c.style.marginTop=(-cuts[i]/z)+'px';c.style.marginBottom='0';
+  box.appendChild(c);sl.appendChild(box);frag.appendChild(sl)}
+ f.replaceWith(frag)}
 try{
  const data=await Promise.all(keys.map(k=>fetch(`data/${k}.json`).then(r=>{if(!r.ok)throw new Error(k+': '+r.status);return r.json()})));
  if(!data.length)throw new Error('No daf chosen');
@@ -200,13 +276,17 @@ try{
   const parts=[inc.has('outline')&&'Outline',inc.has('charts')&&'Charts',inc.has('ills')&&'Illustrations',inc.has('diagrams')&&'Diagrams',inc.has('gemara')&&'Gemara',inc.has('shiur')&&'Shiur',inc.has('terms')&&'Key terms',inc.has('quiz')&&'Quiz'].filter(Boolean);
   doc.insertAdjacentHTML('beforeend',`<header class="cover"><img src="brand/yct-logo-color.png" alt="Yeshivat Chovevei Torah"><div><div class="bt">Illustrated Talmud</div><div class="bs">${esc(what)}</div></div><div class="bw">${esc(parts.join(' · '))}<br>italmud.com</div></header>`);
   document.title=`Illustrated Talmud – ${what}`;
+  doc.style.width=G[0].W+'px';
+  const pn=paperA4?'A4':'letter';
+  document.head.insertAdjacentHTML('beforeend',`<style>@page{size:${pn} ${land?'landscape':'portrait'};margin:.75in .55in .6in}
+@page flip{size:${pn} ${land?'portrait':'landscape'};margin:.75in .55in .6in}.pg-flip{page:flip}</style>`);
   data.forEach(d=>renderDaf(d,doc));
   if(answers.length){const he=answers.every(a=>a.he),w=he?W.he:W.en;
    doc.insertAdjacentHTML('beforeend',`<section class="answers"${he?' dir="rtl" lang="he"':''}><h2 class="part">${w.ans}</h2><ol>${answers.map(a=>`<li value="${a.n}"><b>${a.letter}.</b> ${md(a.text)}${a.why?` <span style="color:var(--muted)">${md(a.why)}</span>`:''}</li>`).join('')}</ol></section>`)}
  }
  await document.fonts.ready;
  await Promise.all([...document.images].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r})));
- fitWide(doc);
+ if(!only)fitVisuals(doc);
  window.__title=document.title;
 }catch(e){doc.innerHTML=`<p class="none">Couldn't prepare this: ${esc(e.message)}</p>`;window.__error=e.message}
 window.__ready=true;
@@ -238,22 +318,22 @@ window.__model=function(){
    out.push({t:'daf',title:(h1.childNodes[0]||{}).textContent||'',he:text(h1.querySelector('.he')),rtl:el.dir==='rtl'});
    [...el.children].forEach(c=>{if(!c.matches('h1'))walk(c)});return}
   if(el.matches('p.sum')){out.push({t:'sum',r:runs(el)});return}
-  if(el.matches('h2.part')){out.push({t:'part',text:text(el)});return}
+  if(el.matches('h2.part')){out.push({t:'part',text:text(el),np:el.matches('.np')||undefined});return}
   if(el.matches('.ado-amudline,.gem .ab')){out.push({t:'amud',text:text(el)});return}
   if(el.matches('.ado-head')){const sec=el.closest('.ado-node,.ado-vsec');const m=sec&&sec.className.match(/ado-l(\d)/);
    out.push({t:'h',lv:m?+m[1]:3,r:runs(el.querySelector('.ado-t')||el),amud:amudOf(el)});return}
   if(el.matches('.ado-vpath')){out.push({t:'path',r:runs(el)});return}
   if(el.matches('.ado-gist')){out.push({t:'gist',r:runs(el)});return}
-  if(el.matches('.ado-cont,.ado-cnote,.credit')){out.push({t:'note',r:runs(el)});return}
+  if(el.matches('.ado-cont,.ado-cnote,.credit,.ado-vref')){out.push({t:'note',r:runs(el)});return}
   if(el.matches('.ado-chartw')){const tb=el.querySelector('table');if(!tb)return;
    const cap=tb.querySelector('caption');
    const rows=[...tb.querySelectorAll('tr')].map(tr=>[...tr.children].map(c=>({r:runs(c),h:c.tagName==='TH'})));
-   out.push({t:'table',num:text(cap&&cap.querySelector('.ado-num')),title:cap?text(cap).replace(text(cap.querySelector('.ado-num')),'').trim():'',rows});
+   out.push({t:'table',flip:el.dataset.flip==='1'||undefined,num:text(cap&&cap.querySelector('.ado-num')),title:cap?text(cap).replace(text(cap.querySelector('.ado-num')),'').trim():'',rows});
    el.querySelectorAll('.ado-cnote').forEach(n=>out.push({t:'note',r:runs(n)}));return}
   if(el.matches('.ado-ill,.ado-diagram')){(el.querySelector('.ado-art,.ado-dbody')||el).dataset.shot=String(++shot);
    const num=text(el.querySelector('.ado-num'));
    const title=el.matches('.ado-ill')?text(el.querySelector('.ado-ihead')).replace(num,'').trim():text(el.querySelector('.ado-dtitle')).replace(num,'').trim();
-   out.push({t:'img',shot,kind:el.matches('.ado-ill')?'ill':'diagram',num,title,cap:el.matches('.ado-ill')?runs(el.querySelector('figcaption')||document.createElement('i')):[]});return}
+   out.push({t:'img',shot,flip:el.dataset.flip==='1'||undefined,kind:el.matches('.ado-ill')?'ill':'diagram',num,title,cap:el.matches('.ado-ill')?runs(el.querySelector('figcaption')||document.createElement('i')):[]});return}
   if(el.matches('li')&&el.closest('.ado')&&!el.closest('ol.quiz')){
    out.push({t:'li',r:runs(el,'ul,ol'),shiur:el.matches('.ado-shiur')||undefined,lv:el.parentElement.closest('li')?1:0});
    el.querySelectorAll(':scope>ul>li,:scope>ol>li').forEach(walk);return}

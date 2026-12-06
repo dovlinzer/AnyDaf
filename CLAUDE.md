@@ -2067,6 +2067,21 @@ is on the Shiur pane; hidden for Hebrew outlines, which show no shiur) prints th
 and Word, as the apps' print does: its own headings, and each Gemara passage it quotes set off with the Hebrew and
 English. For one amud, the blocks from that amud's marker to the next. Not on slides, like the Gemara text.
 While a file is made, a window of its own (`#busyDlg`, `busy()` / `busy.done()` / `busy.fail()`) stays front and center over the print window with a spinner, then says it's ready (closing itself) or shows the error with Close.
+**Page fitting and layout (same day, after the author's Bava Metzia 3 PDF, whose diagram split across pages 10–11):**
+`fitVisuals()` in print.html tries every chart, illustration and diagram on a page of the reader's orientation and
+on one turned the other way (the turned one wins if it needs fewer pages, or the same number at a scale over 0.12
+larger), then shrinks it to fit one page (CSS `zoom`, laid out at `width = W/scale` so it ends exactly page-wide),
+down to a floor (`MIN`: charts .75, illustrations .3, diagrams .65; 15% lower when it is under 1.2 pages at the
+floor, so a sliver isn't carried over). A turned visual gets class `pg-flip` (`@page flip` in the other orientation;
+api/pdf.js passes `preferCSSPageSize`). Past the floor a diagram is cut by `sliceDiagram()` in the gaps between its
+boxes ("Sugya diagram N, continued"; slices are overflow-hidden boxes with 40px side room, and the diagram's
+sticky header is static in print), and a chart breaks between rows. The Gemara, the shiur and visuals placed after
+the outline each start a new page (`h2.part.np`). Print window: "Charts, pictures and diagrams" In the outline / All
+after the outline (`vis=after`: a pointer "Chart 2 (after the outline)" where each was), and Order As they come /
+Grouped by type (`grp=type`, a titled part per kind), shown only when they apply; saved in `prefs.print.vis/grp`.
+Word gets a section of the other orientation for each turned visual and page breaks for `np` parts; PowerPoint
+ignores both. Seen on the sample: Bava Metzia 8's wide diagram 3 and Bekhorot 14's chart 2 and 17's diagrams turn;
+Bava Metzia 3 and 6's long diagrams now fit one page (at .57/.60).
 
 #### Session history
 `AnyDafWeb/SESSION_LOG.md` is a dated index of the long Sept–Dec 2026 build session ("iTalmud web build"): topics, decisions, and which CLAUDE.md section records each. New features go in their own sessions, named for the topic.

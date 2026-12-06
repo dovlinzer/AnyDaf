@@ -3,7 +3,7 @@
 // header and page numbers in the footer), or one chart / illustration / diagram alone as a PNG or a
 // one-page PDF. Not the browser's print dialog: the reader just gets a file.
 //
-// Query: k=key[,key,key] (data files, at most 3), amud=11a, inc=outline,charts,ills,diagrams,summary,
+// Query: k=key[,key,key] (data files, at most 3), amud=11a, vis=after (visuals after the outline), grp=type, inc=outline,charts,ills,diagrams,summary,
 // terms,gemara,quiz, level=1..3, shiur=0|1, paper=letter|a4, orient=portrait|landscape,
 // fmt=pdf|png|docx|pptx (Word and PowerPoint: lib/export-docx.js, lib/export-pptx.js), only=charts:2
 // (one visual, png or pdf), name=file name.
@@ -57,6 +57,11 @@ module.exports = async (req, res) => {
   const proto = (req.headers["x-forwarded-proto"] || "https").split(",")[0];
   const base = process.env.PRINT_BASE || `${proto}://${req.headers.host}`;
   const params = new URLSearchParams({ k: keys.join(","), inc: inc.join(","), level: String(level), shiur: q.shiur === "0" ? "0" : "1" });
+  params.set("paper", paper === "A4" ? "a4" : "letter");
+  if (landscape) params.set("orient", "landscape");
+  if (q.vis === "after") params.set("vis", "after");
+  if (q.grp === "type") params.set("grp", "type");
+  if (fmt === "docx" || fmt === "pptx") params.set("fit", "0");   // pictures are photographed at full size
   if (amud) params.set("amud", amud);
   if (only) params.set("only", only);
   const url = `${base}${process.env.PRINT_PATH || "/print"}?${params}`;
@@ -116,7 +121,8 @@ module.exports = async (req, res) => {
         <span style="margin-left:auto">${escHtml(String(title).replace(/^Illustrated Talmud – /, ""))}</span></div>`;
       const footerTemplate = `<div style="width:100%;margin:0 0.55in;display:flex;font:8px 'Public Sans',Helvetica,Arial,sans-serif;color:#5B6478">
         <span>Yeshivat Chovevei Torah · italmud.com</span><span style="margin-left:auto"><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>`;
-      body = await page.pdf({ format: paper, landscape, printBackground: true, displayHeaderFooter: true,
+      // the print page's own @page rules set the size: a visual turned the other way gets a page of its own
+      body = await page.pdf({ format: paper, landscape, preferCSSPageSize: true, printBackground: true, displayHeaderFooter: true,
                               headerTemplate, footerTemplate,
                               margin: { top: "0.75in", bottom: "0.6in", left: "0.55in", right: "0.55in" } });
       type = "application/pdf";

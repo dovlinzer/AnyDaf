@@ -13,8 +13,11 @@ module.exports = async function buildDocx(model, shots, { paper = "Letter", land
   // page and the width left for content, in twips and in pixels (96 dpi) for images
   const P = paper === "A4" ? { w: 11906, h: 16838 } : { w: 12240, h: 15840 };
   const M = 1000;                                   // ~0.7in margins
-  const contentTw = (landscape ? P.h : P.w) - 2 * M, contentPx = Math.floor(contentTw / 15);
-  const maxImgH = Math.floor(((landscape ? P.w : P.h) - 2 * M - 1400) / 15);
+  // a chart or picture that print.html turned the other way (flip) gets a section of its own in that orientation
+  const dims = (l) => ({ tw: (l ? P.h : P.w) - 2 * M, imgH: Math.floor(((l ? P.w : P.h) - 2 * M - 1400) / 15) });
+  let contentTw, contentPx, maxImgH;
+  const setDims = (l) => { const x = dims(l); contentTw = x.tw; contentPx = Math.floor(x.tw / 15); maxImgH = x.imgH; };
+  setDims(landscape);
 
   const run = (r, extra = {}) => new TextRun({
     text: r.t, bold: r.b, italics: r.i, color: r.c || extra.color, size: extra.size,
@@ -27,7 +30,10 @@ module.exports = async function buildDocx(model, shots, { paper = "Letter", land
     return new Paragraph({ children: runsOf(rs, extra), bidirectional: rtl || undefined, ...o });
   };
 
-  const body = [];
+  const secs = [{ land: landscape, kids: [] }];
+  const body = { push: (...xs) => secs[secs.length - 1].kids.push(...xs) };
+  const turn = (l) => { const last = secs[secs.length - 1]; if (last.land === l) return;
+    if (last.kids.length) secs.push({ land: l, kids: [] }); else last.land = l; setDims(l); };
   // page 1: the brand
   body.push(new Paragraph({ children: [
     ...(logo ? [new ImageRun({ type: "png", data: logo, transformation: { width: 95, height: 52 } }), new TextRun({ text: "   " })] : []),
@@ -38,6 +44,8 @@ module.exports = async function buildDocx(model, shots, { paper = "Letter", land
 
   let firstDaf = true;
   for (const b of model.blocks) {
+    if (b.t === "table" || b.t === "img") turn(b.flip ? !landscape : landscape);
+    else turn(landscape);
     switch (b.t) {
       case "daf":
         body.push(new Paragraph({ heading: HeadingLevel.TITLE, pageBreakBefore: !firstDaf || undefined, spacing: { after: 80 },
@@ -47,7 +55,7 @@ module.exports = async function buildDocx(model, shots, { paper = "Letter", land
         break;
       case "sum": body.push(para(b.r, { spacing: { after: 200 } }, { size: 23, font: SERIF })); break;
       case "part":
-        body.push(new Paragraph({ heading: HeadingLevel.HEADING_1, pageBreakBefore: b.answers || undefined, children: [new TextRun({ text: b.text, color: TEAL, font: FONT, size: 26, bold: true })],
+        body.push(new Paragraph({ heading: HeadingLevel.HEADING_1, pageBreakBefore: (b.answers || b.np) || undefined, children: [new TextRun({ text: b.text, color: TEAL, font: FONT, size: 26, bold: true })],
           border: { bottom: { style: BorderStyle.SINGLE, size: 4, color: "DCE0EA", space: 2 } }, spacing: { before: 280, after: 120 } }));
         break;
       case "amud":
@@ -144,14 +152,14 @@ module.exports = async function buildDocx(model, shots, { paper = "Letter", land
   }
 
   const title = String(model.title || "").replace(/^Illustrated Talmud – /, "");
-  const header = new Header({ children: [new Paragraph({
+  const mkHeader = (contentTw) => new Header({ children: [new Paragraph({
     tabStops: [{ type: TabStopType.RIGHT, position: contentTw }],
     border: { bottom: { style: BorderStyle.SINGLE, size: 4, color: "C5D4F2", space: 4 } },
     children: [
       ...(logo ? [new ImageRun({ type: "png", data: logo, transformation: { width: 29, height: 16 } }), new TextRun({ text: "  " })] : []),
       new TextRun({ text: "Illustrated Talmud", bold: true, color: BLUE, size: 18, font: SERIF }),
       new TextRun({ text: `\t${title}`, color: MUTED, size: 16 })] })] });
-  const footer = new Footer({ children: [new Paragraph({
+  const mkFooter = (contentTw) => new Footer({ children: [new Paragraph({
     tabStops: [{ type: TabStopType.RIGHT, position: contentTw }],
     children: [new TextRun({ text: "Yeshivat Chovevei Torah · italmud.com", color: MUTED, size: 15 }),
                new TextRun({ children: ["\t", PageNumber.CURRENT, " / ", PageNumber.TOTAL_PAGES], color: MUTED, size: 15 })] })] });
@@ -159,11 +167,11 @@ module.exports = async function buildDocx(model, shots, { paper = "Letter", land
   const doc = new Document({
     creator: "Illustrated Talmud (Yeshivat Chovevei Torah)", title: model.title || "Illustrated Talmud",
     styles: { default: { document: { run: { font: FONT, size: 21, color: "1A1F2E" }, paragraph: { spacing: { line: 276 } } } } },
-    sections: [{
-      properties: { page: { size: { width: P.w, height: P.h, orientation: landscape ? PageOrientation.LANDSCAPE : PageOrientation.PORTRAIT },
+    sections: secs.filter((x) => x.kids.length).map((x) => ({
+      properties: { page: { size: { width: P.w, height: P.h, orientation: x.land ? PageOrientation.LANDSCAPE : PageOrientation.PORTRAIT },
                             margin: { top: M, bottom: M, left: M, right: M, header: 500, footer: 500 } } },
-      headers: { default: header }, footers: { default: footer }, children: body,
-    }],
+      headers: { default: mkHeader(dims(x.land).tw) }, footers: { default: mkFooter(dims(x.land).tw) }, children: x.kids,
+    })),
   });
   return Buffer.from(await Packer.toBuffer(doc));
 };

@@ -1086,6 +1086,8 @@ __SPRITE__
  <div class="prchk"><label class="prc"><input type="checkbox" data-inc="outline" checked> Outline</label><label class="prc"><input type="checkbox" data-inc="charts" checked> Charts</label><label class="prc"><input type="checkbox" data-inc="ills" checked> Illustrations</label><label class="prc"><input type="checkbox" data-inc="diagrams" checked> Sugya diagrams</label></div>
  <div class="prchk"><label class="prc"><input type="checkbox" data-inc="summary" checked> Daf summary</label><label class="prc"><input type="checkbox" data-inc="terms"> Key terms</label><label class="prc"><input type="checkbox" data-inc="gemara"> Gemara text</label><label class="prc"><input type="checkbox" data-inc="shiur"> Written shiur</label><label class="prc"><input type="checkbox" data-inc="quiz"> Quiz, answers at the end</label></div>
  <p class="fine">The outline prints at the detail level you have chosen in Settings, with or without the shiur insights as shown.</p>
+ <div class="two" id="prVis"><div id="prVisAtW"><label for="prVisAt">Charts, pictures and diagrams</label><select id="prVisAt"><option value="in">In the outline</option><option value="after">All after the outline</option></select></div>
+ <div id="prGrpW"><label for="prGrp">Order</label><select id="prGrp"><option value="order">As they come in the daf</option><option value="type">Grouped by type</option></select></div></div>
  <label for="prFmt">Format</label>
  <div class="seg prfmt" id="prFmt" role="group" aria-label="Format"><button type="button" data-f="pdf" aria-pressed="true">PDF</button><button type="button" data-f="docx" aria-pressed="false">Word</button><button type="button" data-f="pptx" aria-pressed="false">PowerPoint</button></div>
  <p class="fine" id="prFmtNote"></p>
@@ -3782,6 +3784,13 @@ function downloadSvg(f,name){const src=f.querySelector('.ado-art svg');if(!src)r
   dlg.querySelectorAll('[data-inc="gemara"],[data-inc="shiur"]').forEach(g=>{g.disabled=fmt==='pptx';g.closest('label').style.opacity=fmt==='pptx'?.45:''});
   $('prGo').textContent=tr({pdf:'Download PDF',docx:'Download Word file',pptx:'Download PowerPoint'}[fmt])};
  $('prFmt').onclick=e=>{const b=e.target.closest('[data-f]');if(b)setFmt(b.dataset.f)};
+ // where the visuals go: in the outline (as on screen) or all after it, on a new page; once apart from the
+ // outline (or with no outline), in the daf's order or grouped as charts, illustrations, diagrams
+ const incOn=k=>dlg.querySelector(`[data-inc="${k}"]`).checked;
+ const visOpts=()=>{const vis=['charts','ills','diagrams'].filter(incOn),out=incOn('outline');
+  $('prVisAtW').hidden=!(out&&vis.length);$('prGrpW').hidden=!(vis.length>1&&(!out||$('prVisAt').value==='after'));
+  $('prVis').hidden=$('prVisAtW').hidden&&$('prGrpW').hidden};
+ dlg.querySelectorAll('[data-inc]').forEach(c=>c.addEventListener('change',visOpts));$('prVisAt').onchange=visOpts;
  $('printBtn').onclick=()=>{if(!D||!D.outline||D.outline.visOnly||!navAt){alert(tr('Printing needs a daf with an outline.'));return}
   const am=ownAmudim(D);$('prAmud').innerHTML=am.map(a=>`<option value="${a}">${esc(amudName(D,a))}</option>`).join('');
   const sh=amudShown&&am.includes(amudShown)?amudShown:am[0];if(sh)$('prAmud').value=sh;
@@ -3790,10 +3799,11 @@ function downloadSvg(f,name){const src=f.querySelector('.ado-art svg');if(!src)r
   const r=dlg.querySelector('[value="range"]');r.disabled=$('prFrom').disabled=$('prTo').disabled=ns.length<2;
   const s=saved();if(s.inc)dlg.querySelectorAll('[data-inc]').forEach(c=>c.checked=s.inc.includes(c.dataset.inc));
   $('prPaper').value=s.paper||'letter';$('prOrient').value=s.orient||'portrait';setFmt(s.fmt||'pdf');
+  $('prVisAt').value=s.vis||'in';$('prGrp').value=s.grp||'order';
   // reading the shiur: it's checked, as the apps print the shiur from there
   if(mode==='shiur'||mode2==='shiur')dlg.querySelector('[data-inc="shiur"]').checked=true;
   dlg.querySelector('[data-inc="shiur"]').closest('label').hidden=HE;
-  $('prWhere').textContent=D.title.replace(/ \((M|H|HE|V2)\)$/,'');$('prMsg').hidden=true;$('prGo').disabled=false;
+  $('prWhere').textContent=D.title.replace(/ \((M|H|HE|V2)\)$/,'');$('prMsg').hidden=true;$('prGo').disabled=false;visOpts();
   dlg.showModal()};
  $('prFrom').onchange=()=>{fillTo();dlg.querySelector('[value="range"]').checked=true};
  $('prTo').onchange=$('prAmud').onchange=e=>{dlg.querySelector(e.target.id==='prAmud'?'[value="amud"]':'[value="range"]').checked=true};
@@ -3802,13 +3812,15 @@ function downloadSvg(f,name){const src=f.querySelector('.ado-art svg');if(!src)r
   const msg=$('prMsg');msg.className='msg';msg.hidden=false;
   if(fmt==='pptx')['gemara','shiur'].forEach(k=>{const i=inc.indexOf(k);if(i>=0)inc.splice(i,1)})
   if(!['outline','charts','ills','diagrams','terms','gemara','shiur','quiz'].some(k=>inc.includes(k))){msg.className='msg err';msg.textContent=tr('Choose at least one thing to print.');return}
-  prefs.print={inc,fmt,paper:$('prPaper').value,orient:$('prOrient').value};savePrefs();
+  prefs.print={inc,fmt,paper:$('prPaper').value,orient:$('prOrient').value,vis:$('prVisAt').value,grp:$('prGrp').value};savePrefs();
   let keys=[D.key],label=D.title.replace(/ \([^)]*\)$/,''),amud='';
   if(what==='amud'){amud=$('prAmud').value;label=amudName(D,amud)}
   if(what==='range'){const a=+$('prFrom').value,b=+$('prTo').value;keys=[];for(let n=a;n<=b;n++)keys.push(keyFor(navAt.t,n));label=`${navAt.t} ${a}${b>a?'-'+b:''}`}
   const name=fileSlug('Illustrated Talmud '+label);
   const params={fmt,k:keys.join(','),inc:inc.join(','),level:String(prefs.level||2),shiur:$('optShiur').checked?'1':'0',paper:$('prPaper').value,orient:$('prOrient').value,name};
   if(amud)params.amud=amud;
+  if(!$('prVisAtW').hidden&&$('prVisAt').value==='after')params.vis='after';
+  if(!$('prGrpW').hidden&&$('prGrp').value==='type')params.grp='type';
   msg.hidden=true;$('prGo').disabled=true;
   const what2={pdf:'PDF',docx:'Word file',pptx:'PowerPoint'}[fmt],n=keys.length;
   busy(tr('Preparing your {0}',tr(what2)),tr(n>1||inc.includes('gemara')||inc.includes('shiur')||fmt!=='pdf'
