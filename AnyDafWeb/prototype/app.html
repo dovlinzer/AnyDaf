@@ -789,6 +789,17 @@ dialog.fb label.prc input{width:auto;margin:0}
 dialog.fb .prrow label.prc{min-width:7.5rem}
 dialog.fb .prto{color:var(--muted);font-size:13px}
 dialog.fb .prchk{display:flex;flex-wrap:wrap;gap:6px 16px;margin:4px 0}
+/* the "Preparing your PDF" window: front and center, above the print window, until the file arrives */
+dialog.fb.busy{width:min(360px,calc(100vw - 32px));text-align:center;padding:26px 22px 20px}
+dialog.fb.busy h3{font-size:1.15rem;margin-bottom:6px}
+dialog.fb.busy .where{font-size:13.5px;margin:0}
+dialog.fb.busy .row{justify-content:center}
+dialog.fb.busy::backdrop{background:rgba(16,19,27,.5)}
+dialog.fb.busy.err h3{color:var(--amber)}
+.spin{width:38px;height:38px;margin:0 auto 14px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--blue);animation:spin .9s linear infinite}
+dialog.fb.busy.done .spin,dialog.fb.busy.err .spin{display:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation-duration:2.5s}}
 dialog.fb .prfmt{display:inline-flex}dialog.fb .prfmt button{padding:5px 14px}
 /* a download button on each chart, illustration and diagram (top corner, on hover; always on touch screens) */
 .ado-chartw,.ado-ill,.ado-diagram{position:relative}
@@ -1084,6 +1095,9 @@ __SPRITE__
  <div class="row"><button class="btn" value="cancel" formnovalidate>Close</button><button class="btn" id="prGo" value="go" aria-pressed="true">Download</button></div>
 </form></dialog>
 <div class="hmenu" id="dlMenu" role="menu" aria-label="Download" hidden></div>
+<dialog class="fb busy" id="busyDlg" aria-live="polite"><div class="spin" id="busySpin" aria-hidden="true"></div>
+ <h3 id="busyTitle">Preparing your file</h3><p class="where" id="busyText"></p>
+ <div class="row" id="busyRow" hidden><button class="btn" type="button" id="busyClose">Close</button></div></dialog>
 <dialog class="fb" id="fbDlg"><form method="dialog" id="fbForm">
  <h3>Send a note on this outline</h3><p class="where" id="fbWhere"></p>
  <label for="fbKind">What kind of note</label>
@@ -3707,6 +3721,15 @@ async function fetchFile(params,name,onMsg){
  if(!r.ok){let m=r.status+'';try{m=(await r.json()).error||m}catch{}throw new Error(m)}
  const blob=await r.blob(),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}
+// Busy window: busy(title, text) shows it with a spinner; busy.done(title) briefly, then closes; busy.fail(text) stays
+// until Close. Its own modal dialog, so it sits in front of the print window too.
+function busy(title,text){const d=$('busyDlg');d.className='fb busy';$('busyTitle').textContent=title;$('busyText').textContent=text||'';
+ $('busyRow').hidden=true;if(!d.open)d.showModal()}
+busy.done=title=>{const d=$('busyDlg');d.classList.add('done');$('busyTitle').textContent=title;$('busyText').textContent=tr('Check your downloads.');
+ setTimeout(()=>d.open&&d.close(),1400)};
+busy.fail=text=>{const d=$('busyDlg');d.classList.add('err');$('busyTitle').textContent=tr("Couldn't make the file");$('busyText').textContent=text;$('busyRow').hidden=false;if(!d.open)d.showModal()};
+$('busyClose').onclick=()=>$('busyDlg').close();
+$('busyDlg').addEventListener('cancel',e=>{if(!$('busyDlg').classList.contains('err')&&!$('busyDlg').classList.contains('done'))e.preventDefault()});
 // the download menu on a visual
 {const M=$('dlMenu');let at=null;
  const close=()=>{M.hidden=true;at=null};
@@ -3716,7 +3739,7 @@ async function fetchFile(params,name,onMsg){
   M.innerHTML=`<div class="hmsub" style="border:0;margin:0">${esc(tr('Download'))} ${esc(num)}</div>`+
    `<button type="button" data-f="png"><b>${tr('Image (PNG)')}</b><span>${tr('For slides, documents and worksheets')}</span></button>`+
    (kind==='ills'?`<button type="button" data-f="svg"><b>${tr('Drawing (SVG)')}</b><span>${tr('To edit the shapes and labels, in Illustrator, Inkscape or Figma')}</span></button>`:'')+
-   `<button type="button" data-f="pdf"><b>${tr('PDF')}</b><span>${tr('Sharp at any size; opens in Illustrator to edit')}</span></button><p class="msg" id="dlMsg" hidden style="margin:6px 10px;font-size:12.5px;color:var(--muted)"></p>`;
+   `<button type="button" data-f="pdf"><b>${tr('PDF')}</b><span>${tr('Sharp at any size; opens in Illustrator to edit')}</span></button>`;
   M.hidden=false;const r=b.getBoundingClientRect(),w=Math.min(300,innerWidth-24);
   M.style.width=w+'px';M.style.left=Math.max(12,Math.min(innerWidth-w-12,r.right-w))+'px';M.style.top=Math.min(innerHeight-220,r.bottom+6)+'px'},true);
  document.addEventListener('pointerdown',e=>{if(!M.hidden&&!e.target.closest('#dlMenu,.dlbtn'))close()},true);
@@ -3725,9 +3748,9 @@ async function fetchFile(params,name,onMsg){
   const num=((f.querySelector('.ado-num')||{}).textContent||f.dataset.vi).trim();
   const name=fileSlug(`${(D&&D.title||'').replace(/ \([^)]*\)$/,'')} ${num}`)||'visual';
   if(fmt==='svg'){downloadSvg(f,name);close();return}
-  const msg=$('dlMsg');msg.hidden=false;msg.textContent=tr('Preparing…');
-  try{await fetchFile({k:f.dataset.vk,only:f.dataset.vi,fmt,name},`${name}.${fmt}`);close()}
-  catch(err){msg.textContent=tr("Couldn't make the file: {0}",err.message)}}}
+  close();busy(tr('Preparing {0}',num),tr({png:'An image, at twice screen size. This takes a few seconds.',pdf:'A one-page PDF. This takes a few seconds.'}[fmt]));
+  try{await fetchFile({k:f.dataset.vk,only:f.dataset.vi,fmt,name},`${name}.${fmt}`);busy.done(tr('Downloaded'))}
+  catch(err){busy.fail(err.message)}}}
 // an illustration as a stand-alone SVG: its drawing plus the shared figures (sprite) it uses
 function downloadSvg(f,name){const src=f.querySelector('.ado-art svg');if(!src)return;
  const svg=src.cloneNode(true);svg.setAttribute('xmlns','http://www.w3.org/2000/svg');svg.setAttribute('xmlns:xlink','http://www.w3.org/1999/xlink');
@@ -3786,9 +3809,12 @@ function downloadSvg(f,name){const src=f.querySelector('.ado-art svg');if(!src)r
   const name=fileSlug('Illustrated Talmud '+label);
   const params={fmt,k:keys.join(','),inc:inc.join(','),level:String(prefs.level||2),shiur:$('optShiur').checked?'1':'0',paper:$('prPaper').value,orient:$('prOrient').value,name};
   if(amud)params.amud=amud;
-  msg.textContent=tr('Preparing your file… this can take up to half a minute.');$('prGo').disabled=true;
-  try{await fetchFile(params,name+'.'+fmt);msg.textContent=tr('Downloaded.');setTimeout(()=>dlg.open&&dlg.close(),900)}
-  catch(err){msg.className='msg err';msg.textContent=tr("Couldn't make the file: {0}",err.message)}
+  msg.hidden=true;$('prGo').disabled=true;
+  const what2={pdf:'PDF',docx:'Word file',pptx:'PowerPoint'}[fmt],n=keys.length;
+  busy(tr('Preparing your {0}',tr(what2)),tr(n>1||inc.includes('gemara')||inc.includes('shiur')||fmt!=='pdf'
+   ?'This can take up to half a minute. Please keep this page open.':'This takes a few seconds.'));
+  try{await fetchFile(params,name+'.'+fmt);dlg.open&&dlg.close();busy.done(tr('Your {0} is ready',tr(what2)))}
+  catch(err){busy.fail(err.message)}
   finally{$('prGo').disabled=false}})}
 if(prefs.pane)setPane(prefs.pane);
 applyView();

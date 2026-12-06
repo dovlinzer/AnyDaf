@@ -2066,6 +2066,7 @@ Not yet: diagrams as editable PowerPoint shapes (they're images); Hebrew wording
 is on the Shiur pane; hidden for Hebrew outlines, which show no shiur) prints the daf's shiur (`d.shiur` blocks) in PDF
 and Word, as the apps' print does: its own headings, and each Gemara passage it quotes set off with the Hebrew and
 English. For one amud, the blocks from that amud's marker to the next. Not on slides, like the Gemara text.
+While a file is made, a window of its own (`#busyDlg`, `busy()` / `busy.done()` / `busy.fail()`) stays front and center over the print window with a spinner, then says it's ready (closing itself) or shows the error with Close.
 
 #### Session history
 `AnyDafWeb/SESSION_LOG.md` is a dated index of the long Sept–Dec 2026 build session ("iTalmud web build"): topics, decisions, and which CLAUDE.md section records each. New features go in their own sessions, named for the topic.
