@@ -218,6 +218,8 @@
   --dg-proof:var(--vc-proof,#6B8E23);--dg-deflect:var(--vc-deflection,#A8432A)}
 .ado .ado-dhead{font:600 14px/1.35 var(--ado-sans);padding:0 2px 10px}
 .ado .ado-dhead{display:flex;align-items:flex-start;gap:10px}
+/* the header (title, column arrows, Color the sugya) stays in view while the diagram scrolls past, under the panel's switches */
+.ado .ado-dhead{position:sticky;top:var(--ado-stick,48px);z-index:3;background:var(--ado-mat);margin:-12px -12px 0;padding:12px 12px 10px;border-radius:8px 8px 0 0}
 .ado .ado-dtitle{flex:1;min-width:0}
 .ado .ado-dall{flex:none;display:inline-flex;align-items:center;gap:5px;font:500 12px/1 var(--ado-sans);padding:4px 9px;border:1px solid #c9cfdc;border-radius:99px;background:#fff;color:#3b4660;cursor:pointer;white-space:nowrap}
 .ado .ado-dall:hover{border-color:#8f9bb8}
@@ -318,6 +320,14 @@
 .ado .ado-dkey b{font:600 10.5px var(--ado-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ado-muted);margin-inline-end:8px}
 /* columns never narrower than ~190px: a diagram with more columns than fit scrolls sideways, keeping them side by side */
 .ado .ado-dbody{overflow-x:auto}
+/* a scrollbar that always shows (macOS hides overlay scrollbars until you scroll), and arrows in the header */
+.ado .ado-dbody::-webkit-scrollbar{height:10px}.ado .ado-dbody::-webkit-scrollbar-track{background:color-mix(in srgb,var(--ado-muted) 10%,transparent);border-radius:6px}
+.ado .ado-dbody::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--ado-muted) 45%,transparent);border-radius:6px}
+.ado .ado-dscr{display:none;flex:none;gap:4px}.ado .ado-diagram.ado-dscrolls .ado-dscr{display:inline-flex}
+.ado .ado-dscr button{font:600 15px/1 var(--ado-sans);width:28px;height:24px;border:1px solid #c9cfdc;border-radius:99px;background:#fff;color:#1B3A8A;cursor:pointer}
+.ado .ado-dscr button:disabled{opacity:.35;cursor:default}
+.ado .ado-dsee{display:inline-block;margin-top:6px;margin-inline-end:4px;font:600 11px/1 var(--ado-sans);letter-spacing:.04em;padding:4px 8px;border:none;border-radius:6px;background:color-mix(in srgb,var(--ado-muted) 14%,var(--ado-panel));color:var(--ado-muted);cursor:pointer}
+.ado .ado-dsee:hover{background:color-mix(in srgb,var(--ado-muted) 24%,var(--ado-panel));color:var(--ado-ink)}
 .ado .ado-dcols{min-width:calc(var(--n) * 190px + (var(--n) - 1) * 14px)}
 @container (max-width:380px){
   .ado .ado-dvs{grid-template-columns:minmax(0,1fr)}.ado .ado-dvsm{height:30px}.ado .ado-dvsr,.ado .ado-dvsd{display:none}

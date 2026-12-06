@@ -347,12 +347,12 @@
     en: { diagram: "Sugya diagram", context: "Context", mishnah: "Mishnah", baraita: "Baraita", verse: "Verse", statement: "Statement",
           question: "Question", challenge: "Challenge", answer: "Answer", defense: "Defense", rule: "The rule", note: "Note",
           proof: "Proof", position: "Position", clash: "Contradiction", dead: "Refuted", open: "Left open", key: "Key point",
-          rejected: "Rejected", why: "Why all are needed", proposed: "New shape", refuted: "Position refuted", deflection: "Deflection", stands: "Stands", assumption: "Assumption", shift: "New understanding", reasoning: "Reasoning",
+          rejected: "Rejected", why: "Why all are needed", proposed: "New shape", refuted: "Position refuted", deflection: "Deflection", stands: "Stands", assumption: "Assumption", shift: "New understanding", reasoning: "Reasoning", source: "Source", more: "More columns",
           colorAll: "Color the sugya", colorAllTip: "Mark every box’s words in the Gemara, each in its box’s color" },
     he: { diagram: "תרשים סוגיה", context: "רקע", mishnah: "משנה", baraita: "ברייתא", verse: "פסוק", statement: "מימרא",
           question: "שאלה", challenge: "קושיה", answer: "תשובה", defense: "יישוב", rule: "הדין", note: "הערה",
           proof: "ראיה", position: "שיטה", clash: "סתירה", dead: "נדחה", open: "תיקו", key: "הנקודה", rejected: "נדחה",
-          why: "למה צריך את כולם", proposed: "צורה חדשה", refuted: "השיטה נדחתה", deflection: "דחייה", stands: "עומדת", assumption: "הנחה", shift: "הבנה חדשה", reasoning: "סברה",
+          why: "למה צריך את כולם", proposed: "צורה חדשה", refuted: "השיטה נדחתה", deflection: "דחייה", stands: "עומדת", assumption: "הנחה", shift: "הבנה חדשה", reasoning: "סברה", source: "מקור", more: "עוד עמודות",
           colorAll: "צביעת הסוגיה", colorAllTip: "סימון המילים של כל תיבה בגמרא, כל אחת בצבע שלה" },
   };
   const DG_KINDS = ["context", "mishnah", "baraita", "verse", "statement", "question", "challenge", "answer", "defense", "rule", "note", "proof", "position", "clash", "refuted", "deflection", "assumption", "shift", "reasoning"];
@@ -406,7 +406,14 @@
       // a position takes the color of who holds it (tanna'im purple, amora'im amber); a proof or a challenge from
       // a source names it in the label, in that source's color ("Challenge · Mishnah"), and keeps its own color
       const era = k === "position" && (b.era === "tanna" || b.era === "amora") ? ` ado-dera-${b.era}` : "";
-      return `<div class="ado-dbox ado-dk-${k}${era}${rej ? " ado-drej" : ""} ${cls}"${b.line ? ` data-line="${esc(b.line)}"` : ""}${b.line && Array.isArray(b.ph) ? ` data-ph="${b.ph.map(Number).join("-")}"` : ""}>${mk}<span class="ado-dkick">${kick}</span>${he}<span class="ado-dtext">${md(b.text)}</span>${assign}</div>`;
+      // a source the step points to (background, a citation) is a gray chip, not a box of the argument
+      let text = b.text || "";
+      const sees = [];
+      if (b.see && b.see.from) sees.push([b.see.from, b.see.to || b.see.from]);
+      text = text.replace(/\s*\((\d+[ab]\.\d+)(?:\s*[–-]\s*((?:\d+[ab]\.)?\d+))?\)/g, (_, a, z) => {
+        sees.push([a, z ? (/[ab]\./.test(z) ? z : a.replace(/\d+$/, z)) : a]); return ""; });
+      const see = sees.map(([a, z]) => `<button type="button" class="ado-dsee" data-from="${esc(a)}" data-to="${esc(z)}">${D.source}</button>`).join("");
+      return `<div class="ado-dbox ado-dk-${k}${era}${rej ? " ado-drej" : ""} ${cls}"${b.line ? ` data-line="${esc(b.line)}"` : ""}${b.line && Array.isArray(b.ph) ? ` data-ph="${b.ph.map(Number).join("-")}"` : ""}>${mk}<span class="ado-dkick">${kick}</span>${he}<span class="ado-dtext">${md(text)}</span>${assign}${see}</div>`;
     };
     const lineKind = (b) => { const k = kindOf(b); return (k === "challenge" || k === "refuted" || k === "deflection") ? " ado-dred" : (k === "answer" || k === "defense" || k === "proof" || k === "reasoning") ? " ado-dgreen" : k === "deflection" ? " ado-dred" : k === "rule" ? " ado-druling" : ""; };
     const stub = (next) => `<div class="ado-dstub${next ? lineKind(next) : ""}"></div>`;
@@ -511,7 +518,7 @@
     // the ruling a sugya ends in, drawn apart from the argument (no line), unless the shape already joins it in
     if (d.rule && d.shape !== "sources") body += `<div class="ado-druleap"></div>` + box({ kind: "rule", ...d.rule });
     return `<figure class="ado-diagram" data-shape="${esc(d.shape || "other")}"${d.id ? ` data-diagram="${esc(d.id)}"` : ""}>
-      <div class="ado-dhead"><span class="ado-dtitle"><span class="ado-num">${D.diagram}${num ? " " + num : ""}</span>${md(d.title || "")}</span><button type="button" class="ado-dall" aria-pressed="false" title="${D.colorAllTip}"><span class="ado-dalldots" aria-hidden="true"><i></i><i></i><i></i></span>${D.colorAll}</button></div>
+      <div class="ado-dhead"><span class="ado-dtitle"><span class="ado-num">${D.diagram}${num ? " " + num : ""}</span>${md(d.title || "")}</span><span class="ado-dscr" role="group" aria-label="${D.more}"><button type="button" data-dir="-1" aria-label="‹">‹</button><button type="button" data-dir="1" aria-label="›">›</button></span><button type="button" class="ado-dall" aria-pressed="false" title="${D.colorAllTip}"><span class="ado-dalldots" aria-hidden="true"><i></i><i></i><i></i></span>${D.colorAll}</button></div>
       <div class="ado-dbody">${ctx}${body}</div>
       ${d.key_point ? `<p class="ado-dkey"><b>${D.key}</b>${md(d.key_point)}</p>` : ""}
     </figure>`;

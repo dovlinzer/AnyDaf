@@ -3252,6 +3252,38 @@ function dgAfterLoad(){const p=pendingDhl;pendingDhl=null;if(!p||!D)return;const
  const b=[...document.querySelectorAll(`.ado-diagram [data-line="${CSS.escape(p.l)}"]`)].find(x=>x.offsetParent&&(x.dataset.ph||'')===(p.ph||[]).join('-'))||[...document.querySelectorAll(`.ado-diagram [data-line="${CSS.escape(p.l)}"]`)].find(x=>x.offsetParent);dgMark(b,p.c);
  if(b)b.scrollIntoView({block:'center'});textHold=Date.now()+2500;outHold=Date.now()+2000;
  visibleModes().forEach(m=>paneToLine(m,p.l,o,false));markDiagramLine(p.l,o,p.ph);setTimeout(()=>markDiagramLine(p.l,o,p.ph),600)}
+// A diagram wider than its panel scrolls sideways: arrows in its header show it can, and step a column at a time.
+// Source chips (a box's "see", or a line reference in its text) are labeled by what the lines are, and a click
+// marks those lines in gray, without moving the outline or the audio.
+function dgSrcType(from){if(!D)return '';const its=D.items||[],i=its.findIndex(x=>x.l===from);if(i<0)return '';
+ const en=x=>(x&&x.en||'').replace(/<[^>]+>|\*+/g,'');
+ if(/^\W*MISHNA/i.test(en(its[i]))||/learned in (?:a|the) mishna/i.test(en(its[i])))return tr('Mishnah');
+ if(/baraita|the Sages taught|it is taught/i.test(en(its[i])))return tr('Baraita');
+ for(let j=i;j>=Math.max(0,i-12);j--){const t=en(its[j]);if(/^\W*GEMARA/i.test(t))break;if(/^\W*MISHNA/i.test(t))return tr('Mishnah')}
+ return tr('Gemara')}
+function dgScrollCheck(f){const b=f.querySelector('.ado-dbody');if(!b)return;const over=b.scrollWidth>b.clientWidth+2;f.classList.toggle('ado-dscrolls',over);
+ if(over){const x=Math.abs(b.scrollLeft),[l,r]=f.querySelectorAll('.ado-dscr button');l.disabled=x<2;r.disabled=x>b.scrollWidth-b.clientWidth-2}
+ f.querySelectorAll('.ado-dsee:not([data-t])').forEach(c=>{const t=dgSrcType(c.dataset.from);c.dataset.t=t;if(t)c.textContent=`${c.textContent} · ${t}`})}
+const dgRO2=new ResizeObserver(es=>es.forEach(e=>{const f=e.target.closest('.ado-diagram');if(f)dgScrollCheck(f)}));
+new MutationObserver(()=>{clearTimeout(dgRO2._t);dgRO2._t=setTimeout(()=>{document.querySelectorAll('.ado-diagram .ado-dbody:not([data-ro])').forEach(b=>{b.dataset.ro=1;dgRO2.observe(b)});dgCheckAll();setTimeout(dgCheckAll,900)},150)}).observe(document.body,{childList:true,subtree:true});
+// the diagram's sticky header sits just under its pane's own sticky switches (the toolrow), whatever their height
+function dgStick(f){let c=f.parentElement;while(c&&c!==document.body){const st=getComputedStyle(c);if(/(auto|scroll)/.test(st.overflowY)&&c.scrollHeight>c.clientHeight)break;c=c.parentElement}
+ if(!c||c===document.body)return;const t=[...c.children].find(x=>x.classList.contains('toolrow')&&x.offsetParent)||c.querySelector(':scope>*>.toolrow');
+ const v=t?Math.max(0,Math.round(t.offsetHeight+(parseFloat(getComputedStyle(t).top)||0))):0;if(c.style.getPropertyValue('--ado-stick')!==v+'px')c.style.setProperty('--ado-stick',v+'px')}
+let dgSc=0;const dgCheckAll=()=>document.querySelectorAll('.ado-diagram').forEach(f=>{if(f.offsetParent){dgScrollCheck(f);dgStick(f)}});
+document.addEventListener('scroll',e=>{const b=e.target;if(b&&b.classList&&b.classList.contains('ado-dbody'))return dgScrollCheck(b.closest('.ado-diagram'));
+ clearTimeout(dgSc);dgSc=setTimeout(dgCheckAll,120)},true);
+addEventListener('resize',()=>{clearTimeout(dgSc);dgSc=setTimeout(dgCheckAll,200)});
+document.addEventListener('click',e=>{const a=e.target.closest('.ado-dscr button');if(a){e.stopImmediatePropagation();e.preventDefault();
+  const f=a.closest('.ado-diagram'),b=f.querySelector('.ado-dbody'),c=f.querySelector('.ado-dcols>.ado-dcol'),w=(c?c.getBoundingClientRect().width:200)+14;
+  b.scrollBy({left:(RTL?-1:1)*(+a.dataset.dir)*w,behavior:'smooth'});return}
+ const c=e.target.closest('.ado-dsee');if(!c||!D)return;e.stopImmediatePropagation();e.preventDefault();
+ const o0=D.order[c.dataset.from],o1=D.order[c.dataset.to]??o0;if(o0==null)return;
+ markDiagramLine(null);dgMark(null);document.documentElement.style.setProperty('--dhl','#6B7280');
+ itemOrd.forEach((o,i)=>{if(o>=o0&&o<=o1)itemEls[i].classList.add('dhl')});
+ quoteEls.forEach(q=>{const o=+q.dataset.o;if(o>=o0&&o<=o1)q.classList.add('dhl')});
+ const scan=()=>$('pageLay').querySelectorAll('rect.g').forEach(r=>{const o=D.order[r.dataset.l];if(o>=o0&&o<=o1)r.classList.add('dhl')});
+ textHold=Date.now()+2500;outHold=Date.now()+2000;visibleModes().forEach(m=>paneToLine(m,c.dataset.from,o0,false));scan();setTimeout(scan,600)},true);
 document.addEventListener('click',e=>{const b=e.target.closest('.ado-diagram .ado-dbox[data-line],.ado-diagram .ado-dout[data-line]');if(!b||!D)return;
  const l=b.dataset.line,o=D.order[l],c=getComputedStyle(b).getPropertyValue('--c').trim(),ph=b.dataset.ph?b.dataset.ph.split('-').map(Number):null;
  // a line on another daf, or on an amud this daf only shows at its edge (its page isn't this daf's): open that daf
