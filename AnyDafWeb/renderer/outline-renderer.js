@@ -412,7 +412,7 @@
     const stub = (next) => `<div class="ado-dstub${next ? lineKind(next) : ""}"></div>`;
     const chain = (bs, opts = []) => bs.map((b, i) => (i ? stub(b) : "") + box(b, opts[i] || {})).join("");
     const cols = (items, cls) => items.length === 1 ? `<div class="ado-dcol">${items[0]}</div>`
-      : `<div class="ado-dcols ${cls}" style="--n:${items.length}">${items.map((x) => `<div class="ado-dcol">${x}</div>`).join("")}</div>`;
+      : `<div class="ado-dcols ado-dn${Math.min(items.length, 5)} ${cls}" style="--n:${items.length}">${items.map((x) => `<div class="ado-dcol">${x}</div>`).join("")}</div>`;
     // a column as a thread: the head box (an answer, a position), and under it, indented, what is aimed at it; a
     // reply to one of those (a deflection of a proof, a defense against a challenge, an answer to a question)
     // sits indented again under the box it answers. Worked out from the kinds: a deflection answers the

@@ -618,6 +618,8 @@ body.focus #main{padding-left:var(--dockL,0px);padding-right:calc(var(--dockR,0p
 .fwin .fwh button{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:6px;min-width:26px;height:26px;cursor:pointer;font:600 13px var(--sans)}
 .fwin .fwh button:hover{color:var(--blue);border-color:var(--blue)}
 .fwin .fwb{flex:1;overflow:auto;padding:12px 14px}
+/* the Visuals window's switches stick flush to the top of the window (no strip of content showing above them) */
+.fwin .fwb>.toolrow{top:-12px;margin:-12px -14px 10px;padding:8px 14px}
 .fwin #outPane{height:100%}
 .fwin.fw-outline .fwb{padding:0}
 .fwin.fw-pane2 .fwb{padding:0;display:flex;flex-direction:column;overflow:hidden}

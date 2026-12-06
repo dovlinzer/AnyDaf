@@ -261,6 +261,15 @@
 .ado .ado-dred{background:var(--dg-challenge)}.ado .ado-dgreen{background:var(--dg-answer)}
 .ado .ado-dcols{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:14px;position:relative}
 .ado .ado-dcol{display:flex;flex-direction:column;min-width:0}
+.ado .ado-dcols>.ado-dcol{container:dcol/inline-size}
+.ado .ado-dbox{overflow-wrap:break-word;hyphens:auto}
+/* a narrow column: replies indent less, and its boxes are a little smaller, so the words stay inside them */
+@container dcol (max-width:200px){
+  .ado .ado-dkids{margin-inline-start:4px;gap:7px;margin-top:7px}
+  .ado .ado-dkid{padding-inline-start:9px}.ado .ado-dkid::after{width:9px}
+  .ado .ado-dbox{font-size:.9em;padding:6px 7px 7px}
+  .ado .ado-dkid:last-child::before{height:calc(16px + .5em)}.ado .ado-dkid::after{top:calc(8px + .5em)}
+}
 /* a split fans one box into columns; a join gathers columns into one box */
 .ado .ado-dsplit{padding-top:16px}
 .ado .ado-dsplit::before,.ado .ado-djoin::after{content:"";position:absolute;left:calc(50% / var(--n));right:calc(50% / var(--n));height:2px;background:var(--ado-line)}
@@ -307,6 +316,14 @@
 .ado .ado-dlist>.ado-dcol{border-inline-start:2px solid var(--ado-line);padding-inline-start:10px}
 .ado .ado-dkey{margin:10px 2px 0;font:500 15px/1.5 var(--ado-serif)}
 .ado .ado-dkey b{font:600 10.5px var(--ado-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ado-muted);margin-inline-end:8px}
+/* four or more columns in a narrow diagram: two rows of two, so the later columns use the room under the earlier ones */
+@container (max-width:700px){
+  .ado .ado-dn4,.ado .ado-dn5{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px;padding-top:0}
+  .ado .ado-dn4::before,.ado .ado-dn5::before,.ado .ado-dn4>.ado-dcol::before,.ado .ado-dn5>.ado-dcol::before{display:none}
+  .ado .ado-dn4>.ado-dcol,.ado .ado-dn5>.ado-dcol{border-top:2px solid var(--ado-line);padding-top:10px}
+}
+@container (max-width:500px){.ado .ado-dn3{grid-template-columns:minmax(0,1fr);gap:12px;padding:0}
+  .ado .ado-dn3::before,.ado .ado-dn3>.ado-dcol::before{display:none}.ado .ado-dn3>.ado-dcol{border-inline-start:2px solid var(--ado-line);padding-inline-start:10px}}
 @container (max-width:380px){
   .ado .ado-dvs{grid-template-columns:minmax(0,1fr)}.ado .ado-dvsm{height:30px}.ado .ado-dvsr,.ado .ado-dvsd{display:none}
   .ado .ado-dvsm::after{content:"↕";position:absolute;inset:0;display:grid;place-items:center;color:var(--dg-challenge);font-size:20px;line-height:1}
