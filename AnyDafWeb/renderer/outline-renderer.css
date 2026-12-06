@@ -214,7 +214,8 @@
 .ado .ado-diagram{margin:18px 0;margin-inline:12px 0;padding:12px;background:var(--ado-mat);border-radius:8px;container-type:inline-size;
   --dg-tint:7%;--dg-ctx:var(--ado-muted);--dg-mishnah:var(--vc-mishnah,#6B2FA0);--dg-source:var(--vc-source,#9A6BC9);--dg-verse:var(--vc-verse,#1F5FC4);
   --dg-question:var(--vc-question,#D9636E);--dg-challenge:var(--vc-challenge,#D01F1F);--dg-answer:var(--vc-answer,#2E8B3A);
-  --dg-amora:var(--vc-statement,#B7791F);--dg-rule:var(--vc-ruling,#3A4352)}
+  --dg-amora:var(--vc-statement,#B7791F);--dg-rule:var(--vc-ruling,#3A4352);
+  --dg-proof:var(--vc-proof,#6B8E23);--dg-deflect:var(--vc-deflection,#A8432A)}
 .ado .ado-dhead{font:600 14px/1.35 var(--ado-sans);padding:0 2px 10px}
 .ado .ado-dhead{display:flex;align-items:flex-start;gap:10px}
 .ado .ado-dtitle{flex:1;min-width:0}
@@ -238,7 +239,7 @@
 .ado .ado-dhe{display:block;font:500 1.143em/1.5 var(--ado-hebrew);text-align:right;margin-bottom:2px}
 .ado .ado-dtext{display:block}
 .ado .ado-dk-context{--c:var(--dg-ctx);border-color:transparent;background:color-mix(in srgb,var(--dg-ctx) 9%,var(--ado-panel))}
-.ado .ado-dk-mishnah{--c:var(--dg-mishnah)}.ado .ado-dk-baraita,.ado .ado-dk-position{--c:var(--dg-source)}.ado .ado-dk-proof{--c:var(--dg-answer)}
+.ado .ado-dk-mishnah{--c:var(--dg-mishnah)}.ado .ado-dk-baraita,.ado .ado-dk-position{--c:var(--dg-source)}.ado .ado-dk-proof{--c:var(--dg-proof)}
 .ado .ado-dk-verse{--c:var(--dg-verse)}.ado .ado-dk-statement{--c:var(--dg-amora)}.ado .ado-dk-question{--c:var(--dg-question)}
 .ado .ado-dk-challenge,.ado .ado-dk-clash{--c:var(--dg-challenge)}.ado .ado-dk-answer,.ado .ado-dk-defense{--c:var(--dg-answer)}
 .ado .ado-dk-rule{--c:var(--dg-rule);border-width:2.5px;border-radius:28px;padding:9px 22px 10px}.ado .ado-dk-rule>.ado-dmark{inset-inline-end:22px}.ado .ado-dk-note{--c:var(--ado-muted);border-style:dashed;background:var(--ado-panel)}
@@ -272,7 +273,7 @@
 .ado .ado-dk-refuted>.ado-dkick{color:var(--dg-challenge)}
 .ado .ado-druling{background:var(--dg-rule)}
 /* proof / deflection: the same pair as answer / challenge (green supports, red pushes away) */
-.ado .ado-dk-deflection{--c:var(--dg-challenge)}
+.ado .ado-dk-deflection{--c:var(--dg-deflect)}
 /* a working assumption the Gemara starts from, and the new understanding it shifts to when that falls: both teal (an
    assumption, not an answer); the ✓ on the new one says it won out */
 .ado .ado-dk-assumption,.ado .ado-dk-shift{--c:var(--dg-assume,#2C6A6E)}
