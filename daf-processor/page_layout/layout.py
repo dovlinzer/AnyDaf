@@ -32,6 +32,52 @@ def glyph_heights(b: np.ndarray, min_area: int = 6) -> np.ndarray:
     return st[1:, 3][st[1:, 4] >= min_area] if n > 1 else np.array([])
 
 
+def type_height(v) -> float:
+    """A line's type size from its glyph heights: the median, unless a short line's colons,
+    reference marks and small letters pull the median down between them and the letters
+    (Bava Metzia 3a's "מבעל הבית: תני רבי חייא" row: median 26.5, letters 34, read as
+    commentary). Then the peak of the histogram, when it holds a fair share, is the size."""
+    v = np.asarray(v, float)
+    if not len(v):
+        return 0.0
+    med = float(np.median(v))
+    c = np.bincount(np.round(v).astype(int))
+    sm = np.convolve(c, [1, 1, 1], "same")
+    pk = int(np.argmax(sm))
+    if TYPE_PEAK and pk >= 1.2 * med and sm[pk] >= 0.25 * len(v):
+        return float(np.median(v[np.abs(v - pk) <= 1.5]))
+    return med
+
+
+def broken_ratio(b: np.ndarray, frame: dict) -> float:
+    """Share of the frame's glyphs that are bare horizontal bars. Some scans lost their thin
+    strokes (Bekhorot 13b's Gemara: a bet prints as two bars with nothing between them), which
+    halves every measured glyph height there and splits each Gemara line in two. Whole Vilna
+    type has almost no such bars (under 1% on every clean page checked; 13b: 8%)."""
+    s = b.shape[1] / REF_W
+    m = np.ascontiguousarray(b[frame["y0"]:frame["y1"], frame["x0"]:frame["x1"]])
+    if m.size == 0:
+        return 0.0
+    n, _, st, _ = cv2.connectedComponentsWithStats(m, connectivity=8)
+    st = st[1:]
+    st = st[st[:, 4] >= 40 * s * s]
+    if not len(st):
+        return 0.0
+    return float(((st[:, 2] >= 1.6 * st[:, 3]) & (st[:, 2] >= 12 * s)).mean())
+
+
+SPLIT_MIN = 0.6     # split_tall: no piece thinner than this many line pitches (0 = the old rule)
+TYPE_PEAK = True    # type_height: use the histogram peak when the median is pulled down
+BROKEN = 0.012       # broken_ratio above which a page is healed before its lines are measured
+
+
+def heal(b: np.ndarray) -> np.ndarray:
+    """Rejoin letters whose thin vertical strokes were lost: close vertical gaps up to ~14px
+    (at the reference width). Gemara and commentary rows sit further apart than that."""
+    k = max(3, int(round(14 * b.shape[1] / REF_W)))
+    return cv2.morphologyEx(b, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_RECT, (1, k)))
+
+
 def find_frame(b: np.ndarray) -> dict:
     """The main text frame: inside the margin columns (Ein Mishpat, Mesoret HaShas), below the running
     header, above the bottom notes. Returns x0, x1, y0, y1 plus how each edge was found."""
@@ -185,13 +231,18 @@ def find_lines(b: np.ndarray, frame: dict) -> list[dict]:
         if h < 1.6 * pitch or k < 2:
             return [(x, y, w, h)]
         prof = np.convolve(sub.sum(1).astype(float), np.ones(5) / 5, "same")
-        cuts = []
-        for j in range(1, k):
-            c = int(j * h / k)
-            lo, hi = max(0, c - pitch // 3), min(h, c + pitch // 3)
-            cuts.append(lo + int(np.argmin(prof[lo:hi])))
-        edges = [0] + cuts + [h]
-        return [(x, y + a, w, e - a) for a, e in zip(edges, edges[1:])]
+        while k >= 2:
+            cuts = []
+            for j in range(1, k):
+                c = int(j * h / k)
+                lo, hi = max(0, c - pitch // 3), min(h, c + pitch // 3)
+                cuts.append(lo + int(np.argmin(prof[lo:hi])))
+            edges = [0] + cuts + [h]
+            # a piece far thinner than a line is a row cut through its letters (Arakhin 2b): one cut fewer
+            if min(e - a for a, e in zip(edges, edges[1:])) >= SPLIT_MIN * pitch:
+                return [(x, y + a, w, e - a) for a, e in zip(edges, edges[1:])]
+            k -= 1
+        return [(x, y, w, h)]
 
     lines = []
     for bx in merged:
@@ -203,7 +254,7 @@ def find_lines(b: np.ndarray, frame: dict) -> list[dict]:
             cc = [st[i, :4] for i in range(1, n) if st[i, 4] >= 6]
             lines.append(dict(
                 x=int(x + X0), y=int(y + Y0), w=int(w), h=int(h),
-                cch=float(np.median([c[3] for c in cc])) if cc else 0.0,
+                cch=type_height([c[3] for c in cc]),
                 cc=[[int(a + x + X0), int(b_ + y + Y0), int(c), int(d)] for a, b_, c, d in cc]))
     lines.sort(key=lambda L: (L["y"], -L["x"]))
     return lines

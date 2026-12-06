@@ -32,12 +32,18 @@ MAX_COST_PER_WORD = 0.30
 MAX_SKIP_TXT = 5
 
 
+COL_CUT = 0.16      # Gemara-column cut between the two type sizes (was 0.27; 0.12 cost clean pages, Berakhot 39b)
+BESIDE = True       # large type wholly beside the Gemara column is commentary
+
+
 def classify(lines: list[dict], frame: dict, s: float) -> dict:
     com_h, gem_h = layout.type_sizes(lines)
     if not gem_h:                         # one type size only: fall back to the POC's fixed cut
         gem_cut, col_cut = 25 * s, 23 * s
     else:                                 # POC on Yevamot 3a: sizes 21.5/27, cuts 25 and 23
-        gem_cut, col_cut = com_h + 0.64 * (gem_h - com_h), com_h + 0.27 * (gem_h - com_h)
+        gem_cut, col_cut = com_h + 0.64 * (gem_h - com_h), com_h + COL_CUT * (gem_h - com_h)
+        # (column cut was 0.27: a short Gemara row full of reference marks measures barely above
+        # the commentary, Arakhin 6a "בין אמר עלי בין אמר הרי זו", and was filed as Rashi)
     core = [L for L in lines if L["cch"] >= gem_cut and L["w"] > 400 * s]
     gx = np.median([L["x"] for L in core]) if core else 0
     gw = np.median([L["w"] for L in core]) if core else 0
@@ -52,6 +58,10 @@ def classify(lines: list[dict], frame: dict, s: float) -> dict:
         L["ornament"] = bool(com_h and L["h"] < 0.5 * com_h)
         in_col = core and abs(L["x"] - gx) < 40 * s and L["w"] < gw + 40 * s
         L["gem"] = bool((in_col and L["cch"] >= col_cut) or L["cch"] >= gem_cut)
+        # large type wholly beside the Gemara column is a commentary's opening word set big
+        # (Tosafot's "הלוקח." on Bekhorot 13a), not Gemara
+        if BESIDE and L["gem"] and core and (L["x"] + L["w"] < gx + 20 * s or L["x"] > gx + gw - 20 * s):
+            L["gem"] = False
         L["words"] = A.words_of(L, 0.44 * L["cch"] if L["cch"] else 10 * s)   # POC: 11px at 27, 10px at 21.5
         L["full"] = L["w"] > 0.7 * (frame["x1"] - frame["x0"])
         L["side"] = "R" if L["x"] + L["w"] / 2 > mid else "L"
@@ -80,9 +90,6 @@ def amud_json(tractate: str, daf: int, amud: str, verbose: bool = False) -> dict
     H, W = b.shape
     s = W / layout.REF_W
     frame = layout.find_frame(b)
-    lines = layout.find_lines(b, frame)
-    sizes = classify(lines, frame, s)
-
     pd, pa = fetch.previous_amud(daf, amud)
     pp = OUT / tractate / f"{pd}{pa}.json"          # the previous amud's own result, if aligned already
     prev_json = json.loads(pp.read_text()) if pp.exists() else None
@@ -92,36 +99,64 @@ def amud_json(tractate: str, daf: int, amud: str, verbose: bool = False) -> dict
         cin = prev_json["carry_out"].get(name.lower()) if prev_json and "carry_out" in prev_json else None
         T[name.lower()] = A.commentary_tokens(fetch.commentary(name, tractate, daf, amud), prev, cin)
 
-    lines = [L for L in lines if not L["header"] and not L["ornament"]]
-    gem = reading_order([L for L in lines if L["gem"]])
-    com = [L for L in lines if not L["gem"]]
-    inner, outer = ("R", "L") if amud == "a" else ("L", "R")      # Rashi sits on the inner side
-    col_r = [L for L in com if not L["full"] and L["side"] == inner]
-    col_t = [L for L in com if not L["full"] and L["side"] == outer]
-    top_y = gem[0]["y"] if gem else frame["y0"]
-    full_bot = [L for L in com if L["full"] and L["y"] > top_y]
-    full_top = [L for L in com if L["full"] and L["y"] <= top_y]
+    def place(bimg):
+        """Lines, streams and alignments for one binarization of the page."""
+        lines = layout.find_lines(bimg, frame)
+        sizes = classify(lines, frame, s)
+        lines = [L for L in lines if not L["header"] and not L["ornament"]]
+        gem = reading_order([L for L in lines if L["gem"]])
+        com = [L for L in lines if not L["gem"]]
+        inner, outer = ("R", "L") if amud == "a" else ("L", "R")      # Rashi sits on the inner side
+        col_r = [L for L in com if not L["full"] and L["side"] == inner]
+        col_t = [L for L in com if not L["full"] and L["side"] == outer]
+        top_y = gem[0]["y"] if gem else frame["y0"]
+        full_bot = [L for L in com if L["full"] and L["y"] > top_y]
+        full_top = [L for L in com if L["full"] and L["y"] <= top_y]
 
-    # full-width lines above and below the Gemara each belong to one commentary (whichever runs on
-    # past the other's end): try every owner and keep the cheapest
-    best = None
-    for top_owner in (("rashi", "tosafot") if full_top else (None,)):
-        for bot_owner in (("rashi", "tosafot") if full_bot else (None,)):
-            def mine(o):
-                return (full_top if top_owner == o else []) + (full_bot if bot_owner == o else [])
-            R = reading_order(col_r + mine("rashi"))
-            Tl = reading_order(col_t + mine("tosafot"))
-            cr, ct = A.run(R, T["rashi"]), A.run(Tl, T["tosafot"])
-            tot = cr["cost"] + ct["cost"]
-            if best is None or tot < best[0]:
-                best = (tot, (top_owner, bot_owner), R, Tl, cr, ct)
-    _, owner, R, Tl, cr, ct = best
-    cg = A.run(gem, T["gemara"])
+        # full-width lines above and below the Gemara each belong to one commentary (whichever runs on
+        # past the other's end): try every owner and keep the cheapest
+        best = None
+        for top_owner in (("rashi", "tosafot") if full_top else (None,)):
+            for bot_owner in (("rashi", "tosafot") if full_bot else (None,)):
+                def mine(o):
+                    return (full_top if top_owner == o else []) + (full_bot if bot_owner == o else [])
+                R = reading_order(col_r + mine("rashi"))
+                Tl = reading_order(col_t + mine("tosafot"))
+                cr, ct = A.run(R, T["rashi"]), A.run(Tl, T["tosafot"])
+                tot = cr["cost"] + ct["cost"]
+                if best is None or tot < best[0]:
+                    best = (tot, (top_owner, bot_owner), R, Tl, cr, ct)
+        _, owner, R, Tl, cr, ct = best
+        cg = A.run(gem, T["gemara"])
+        return dict(sizes=sizes, gem=gem, R=R, Tl=Tl, cr=cr, ct=ct, cg=cg, owner=owner)
+
+    # a scan that lost its thin strokes is healed first (layout.heal); healing can also hurt
+    # (late Yevamot's small, tightly set type), so align both and keep the cheaper Gemara
+    broken = layout.broken_ratio(b, frame)
+    P = place(b)
+    healed = False
+    if broken > layout.BROKEN:
+        Ph = place(layout.heal(b))
+        if Ph["cg"]["cost"] < P["cg"]["cost"]:
+            P, healed = Ph, True
+    # the type-size peak (layout.type_height) can flip a page's two detected sizes when one wide
+    # line moves (Yevamot 103a: 14/21 -> 21/25); on a page that comes out flagged, also try without it
+    peak_off = False
+    if layout.TYPE_PEAK and A.stats(P["cg"], T["gemara"])["cost_per_word"] > MAX_COST_PER_WORD:
+        layout.TYPE_PEAK = False
+        try:
+            Pn = place(layout.heal(b) if healed else b)
+        finally:
+            layout.TYPE_PEAK = True
+        q = lambda X: (lambda st: (st["skip_txt"], st["cost_per_word"]))(A.stats(X["cg"], T["gemara"]))
+        if q(Pn) < q(P):          # fewer text words left unplaced, then less cost per word (raw cost grows with the words found)
+            P, peak_off = Pn, True
+    sizes, gem, R, Tl, cr, ct, cg, owner = (P[k] for k in ("sizes", "gem", "R", "Tl", "cr", "ct", "cg", "owner"))
 
     out = dict(tractate=tractate, daf=daf, amud=amud,
                image=dict(drive_id=fetch.drive_id(tractate, daf, amud), w=W, h=H),
                frame={k: v for k, v in frame.items() if k != "how"},
-               qc=dict(frame=frame["how"], type_sizes=sizes, full_width_owner=dict(top=owner[0], bottom=owner[1])),
+               qc=dict(frame=frame["how"], type_sizes=sizes, broken=round(broken, 3), healed=healed, peak_off=peak_off, full_width_owner=dict(top=owner[0], bottom=owner[1])),
                segments={})
     flags = []
     for name, sl, res in (("gemara", gem, cg), ("rashi", R, cr), ("tosafot", Tl, ct)):
