@@ -2045,9 +2045,9 @@ only) in headless Chromium and returns the PDF with the logo and "Illustrated Ta
 page numbers in the footer. Outline off = the renderer's `visuals()` view; one amud = sections whose lines touch
 it (`forAmud`); a diagram or chart wider than the page is shrunk (`fitWide`). About 6 s for the first request on a
 cold instance, 2–4 s after. One chart, illustration or diagram is downloaded from the print window (author, 2026-12-06: not a button in each
-box; the per-visual Download pill was removed): "What to print" has three more choices, Illustration, Chart and Sugya diagram, each with its own menu of that kind
-(`.prone[data-k]`, number and title, an illustration's caption when it has no title; the one in the section being read, or the next, is
-chosen; a kind the daf lacks is hidden), with its own format switch: Image (PNG, 2x), PDF (one page, from `api/pdf?only=charts:2`), and for
+box; the per-visual Download pill was removed): "What to print" → "One visual" has one menu (`#prOne`), grouped Illustrations, Charts, Sugya diagrams (optgroups;
+three separate menus took too much room, author), number and title, an illustration's caption when it has no title; the one in the section being read, or the next, is
+chosen; a kind the daf lacks is left out), with its own format switch: Image (PNG, 2x), PDF (one page, from `api/pdf?only=charts:2`), and for
 illustrations Drawing (SVG, made in the browser with the sprite symbols it uses, `downloadSvg`). `stampVisuals` still
 marks each visual `data-vi="charts:2"` + `data-vk`. The quiz is no longer offered in the print window (author: quizzes
 need their own handling); print.html still supports `inc=quiz`. Test locally: `CHROME_PATH=<Chrome> PRINT_BASE=http://localhost:7830

@@ -1077,10 +1077,8 @@ __SPRITE__
  <div class="prrow"><label class="prc"><input type="radio" name="prWhat" value="amud"> This amud</label><select id="prAmud" aria-label="Amud"></select></div>
  <div class="prrow"><label class="prc"><input type="radio" name="prWhat" value="daf" checked> This daf</label></div>
  <div class="prrow"><label class="prc"><input type="radio" name="prWhat" value="range"> Dafim</label><select id="prFrom" aria-label="From daf"></select><span class="prto">to</span><select id="prTo" aria-label="To daf"></select></div>
-<div class="prrow prone" data-k="ills"><label class="prc"><input type="radio" name="prWhat" value="one" data-k="ills"> Illustration</label><select data-k="ills" aria-label="Illustration"></select></div>
-<div class="prrow prone" data-k="charts"><label class="prc"><input type="radio" name="prWhat" value="one" data-k="charts"> Chart</label><select data-k="charts" aria-label="Chart"></select></div>
-<div class="prrow prone" data-k="diagrams"><label class="prc"><input type="radio" name="prWhat" value="one" data-k="diagrams"> Sugya diagram</label><select data-k="diagrams" aria-label="Sugya diagram"></select></div>
- <p class="fine" id="prRangeNote">Up to three dafim at a time. Or pick a single illustration, chart or sugya diagram, to download as an image or PDF.</p>
+<div class="prrow prone" id="prOneRow"><label class="prc"><input type="radio" name="prWhat" value="one"> One visual</label><select id="prOne" aria-label="Illustration, chart or sugya diagram"></select></div>
+ <p class="fine" id="prRangeNote">Up to three dafim at a time. One visual: a single illustration, chart or sugya diagram, as an image or PDF.</p>
  <div id="prOneOpts" hidden><label for="prOneFmt">Format</label>
  <div class="seg prfmt" id="prOneFmt" role="group" aria-label="Format"><button type="button" data-f="png" aria-pressed="true">Image (PNG)</button><button type="button" data-f="pdf" aria-pressed="false">PDF</button><button type="button" data-f="svg" aria-pressed="false">Drawing (SVG)</button></div>
  <p class="fine" id="prOneNote"></p></div>
@@ -3770,8 +3768,7 @@ function downloadSvg(f,name){const src=f.querySelector('.ado-art svg');if(!src)r
  // one visual: every chart, illustration and diagram on this daf, the one where the reader is chosen first
  const ONE_NOTE={png:'An image at twice screen size, for slides, documents and worksheets.',pdf:'A one-page PDF, sharp at any size.',svg:'The drawing itself, to edit its shapes and labels in Illustrator, Inkscape or Figma.'};
  let oneFmt='png';
- const oneSel=()=>{const r=dlg.querySelector('[name="prWhat"]:checked');return r&&r.value==='one'?dlg.querySelector(`.prone select[data-k="${r.dataset.k}"]`):null};
- const oneEl=()=>{const s=oneSel(),v=s&&s.value;return v?document.querySelector(`#outline [data-vi="${v}"]`):null};
+ const oneEl=()=>{const v=$('prOne').value;return v?document.querySelector(`#outline [data-vi="${v}"]`):null};
  const setOneFmt=f=>{const el=oneEl(),ill=el&&el.matches('.ado-ill');if(f==='svg'&&!ill)f='png';oneFmt=f;
   dlg.querySelectorAll('#prOneFmt button').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.f===oneFmt));if(b.dataset.f==='svg')b.hidden=!ill});
   $('prOneNote').textContent=tr(ONE_NOTE[oneFmt]);
@@ -3780,18 +3777,20 @@ function downloadSvg(f,name){const src=f.querySelector('.ado-art svg');if(!src)r
  $('prOneFmt').onclick=e=>{const b=e.target.closest('[data-f]');if(b)setOneFmt(b.dataset.f)};
  const whatChanged=()=>{const one=fmtOne();$('prOneOpts').hidden=!one;$('prMany').hidden=one;if(one)setOneFmt(oneFmt);else setFmt(fmt)};
  dlg.querySelectorAll('[name="prWhat"]').forEach(r=>r.addEventListener('change',whatChanged));
- dlg.querySelectorAll('.prone select').forEach(s=>s.onchange=()=>{dlg.querySelector(`[value="one"][data-k="${s.dataset.k}"]`).checked=true;whatChanged()});
+ $('prOne').onchange=()=>{dlg.querySelector('[value="one"]').checked=true;whatChanged()};
  const visTitle=el=>{const h=el.querySelector('caption,.ado-ihead,.ado-dtitle');const n=(el.querySelector('.ado-num')||{}).textContent||'';
   let t=h?h.textContent.replace(n,'').trim():'';if(!t){const c=el.querySelector('figcaption');t=c?c.textContent.trim():''}
   return n+(t?': '+t:'')};
- // a menu for each kind: illustrations, charts, diagrams (a kind the daf hasn't is left out); each starts on the
- // one in the section being read, or the next after it
+ // one menu, grouped: illustrations, then charts, then diagrams (a kind the daf hasn't is left out); it starts on
+ // the one in the section being read, or the next after it
  const fillOne=()=>{const sec=current&&document.querySelector(`#outline .ado-node[data-id="${CSS.escape(current)}"]`);
-  dlg.querySelectorAll('.prone').forEach(row=>{const k=row.dataset.k,sel=row.querySelector('select');
-   const els=[...document.querySelectorAll(`#outline [data-vi^="${k}:"]`)];
-   sel.innerHTML=els.map(el=>`<option value="${esc(el.dataset.vi)}">${esc(visTitle(el).slice(0,90))}</option>`).join('');
-   const here=sec&&els.find(el=>sec.contains(el)||(sec.compareDocumentPosition(el)&Node.DOCUMENT_POSITION_FOLLOWING));
-   if(here)sel.value=here.dataset.vi;row.hidden=!els.length;row.querySelector('input').disabled=sel.disabled=!els.length})};
+  const all=[...document.querySelectorAll('#outline [data-vi]')];let html='';
+  [['ills','Illustrations'],['charts','Charts'],['diagrams','Sugya diagrams']].forEach(([k,lab])=>{const els=all.filter(el=>el.dataset.vi.startsWith(k+':'));
+   if(els.length)html+=`<optgroup label="${esc(tr(lab))}">`+els.map(el=>`<option value="${esc(el.dataset.vi)}">${esc(visTitle(el).slice(0,90))}</option>`).join('')+'</optgroup>'});
+  $('prOne').innerHTML=html;
+  const here=sec&&all.find(el=>sec.contains(el)||(sec.compareDocumentPosition(el)&Node.DOCUMENT_POSITION_FOLLOWING));
+  if(here)$('prOne').value=here.dataset.vi;
+  $('prOneRow').hidden=!all.length;dlg.querySelector('[value="one"]').disabled=$('prOne').disabled=!all.length};
  // where the visuals go: in the outline (as on screen) or all after it, on a new page; once apart from the
  // outline (or with no outline), in the daf's order or grouped as charts, illustrations, diagrams
  const incOn=k=>dlg.querySelector(`[data-inc="${k}"]`).checked;
