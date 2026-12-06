@@ -274,6 +274,8 @@
 .ado .ado-druling{background:var(--dg-rule)}
 /* proof / deflection: the same pair as answer / challenge (green supports, red pushes away) */
 .ado .ado-dk-deflection{--c:var(--dg-deflect)}
+/* proof and deflection: their shade of green/red, plus a wide edge and a deeper tint, so they read apart from answer and challenge */
+.ado .ado-dk-proof,.ado .ado-dk-deflection{border-inline-start-width:6px;background:color-mix(in srgb,var(--c) 15%,var(--ado-panel))}
 /* a working assumption the Gemara starts from, and the new understanding it shifts to when that falls: both teal (an
    assumption, not an answer); the ✓ on the new one says it won out */
 .ado .ado-dk-assumption,.ado .ado-dk-shift{--c:var(--dg-assume,#2C6A6E)}
