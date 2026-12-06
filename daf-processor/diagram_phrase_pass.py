@@ -80,10 +80,16 @@ def todo(run, idx):
 SYSTEM = """You match the boxes of a diagram of a Talmud passage to the words of the Gemara each box stands for.
 Each box summarizes one step of the argument (a question, a challenge, an answer, a ruling...) and names the
 Gemara line where that step is said. The line is split into numbered phrases (Hebrew, with Davidson's English;
-bold = the literal translation). Give, for each box, the phrase or run of consecutive phrases where its step is
-said: a question box gets the question, the answer box the answer, even when both are on one line. Use the
-whole line only when the box really covers all of it. Reply with JSON only: {"box id": [first, last], ...},
-phrase numbers as given."""
+bold = the literal translation). Give, for each box, the run of consecutive phrases where its step is said: a
+question box gets the question, the answer box the answer, even when both are on one line.
+Give each box its WHOLE step, from the phrase where it begins to the phrase where it ends: an argument, a
+reason or a proof is all of its phrases (premise, comparison and conclusion), not only its conclusion; a ruling
+attributed to a sage includes the phrase naming him and what he holds. Leave out only phrases that are another
+box's step, or that are no part of this one (a framing word like "the Gemara answers" may go with the step it
+introduces). When boxes share a line, together they usually cover it with no phrase left over.
+Use the whole line when the box covers all of it. Phrase numbers start again at 1 on every line. Reply with JSON
+only, two phrase numbers of the box's own line per box and nothing else in the lists, e.g.
+{"d1b1": [1, 1], "d1b2": [2, 4], "d2b1": [1, 3]}"""
 
 
 def prompt(bs, lines):
@@ -115,6 +121,7 @@ def main():
     ap.add_argument("--run", default="sample1")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--merge-only", action="store_true")
+    ap.add_argument("--redo", nargs="*", default=[], help="custom ids (or parts of them) to ask again")
     a = ap.parse_args()
     T = todo(a.run, phrase_index())
     out_dir = DIAG / "phrases" / a.run
@@ -137,7 +144,8 @@ def main():
             reqs = [{"custom_id": cid, "params": {"model": MODEL, "max_tokens": 4000, "system": SYSTEM,
                      "thinking": {"type": "between_tools"},
                      "messages": [{"role": "user", "content": prompt(bs, lines)}]}}
-                    for cid, (f, bs, lines) in T.items() if not (raw / f"{cid}.txt").exists()]
+                    for cid, (f, bs, lines) in T.items()
+                    if not (raw / f"{cid}.txt").exists() or any(r in cid for r in a.redo)]
             print(f"submitting {len(reqs)} requests", flush=True)
             bid = client.messages.batches.create(requests=reqs).id
             state.write_text(json.dumps({"id": bid}))
@@ -170,6 +178,15 @@ def main():
         d = json.loads(f.read_text(encoding="utf-8"))
         # the same boxes, in the same order, in a fresh read of the file
         ph_idx = {b["line"]: len(lines[b["line"]]) for _, b in bs}
+        # some replies number the phrases on from line to line (the prompt lists the lines in this order)
+        offs, t = {}, 0
+        for l, p in lines.items():
+            offs[l] = t
+            t += len(p)
+        # a reply counts on through the lines if its answers fit the line they're on only that way
+        fit = lambda v, l, o: 1 <= v[0] - o <= v[1] - o <= len(lines[l])
+        plain = sum(fit(ans[i], b["line"], 0) for i, b in bs if i in ans)
+        cum = sum(fit(ans[i], b["line"], offs[b["line"]]) for i, b in bs if i in ans) > plain
         k = 0
         for di, dg in enumerate(d.get("diagrams", [])):
             for bi, b in enumerate(boxes(dg)):
@@ -178,6 +195,12 @@ def main():
                 n = ph_idx.get(b["line"])
                 if not n or v is None:
                     continue
+                if isinstance(v, list) and len(v) == 2:
+                    if cum:                               # counted on from the earlier lines
+                        o = offs.get(b["line"], 0)
+                        v = [v[0] - o, v[1] - o]
+                    if 1 <= v[0] <= n < v[1]:
+                        v = [v[0], n]                     # runs on into the next line: to this line's end
                 if not (isinstance(v, list) and len(v) == 2 and all(isinstance(x, int) for x in v) and 1 <= v[0] <= v[1] <= n):
                     bad += 1
                     continue

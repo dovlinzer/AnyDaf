@@ -52,8 +52,8 @@
        "tag": "pays",
        "line": "7a.19",
        "ph": [
-        3,
-        3
+        2,
+        2
        ]
       }
      ]
@@ -66,8 +66,8 @@
        "tag": "exempt",
        "line": "7a.20",
        "ph": [
-        2,
-        2
+        3,
+        3
        ]
       },
       {
@@ -75,8 +75,8 @@
        "tag": "pays",
        "line": "7a.22",
        "ph": [
-        3,
-        3
+        2,
+        2
        ]
       }
      ]
@@ -98,7 +98,7 @@
     "line": "7b.1",
     "text": "As Rava reads the baraita, someone finds a promissory note that the court has already ratified. The Rabbis say it is never returned, for fear it was repaid. R. Yosei says it keeps its presumption of being valid.",
     "ph": [
-     2,
+     3,
      5
     ]
    },
@@ -107,7 +107,11 @@
      "kind": "baraita",
      "who": "R. Yosei",
      "line": "7b.3",
-     "text": "A found note is returned to the creditor. We do not suspect it was repaid."
+     "text": "A found note is returned to the creditor. We do not suspect it was repaid.",
+     "ph": [
+      1,
+      2
+     ]
     },
     {
      "kind": "baraita",
@@ -181,7 +185,11 @@
    "context": {
     "kind": "context",
     "line": "7b.13",
-    "text": "Rabban Shimon b. Gamliel says the creditor and debtor holding a note divide it. R. Elazar limits this to both holding the same part: both the *tofes* (the standard wording) or both the *toref* (the names, amount and date). If one holds each part, each takes his own part. R. Yochanan says they always divide."
+    "text": "Rabban Shimon b. Gamliel says the creditor and debtor holding a note divide it. R. Elazar limits this to both holding the same part: both the *tofes* (the standard wording) or both the *toref* (the names, amount and date). If one holds each part, each takes his own part. R. Yochanan says they always divide.",
+    "ph": [
+     1,
+     2
+    ]
    },
    "question": {
     "kind": "question",
@@ -199,7 +207,11 @@
       "kind": "assumption",
       "who": "R. Yochanan",
       "line": "7b.13",
-      "text": "The division is equal even when one holds the tofes and the other the toref."
+      "text": "The division is equal even when one holds the tofes and the other the toref.",
+      "ph": [
+       1,
+       1
+      ]
      },
      "steps": [
       {

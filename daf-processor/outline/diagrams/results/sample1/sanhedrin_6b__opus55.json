@@ -28,11 +28,7 @@
      "answer": {
       "kind": "answer",
       "line": "6b.9",
-      "text": "The judge rules correctly. When a poor man is left owing more than he can pay, the judge pays for him out of his own house. That is justice for the winner, who gets his money back, and charity for the poor loser.",
-      "ph": [
-       1,
-       6
-      ]
+      "text": "The judge rules correctly. When a poor man is left owing more than he can pay, the judge pays for him out of his own house. That is justice for the winner, who gets his money back, and charity for the poor loser."
      },
      "steps": [
       {
@@ -41,7 +37,7 @@
        "line": "6b.10",
        "text": "The verse says David did this \"to all his people.\" Paying debts from his own pocket would be charity only to the poor, so the verse should have said \"to the poor.\"",
        "ph": [
-        2,
+        1,
         3
        ]
       }
@@ -85,11 +81,7 @@
    "source": {
     "kind": "baraita",
     "line": "6b.15",
-    "text": "The Tosefta's views on whether a judge may steer litigants to compromise (*bitzua*): the first tanna, R. Yehoshua ben Korcha and R. Shimon ben Menasya.",
-    "ph": [
-     5,
-     10
-    ]
+    "text": "The Tosefta's views on whether a judge may steer litigants to compromise (*bitzua*): the first tanna, R. Yehoshua ben Korcha and R. Shimon ben Menasya."
    },
    "positions": [
     {
@@ -108,7 +100,7 @@
      "era": "tanna",
      "text": "Offering compromise is **permitted but optional**, and it remains possible right up to the verdict.",
      "ph": [
-      6,
+      4,
       7
      ]
     },
@@ -116,11 +108,7 @@
      "who": "R. Shimon ben Menasya",
      "line": "7a.2",
      "era": "tanna",
-     "text": "The judge may send them to compromise only **until he knows where the judgment leans**.",
-     "ph": [
-      2,
-      3
-     ]
+     "text": "The judge may send them to compromise only **until he knows where the judgment leans**."
     }
    ],
    "cases": [
@@ -141,7 +129,7 @@
        "tag": "not-applies",
        "line": "7a.1",
        "ph": [
-        4,
+        6,
         7
        ]
       },
@@ -150,8 +138,8 @@
        "tag": "not-applies",
        "line": "6b.11",
        "ph": [
-        4,
-        5
+        5,
+        12
        ]
       }
      ]
@@ -165,16 +153,16 @@
       {
        "text": "Compromise is still **permitted** until the verdict",
        "tag": "permitted",
+       "line": "7a.2"
+      },
+      {
+       "text": "Suggesting compromise is **forbidden**",
+       "tag": "forbidden",
        "line": "7a.2",
        "ph": [
         2,
         3
        ]
-      },
-      {
-       "text": "Suggesting compromise is **forbidden**",
-       "tag": "forbidden",
-       "line": "7a.2"
       }
      ]
     }

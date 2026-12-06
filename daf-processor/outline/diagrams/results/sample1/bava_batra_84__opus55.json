@@ -45,7 +45,11 @@
        "kind": "proof",
        "source": "baraita",
        "line": "84b.1",
-       "text": "The Rabbis say wine and vinegar are one type, so *terumah* (the priestly portion) taken from one counts for the other. Rebbi says they are two types."
+       "text": "The Rabbis say wine and vinegar are one type, so *terumah* (the priestly portion) taken from one counts for the other. Rebbi says they are two types.",
+       "ph": [
+        1,
+        2
+       ]
       }
      ]
     },
@@ -54,7 +58,11 @@
      "answer": {
       "kind": "shift",
       "line": "84b.1",
-      "text": "The Mishnah can follow the Rabbis too. They call wine and vinegar one type only for *terumah* and tithes."
+      "text": "The Mishnah can follow the Rabbis too. They call wine and vinegar one type only for *terumah* and tithes.",
+      "ph": [
+       3,
+       4
+      ]
      },
      "steps": [
       {
@@ -92,7 +100,11 @@
    "question": {
     "kind": "question",
     "line": "84b.8",
-    "text": "Did R. Yochanan mean produce set on the floor of the alley, or only produce measured into the buyer's own basket standing there?"
+    "text": "Did R. Yochanan mean produce set on the floor of the alley, or only produce measured into the buyer's own basket standing there?",
+    "ph": [
+     1,
+     2
+    ]
    },
    "tries": [
     {
@@ -108,19 +120,31 @@
        "kind": "defense",
        "who": "R. Asi",
        "line": "84b.8",
-       "text": "Produce measured into the buyer's basket is obviously his, wherever the basket is. R. Yochanan would not need to say so, so his ruling must be about the ground."
+       "text": "Produce measured into the buyer's basket is obviously his, wherever the basket is. R. Yochanan would not need to say so, so his ruling must be about the ground.",
+       "ph": [
+        4,
+        4
+       ]
       },
       {
        "kind": "proof",
        "source": "statement",
        "who": "R. Yannai citing Rebbi",
        "line": "84b.9",
-       "text": "Partners acquire from each other in their shared courtyard, a place like an alley. This seems to include produce set on the ground."
+       "text": "Partners acquire from each other in their shared courtyard, a place like an alley. This seems to include produce set on the ground.",
+       "ph": [
+        2,
+        4
+       ]
       },
       {
        "kind": "deflection",
        "line": "84b.9",
-       "text": "No: that ruling may speak of produce measured into the partner's basket."
+       "text": "No: that ruling may speak of produce measured into the partner's basket.",
+       "ph": [
+        5,
+        5
+       ]
       },
       {
        "kind": "challenge",
@@ -137,25 +161,41 @@
       "kind": "answer",
       "who": "R. Zeira",
       "line": "84b.8",
-      "text": "R. Yochanan meant only produce measured into the buyer's basket. On the alley floor it is not acquired."
+      "text": "R. Yochanan meant only produce measured into the buyer's basket. On the alley floor it is not acquired.",
+      "ph": [
+       2,
+       2
+      ]
      },
      "steps": [
       {
        "kind": "proof",
        "source": "statement",
        "line": "84b.10",
-       "text": "The two reports of R. Yochanan match this: in the basket the buyer acquires, and on the ground he does not."
+       "text": "The two reports of R. Yochanan match this: in the basket the buyer acquires, and on the ground he does not.",
+       "ph": [
+        4,
+        5
+       ]
       },
       {
        "kind": "proof",
        "source": "mishnah",
        "line": "84b.11",
-       "text": "The Mishnah says produce that was measured but not pulled is not acquired. This seems to speak of an alley."
+       "text": "The Mishnah says produce that was measured but not pulled is not acquired. This seems to speak of an alley.",
+       "ph": [
+        1,
+        2
+       ]
       },
       {
        "kind": "deflection",
        "line": "84b.13",
-       "text": "The clause may speak of the public domain. Since Abaye and Rava hold that pulling does not acquire there, \"pulled\" must mean pulled from the public domain into an alley. The renting clause is a separate case, in a place that has an owner."
+       "text": "The clause may speak of the public domain. Since Abaye and Rava hold that pulling does not acquire there, \"pulled\" must mean pulled from the public domain into an alley. The renting clause is a separate case, in a place that has an owner.",
+       "ph": [
+        1,
+        2
+       ]
       }
      ]
     }
