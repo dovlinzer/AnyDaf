@@ -395,7 +395,7 @@
       if (!b) return "";
       const k = kindOf(b);
       const ord = order.get(b);
-      const src = (k === "proof" || k === "challenge") && ["mishnah", "baraita", "verse", "statement"].includes(b.source)
+      const src = (k === "proof" || k === "challenge") && ["mishnah", "baraita", "verse"].includes(b.source)
         ? `<span class="ado-dsrc ado-dsrc-${b.source}">${D[b.source]}</span>` : "";
       const kick = (ord ? `<span class="ado-dord" title="${lang === "he" ? "סדר בגמרא" : "Order in the Gemara"}: ${ord}">${ord}</span>` : "") + [b.who ? `<span class="ado-dwho">${md(b.who)}</span>` : "", label === undefined ? D[k] : label, src, b.ref ? `<span class="ado-dref">${md(b.ref)}</span>` : ""]
         .filter(Boolean).join(" · ");
