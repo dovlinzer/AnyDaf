@@ -54,18 +54,21 @@
        "ph": [
         1,
         1
-       ]
+       ],
+       "re": 0
       },
       {
        "kind": "defense",
        "line": "4a.17",
-       "text": "The garment oath is a rabbinic enactment for that case alone. It says nothing about the Torah oath."
+       "text": "The garment oath is a rabbinic enactment for that case alone. It says nothing about the Torah oath.",
+       "re": 1
       },
       {
        "kind": "challenge",
        "who": "R. Chiya",
        "line": "4a.18",
-       "text": "Granted that it is rabbinic, the Sages model their oaths on Torah oaths. If *heilakh* were exempt by Torah law, the garment oath would have no Torah counterpart at all."
+       "text": "Granted that it is rabbinic, the Sages model their oaths on Torah oaths. If *heilakh* were exempt by Torah law, the garment oath would have no Torah counterpart at all.",
+       "re": 2
       }
      ],
      "outcome": "open"
@@ -105,22 +108,26 @@
        "kind": "challenge",
        "source": "baraita",
        "line": "4b.2",
-       "text": "R. Shimon b. Elazar requires an oath because the borrower said 3. So admitting only the note's 2 would be exempt, and those 2 are like *heilakh*."
+       "text": "R. Shimon b. Elazar requires an oath because the borrower said 3. So admitting only the note's 2 would be exempt, and those 2 are like *heilakh*.",
+       "re": 0
       },
       {
        "kind": "defense",
        "line": "4b.3",
-       "text": "Perhaps admitting 2 also obligates. The baraita speaks of 3 only to reject R. Akiva's exemption."
+       "text": "Perhaps admitting 2 also obligates. The baraita speaks of 3 only to reject R. Akiva's exemption.",
+       "re": 1
       },
       {
        "kind": "challenge",
        "line": "4b.4",
-       "text": "If admitting 2 obligated too, R. Shimon b. Elazar would have said \"even this one swears,\" not give the reason that he admitted part."
+       "text": "If admitting 2 obligated too, R. Shimon b. Elazar would have said \"even this one swears,\" not give the reason that he admitted part.",
+       "re": 2
       },
       {
        "kind": "defense",
        "line": "4b.5",
-       "text": "Admitting 2 is exempt, but not because it is *heilakh*. Here the note supports the borrower. Alternatively, a note creates a *shibud karka'ot* (lien on land), and there is no oath over denying a debt secured on land."
+       "text": "Admitting 2 is exempt, but not because it is *heilakh*. Here the note supports the borrower. Alternatively, a note creates a *shibud karka'ot* (lien on land), and there is no oath over denying a debt secured on land.",
+       "re": 3
       },
       {
        "kind": "challenge",
@@ -129,7 +136,8 @@
        "ph": [
         1,
         1
-       ]
+       ],
+       "re": 0
       },
       {
        "kind": "defense",
@@ -138,7 +146,8 @@
        "ph": [
         2,
         4
-       ]
+       ],
+       "re": 5
       }
      ],
      "outcome": "stands"
@@ -164,17 +173,20 @@
        "ph": [
         4,
         7
-       ]
+       ],
+       "re": 0
       },
       {
        "kind": "defense",
        "line": "4b.8",
-       "text": "Admitting 2 is also exempt. R. Akiva speaks of 3 only to reject R. Shimon b. Elazar's view that this is a partial admission."
+       "text": "Admitting 2 is also exempt. R. Akiva speaks of 3 only to reject R. Shimon b. Elazar's view that this is a partial admission.",
+       "re": 1
       },
       {
        "kind": "defense",
        "line": "4b.9",
-       "text": "This reading is the reasonable one. If admitting 2 obligated an oath, any borrower would say 3 to count as returning a lost item and escape the oath, so R. Akiva could not exempt 3."
+       "text": "This reading is the reasonable one. If admitting 2 obligated an oath, any borrower would say 3 to count as returning a lost item and escape the oath, so R. Akiva could not exempt 3.",
+       "re": 2
       }
      ],
      "outcome": "stands"

@@ -36,7 +36,8 @@
       {
        "kind": "defense",
        "line": "12a.1",
-       "text": "One might say a sale for a perutah is valid and simply allows no deduction. That is not so. A sale is void wherever the master could never designate (*yi'ud*) her as a wife, for example if she is his relative, even though designating her is optional. Likewise, a sale is void wherever deduction is impossible."
+       "text": "One might say a sale for a perutah is valid and simply allows no deduction. That is not so. A sale is void wherever the master could never designate (*yi'ud*) her as a wife, for example if she is his relative, even though designating her is optional. Likewise, a sale is void wherever deduction is impossible.",
+       "re": 0
       },
       {
        "kind": "challenge",
@@ -45,7 +46,8 @@
        "ph": [
         1,
         2
-       ]
+       ],
+       "re": 1
       },
       {
        "kind": "defense",
@@ -54,7 +56,8 @@
        "ph": [
         3,
         3
-       ]
+       ],
+       "re": 2
       }
      ]
     },
@@ -112,7 +115,8 @@
        "ph": [
         4,
         7
-       ]
+       ],
+       "re": 0
       },
       {
        "kind": "defense",
@@ -121,7 +125,8 @@
        "ph": [
         1,
         2
-       ]
+       ],
+       "re": 1
       },
       {
        "kind": "challenge",
@@ -132,7 +137,8 @@
        "ph": [
         3,
         8
-       ]
+       ],
+       "re": 2
       },
       {
        "kind": "refuted",
@@ -141,7 +147,8 @@
        "ph": [
         3,
         8
-       ]
+       ],
+       "re": 3
       }
      ],
      "outcome": "refuted"
@@ -164,13 +171,15 @@
        "who": "Rav Yosef",
        "source": "baraita",
        "line": "12a.7",
-       "text": "A baraita says two *sela* hold more than 2,000 perutot. At one-eighth of an issar they hold only 1,536, so the perutah must be smaller than that."
+       "text": "A baraita says two *sela* hold more than 2,000 perutot. At one-eighth of an issar they hold only 1,536, so the perutah must be smaller than that.",
+       "re": 0
       },
       {
        "kind": "defense",
        "who": "A certain old man",
        "line": "12a.7",
-       "text": "The baraita's correct text reads \"close to 2,000.\" Since 1,536 is past 1,500, it can be called close to 2,000."
+       "text": "The baraita's correct text reads \"close to 2,000.\" Since 1,536 is past 1,500, it can be called close to 2,000.",
+       "re": 1
       }
      ],
      "outcome": "stands"
@@ -277,7 +286,8 @@
        "ph": [
         1,
         2
-       ]
+       ],
+       "re": 0
       },
       {
        "kind": "defense",
@@ -286,7 +296,8 @@
        "ph": [
         3,
         4
-       ]
+       ],
+       "re": 1
       },
       {
        "kind": "challenge",
@@ -296,7 +307,8 @@
        "ph": [
         1,
         5
-       ]
+       ],
+       "re": 0
       },
       {
        "kind": "defense",
@@ -305,7 +317,8 @@
        "ph": [
         7,
         8
-       ]
+       ],
+       "re": 3
       }
      ],
      "outcome": "stands"

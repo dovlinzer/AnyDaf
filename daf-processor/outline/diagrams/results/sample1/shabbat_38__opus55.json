@@ -44,7 +44,8 @@
        "kind": "challenge",
        "source": "baraita",
        "line": "38a.5",
-       "text": "A baraita says that food not yet fully cooked and left on the stove may be eaten if it was left unwittingly but not if it was left intentionally. If the baraita comes from before the decree, it forbids intentional leaving, which they permit. If it comes from after the decree, it should forbid even unwitting leaving."
+       "text": "A baraita says that food not yet fully cooked and left on the stove may be eaten if it was left unwittingly but not if it was left intentionally. If the baraita comes from before the decree, it forbids intentional leaving, which they permit. If it comes from after the decree, it should forbid even unwitting leaving.",
+       "re": 0
       },
       {
        "kind": "refuted",
@@ -53,7 +54,8 @@
        "ph": [
         8,
         8
-       ]
+       ],
+       "re": 1
       }
      ],
      "outcome": "refuted"
@@ -72,19 +74,22 @@
      },
      "steps": [
       {
-       "kind": "defense",
+       "kind": "answer",
        "line": "38a.5",
        "text": "The baraita, which permits food left unwittingly, comes from before the decree. His reading describes the law after the decree.",
        "ph": [
         3,
         4
-       ]
+       ],
+       "re": 0,
+       "kind_was": "defense"
       },
       {
        "kind": "statement",
        "who": "Rav",
        "line": "38a.6",
-       "text": "The decree: at first, one who forgot a pot was treated like one who cooks, so he could eat the food if he had acted unwittingly. Once many people left pots on purpose and said they had forgotten, the Sages penalized even those who really forgot."
+       "text": "The decree: at first, one who forgot a pot was treated like one who cooks, so he could eat the food if he had acted unwittingly. Once many people left pots on purpose and said they had forgotten, the Sages penalized even those who really forgot.",
+       "re": 1
       }
      ],
      "outcome": "stands"
@@ -350,7 +355,8 @@
        "ph": [
         6,
         14
-       ]
+       ],
+       "re": 0
       },
       {
        "kind": "defense",
@@ -360,17 +366,20 @@
        "ph": [
         1,
         7
-       ]
+       ],
+       "re": 1
       },
       {
-       "kind": "challenge",
+       "kind": "proof",
        "source": "baraita",
        "line": "38b.7",
        "text": "A baraita says one may not lean a pot against a *tanur* even when it is lit with straw. One may lean a pot against a *kupach* lit with straw, but not against one lit with wood.",
        "ph": [
         9,
         15
-       ]
+       ],
+       "re": 0,
+       "kind_was": "challenge"
       },
       {
        "kind": "refuted",
@@ -379,7 +388,8 @@
        "ph": [
         9,
         12
-       ]
+       ],
+       "re": 3
       }
      ],
      "outcome": "refuted"

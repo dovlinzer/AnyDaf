@@ -50,13 +50,15 @@
        "ph": [
         2,
         5
-       ]
+       ],
+       "re": 0
       },
       {
        "kind": "defense",
        "who": "R. Zeira",
        "line": "11a.8",
-       "text": "If she knowingly takes the money, she has given up her dignity, and the betrothal holds. The rule covers cases where she could not see the amount: he betrothed her at night, or she sent an agent without naming a sum."
+       "text": "If she knowingly takes the money, she has given up her dignity, and the betrothal holds. The rule covers cases where she could not see the amount: he betrothed her at night, or she sent an agent without naming a sum.",
+       "re": 1
       }
      ]
     },
@@ -113,12 +115,14 @@
        "kind": "challenge",
        "source": "mishnah",
        "line": "11b.1",
-       "text": "The verse on deposits speaks of \"money.\" Yet the oath for partial admission needs only a claim of two silver *ma'ah* and an admission worth a *perutah*."
+       "text": "The verse on deposits speaks of \"money.\" Yet the oath for partial admission needs only a claim of two silver *ma'ah* and an admission worth a *perutah*.",
+       "re": 0
       },
       {
        "kind": "defense",
        "line": "11b.2",
-       "text": "That amount is learned from \"money\" being paired with \"vessels\": vessels means at least two, so money means two coins, and both must be of some value."
+       "text": "That amount is learned from \"money\" being paired with \"vessels\": vessels means at least two, so money means two coins, and both must be of some value.",
+       "re": 1
       },
       {
        "kind": "challenge",
@@ -128,7 +132,8 @@
        "ph": [
         1,
         3
-       ]
+       ],
+       "re": 0
       },
       {
        "kind": "defense",
@@ -137,13 +142,15 @@
        "ph": [
         4,
         4
-       ]
+       ],
+       "re": 3
       },
       {
        "kind": "challenge",
        "source": "mishnah",
        "line": "11b.5",
-       "text": "Betrothal money is learned from \"taking\" at Ephron's field. Yet Beit Hillel accept a *perutah*, so Rav Asi would hold only like Beit Shammai."
+       "text": "Betrothal money is learned from \"taking\" at Ephron's field. Yet Beit Hillel accept a *perutah*, so Rav Asi would hold only like Beit Shammai.",
+       "re": 0
       }
      ]
     },
@@ -159,13 +166,16 @@
        "kind": "challenge",
        "source": "mishnah",
        "line": "11b.7",
-       "text": "The Torah's set sums are already taught in Bekhorot: 5 *sela* for a firstborn, 30 for a slave, 50 for rape or seduction, 100 for a defamer, all in Tyrian coin. So Rav Asi adds nothing."
+       "text": "The Torah's set sums are already taught in Bekhorot: 5 *sela* for a firstborn, 30 for a slave, 50 for rape or seduction, 100 for a defamer, all in Tyrian coin. So Rav Asi adds nothing.",
+       "re": 0
       },
       {
-       "kind": "defense",
+       "kind": "answer",
        "source": "baraita",
        "line": "11b.8",
-       "text": "His point is the rabbinic half. The fine of one *sela* for striking someone is a provincial *sela* (*isteira*), worth half a dinar, not a Tyrian *sela* of four dinars."
+       "text": "His point is the rabbinic half. The fine of one *sela* for striking someone is a provincial *sela* (*isteira*), worth half a dinar, not a Tyrian *sela* of four dinars.",
+       "re": 1,
+       "kind_was": "defense"
       }
      ]
     }

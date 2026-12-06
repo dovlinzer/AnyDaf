@@ -36,7 +36,8 @@
        "ph": [
         4,
         5
-       ]
+       ],
+       "re": 0
       },
       {
        "kind": "proof",
@@ -46,7 +47,8 @@
        "ph": [
         6,
         6
-       ]
+       ],
+       "re": 0
       },
       {
        "kind": "challenge",
@@ -56,7 +58,8 @@
        "ph": [
         2,
         5
-       ]
+       ],
+       "re": 1
       },
       {
        "kind": "challenge",
@@ -66,7 +69,8 @@
        "ph": [
         6,
         8
-       ]
+       ],
+       "re": 2
       }
      ],
      "outcome": "open"
@@ -92,7 +96,8 @@
        "ph": [
         3,
         4
-       ]
+       ],
+       "re": 0
       },
       {
        "kind": "proof",
@@ -102,7 +107,8 @@
        "ph": [
         5,
         5
-       ]
+       ],
+       "re": 0
       },
       {
        "kind": "challenge",
@@ -112,18 +118,21 @@
        "ph": [
         2,
         4
-       ]
+       ],
+       "re": 1
       },
       {
        "kind": "challenge",
        "who": "Beit Shammai",
        "line": "6a.13",
-       "text": "The princes' offerings were a one-time event. A law for all generations should be learned from another law for all generations, such as Shavuot."
+       "text": "The princes' offerings were a one-time event. A law for all generations should be learned from another law for all generations, such as Shavuot.",
+       "re": 2
       },
       {
        "kind": "defense",
        "line": "6a.15",
-       "text": "Beit Hillel hold that the burnt-offerings at Sinai were the daily *tamid*, a communal offering, so no individual burnt-offering came before the Torah. Beit Shammai hold they were *re'iyah* offerings."
+       "text": "Beit Hillel hold that the burnt-offerings at Sinai were the daily *tamid*, a communal offering, so no individual burnt-offering came before the Torah. Beit Shammai hold they were *re'iyah* offerings.",
+       "re": 3
       }
      ],
      "outcome": "open"

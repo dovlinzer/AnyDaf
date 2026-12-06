@@ -41,7 +41,8 @@
        "ph": [
         1,
         5
-       ]
+       ],
+       "re": 0
       },
       {
        "kind": "defense",
@@ -50,7 +51,8 @@
        "ph": [
         6,
         7
-       ]
+       ],
+       "re": 1
       },
       {
        "kind": "challenge",
@@ -60,7 +62,8 @@
        "ph": [
         1,
         2
-       ]
+       ],
+       "re": 0
       },
       {
        "kind": "defense",
@@ -69,7 +72,8 @@
        "ph": [
         3,
         5
-       ]
+       ],
+       "re": 3
       }
      ],
      "outcome": "stands"
@@ -91,12 +95,14 @@
        "kind": "challenge",
        "source": "mishnah",
        "line": "16b.10",
-       "text": "The Mishnah exempts the grandchildren when he set the offspring in place of their mothers. That implies that without this they are obligated."
+       "text": "The Mishnah exempts the grandchildren when he set the offspring in place of their mothers. That implies that without this they are obligated.",
+       "re": 0
       },
       {
        "kind": "defense",
        "line": "16b.12",
-       "text": "The grandchildren are exempt even without it. The clause sets a ceiling: one might think that once the offspring stand in place of the mothers, the gentile would seize young of any generation. The Mishnah teaches that still only two generations are exempt."
+       "text": "The grandchildren are exempt even without it. The clause sets a ceiling: one might think that once the offspring stand in place of the mothers, the gentile would seize young of any generation. The Mishnah teaches that still only two generations are exempt.",
+       "re": 1
       },
       {
        "kind": "challenge",
@@ -106,7 +112,8 @@
        "ph": [
         1,
         3
-       ]
+       ],
+       "re": 0
       },
       {
        "kind": "defense",
@@ -115,7 +122,8 @@
        "ph": [
         4,
         5
-       ]
+       ],
+       "re": 3
       }
      ],
      "outcome": "stands"

@@ -417,11 +417,14 @@
     // reply to one of those (a deflection of a proof, a defense against a challenge, an answer to a question)
     // sits indented again under the box it answers. Worked out from the kinds: a deflection answers the
     // nearest proof above it, a defense or an answer the nearest challenge or question; the rest aim at the head.
+    // A box's own "re" (from diagram_target_pass.py) overrides the guess.
     const thread = (bs, opts) => {
       const nodes = bs.map((b, i) => ({ b, i, kids: [] }));
       const back = (i, kinds) => { for (let j = i - 1; j >= 1; j--) if (kinds.includes(kindOf(bs[j]))) return nodes[j]; return null; };
       for (let i = 1; i < bs.length; i++) {
-        const k = kindOf(bs[i]);
+        const k = kindOf(bs[i]), re = bs[i] && bs[i].re;
+        // the box it answers, as diagram_target_pass.py read it ("re": index in the column, 0 = the head), else a guess
+        if (Number.isInteger(re) && re >= 0 && re < i) { nodes[re].kids.push(nodes[i]); continue; }
         const par = k === "deflection" ? back(i, ["proof"]) : k === "defense" || k === "answer" ? back(i, ["challenge", "question"]) : null;
         (par || nodes[0]).kids.push(nodes[i]);
       }

@@ -48,7 +48,8 @@
        "ph": [
         1,
         2
-       ]
+       ],
+       "re": 0
       },
       {
        "kind": "defense",
@@ -57,7 +58,8 @@
        "ph": [
         3,
         5
-       ]
+       ],
+       "re": 1
       },
       {
        "kind": "challenge",
@@ -67,7 +69,8 @@
        "ph": [
         1,
         2
-       ]
+       ],
+       "re": 0
       }
      ]
     },
@@ -154,7 +157,8 @@
        "ph": [
         5,
         7
-       ]
+       ],
+       "re": 0
       },
       {
        "kind": "defense",
@@ -164,7 +168,8 @@
        "ph": [
         1,
         3
-       ]
+       ],
+       "re": 1
       },
       {
        "kind": "challenge",
@@ -173,12 +178,14 @@
        "ph": [
         4,
         6
-       ]
+       ],
+       "re": 2
       },
       {
        "kind": "defense",
        "line": "5a.5",
-       "text": "A betrothal document and a bill of divorce have different wording, so they are visibly different instruments. Separate coins are not visibly different: a coin is a coin, so money cannot serve both purposes."
+       "text": "A betrothal document and a bill of divorce have different wording, so they are visibly different instruments. Separate coins are not visibly different: a coin is a coin, so money cannot serve both purposes.",
+       "re": 3
       }
      ]
     }
@@ -229,12 +236,14 @@
        "ph": [
         4,
         5
-       ]
+       ],
+       "re": 0
       },
       {
        "kind": "defense",
        "line": "5a.7",
-       "text": "\"She leaves and becomes\" already teaches betrothal by document. And a verse that speaks of divorce should exclude another way of divorcing, not a way of betrothing."
+       "text": "\"She leaves and becomes\" already teaches betrothal by document. And a verse that speaks of divorce should exclude another way of divorcing, not a way of betrothing.",
+       "re": 1
       }
      ]
     },
@@ -249,15 +258,19 @@
      },
      "steps": [
       {
-       "kind": "note",
+       "kind": "statement",
        "who": "The Rabbis",
        "line": "5a.10",
-       "text": "The Rabbis use \"severance\" to require a *get* that cuts the tie completely. \"On condition that you never drink wine\" is not a severance; a condition lasting thirty days is."
+       "text": "The Rabbis use \"severance\" to require a *get* that cuts the tie completely. \"On condition that you never drink wine\" is not a severance; a condition lasting thirty days is.",
+       "re": 0,
+       "kind_was": "note"
       },
       {
-       "kind": "note",
+       "kind": "statement",
        "line": "5a.11",
-       "text": "R. Yosei HaGelili learns the requirement of complete severance from the longer form *keritut* instead of *karet*. The Rabbis do not read anything into that difference."
+       "text": "R. Yosei HaGelili learns the requirement of complete severance from the longer form *keritut* instead of *karet*. The Rabbis do not read anything into that difference.",
+       "re": 1,
+       "kind_was": "note"
       }
      ]
     }
@@ -352,7 +365,8 @@
        "ph": [
         2,
         2
-       ]
+       ],
+       "re": 0
       },
       {
        "kind": "defense",
@@ -361,7 +375,8 @@
        "ph": [
         1,
         1
-       ]
+       ],
+       "re": 1
       },
       {
        "kind": "challenge",
@@ -370,7 +385,8 @@
        "ph": [
         2,
         2
-       ]
+       ],
+       "re": 2
       }
      ]
     }
@@ -433,12 +449,14 @@
       {
        "kind": "challenge",
        "line": "5b.1",
-       "text": "Money has a special power: it redeems consecrated property and second tithe."
+       "text": "Money has a special power: it redeems consecrated property and second tithe.",
+       "re": 0
       },
       {
        "kind": "defense",
        "line": "5b.2",
-       "text": "Intercourse has no such power and still betroths. Intercourse is special in acquiring a *yevamah*, but money cannot acquire her and still betroths. What both share is that they acquire elsewhere and betroth here, and *chuppah* also acquires elsewhere (it completes marriage)."
+       "text": "Intercourse has no such power and still betroths. Intercourse is special in acquiring a *yevamah*, but money cannot acquire her and still betroths. What both share is that they acquire elsewhere and betroth here, and *chuppah* also acquires elsewhere (it completes marriage).",
+       "re": 1
       },
       {
        "kind": "challenge",
@@ -447,7 +465,8 @@
        "ph": [
         1,
         2
-       ]
+       ],
+       "re": 2
       },
       {
        "kind": "defense",
@@ -456,7 +475,8 @@
        "ph": [
         3,
         4
-       ]
+       ],
+       "re": 3
       },
       {
        "kind": "challenge",
@@ -465,7 +485,8 @@
        "ph": [
         1,
         2
-       ]
+       ],
+       "re": 4
       },
       {
        "kind": "defense",
@@ -475,31 +496,36 @@
        "ph": [
         3,
         3
-       ]
+       ],
+       "re": 5
       },
       {
        "kind": "challenge",
        "who": "Rava",
        "line": "5b.6",
-       "text": "The Mishnah lists three ways a woman is acquired, not four."
+       "text": "The Mishnah lists three ways a woman is acquired, not four.",
+       "re": 0
       },
       {
        "kind": "defense",
        "who": "Abaye",
        "line": "5b.8",
-       "text": "The Mishnah lists only modes stated explicitly in the Torah; *chuppah* is derived by reasoning."
+       "text": "The Mishnah lists only modes stated explicitly in the Torah; *chuppah* is derived by reasoning.",
+       "re": 7
       },
       {
        "kind": "challenge",
        "who": "Rava",
        "line": "5b.7",
-       "text": "*Chuppah* completes a marriage only after a betrothal. That cannot teach what *chuppah* does without a betrothal."
+       "text": "*Chuppah* completes a marriage only after a betrothal. That cannot teach what *chuppah* does without a betrothal.",
+       "re": 0
       },
       {
        "kind": "defense",
        "who": "Abaye",
        "line": "5b.9",
-       "text": "Rav Huna's argument already assumes this: a second gift of money after betrothal by money completes nothing, yet money betroths. *Chuppah* does complete the marriage after money, so it should betroth."
+       "text": "Rav Huna's argument already assumes this: a second gift of money after betrothal by money completes nothing, yet money betroths. *Chuppah* does complete the marriage after money, so it should betroth.",
+       "re": 9
       }
      ]
     }
@@ -667,12 +693,14 @@
        "ph": [
         2,
         2
-       ]
+       ],
+       "re": 0
       },
       {
        "kind": "defense",
        "line": "6a.1",
-       "text": "His point is the last formulas, about the man. The Torah says \"when a man takes\" a woman, not that he gives himself, and \"he sends her,\" not that he sends himself away, so those formulas mean nothing."
+       "text": "His point is the last formulas, about the man. The Torah says \"when a man takes\" a woman, not that he gives himself, and \"he sends her,\" not that he sends himself away, so those formulas mean nothing.",
+       "re": 1
       }
      ]
     }

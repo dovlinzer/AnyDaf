@@ -37,7 +37,8 @@
        "ph": [
         1,
         2
-       ]
+       ],
+       "re": 0
       },
       {
        "kind": "defense",
@@ -46,7 +47,8 @@
        "ph": [
         3,
         4
-       ]
+       ],
+       "re": 1
       }
      ]
     },
@@ -131,12 +133,14 @@
       {
        "kind": "challenge",
        "line": "15a.18",
-       "text": "The baraita explicitly uses \"ach\" to keep the fat forbidden."
+       "text": "The baraita explicitly uses \"ach\" to keep the fat forbidden.",
+       "re": 0
       },
       {
        "kind": "defense",
        "line": "15a.19",
-       "text": "The baraita means that had \"its blood\" not been written, \"ach\" would teach the fat. Since it is written, \"ach\" teaches *oto ve'et beno*."
+       "text": "The baraita means that had \"its blood\" not been written, \"ach\" would teach the fat. Since it is written, \"ach\" teaches *oto ve'et beno*.",
+       "re": 1
       }
      ]
     }
@@ -271,7 +275,8 @@
        "ph": [
         5,
         6
-       ]
+       ],
+       "re": 0
       },
       {
        "kind": "question",
@@ -281,10 +286,11 @@
        "ph": [
         1,
         2
-       ]
+       ],
+       "re": 0
       },
       {
-       "kind": "statement",
+       "kind": "answer",
        "who": "Rav Sheshet",
        "line": "15b.8",
        "ref": "Leviticus 27:26",
@@ -292,7 +298,9 @@
        "ph": [
         3,
         7
-       ]
+       ],
+       "re": 2,
+       "kind_was": "statement"
       }
      ]
     }

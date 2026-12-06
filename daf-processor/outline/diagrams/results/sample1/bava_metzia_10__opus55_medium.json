@@ -29,26 +29,30 @@
        "source": "baraita",
        "who": "Rava",
        "line": "10a.8",
-       "text": "A laborer hired to \"weed\" or \"till\" keeps what he finds. One hired simply to \"work for me today\" finds for his employer. So a person can acquire a find for someone else."
+       "text": "A laborer hired to \"weed\" or \"till\" keeps what he finds. One hired simply to \"work for me today\" finds for his employer. So a person can acquire a find for someone else.",
+       "re": 0
       },
       {
        "kind": "defense",
        "who": "Rav Nachman",
        "line": "10a.9",
-       "text": "A laborer is different: his hand counts as his employer's hand."
+       "text": "A laborer is different: his hand counts as his employer's hand.",
+       "re": 1
       },
       {
        "kind": "challenge",
        "who": "Rava",
        "line": "10a.10",
-       "text": "Rav rules that a laborer may quit even at midday. If he may quit, his hand is not really his employer's."
+       "text": "Rav rules that a laborer may quit even at midday. If he may quit, his hand is not really his employer's.",
+       "re": 2
       },
       {
        "kind": "defense",
        "who": "Rav Nachman",
        "ref": "Leviticus 25:55",
        "line": "10a.11",
-       "text": "Until he quits, his hand is his employer's. His right to quit comes from a separate source: \"they are My slaves,\" not slaves of slaves."
+       "text": "Until he quits, his hand is his employer's. His right to quit comes from a separate source: \"they are My slaves,\" not slaves of slaves.",
+       "re": 3
       }
      ],
      "outcome": "stands"
@@ -74,7 +78,8 @@
        "ph": [
         3,
         3
-       ]
+       ],
+       "re": 0
       },
       {
        "kind": "defense",
@@ -84,7 +89,8 @@
        "ph": [
         4,
         5
-       ]
+       ],
+       "re": 1
       }
      ],
      "outcome": "stands"
@@ -127,18 +133,21 @@
        "source": "mishnah",
        "who": "R. Chiyya bar Yosef",
        "line": "10a.16",
-       "text": "Mishnah Pe'ah: a poor man who fell on *pe'ah* (the corner of the field left for the poor) or spread his cloak over it acquires nothing, and others may move him off it. His four cubits should have acquired it for him."
+       "text": "Mishnah Pe'ah: a poor man who fell on *pe'ah* (the corner of the field left for the poor) or spread his cloak over it acquires nothing, and others may move him off it. His four cubits should have acquired it for him.",
+       "re": 0
       },
       {
        "kind": "defense",
        "line": "10a.19",
-       "text": "His silence alone would not matter, since the enactment works without words. But by falling he showed that he wanted to acquire by falling, which is not valid, and not through his four cubits."
+       "text": "His silence alone would not matter, since the enactment works without words. But by falling he showed that he wanted to acquire by falling, which is not valid, and not through his four cubits.",
+       "re": 1
       },
       {
        "kind": "defense",
        "who": "Rav Pappa",
        "line": "10b.1",
-       "text": "Four cubits were enacted for public land, not for an owner's field. The Torah gave the poor the right to walk there and collect *pe'ah*, not to treat the field as their own courtyard."
+       "text": "Four cubits were enacted for public land, not for an owner's field. The Torah gave the poor the right to walk there and collect *pe'ah*, not to treat the field as their own courtyard.",
+       "re": 1
       },
       {
        "kind": "challenge",
@@ -149,28 +158,33 @@
        "ph": [
         2,
         5
-       ]
+       ],
+       "re": 0
       },
       {
        "kind": "defense",
        "line": "10b.3",
-       "text": "The same answer: by falling he showed he chose falling over his four cubits."
+       "text": "The same answer: by falling he showed he chose falling over his four cubits.",
+       "re": 4
       },
       {
        "kind": "defense",
        "who": "Rav Sheshet",
        "line": "10b.4",
-       "text": "Four cubits were enacted for an alleyway, where crowds do not press. They do not work in the crowded public domain."
+       "text": "Four cubits were enacted for an alleyway, where crowds do not press. They do not work in the crowded public domain.",
+       "re": 4
       },
       {
        "kind": "challenge",
        "line": "10b.5",
-       "text": "Reish Lakish said \"everywhere,\" which would include the public domain."
+       "text": "Reish Lakish said \"everywhere,\" which would include the public domain.",
+       "re": 6
       },
       {
        "kind": "defense",
        "line": "10b.6",
-       "text": "\"Everywhere\" adds only the sides of the public domain, where crowds do not press."
+       "text": "\"Everywhere\" adds only the sides of the public domain, where crowds do not press.",
+       "re": 7
       }
      ],
      "outcome": "stands"
@@ -299,13 +313,15 @@
       {
        "kind": "challenge",
        "line": "10b.12",
-       "text": "Then someone who tells a woman or a slave to steal for him should be liable, since they have no property to pay from."
+       "text": "Then someone who tells a woman or a slave to steal for him should be liable, since they have no property to pay from.",
+       "re": 0
       },
       {
        "kind": "defense",
        "source": "mishnah",
        "line": "10b.13",
-       "text": "A woman and a slave are subject to liability; they simply cannot pay now. A mishnah rules that once she is divorced or he is freed, they must pay."
+       "text": "A woman and a slave are subject to liability; they simply cannot pay now. A mishnah rules that once she is divorced or he is freed, they must pay.",
+       "re": 1
       }
      ]
     },

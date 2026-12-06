@@ -64,12 +64,14 @@
       {
        "kind": "challenge",
        "line": "4b.14",
-       "text": "This rule, *zokekin* (an oath on movables \"binds\" land into it), is already taught in a Mishnah in Kiddushin. Why repeat it?"
+       "text": "This rule, *zokekin* (an oath on movables \"binds\" land into it), is already taught in a Mishnah in Kiddushin. Why repeat it?",
+       "re": 0
       },
       {
        "kind": "defense",
        "line": "4b.15",
-       "text": "Shevuot, the tractate on oaths, is the rule's main place. Kiddushin mentions it only in passing, within a survey of the two kinds of property."
+       "text": "Shevuot, the tractate on oaths, is the rule's main place. Kiddushin mentions it only in passing, within a survey of the two kinds of property.",
+       "re": 1
       }
      ]
     }
@@ -244,7 +246,8 @@
        "ph": [
         2,
         3
-       ]
+       ],
+       "re": 0
       },
       {
        "kind": "defense",
@@ -254,27 +257,32 @@
        "ph": [
         4,
         4
-       ]
+       ],
+       "re": 1
       },
       {
        "kind": "challenge",
        "line": "5a.17",
-       "text": "Even without R. Chiya, Rav Nachman requires an oath of inducement (*shevuat heset*) from one who denies everything, so the owners should swear and collect anyway."
+       "text": "Even without R. Chiya, Rav Nachman requires an oath of inducement (*shevuat heset*) from one who denies everything, so the owners should swear and collect anyway.",
+       "re": 2
       },
       {
        "kind": "defense",
        "line": "5b.1",
-       "text": "Rav Nachman's oath is a rabbinic ordinance, and so is the opponent swearing in place of a suspect. One rabbinic ordinance is not built on another."
+       "text": "Rav Nachman's oath is a rabbinic ordinance, and so is the opponent swearing in place of a suspect. One rabbinic ordinance is not built on another.",
+       "re": 3
       },
       {
        "kind": "challenge",
        "line": "5b.2",
-       "text": "Rav Yehuda says an ordinary shepherd is disqualified. He should be barred from swearing simply for being a shepherd, without the witnesses."
+       "text": "Rav Yehuda says an ordinary shepherd is disqualified. He should be barred from swearing simply for being a shepherd, without the witnesses.",
+       "re": 2
       },
       {
        "kind": "defense",
        "line": "5b.3",
-       "text": "That is a shepherd of his own animals. One hired for others' flocks gains nothing by trespassing, and a person does not sin for no gain. Otherwise handing animals to a shepherd would be forbidden as \"a stumbling block before the blind.\""
+       "text": "That is a shepherd of his own animals. One hired for others' flocks gains nothing by trespassing, and a person does not sin for no gain. Otherwise handing animals to a shepherd would be forbidden as \"a stumbling block before the blind.\"",
+       "re": 5
       }
      ],
      "outcome": "stands"
@@ -328,7 +336,8 @@
        "ph": [
         1,
         1
-       ]
+       ],
+       "re": 0
       },
       {
        "kind": "defense",
@@ -337,7 +346,8 @@
        "ph": [
         2,
         3
-       ]
+       ],
+       "re": 1
       }
      ]
     },

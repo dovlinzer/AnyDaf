@@ -32,12 +32,14 @@
       {
        "kind": "challenge",
        "line": "9a.4",
-       "text": "If every method works for both animals, the baraita should have combined them: \"pulling or driving, whether a camel or a donkey.\""
+       "text": "If every method works for both animals, the baraita should have combined them: \"pulling or driving, whether a camel or a donkey.\"",
+       "re": 0
       },
       {
        "kind": "defense",
        "line": "9a.5",
-       "text": "Even the first tanna agrees with R. Yehuda about one reverse method. Some say pulling a donkey fails, others say driving a camel fails."
+       "text": "Even the first tanna agrees with R. Yehuda about one reverse method. Some say pulling a donkey fails, others say driving a camel fails.",
+       "re": 1
       }
      ]
     },
@@ -56,7 +58,8 @@
        "ph": [
         1,
         1
-       ]
+       ],
+       "re": 0
       },
       {
        "kind": "defense",
@@ -65,7 +68,8 @@
        "ph": [
         2,
         4
-       ]
+       ],
+       "re": 1
       }
      ]
     }
@@ -260,7 +264,8 @@
        "ph": [
         1,
         1
-       ]
+       ],
+       "re": 0
       },
       {
        "kind": "defense",
@@ -269,7 +274,8 @@
        "ph": [
         2,
         3
-       ]
+       ],
+       "re": 1
       },
       {
        "kind": "challenge",
@@ -279,7 +285,8 @@
        "ph": [
         1,
         4
-       ]
+       ],
+       "re": 0
       },
       {
        "kind": "defense",
@@ -289,7 +296,8 @@
        "ph": [
         5,
         6
-       ]
+       ],
+       "re": 3
       },
       {
        "kind": "challenge",
@@ -299,7 +307,8 @@
        "ph": [
         1,
         3
-       ]
+       ],
+       "re": 0
       },
       {
        "kind": "defense",
@@ -309,7 +318,8 @@
        "ph": [
         4,
         5
-       ]
+       ],
+       "re": 5
       }
      ],
      "outcome": "stands"
@@ -351,13 +361,15 @@
        "source": "mishnah",
        "who": "Rav Nachman",
        "line": "10a.1",
-       "text": "With a find, everyone counts as poor. Our Mishnah lets the pedestrian keep a find the rider asked for, so lifting for another did not acquire for the rider. That fits the Rabbis only if they dispute even poor for poor; on Ulla's view it fits neither R. Eliezer nor the Rabbis."
+       "text": "With a find, everyone counts as poor. Our Mishnah lets the pedestrian keep a find the rider asked for, so lifting for another did not acquire for the rider. That fits the Rabbis only if they dispute even poor for poor; on Ulla's view it fits neither R. Eliezer nor the Rabbis.",
+       "re": 0
       },
       {
        "kind": "defense",
        "who": "Ulla",
        "line": "10a.2",
-       "text": "The Mishnah speaks of a pedestrian who says he meant from the outset to take the find for himself, so he never lifted it for the rider."
+       "text": "The Mishnah speaks of a pedestrian who says he meant from the outset to take the find for himself, so he never lifted it for the rider.",
+       "re": 1
       }
      ],
      "outcome": "stands"

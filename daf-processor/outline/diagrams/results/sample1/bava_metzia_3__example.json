@@ -35,12 +35,14 @@
        "ph": [
         2,
         4
-       ]
+       ],
+       "re": 0
       },
       {
        "kind": "defense",
        "line": "3a.5",
-       "text": "The disputed 100 certainly belongs to only one of the two, so splitting it would surely be wrong. The garment may really belong to both, so the Rabbis split it, with an oath."
+       "text": "The disputed 100 certainly belongs to only one of the two, so splitting it would surely be wrong. The garment may really belong to both, so the Rabbis split it, with an oath.",
+       "re": 1
       }
      ],
      "outcome": "stands"
@@ -65,17 +67,21 @@
        "ph": [
         2,
         5
-       ]
+       ],
+       "re": 0
       },
       {
        "kind": "defense",
        "line": "3a.7",
-       "text": "In the deposit case one of the two is certainly lying. With the garment no one need be lying, since both may have picked it up at the same moment."
+       "text": "In the deposit case one of the two is certainly lying. With the garment no one need be lying, since both may have picked it up at the same moment.",
+       "re": 1
       },
       {
-       "kind": "note",
+       "kind": "challenge",
        "line": "3a.8",
-       "text": "A second answer is offered: holding back a found garment costs the liar nothing, so it would not pressure him. It is rejected because the Mishnah also covers two buyers who both paid. The first answer stands (3a.9)."
+       "text": "A second answer is offered: holding back a found garment costs the liar nothing, so it would not pressure him. It is rejected because the Mishnah also covers two buyers who both paid. The first answer stands (3a.9).",
+       "re": 2,
+       "kind_was": "note"
       }
      ],
      "outcome": "stands"
@@ -122,28 +128,33 @@
       {
        "kind": "challenge",
        "line": "3b.4",
-       "text": "A litigant's admission does make him pay; it counts like 100 witnesses."
+       "text": "A litigant's admission does make him pay; it counts like 100 witnesses.",
+       "re": 0
       },
       {
        "kind": "defense",
        "line": "3b.5",
-       "text": "The payment meant is a *kenas* (a fine). Admission cannot impose a fine, but witnesses can."
+       "text": "The payment meant is a *kenas* (a fine). Admission cannot impose a fine, but witnesses can.",
+       "re": 1
       },
       {
        "kind": "challenge",
        "line": "3b.6",
-       "text": "Admission is stronger in another way: it obligates an offering, which witnesses do not. It likewise obligates an *asham* and the added fifth."
+       "text": "Admission is stronger in another way: it obligates an offering, which witnesses do not. It likewise obligates an *asham* and the added fifth.",
+       "re": 0
       },
       {
        "kind": "defense",
        "line": "3b.7",
        "who": "R. Meir",
-       "text": "R. Chiyya holds like R. Meir, for whom witnesses also obligate an offering, an *asham* and the fifth (3b.8–3b.11)."
+       "text": "R. Chiyya holds like R. Meir, for whom witnesses also obligate an offering, an *asham* and the fifth (3b.8–3b.11).",
+       "re": 3
       },
       {
        "kind": "challenge",
        "line": "3b.12",
-       "text": "Admission cannot be contradicted or refuted by *hazamah*, while witnesses can. So admission is stronger after all."
+       "text": "Admission cannot be contradicted or refuted by *hazamah*, while witnesses can. So admission is stronger after all.",
+       "re": 0
       }
      ]
     },
@@ -189,23 +200,27 @@
       {
        "kind": "challenge",
        "line": "4a.7",
-       "text": "In both sources the defendant was not shown to be a liar. Here two witnesses prove him a *kafran* (a false denier), so his oath cannot be trusted."
+       "text": "In both sources the defendant was not shown to be a liar. Here two witnesses prove him a *kafran* (a false denier), so his oath cannot be trusted.",
+       "re": 0
       },
       {
        "kind": "defense",
        "line": "4a.8",
        "who": "Rav Chisda",
-       "text": "One who denies a loan remains fit to testify, since he may only be buying time to pay."
+       "text": "One who denies a loan remains fit to testify, since he may only be buying time to pay.",
+       "re": 1
       },
       {
        "kind": "challenge",
        "line": "4a.9",
-       "text": "Neither admission nor one witness carries the punishment for false witnesses (*hazamah*); two witnesses do."
+       "text": "Neither admission nor one witness carries the punishment for false witnesses (*hazamah*); two witnesses do.",
+       "re": 0
       },
       {
        "kind": "defense",
        "line": "4a.10",
-       "text": "R. Chiyya does not accept this distinction."
+       "text": "R. Chiyya does not accept this distinction.",
+       "re": 3
       }
      ]
     }

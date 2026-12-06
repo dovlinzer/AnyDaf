@@ -43,24 +43,28 @@
        "kind": "challenge",
        "source": "mishnah",
        "line": "10a.7",
-       "text": "Teharot 1:1 says the carcass of a kosher bird needs intent before it counts as food, even though it is forbidden to eat."
+       "text": "Teharot 1:1 says the carcass of a kosher bird needs intent before it counts as food, even though it is forbidden to eat.",
+       "re": 0
       },
       {
        "kind": "defense",
        "line": "10a.8",
-       "text": "That Mishnah follows R. Shimon, who does not hold this principle."
+       "text": "That Mishnah follows R. Shimon, who does not hold this principle.",
+       "re": 1
       },
       {
        "kind": "challenge",
        "source": "mishnah",
        "line": "10a.10",
-       "text": "Okatzin 3:3 says the carcass of a kosher animal needs no intent anywhere, which implies that a non-kosher animal's carcass does need it, though it is forbidden."
+       "text": "Okatzin 3:3 says the carcass of a kosher animal needs no intent anywhere, which implies that a non-kosher animal's carcass does need it, though it is forbidden.",
+       "re": 0
       },
       {
        "kind": "challenge",
        "source": "mishnah",
        "line": "10a.11",
-       "text": "This one cannot be assigned to R. Shimon. Its closing clause quotes him separately: the camel, hare, rock badger and pig need no intent because they have some kosher signs. So its opening clause is the Rabbis."
+       "text": "This one cannot be assigned to R. Shimon. Its closing clause quotes him separately: the camel, hare, rock badger and pig need no intent because they have some kosher signs. So its opening clause is the Rabbis.",
+       "re": 2
       }
      ]
     },
@@ -80,23 +84,28 @@
       {
        "kind": "answer",
        "line": "10b.1",
-       "text": "The baraita speaks of a donkey slaughtered only to practice slaughtering. R. Shimon and the Rabbis differ as Nimos and R. Eliezer differ over a crow slaughtered for practice."
+       "text": "The baraita speaks of a donkey slaughtered only to practice slaughtering. R. Shimon and the Rabbis differ as Nimos and R. Eliezer differ over a crow slaughtered for practice.",
+       "re": 0
       },
       {
        "kind": "proof",
        "source": "baraita",
        "line": "10b.3",
-       "text": "Nimos and R. Eliezer both say the blood of such a slaughter is a *hekhsher* (renders other foods susceptible to impurity). They must differ over the crow itself: Nimos requires intent for it, and R. Eliezer does not."
+       "text": "Nimos and R. Eliezer both say the blood of such a slaughter is a *hekhsher* (renders other foods susceptible to impurity). They must differ over the crow itself: Nimos requires intent for it, and R. Eliezer does not.",
+       "re": 1
       },
       {
        "kind": "challenge",
        "line": "10b.6",
-       "text": "R. Eliezer may count the crow as food because it has some kosher signs, which R. Shimon treats as significant. A donkey has none."
+       "text": "R. Eliezer may count the crow as food because it has some kosher signs, which R. Shimon treats as significant. A donkey has none.",
+       "re": 2
       },
       {
-       "kind": "note",
+       "kind": "defense",
        "line": "10b.8",
-       "text": "Then R. Eliezer would say the same even if the crow was killed without intending to slaughter it. That is so; the practice slaughter is mentioned only because of Nimos."
+       "text": "Then R. Eliezer would say the same even if the crow was killed without intending to slaughter it. That is so; the practice slaughter is mentioned only because of Nimos.",
+       "re": 3,
+       "kind_was": "note"
       }
      ]
     }
@@ -184,7 +193,8 @@
        "source": "baraita",
        "line": "10b.17",
        "he": "וַעֲרַפְתּוֹ",
-       "text": "A baraita forbids the donkey after *arifah* by a *gezerah shavah* (verbal analogy) from the *eglah arufah*, the heifer whose neck is broken. R. Yehuda already forbids it while alive, so only R. Shimon needs this derivation."
+       "text": "A baraita forbids the donkey after *arifah* by a *gezerah shavah* (verbal analogy) from the *eglah arufah*, the heifer whose neck is broken. R. Yehuda already forbids it while alive, so only R. Shimon needs this derivation.",
+       "re": 0
       },
       {
        "kind": "deflection",
@@ -194,23 +204,27 @@
        "ph": [
         3,
         8
-       ]
+       ],
+       "re": 1
       },
       {
        "kind": "proof",
        "source": "baraita",
        "line": "10b.20",
-       "text": "Levi teaches that the owner made the kohen lose money, so his own money is lost. For R. Yehuda the donkey was already worthless, so this must be R. Shimon, and the loss must be that the carcass is forbidden."
+       "text": "Levi teaches that the owner made the kohen lose money, so his own money is lost. For R. Yehuda the donkey was already worthless, so this must be R. Shimon, and the loss must be that the carcass is forbidden.",
+       "re": 0
       },
       {
        "kind": "deflection",
        "line": "10b.22",
-       "text": "For R. Yehuda, the loss is the difference he could have kept by redeeming the donkey with a cheaper lamb."
+       "text": "For R. Yehuda, the loss is the difference he could have kept by redeeming the donkey with a cheaper lamb.",
+       "re": 3
       },
       {
        "kind": "deflection",
        "line": "10b.23",
-       "text": "For R. Shimon, the loss is only that a dead donkey is worth less than a living one."
+       "text": "For R. Shimon, the loss is only that a dead donkey is worth less than a living one.",
+       "re": 3
       }
      ],
      "outcome": "open"

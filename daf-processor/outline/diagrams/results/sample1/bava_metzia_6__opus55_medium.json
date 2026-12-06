@@ -38,69 +38,82 @@
        "ph": [
         3,
         4
-       ]
+       ],
+       "re": 0
       },
       {
        "kind": "deflection",
        "who": "Rabba",
        "line": "5b.11",
-       "text": "That debtor is not a thief. He means to pay everything and is only buying time. Rav Chisda supports this: one shown to have falsely denied a loan may still testify, but one who falsely denied a deposit may not."
+       "text": "That debtor is not a thief. He means to pay everything and is only buying time. Rav Chisda supports this: one shown to have falsely denied a loan may still testify, but one who falsely denied a deposit may not.",
+       "re": 1
       },
       {
        "kind": "proof",
        "source": "baraita",
        "who": "Rami bar Chama",
        "line": "5b.13",
-       "text": "All four kinds of bailee swear when they admit part of a claim and deny part. A bailee who denies a deposit would be stealing, yet he swears."
+       "text": "All four kinds of bailee swear when they admit part of a claim and deny part. A bailee who denies a deposit would be stealing, yet he swears.",
+       "re": 0
       },
       {
        "kind": "deflection",
        "line": "5b.14",
-       "text": "A bailee may also be buying time, hoping to catch the thief or to find the lost animal in the marsh and bring it back."
+       "text": "A bailee may also be buying time, hoping to catch the thief or to find the lost animal in the marsh and bring it back.",
+       "re": 3
       },
       {
        "kind": "challenge",
        "line": "5b.15",
-       "text": "If so, one who denies a deposit could always be buying time. Why is he disqualified as a witness?"
+       "text": "If so, one who denies a deposit could always be buying time. Why is he disqualified as a witness?",
+       "re": 4
       },
       {
        "kind": "defense",
        "line": "5b.16",
-       "text": "He is disqualified only when witnesses show that the deposit was in his house and he knew it, or that he was holding it, as he denied it."
+       "text": "He is disqualified only when witnesses show that the deposit was in his house and he knew it, or that he was holding it, as he denied it.",
+       "re": 5
       },
       {
        "kind": "proof",
        "source": "statement",
        "who": "Rav Huna",
        "line": "5b.17",
-       "text": "A bailee who offers to pay for a lost deposit still swears that it is not in his possession, even though he may be keeping it."
+       "text": "A bailee who offers to pay for a lost deposit still swears that it is not in his possession, even though he may be keeping it.",
+       "re": 0
       },
       {
        "kind": "deflection",
        "line": "5b.18",
-       "text": "He can tell himself that keeping it is fine because he is paying its value."
+       "text": "He can tell himself that keeping it is fine because he is paying its value.",
+       "re": 7
       },
       {
        "kind": "challenge",
        "who": "Rav Acha of Difti",
        "line": "5b.19",
-       "text": "Taking another's item even for payment violates \"You shall not covet.\""
+       "text": "Taking another's item even for payment violates \"You shall not covet.\"",
+       "re": 8
       },
       {
        "kind": "defense",
        "line": "5b.20",
-       "text": "Most people think \"You shall not covet\" applies only to taking something without paying, so he does not see himself as a thief."
+       "text": "Most people think \"You shall not covet\" applies only to taking something without paying, so he does not see himself as a thief.",
+       "re": 9
       },
       {
        "kind": "proof",
        "source": "statement",
        "line": "6a.3",
-       "text": "Rav Nachman's oath for one who denies the whole debt, R. Chiya's oath for both the storekeeper and the laborers, and Rav Sheshet's three oaths for a bailee are all given to people who may be dishonest about money, and no excuse is offered for them."
+       "text": "Rav Nachman's oath for one who denies the whole debt, R. Chiya's oath for both the storekeeper and the laborers, and Rav Sheshet's three oaths for a bailee are all given to people who may be dishonest about money, and no excuse is offered for them.",
+       "re": 0
       },
       {
-       "kind": "defense",
+       "kind": "statement",
        "line": "6a.4",
-       "text": "Conclusion: suspicion about money does not make a person suspect about oaths."
+       "text": "Conclusion: suspicion about money does not make a person suspect about oaths.",
+       "re": 0,
+       "kind_was": "defense"
       }
      ],
      "outcome": "stands"
@@ -157,13 +170,15 @@
       {
        "kind": "challenge",
        "line": "6a.8",
-       "text": "If a doubt is enough for him to seize money, it should also be enough for him to swear."
+       "text": "If a doubt is enough for him to seize money, it should also be enough for him to swear.",
+       "re": 0
       },
       {
        "kind": "defense",
        "who": "Rav Sheshet son of Rav Idi",
        "line": "6a.9",
-       "text": "People avoid a doubtful oath but not doubtful money, because money can be given back and an oath cannot be taken back."
+       "text": "People avoid a doubtful oath but not doubtful money, because money can be given back and an oath cannot be taken back.",
+       "re": 1
       }
      ]
     }
@@ -207,12 +222,14 @@
       {
        "kind": "deflection",
        "line": "6a.14",
-       "text": "The baraita may speak of two who were told to divide the garment and came back with one holding it. The other says he rented his half to him, but after calling him a robber he would not have rented it to him without witnesses."
+       "text": "The baraita may speak of two who were told to divide the garment and came back with one holding it. The other says he rented his half to him, but after calling him a robber he would not have rented it to him without witnesses.",
+       "re": 0
       },
       {
        "kind": "deflection",
        "line": "6a.15",
-       "text": "Or it is literal: one held the garment and the other only its edge. Even Sumchos, who divides doubtful property without an oath, agrees that holding the edge counts for nothing."
+       "text": "Or it is literal: one held the garment and the other only its edge. Even Sumchos, who divides doubtful property without an oath, agrees that holding the edge counts for nothing.",
+       "re": 0
       }
      ]
     }
@@ -247,18 +264,22 @@
        "kind": "proof",
        "source": "mishnah",
        "line": "6b.3",
-       "text": "The Teharot mishnah leaves a doubtful firstborn with its owner, since the claimant must bring proof, which means a priest who seized it would keep it. A baraita still forbids shearing or working the animal even when he has not seized it."
+       "text": "The Teharot mishnah leaves a doubtful firstborn with its owner, since the claimant must bring proof, which means a priest who seized it would keep it. A baraita still forbids shearing or working the animal even when he has not seized it.",
+       "re": 0
       },
       {
        "kind": "deflection",
        "who": "Rabba",
        "line": "6b.4",
-       "text": "A priest who seizes it is made to return it. Shearing and work are forbidden because a firstborn's holiness comes into being by itself, not from anyone's claim to it."
+       "text": "A priest who seizes it is made to return it. Shearing and work are forbidden because a firstborn's holiness comes into being by itself, not from anyone's claim to it.",
+       "re": 1
       },
       {
-       "kind": "refuted",
+       "kind": "challenge",
        "line": "7a.1",
-       "text": "The tithe baraita shows that a priest who seizes such an animal must give it back."
+       "text": "The tithe baraita shows that a priest who seizes such an animal must give it back.",
+       "re": 0,
+       "kind_was": "refuted"
       }
      ],
      "outcome": "refuted"
@@ -281,28 +302,34 @@
        "source": "baraita",
        "who": "Rav Chananya",
        "line": "6b.6",
-       "text": "Doubtful firstborns go into the pen to be counted for the animal tithe. If a priest could keep them, the owner would be exempting his flock with the priest's animals."
+       "text": "Doubtful firstborns go into the pen to be counted for the animal tithe. If a priest could keep them, the owner would be exempting his flock with the priest's animals.",
+       "re": 0
       },
       {
        "kind": "deflection",
        "who": "Abaye",
        "line": "6b.7",
-       "text": "This may be an owner with only 9 animals plus the doubtful one. If it is his, he tithes 10 properly; if it is the priest's, 9 animals owe no tithe. Either way he is covered."
+       "text": "This may be an owner with only 9 animals plus the doubtful one. If it is his, he tithes 10 properly; if it is the priest's, 9 animals owe no tithe. Either way he is covered.",
+       "re": 1
       },
       {
-       "kind": "defense",
+       "kind": "shift",
        "who": "Abaye",
        "line": "6b.8",
-       "text": "Abaye takes this back. If a counted animal jumps back into the pen, the whole pen is exempt, although an either-way count would work there too, by Rava's rule that a count fit to reach ten exempts the animals counted."
+       "text": "Abaye takes this back. If a counted animal jumps back into the pen, the whole pen is exempt, although an either-way count would work there too, by Rava's rule that a count fit to reach ten exempts the animals counted.",
+       "re": 2,
+       "kind_was": "defense"
       },
       {
-       "kind": "defense",
+       "kind": "challenge",
        "line": "7a.1",
        "text": "The Torah requires a certain tenth, not a doubtful one. So the doubtful firstborns in the pen must belong to the owner outright.",
        "ph": [
         2,
         3
-       ]
+       ],
+       "re": 2,
+       "kind_was": "defense"
       }
      ],
      "outcome": "stands"

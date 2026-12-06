@@ -44,7 +44,8 @@
        "ph": [
         1,
         1
-       ]
+       ],
+       "re": 0
       },
       {
        "kind": "defense",
@@ -53,24 +54,28 @@
        "ph": [
         2,
         4
-       ]
+       ],
+       "re": 1
       },
       {
        "kind": "challenge",
        "source": "mishnah",
        "line": "2b.15",
-       "text": "The Mishnah on the *etrog* says it is like a tree in three ways and like a vegetable in one way. Why not \"matters\"?"
+       "text": "The Mishnah on the *etrog* says it is like a tree in three ways and like a vegetable in one way. Why not \"matters\"?",
+       "re": 0
       },
       {
        "kind": "defense",
        "line": "3a.1",
-       "text": "There too \"way\" describes how it grows. Like a vegetable, the *etrog* needs irrigation beyond rain, and it is tithed by the year it is picked."
+       "text": "There too \"way\" describes how it grows. Like a vegetable, the *etrog* needs irrigation beyond rain, and it is tithed by the year it is picked.",
+       "re": 3
       },
       {
        "kind": "challenge",
        "source": "mishnah",
        "line": "3a.2",
-       "text": "The Mishnah on the *koy* (an animal of uncertain type) and the Mishnah comparing bills of divorce to bills of manumission also say \"ways.\" Neither has any natural process or topical reason for the word."
+       "text": "The Mishnah on the *koy* (an animal of uncertain type) and the Mishnah comparing bills of divorce to bills of manumission also say \"ways.\" Neither has any natural process or topical reason for the word.",
+       "re": 0
       }
      ]
     },
@@ -155,12 +160,14 @@
       {
        "kind": "challenge",
        "line": "3a.7",
-       "text": "Perhaps that is so, and exchange should betroth her."
+       "text": "Perhaps that is so, and exchange should betroth her.",
+       "re": 0
       },
       {
        "kind": "defense",
        "line": "3b.1",
-       "text": "Exchange works even with an item worth less than a *perutah* (the smallest coin), and a woman does not let herself be acquired for less than a *perutah*."
+       "text": "Exchange works even with an item worth less than a *perutah* (the smallest coin), and a woman does not let herself be acquired for less than a *perutah*.",
+       "re": 1
       }
      ]
     }
@@ -205,7 +212,8 @@
        "ph": [
         1,
         1
-       ]
+       ],
+       "re": 0
       },
       {
        "kind": "defense",
@@ -216,7 +224,8 @@
        "ph": [
         2,
         4
-       ]
+       ],
+       "re": 1
       },
       {
        "kind": "challenge",
@@ -225,7 +234,8 @@
        "ph": [
         1,
         4
-       ]
+       ],
+       "re": 2
       },
       {
        "kind": "defense",
@@ -236,7 +246,8 @@
        "ph": [
         5,
         6
-       ]
+       ],
+       "re": 3
       }
      ],
      "outcome": "stands"

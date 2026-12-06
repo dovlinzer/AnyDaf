@@ -182,18 +182,21 @@
       {
        "kind": "challenge",
        "line": "11a.16",
-       "text": "That phrase is needed to make taking the forgotten sheaf a prohibition."
+       "text": "That phrase is needed to make taking the forgotten sheaf a prohibition.",
+       "re": 0
       },
       {
        "kind": "defense",
        "line": "11a.17",
-       "text": "For the prohibition, \"you shall not take it\" would have been enough. The extra words \"go back\" include the town."
+       "text": "For the prohibition, \"you shall not take it\" would have been enough. The extra words \"go back\" include the town.",
+       "re": 1
       },
       {
        "kind": "challenge",
        "line": "11a.18",
        "source": "mishnah",
-       "text": "\"Go back\" is needed for the Mishnah in Pe'ah: a sheaf behind the reaper is *shikhchah* and one ahead of him is not, since only the first requires going back."
+       "text": "\"Go back\" is needed for the Mishnah in Pe'ah: a sheaf behind the reaper is *shikhchah* and one ahead of him is not, since only the first requires going back.",
+       "re": 2
       }
      ]
     },
@@ -250,12 +253,14 @@
        "kind": "challenge",
        "who": "Rava",
        "line": "11b.5",
-       "text": "Had the tithes been his to transfer, a cloth exchange (*chalifin*) would have done. He owned only the right to choose the recipient (*tovat hana'ah*), which is not property. That right cannot pass by exchange, so it cannot pass with land either. It must have been a courtyard."
+       "text": "Had the tithes been his to transfer, a cloth exchange (*chalifin*) would have done. He owned only the right to choose the recipient (*tovat hana'ah*), which is not property. That right cannot pass by exchange, so it cannot pass with land either. It must have been a courtyard.",
+       "re": 0
       },
       {
        "kind": "defense",
        "line": "11b.6",
-       "text": "The Torah requires tithes to be given. Exchange is a form of sale, so it was unfit; movables passing with land are a strong form of giving. So it was *agav*, and Ulla stands."
+       "text": "The Torah requires tithes to be given. Exchange is a form of sale, so it was unfit; movables passing with land are a strong form of giving. So it was *agav*, and Ulla stands.",
+       "re": 1
       }
      ]
     },
