@@ -61,7 +61,7 @@ module.exports = async function buildPptx(model, shots, { logo = null } = {}) {
     s.addText("Yeshivat Chovevei Torah · italmud.com", { x: X, y: H - 0.9, w: CW, h: 0.4, fontFace: SANS, fontSize: 12, color: MUTED }); }
 
   // the outline section by section: a heading starts a slide; its summary line and bullets fill it
-  let cur = null, curDaf = "", path = [], answers = [], pendingDaf = null;
+  let cur = null, curDaf = "", path = [], answers = [], pendingDaf = null, skipShiur = false;
   const flush = () => {
     if (!cur) return;
     if (cur.paras.length) {
@@ -80,6 +80,8 @@ module.exports = async function buildPptx(model, shots, { logo = null } = {}) {
     cur.paras.push({ runs: paraRuns(rs, popts, ro), len: plain(rs).length + 40 + extra }); };
 
   for (const b of model.blocks) {
+    if (skipShiur && !["daf", "part", "q", "ans"].includes(b.t)) continue;
+    if (b.t === "part" || b.t === "daf") skipShiur = /shiur/i.test(b.text || "");
     switch (b.t) {
       case "daf": {
         flush(); curDaf = b.title.trim(); path = [];
@@ -97,7 +99,7 @@ module.exports = async function buildPptx(model, shots, { logo = null } = {}) {
         if (!b.answers && !/Gemara|הגמרא/.test(b.text)) cur = { title: b.text, sub: curDaf, paras: [] };
         break;
       case "amud": break;
-      case "h": flush(); pendingDaf = null; cur = sectionOf(b); break;
+      case "h": if (b.shiur) { flush(); cur = null; skipShiur = true; break; } skipShiur = false; flush(); pendingDaf = null; cur = sectionOf(b); break;
       case "path": if (cur) cur.sub = [curDaf, plain(b.r)].filter(Boolean).join(" › "); break;
       case "gist": addPara(b.r, { paraSpaceAfter: 8 }, { face: SERIF, color: INK }); break;
       case "note": addPara(b.r, {}, { color: MUTED }); break;
@@ -147,7 +149,7 @@ module.exports = async function buildPptx(model, shots, { logo = null } = {}) {
         break;
       }
       case "ans": answers.push(b); break;
-      case "gem": break;   // the Gemara text isn't put on slides
+      case "gem": case "quote": break;   // the Gemara text and the written shiur aren't put on slides
       default: if (b.r) addPara(b.r);
     }
   }

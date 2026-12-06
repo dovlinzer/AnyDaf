@@ -56,6 +56,15 @@ dl.terms dd .od{color:var(--muted);font-size:10pt;margin-top:2px}
 .gem .ab{font:600 10pt var(--sans);color:var(--muted);margin:12px 0 2px}
 .gem.solo .ln{grid-template-columns:1fr}
 .credit{font-size:8.5pt;color:var(--muted);margin-top:8px}
+/* the written shiur, as in the apps' print: its own headings, the Gemara it quotes set off with Hebrew and English */
+.shiur h3.sh2{font:600 14pt/1.3 var(--serif);color:var(--blue);margin:18px 0 6px;break-after:avoid}
+.shiur h4.sh3{font:600 11.5pt/1.3 var(--serif);color:var(--l2);margin:12px 0 4px;break-after:avoid}
+.shiur p{margin:0 0 8px;font:11pt/1.55 var(--serif)}
+.shiur hr{border:0;border-top:1px solid var(--line);margin:12px 0}
+.shiur .sq{border-inline-start:3px solid var(--teal);background:#F6F8F8;padding:6px 12px;margin:8px 0 10px;break-inside:avoid}
+.shiur .sq .he{font:12.5pt/1.6 var(--hebrew);direction:rtl;text-align:right;margin:0 0 4px}
+.shiur .sq .en{font:10pt/1.5 var(--sans);color:#3a3f4c;margin:0}
+.shiur .ab{font:600 10pt var(--sans);color:var(--muted);margin:12px 0 2px}
 ol.quiz{padding-inline-start:22px}
 ol.quiz>li{margin:0 0 12px;break-inside:avoid}
 ol.quiz ol{list-style:upper-alpha;margin:4px 0 0;padding-inline-start:22px}
@@ -147,6 +156,18 @@ function renderDaf(d,host){
    const tx=he?(it.hx||''):(it.en||'');
    g+=`<div class="ln"><p class="he" lang="he">${esc(it.he||'')}</p>${tx?`<p class="en"${he?' dir="rtl" lang="he"':''}>${md(tx)}</p>`:''}</div>`}
   if(g)sec.insertAdjacentHTML('beforeend',`<h2 class="part">${w.gem}</h2><div class="gem">${g}</div><p class="credit">${he?'הביאור: ביאור הרב שטיינזלץ, מהדורת ויליאם דוידסון, ספריא (CC BY-NC).':'Hebrew and English: The William Davidson Talmud, Sefaria (CC BY-NC).'}</p>`)}
+ if(inc.has('shiur')&&!he){
+  // the shiur's blocks; for one amud, from its amud marker to the next (anything before the first marker
+  // belongs to the first marker's amud)
+  let blocks=d.shiur||[];
+  if(am){let cur=(blocks.find(b=>b.t==='amud')||{}).x;blocks=blocks.filter(b=>{if(b.t==='amud')cur=b.x;return cur===am})}
+  const h=blocks.map(b=>{
+   if(b.t==='amud')return `<p class="ab">${esc(W.en.amud)} ${esc(b.x)}</p>`;
+   if(b.t==='h2')return `<h3 class="sh2">${md(b.x)}</h3>`;if(b.t==='h3')return `<h4 class="sh3">${md(b.x)}</h4>`;
+   if(b.t==='hr')return '<hr>';
+   if(b.t==='q')return b.pairs.map(q=>`<div class="sq"><p class="he" lang="he">${esc(q.he||'')}</p><p class="en">${md(q.en||'')}</p></div>`).join('');
+   return `<p>${md(b.x||'')}</p>`}).join('');
+  sec.insertAdjacentHTML('beforeend',`<h2 class="part">The shiur</h2>`+(h?`<div class="shiur">${h}</div>`:`<p class="none">There is no written shiur for this daf yet.</p>`))}
  if(inc.has('quiz')&&(d.quiz||[]).length){
   const qs=d.quiz.filter(q=>!am||!q.line||q.line.split('.')[0]===am);
   if(qs.length){const start=qn+1;
@@ -176,7 +197,7 @@ try{
  }else{
   const first=data[0],lastD=data[data.length-1],n0=parseInt(String(first.base||first.key).match(/(\d+)b?$/)[1]),n1=parseInt(String(lastD.base||lastD.key).match(/(\d+)b?$/)[1]);
   const what=amud&&data.length===1?`${first.tractate} ${amud}`:data.length>1?`${first.tractate} ${n0}–${n1}`:plain(first.title);
-  const parts=[inc.has('outline')&&'Outline',inc.has('charts')&&'Charts',inc.has('ills')&&'Illustrations',inc.has('diagrams')&&'Diagrams',inc.has('gemara')&&'Gemara',inc.has('terms')&&'Key terms',inc.has('quiz')&&'Quiz'].filter(Boolean);
+  const parts=[inc.has('outline')&&'Outline',inc.has('charts')&&'Charts',inc.has('ills')&&'Illustrations',inc.has('diagrams')&&'Diagrams',inc.has('gemara')&&'Gemara',inc.has('shiur')&&'Shiur',inc.has('terms')&&'Key terms',inc.has('quiz')&&'Quiz'].filter(Boolean);
   doc.insertAdjacentHTML('beforeend',`<header class="cover"><img src="brand/yct-logo-color.png" alt="Yeshivat Chovevei Torah"><div><div class="bt">Illustrated Talmud</div><div class="bs">${esc(what)}</div></div><div class="bw">${esc(parts.join(' · '))}<br>italmud.com</div></header>`);
   document.title=`Illustrated Talmud – ${what}`;
   data.forEach(d=>renderDaf(d,doc));
@@ -241,6 +262,9 @@ window.__model=function(){
   if(el.matches('.ado-debo,.ado-see')){out.push({t:'note',r:runs(el)});return}
   if(el.matches('dl.terms,dl.ado-sumterms')){const dts=[...el.querySelectorAll('dt')];
    dts.forEach(dt=>{const dd=dt.nextElementSibling;out.push({t:'term',r:runs(dt),d:dd?runs(dd,'.od'):[],od:dd&&dd.querySelector('.od')?runs(dd.querySelector('.od')):[]})});return}
+  if(el.matches('.shiur h3.sh2,.shiur h4.sh3')){out.push({t:'h',lv:el.matches('.sh2')?2:3,r:runs(el),shiur:true});return}
+  if(el.matches('.shiur .sq')){out.push({t:'quote',he:text(el.querySelector('.he')),en:runs(el.querySelector('.en'))});return}
+  if(el.matches('.shiur p.ab')){out.push({t:'amud',text:text(el)});return}
   if(el.matches('.gem .ln')){out.push({t:'gem',he:text(el.querySelector('.he')),en:runs(el.querySelector('.en')||document.createElement('i')),rtlEn:!!(el.querySelector('.en[dir=rtl]'))});return}
   if(el.matches('ol.quiz')){let n=+el.getAttribute('start')||1;
    el.querySelectorAll(':scope>li').forEach(li=>{out.push({t:'q',n:n++,r:runs(li,'ol'),opts:[...li.querySelectorAll('ol>li')].map(o=>runs(o))})});return}

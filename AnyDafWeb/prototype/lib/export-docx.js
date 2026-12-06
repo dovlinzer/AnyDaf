@@ -123,6 +123,13 @@ module.exports = async function buildDocx(model, shots, { paper = "Letter", land
               children: [para(b.en, b.rtlEn ? { alignment: AlignmentType.RIGHT } : {}, { size: 19 })] })] })] }));
         break;
       }
+      case "quote":   // a Gemara passage the shiur quotes: Hebrew, then English, set in from the margin with a teal rule
+        body.push(new Paragraph({ bidirectional: true, alignment: AlignmentType.RIGHT, keepNext: true, indent: { left: 360, right: 200 },
+          border: { right: { style: BorderStyle.SINGLE, size: 18, color: TEAL, space: 8 } }, shading: { type: ShadingType.CLEAR, color: "auto", fill: "F6F8F8" },
+          spacing: { before: 120, after: 0 }, children: [new TextRun({ text: b.he, rightToLeft: true, size: 25, font: { ascii: HEBF, cs: HEBF, hAnsi: HEBF } })] }));
+        body.push(para(b.en, { indent: { left: 360, right: 200 }, shading: { type: ShadingType.CLEAR, color: "auto", fill: "F6F8F8" },
+          border: { left: { style: BorderStyle.SINGLE, size: 18, color: TEAL, space: 8 } }, spacing: { after: 160 } }, { size: 19 }));
+        break;
       case "q":
         body.push(new Paragraph({ keepNext: true, spacing: { before: 160, after: 40 }, children: [new TextRun({ text: `${b.n}. `, bold: true }), ...runsOf(b.r)] }));
         b.opts.forEach((o, i) => body.push(new Paragraph({ indent: { left: 420 }, keepNext: i < b.opts.length - 1 || undefined, spacing: { after: 20 },

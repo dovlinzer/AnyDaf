@@ -2062,6 +2062,10 @@ the end; no Gemara text on slides). The build copies `prototype/lib/` to the sit
 with everything 12 s; PowerPoint for three dafim (143 slides) 27 s; the function's limit is 60 s. Checked with
 Quick Look previews (`qlmanage -p -o DIR file`), not in PowerPoint itself.
 Not yet: diagrams as editable PowerPoint shapes (they're images); Hebrew wording in the print window.
+**Written shiur (same day):** "Written shiur" in the print window's Include list (checked by itself when the reader
+is on the Shiur pane; hidden for Hebrew outlines, which show no shiur) prints the daf's shiur (`d.shiur` blocks) in PDF
+and Word, as the apps' print does: its own headings, and each Gemara passage it quotes set off with the Hebrew and
+English. For one amud, the blocks from that amud's marker to the next. Not on slides, like the Gemara text.
 
 #### Session history
 `AnyDafWeb/SESSION_LOG.md` is a dated index of the long Sept–Dec 2026 build session ("iTalmud web build"): topics, decisions, and which CLAUDE.md section records each. New features go in their own sessions, named for the topic.

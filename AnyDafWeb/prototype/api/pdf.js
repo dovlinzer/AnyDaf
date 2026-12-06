@@ -8,7 +8,7 @@
 // fmt=pdf|png|docx|pptx (Word and PowerPoint: lib/export-docx.js, lib/export-pptx.js), only=charts:2
 // (one visual, png or pdf), name=file name.
 // Locally (tests): CHROME_PATH=<a Chrome binary> PRINT_BASE=http://localhost:7830 PRINT_PATH=/print.html
-const KINDS = new Set(["outline", "charts", "ills", "diagrams", "summary", "terms", "gemara", "quiz"]);
+const KINDS = new Set(["outline", "charts", "ills", "diagrams", "summary", "terms", "gemara", "shiur", "quiz"]);
 
 let browserP = null;   // kept warm between requests on the same instance
 async function browser() {
