@@ -44,3 +44,13 @@ for the author to review. "From scratch" means the author or a specialist has to
   (`more_terms_pass.py`), so they can become glossary entries with a picture. The Shas-wide reference box
   (measures) is the model for a per-masechet reference.
 - **Order, by value against effort:** 1, then 7 (links already exist), then 3, then 5, then 2 and 4, then 6.
+
+## Overview charts: pilot (2026-12-07)
+
+Five drafts, written by hand from the Mishnah, Gemara and Rambam (no API): the four *shomrim*, the *avot nezikin*,
+the animal *korbanot*, levels of *tumah*, the 39 *melakhot*. Data in `daf-processor/outline/overview_charts/<id>.json`:
+`title`, `intro`, `scope` (tractates and perakim it serves), `chart` (the outlines' own chart format, so the shared
+renderer draws it, tags included), `sources`, `review` (questions for the author), `status`. Review page:
+`build_overview_review.py` -> `review.html`, https://claude.ai/artifact/45X7SyDrfTDFkgyguk9wa2. Not on the site yet;
+the plan is to show a masechet's charts from the reference (book) menu when reading that masechet, once approved.
+Tags only where a cell states one outcome (a cell covering a *tam* and a *mu'ad* gets none).

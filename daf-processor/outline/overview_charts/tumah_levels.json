@@ -1,0 +1,130 @@
+{
+  "id": "tumah_levels",
+  "status": "draft",
+  "title": "Levels of *tumah*: from *avi avot ha'tumah* down to *revi'i*",
+  "intro": "*Tumah* passes down a ladder. Each step makes the next one, one level weaker, until it stops. People and vessels can become *tamei* only from an *av*; food and drink keep passing it on, further for *terumah* and further still for *kodashim*.",
+  "scope": [
+    {
+      "tractate": "Chagigah",
+      "perakim": [
+        2,
+        3
+      ],
+      "note": "levels of stringency for *chullin*, *terumah*, *kodashim* (18b–26b)"
+    },
+    {
+      "tractate": "Pesachim",
+      "perakim": [
+        1
+      ],
+      "note": "burning *terumah* and *kodashim* of different levels (14a–21a)"
+    },
+    {
+      "tractate": "Niddah"
+    },
+    {
+      "tractate": "Nazir",
+      "perakim": [
+        7
+      ]
+    },
+    {
+      "tractate": "Hullin",
+      "perakim": [
+        9
+      ]
+    },
+    {
+      "tractate": "Bekhorot"
+    },
+    {
+      "tractate": "Sotah",
+      "perakim": [
+        5
+      ],
+      "note": "*sheni* making *shelishi* in *terumah* (29a)"
+    }
+  ],
+  "chart": {
+    "title": "The ladder of *tumah*",
+    "columns": [
+      "Level",
+      "What is in it",
+      "What it makes *tamei*, and how",
+      "What the next level down is"
+    ],
+    "rows": [
+      [
+        "*Avi avot ha'tumah*",
+        "A human corpse (*met*)",
+        "People and vessels, by touching, carrying, or being under one roof with it (*ohel*). They become an *av*",
+        "An *av ha'tumah*"
+      ],
+      [
+        "*Av ha'tumah*",
+        "*Sheretz* (one of eight creeping creatures); *neveilah* (an animal that died without *shechitah*); semen; a *zav*, *zavah*, *niddah*, *yoledet*; a *metzora*; *mei chatat*; a person or vessel that touched a *met*; what a *zav* lies or sits on (*midras*)",
+        "People and vessels by touching. Some also by carrying (*neveilah*, a *zav*, *midras*); a *metzora* by entering a house. Earthenware only through its inside airspace",
+        "*Rishon*"
+      ],
+      [
+        "*Rishon le'tumah*\n(first *toladah*)",
+        "A person or vessel that touched an *av*; food or drink that touched an *av*",
+        "**Food and drink only**, by touching. By Torah law it cannot make a person or a vessel *tamei*",
+        "*Sheni*"
+      ],
+      [
+        "*Sheni le'tumah*",
+        "Food or drink that touched a *rishon*",
+        "*Chullin*: **nothing**. *Terumah* and *kodashim*: makes them *shelishi*",
+        "*Shelishi* (in *terumah* and *kodashim* only)"
+      ],
+      [
+        "*Shelishi le'tumah*",
+        "*Terumah* or *kodashim* that touched a *sheni*",
+        "*Terumah*: **nothing**; it is *pasul*, unfit, but passes nothing on. *Kodashim*: makes them *revi'i*",
+        "*Revi'i* (in *kodashim* only)"
+      ],
+      [
+        "*Revi'i le'tumah*",
+        "*Kodashim* that touched a *shelishi*",
+        "**Nothing**; it is *pasul*",
+        "None"
+      ]
+    ],
+    "caption": "*Tamei* (passes it on) and *pasul* (unfit, passes nothing on) are not the same thing. The Sages added rules on top of this: any liquid that touches a *rishon* or *sheni* becomes a *rishon* itself, and certain things (unwashed hands, some books, food) are a *sheni* by rabbinic decree."
+  },
+  "sources": [
+    {
+      "ref": "Leviticus 11–15; Numbers 19",
+      "note": "*sheretz*, *neveilah*, *zav*, *niddah*, *metzora*, *met*"
+    },
+    {
+      "ref": "Mishnah Kelim 1:1–4",
+      "note": "the *avot* and their order of severity"
+    },
+    {
+      "ref": "Chagigah 18b–26b; Mishnah Chagigah 2:5–3:3",
+      "note": "*chullin*, *terumah*, *kodashim*: how far each passes it on"
+    },
+    {
+      "ref": "Sotah 29a",
+      "note": "*shelishi* in *terumah*, *revi'i* in *kodashim*"
+    },
+    {
+      "ref": "Pesachim 14a–21a",
+      "note": "burning together *terumah* of different levels"
+    },
+    {
+      "ref": "Mishneh Torah, Defilement of Foods 7–11",
+      "note": "Rambam's rules on food and drink"
+    },
+    {
+      "ref": "Mishnah Zavim 5:12",
+      "note": "things that are a *sheni* by rabbinic decree"
+    }
+  ],
+  "review": [
+    "Simplified on purpose: the corpse's own special cases (a metal vessel that touches a *met* becomes like the *met* itself, *charev harei hu ke'chalal*) and the *zav*'s *midras* levels are left out. Add a second, more detailed chart for Niddah and the *taharot* tractates?",
+    "Chullin prepared in purity (*chullin al taharat ha'kodesh*) is treated as *terumah* by some (Chagigah 2:6?); left out."
+  ]
+}
