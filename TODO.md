@@ -220,6 +220,8 @@ daf's terms link to master entries from the start. Not built; awaiting the autho
 
 ## Later
 
+- **Daf resources (author's list, 2026-12-07):** overview charts per masechet/perek, realia, flora and fauna, economic and social background, history, scholarship summaries, halakha le'ma'aseh. List and effort estimates in `AnyDafWeb/RESOURCES.md`.
+
 - [ ] **Games on the diagrams and the illustrations** (author, 2026-12-04): fill in a diagram's hidden
       boxes or rulings; fill in the rulings on an illustration. Notes in `AnyDafWeb/GAMES.md` ("Ideas").
 

@@ -1,0 +1,46 @@
+# Daf resources: future enhancements (author's list, 2026-12-07)
+
+Resources *for the daf itself*: material that explains the Gemara's world, not the YCT Torah Library's
+posts (those are the Resources window, already built). Nothing here is built yet; this is the wish list with a
+first estimate of effort and sources. "Draftable" means Claude can produce a first draft from public sources
+for the author to review. "From scratch" means the author or a specialist has to supply the substance.
+
+## The list
+
+1. **Overview charts for a masechet or perek.** Topics that run across many dafim:
+   - the 4 shomrim;
+   - the 4 avot nezikin (defining traits, level of shemirah, level of liability);
+   - the korbanot (when each is brought, from which animals);
+   - levels of tumah (av, toladah: what is in each category, how it passes on);
+   - the 39 melakhot (definition of an av, its toladot, practical applications);
+   - and so on.
+2. **Realia of the Talmud's time:**
+   - pottery vessels, as in Brand's *כלי החרס בספרות התלמוד*;
+   - furniture, tools, clothing, buildings.
+3. **Flora and fauna**, as in Felix's work on the plants and animals of the Mishnah and Talmud.
+4. **Economic and social realities**: trades, markets, prices, agriculture, family, slavery, courts.
+5. **Historical context**: Roman Eretz Yisrael and Sasanian Bavel, events behind a sugya.
+6. **Summaries of scholarly articles on a sugya.**
+7. **Halakha le'ma'aseh** where relevant.
+
+## Effort and sources, item by item
+
+| # | Raw material on the web | Copyright | Effort | Mostly |
+|---|---|---|---|---|
+| 1 Overview charts | Mishnah, Rambam, Tosefta on Sefaria; Hebrew Wikipedia lists (39 melakhot, avot nezikin, avot ha'tumah); our own outlines' charts | Primary texts free; commercial chart sets (Kollel Iyun Hadaf, etc.) are copyrighted and can't be copied | Medium. About 50–100 charts cover most of Shas; each one is a day's careful review, not a day's writing | Draftable |
+| 2 Realia | Krauss, *Talmudische Archäologie* (1910–12, public domain, archive.org); Wikimedia Commons photos of finds (many CC); museum catalogs (look, don't copy) | Brand and modern archaeology are copyrighted; photos vary by license | High. Matching Talmudic terms to objects is scholarship, and pictures need drawing or licensing | Draftable text; pictures need work |
+| 3 Flora and fauna | Löw, *Die Flora der Juden* (public domain); Lewysohn, *Zoologie des Talmuds* (1858, public domain); Hebrew Wikipedia's plant/animal entries (often citing Felix/Amar); Wikimedia species photos | Felix and Amar copyrighted (cite, don't copy) | Medium. A few hundred entries; uncertain identifications must say so | Draftable |
+| 4 Economic and social | Krauss; Jewish Encyclopedia 1906 (public domain, dated); our measures-and-money reference | Sperber, Hezser, Safrai copyrighted | High per topic, but each essay serves many dafim | Draftable, needs expert review |
+| 5 Historical context | Wikipedia; Jewish Encyclopedia; our Sages chart (generations, places) | Gafni, Herman, etc. copyrighted | Medium | Draftable, needs citations checked |
+| 6 Scholarship summaries | RAMBI (the National Library's free index of Jewish studies articles) can list articles by tractate and daf; open-access journals; JSTOR (paywalled) | Articles copyrighted; short original summaries are fine | Highest. Finding articles is automatable; reading them needs the PDFs, which the author would supply | Bibliography automatable; summaries need the articles |
+| 7 Halakha le'ma'aseh | Our Ein Mishpat links (Rambam, Shulchan Arukh per line); Mishnah Berurah, Arukh HaShulchan on Sefaria; psak.yctorah.org | Classic codes free; modern poskim copyrighted | Medium to draft, but every line is psak | Draftable; author must approve each one |
+
+## Notes
+
+- **Item 7 is psak, so it follows the AskYCTorah rule.** Show where the halakha is codified and what the codes
+  say. A practical bottom line appears only when the author has written or approved it, word for word.
+- **Items 1, 3 and 4 fit structures we already have.** Overview charts can use the outline's chart format
+  (tags, icons). Flora, fauna and realia are already a group ("realia") in the "all terms" pass
+  (`more_terms_pass.py`), so they can become glossary entries with a picture. The Shas-wide reference box
+  (measures) is the model for a per-masechet reference.
+- **Order, by value against effort:** 1, then 7 (links already exist), then 3, then 5, then 2 and 4, then 6.
