@@ -1,0 +1,90 @@
+{
+ "daf": "bekhorot_14",
+ "spec": "bekhorot_14:span=13b.7-13b.14",
+ "diagrams": [
+  {
+   "lines": {
+    "from": "13b.7",
+    "to": "13b.14"
+   },
+   "section": null,
+   "title": "Does the idol baraita refute 'money acquires from a gentile'?",
+   "shape": "answers",
+   "context": {
+    "kind": "context",
+    "text": "A baraita said that a Jew who gives money to a gentile for his animals acquires them even without pulling them (*meshikha*, drawing an item to oneself as an act of acquisition), so they become subject to the firstborn laws. Another baraita is now raised against it. A Jew bought broken gold or silver vessels from gentiles and found an idol among them. If he pulled them before paying, he may return the idol to the gentile. If he pulled them after paying, he must throw it into the Dead Sea.",
+    "see": {
+     "from": "13b.7",
+     "to": "13b.7"
+    }
+   },
+   "question": {
+    "kind": "challenge",
+    "source": "baraita",
+    "line": "13b.8",
+    "text": "If paying money acquires from a gentile, the baraita should not make the outcome depend on when he pulled the vessels. Payment alone should decide whether the idol is his."
+   },
+   "tries": [
+    {
+     "outcome": "stands",
+     "answer": {
+      "kind": "answer",
+      "who": "Abaye",
+      "line": "13b.9",
+      "text": "The gentile agreed to have the sale judged by Jewish law, so pulling acquires. The money is mentioned only to teach that even after payment, pulling decides. In the first clause he may return the idol because the sale was a mistake: he did not want an idol."
+     },
+     "steps": [
+      {
+       "kind": "challenge",
+       "who": "Rava",
+       "line": "13b.9",
+       "text": "In the second clause he did not want the idol either, so that sale is just as much a mistake."
+      },
+      {
+       "kind": "defense",
+       "who": "Abaye",
+       "line": "13b.11",
+       "text": "Before paying, the buyer had no reason to inspect the goods yet, so the first sale is a mistake. Once he had paid, he should have inspected them before pulling. Since he did not, the second sale is not a mistake and stands."
+      }
+     ]
+    },
+    {
+     "outcome": "stands",
+     "answer": {
+      "kind": "answer",
+      "who": "Rava",
+      "line": "13b.10",
+      "text": "The sale is under Jewish law, and both clauses are mistaken sales. The difference is how it looks. Before payment, returning the idol does not look like a Jew owned an idol. After payment it does look that way, so he must destroy it rather than return it."
+     },
+     "steps": []
+    },
+    {
+     "outcome": "stands",
+     "answer": {
+      "kind": "answer",
+      "who": "Rav Ashi",
+      "line": "13b.12",
+      "text": "The sale is under gentile law, where money acquires. The first clause shows that pulling without payment does not acquire. In the second clause the pulling adds nothing. The baraita says \"pulled\" there only to match the wording of the first clause."
+     },
+     "steps": []
+    },
+    {
+     "outcome": "stands",
+     "answer": {
+      "kind": "answer",
+      "who": "Ravina",
+      "line": "13b.13",
+      "text": "The sale is under Jewish law, so pulling acquires in both clauses. The first clause means he neither paid nor pulled, and \"he may return\" means he may back out of his spoken agreement. Backing out of one's word is bad faith between Jews, but not toward gentiles, who are not assumed to keep their word."
+     },
+     "steps": []
+    }
+   ],
+   "key_point": "Each reading saves the 'money acquires' baraita by deciding whether the idol sale was under gentile law, where money acquires, or Jewish law, where pulling acquires, and then explaining why the buyer may return the idol in the first clause.",
+   "id": "bekhorot_14-d1"
+  }
+ ],
+ "skipped": [],
+ "problems": [
+  "#1 Does the idol baraita refute 'money acqu context: long box (492 chars)"
+ ]
+}

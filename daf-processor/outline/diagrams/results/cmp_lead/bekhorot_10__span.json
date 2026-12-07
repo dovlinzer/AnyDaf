@@ -1,0 +1,103 @@
+{
+ "daf": "bekhorot_10",
+ "spec": "bekhorot_10:span=10a.4-10b.8",
+ "diagrams": [
+  {
+   "lines": {
+    "from": "10a.4",
+    "to": "10b.8"
+   },
+   "section": null,
+   "title": "Why do the Rabbis count an unintended donkey as food?",
+   "shape": "search",
+   "context": {
+    "kind": "context",
+    "text": "The question is whether R. Shimon agrees that a firstborn donkey (*peter chamor*) whose neck was broken is forbidden for any benefit. A baraita records a dispute. R. Shimon holds that items forbidden for benefit cannot receive the impurity of food (*tumat okhalin*), except meat cooked in milk. The Rabbis hold that they can."
+   },
+   "lead": [
+    {
+     "kind": "reasoning",
+     "who": "Rava",
+     "line": "10a.4",
+     "text": "Suppose R. Shimon permitted benefit from the donkey after its neck was broken. Then he should have listed it next to meat cooked in milk as an exception that can receive food impurity. He does not list it, so he must hold that it is forbidden."
+    },
+    {
+     "kind": "deflection",
+     "line": "10a.5",
+     "text": "If the one who broke its neck intended it to be eaten, R. Shimon would indeed count it as food. The baraita is dealing with a case where he had no such intent, since people do not usually eat donkey meat."
+    }
+   ],
+   "question": {
+    "kind": "question",
+    "line": "10a.6",
+    "text": "If no one intended to eat the donkey, why do the Rabbis say it can receive the impurity of food?"
+   },
+   "tries": [
+    {
+     "outcome": "rejected",
+     "answer": {
+      "kind": "answer",
+      "who": "The Sages before Rav Sheshet",
+      "line": "10a.6",
+      "text": "Its prohibition counts as its intent (*issuro chishuvo*): the very fact that the Torah forbids eating it makes it significant enough to count as food."
+     },
+     "steps": [
+      {
+       "kind": "challenge",
+       "source": "mishnah",
+       "line": "10a.7",
+       "text": "A mishna teaches that the carcass of a kosher bird needs explicit intent to eat it before it counts as food. It is forbidden to eat, so if prohibition counted as intent, no intent would be needed."
+      },
+      {
+       "kind": "defense",
+       "line": "10a.8",
+       "text": "That mishna follows R. Shimon, who does not accept *issuro chishuvo*. The same answer covers a second mishna, which requires intent for a non-kosher animal's carcass."
+      },
+      {
+       "kind": "challenge",
+       "source": "mishnah",
+       "line": "10a.10",
+       "text": "The continuation of that mishna says a kosher animal's carcass needs no intent. This implies that a non-kosher animal's carcass does need intent."
+      },
+      {
+       "kind": "challenge",
+       "line": "10a.11",
+       "text": "This clause cannot be R. Shimon's, because the next clause quotes him separately. He holds that a camel, hare, rock badger and pig need no intent, since they have some kosher signs. So the unattributed clause is the Rabbis', and they too require intent for a forbidden animal."
+      }
+     ]
+    },
+    {
+     "outcome": "open",
+     "answer": {
+      "kind": "answer",
+      "who": "Rava",
+      "line": "10a.12",
+      "text": "Everyone rejects *issuro chishuvo*. If the donkey's neck was broken, the Rabbis also agree it is not food. The baraita deals with a donkey slaughtered for practice in slaughtering. The question there is whether a valid slaughter makes the animal count as food, the same issue Nimos and R. Eliezer dispute."
+     },
+     "steps": [
+      {
+       "kind": "proof",
+       "source": "baraita",
+       "line": "10b.3",
+       "text": "One who slaughters a crow for practice: Nimos says its blood makes other foods susceptible to impurity, but the crow itself still needs intent to count as food. R. Eliezer says the slaughter blood always does this, and the crow needs no intent either."
+      },
+      {
+       "kind": "challenge",
+       "line": "10b.6",
+       "text": "Perhaps R. Eliezer's reason is that a crow has some kosher signs. R. Shimon treats such signs as significant for animals like the camel and pig. That reason would not apply to a donkey, which has none."
+      },
+      {
+       "kind": "note",
+       "line": "10b.8",
+       "text": "One might ask: if kosher signs are the reason, why mention practice slaughter at all? The crow would count as food even if slaughtered absent-mindedly. The reply is that this is so, and the case is stated only because of Nimos's view."
+      }
+     ]
+    }
+   ],
+   "key_point": "No one holds that a prohibition alone makes something food, so the Rabbis' view must rest on a deliberate slaughter. Whether the Nimos and R. Eliezer dispute supports this is left unproven.",
+   "id": "bekhorot_10-d1"
+  }
+ ],
+ "skipped": [],
+ "problems": []
+}

@@ -1,0 +1,99 @@
+{
+ "daf": "bava_metzia_9",
+ "spec": "bava_metzia_9:span=9a.8-9a.15",
+ "diagrams": [
+  {
+   "lines": {
+    "from": "9a.8",
+    "to": "9a.15"
+   },
+   "section": null,
+   "title": "How do rider and reins-holder each acquire?",
+   "shape": "search",
+   "context": {
+    "kind": "context",
+    "text": "The Gemara is asking whether a person acquires an animal just by sitting on it as a rider. If he drives it with his feet, it is agreed that he acquires it."
+   },
+   "lead": [
+    {
+     "kind": "proof",
+     "source": "baraita",
+     "line": "9a.8",
+     "text": "A baraita: one person sits on a donkey and another holds its reins. The rider acquires the donkey, and the other acquires the reins. This seems to show that sitting on an animal acquires it."
+    },
+    {
+     "kind": "deflection",
+     "line": "9a.9",
+     "text": "The baraita speaks of a rider who is also driving the donkey with his feet, which is agreed to acquire it."
+    }
+   ],
+   "question": {
+    "kind": "question",
+    "line": "9a.9",
+    "text": "If the rider is driving the donkey, he should acquire at least part of the reins along with it. Why does the baraita give all the reins to the man holding them?"
+   },
+   "tries": [
+    {
+     "outcome": "rejected",
+     "answer": {
+      "kind": "answer",
+      "line": "9a.9",
+      "text": "Emend the baraita: the rider acquires the donkey and half the reins, and the holder acquires the other half."
+     },
+     "steps": [
+      {
+       "kind": "challenge",
+       "line": "9a.10",
+       "text": "The rider's half works, since a competent person lifted the reins for him. But the holder lifted reins still tied to a donkey he does not own. How does he acquire any half of them?"
+      }
+     ]
+    },
+    {
+     "outcome": "rejected",
+     "answer": {
+      "kind": "answer",
+      "line": "9a.11",
+      "text": "Emend it differently: the rider acquires the donkey and nearly all the reins, and the holder acquires only the part in his hand."
+     },
+     "steps": [
+      {
+       "kind": "challenge",
+       "line": "9a.12",
+       "text": "The rider could get the rest of the reins only through the holder's lifting. Lifting a find acquires it for another only when it is done for that other person. The holder lifted for himself, and he does not acquire that part himself, so he cannot acquire it for the rider."
+      }
+     ]
+    },
+    {
+     "outcome": "stands",
+     "answer": {
+      "kind": "answer",
+      "who": "Rav Ashi",
+      "line": "9a.13",
+      "text": "The rider acquires the donkey and the halter on its head. The holder acquires only the part in his hand. The middle stretch of reins is acquired by neither."
+     },
+     "steps": []
+    },
+    {
+     "outcome": "rejected",
+     "answer": {
+      "kind": "answer",
+      "who": "R. Abbahu",
+      "line": "9a.14",
+      "text": "Keep the baraita as written. The holder acquires all the reins, because he could pull them free of the donkey and bring them to himself."
+     },
+     "steps": [
+      {
+       "kind": "challenge",
+       "line": "9a.15",
+       "text": "Take a garment lying half on the ground and half on a pillar. One person lifts the half on the ground and another lifts the half on the pillar. By this reasoning the first would acquire it all, since he could pull it to himself. That is plainly wrong, so R. Abbahu's statement is an error."
+      }
+     ]
+    }
+   ],
+   "key_point": "Lifting part of an item does not acquire the rest just because one could pull it in. Since the baraita can be read as a rider who drives with his feet, whether simply sitting on an animal acquires it stays unresolved.",
+   "id": "bava_metzia_9-d1"
+  }
+ ],
+ "skipped": [],
+ "problems": []
+}

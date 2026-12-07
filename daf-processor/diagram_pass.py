@@ -242,6 +242,16 @@ def user_prompt(spec):
     return "\n\n".join(p)
 
 
+def summary_variant(prompt):
+    """The other way to handle an exchange before the sugya's question: summed up in the context box, not drawn."""
+    i = prompt.index("- `lead`:")
+    j = prompt.index("\n", i)
+    return prompt[:i] + ("- When the Gemara has a short exchange before the sugya's own question (a challenge on the source and its "
+        "answer, a proof and its deflection), do not draw it as boxes. Sum it up in the context box in a sentence or two, saying where "
+        "it leaves things (\"The Gemara reads the baraita as a sale under Jewish law, where pulling acquires even after payment.\"), "
+        "and give the context box a `see` for the lines of the source it rests on. Never write line labels in a box's text.") + prompt[j:]
+
+
 def build_request(spec, model, effort):
     daf, tag = spec.split(":", 1)
     tag = "span" if tag.startswith("span=") else tag
@@ -401,7 +411,12 @@ def main():
     ap.add_argument("--run", default="pilot", help="results folder name")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--merge-only", action="store_true")
+    ap.add_argument("--variant", choices=["lead", "summary"], default="lead",
+                    help="lead: the Gemara's exchange before the question as lead boxes; summary: summed up in the context box with a see chip")
     args = ap.parse_args()
+    if args.variant == "summary":
+        global SYSTEM_PROMPT
+        SYSTEM_PROMPT = summary_variant(SYSTEM_PROMPT)
     specs = PILOT if args.pilot else args.specs
     (RESULTS / args.run).mkdir(parents=True, exist_ok=True)
 

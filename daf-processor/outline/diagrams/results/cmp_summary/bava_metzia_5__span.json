@@ -1,0 +1,83 @@
+{
+ "daf": "bava_metzia_5",
+ "spec": "bava_metzia_5:span=5a.7-5a.13",
+ "diagrams": [
+  {
+   "lines": {
+    "from": "5a.7",
+    "to": "5a.13"
+   },
+   "section": null,
+   "title": "Do witnesses to part of a claim require an oath?",
+   "shape": "dispute",
+   "context": {
+    "kind": "context",
+    "text": "R. Chiya's first teaching: if someone claims 100, the defendant denies everything, and witnesses testify he owes 50, he must swear about the other 50, just as one who admits part of a claim must. A baraita taught by R. Aptoriki's father rules the opposite: he swears on his own admission, not on witnesses' testimony. The Gemara answers that R. Chiya is himself a *tanna* and may disagree with a baraita. It also answers that he reads the baraita's verse as the source for the oath of partial admission, not as an exclusion of witnesses.",
+    "see": {
+     "from": "5a.7",
+     "to": "5a.8"
+    }
+   },
+   "source": {
+    "kind": "verse",
+    "ref": "Exodus 22:8",
+    "he": "עַל כׇּל אֲבֵידָה אֲשֶׁר יֹאמַר כִּי הוּא זֶה",
+    "line": "5a.8",
+    "text": "\"For any lost item about which one shall say: **This is it**.\" The verse uses two words, \"it\" and \"this,\" and each side reads the extra word differently."
+   },
+   "positions": [
+    {
+     "who": "R. Chiya",
+     "line": "5a.12",
+     "era": "tanna",
+     "text": "One word teaches that one who **admits part of the claim** swears. The other teaches that he swears only if he admits to **the same kind of item** that was claimed."
+    },
+    {
+     "who": "R. Aptoriki's father",
+     "line": "5a.11",
+     "era": "tanna",
+     "text": "One word teaches that one who **admits part of the claim** swears. The other teaches that when **witnesses** establish part of the claim, he is exempt from the oath."
+    }
+   ],
+   "cases": [
+    {
+     "label": "Claimed 100, denied all, witnesses testify to 50",
+     "outcomes": [
+      {
+       "text": "**Swears** about the other 50",
+       "tag": "oath",
+       "line": "5a.10"
+      },
+      {
+       "text": "**No oath**: only his own admission obligates him",
+       "tag": "no-oath",
+       "line": "5a.11"
+      }
+     ]
+    },
+    {
+     "label": "Claimed wheat, admitted owing barley",
+     "outcomes": [
+      {
+       "text": "**No oath**: the admission is not of the kind claimed",
+       "tag": "no-oath",
+       "line": "5a.12"
+      },
+      {
+       "text": "**Swears**: he follows Rabban Gamliel, who holds such an admission obligates an oath",
+       "tag": "oath",
+       "line": "5a.13"
+      }
+     ]
+    }
+   ],
+   "key_point": "Both sides read \"this is it\" as two limiting words. R. Chiya spends the second word on excluding an admission of a different kind, so nothing in the verse excludes witnesses. R. Aptoriki's father agrees with Rabban Gamliel on that case, so his second word is free to exclude witnesses.",
+   "id": "bava_metzia_5-d1"
+  }
+ ],
+ "skipped": [],
+ "problems": [
+  "#1 Do witnesses to part of a claim require  context: long box (537 chars)",
+  "#1 Do witnesses to part of a claim require : context carries the Gemara's back-and-forth (move it to lead)"
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "daf": "bava_metzia_5",
+ "spec": "bava_metzia_5:span=5a.7-5a.13",
+ "diagrams": [
+  {
+   "lines": {
+    "from": "5a.7",
+    "to": "5a.13"
+   },
+   "section": null,
+   "title": "Do witnesses to part of a claim require an oath?",
+   "shape": "contest",
+   "context": {
+    "kind": "context",
+    "text": "R. Chiyya's first teaching: a man claims 100 dinars, the defendant says he owes nothing, and witnesses testify that he owes 50. The defendant must take an oath on the other 50, just as one who admits to part of a claim (*modeh bemiktzat*) swears on the rest."
+   },
+   "positions": [
+    {
+     "position": {
+      "kind": "statement",
+      "who": "R. Chiyya",
+      "era": "tanna",
+      "text": "When witnesses establish part of a claim that the defendant denied entirely, he must swear on the remainder, as if he had admitted that part himself."
+     },
+     "steps": [
+      {
+       "kind": "challenge",
+       "source": "baraita",
+       "who": "Father of R. Aptoriki",
+       "ref": "Exodus 22:8",
+       "he": "אֲשֶׁר יֹאמַר כִּי הוּא זֶה",
+       "line": "5a.8",
+       "text": "A baraita rules that the defendant in this case does not swear on the remaining 50. The verse \"about which one shall say: this is it\" requires an oath only for what he admits with his own mouth, not for what witnesses establish."
+      },
+      {
+       "kind": "defense",
+       "line": "5a.9",
+       "text": "R. Chiyya is himself a *tanna* (a sage of the Mishnah's era), so he may disagree with a baraita."
+      },
+      {
+       "kind": "challenge",
+       "line": "5a.10",
+       "text": "The baraita does not just give a ruling. It learns the ruling from a verse."
+      },
+      {
+       "kind": "defense",
+       "line": "5a.10",
+       "text": "R. Chiyya reads that verse as the source of the oath for one who admits part of the claim. It says nothing about witnesses."
+      },
+      {
+       "kind": "challenge",
+       "who": "Father of R. Aptoriki",
+       "line": "5a.11",
+       "text": "The verse has two words, \"it\" and \"this.\" One teaches that partial admission requires an oath. The other teaches that testimony of witnesses does not."
+      },
+      {
+       "kind": "defense",
+       "line": "5a.12",
+       "text": "R. Chiyya uses the second word for another rule: the admission requires an oath only when it is of the same kind as the claim. A claim of wheat answered by an admission of barley requires no oath."
+      },
+      {
+       "kind": "note",
+       "who": "Father of R. Aptoriki",
+       "line": "5a.13",
+       "text": "He does not accept the same-kind rule. He follows Rabban Gamliel, who in a mishnah requires an oath even when wheat is claimed and barley admitted, so the second word is free to exclude witnesses.",
+       "see": {
+        "from": "5a.13",
+        "to": "5a.13"
+       }
+      }
+     ],
+     "outcome": "stands"
+    }
+   ],
+   "key_point": "Both read the extra word in \"this is it\" as a limit. R. Chiyya uses it to require that the admission match the kind of the claim, while the father of R. Aptoriki follows Rabban Gamliel on that point and uses it to exclude witnesses.",
+   "id": "bava_metzia_5-d1"
+  }
+ ],
+ "skipped": [],
+ "problems": [
+  "#1 Do witnesses to part of a claim require  column 1: kind 'statement'"
+ ]
+}

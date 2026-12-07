@@ -1,0 +1,87 @@
+{
+ "daf": "bekhorot_10",
+ "spec": "bekhorot_10:span=10a.4-10b.8",
+ "diagrams": [
+  {
+   "lines": {
+    "from": "10a.4",
+    "to": "10b.8"
+   },
+   "section": null,
+   "title": "Why do the Rabbis treat the donkey as food?",
+   "shape": "search",
+   "context": {
+    "kind": "context",
+    "text": "A baraita lists items forbidden in benefit, among them a firstborn donkey whose neck was broken. The Rabbis say these items can contract food impurity. R. Shimon says they cannot, except meat cooked in milk. Rava argued that if R. Shimon allowed benefit from the donkey after its neck is broken, he would have listed it as a second exception, so he must forbid it. The Gemara deflected this: the case is one where no one intended the donkey to be eaten, and donkey meat is not normally eaten, so it is not food even if benefit is allowed."
+   },
+   "question": {
+    "kind": "question",
+    "line": "10a.6",
+    "text": "If no one intended the donkey as food, why do the Rabbis still say it can contract food impurity?"
+   },
+   "tries": [
+    {
+     "outcome": "rejected",
+     "answer": {
+      "kind": "answer",
+      "who": "The Sages before Rav Sheshet",
+      "line": "10a.6",
+      "text": "The prohibition on eating it is itself what makes it count as food (*issuro chishuvo*, \"its prohibition is its intent\"). The Torah forbids eating it, so it is treated as food."
+     },
+     "steps": [
+      {
+       "kind": "challenge",
+       "source": "mishnah",
+       "line": "10a.7",
+       "text": "A mishnah lists thirteen rules for the carcass of a kosher bird. One is that it becomes food only with intent to eat it. Yet that carcass is forbidden to eat, so on this principle no intent should be needed."
+      },
+      {
+       "kind": "defense",
+       "line": "10a.8",
+       "text": "That mishnah follows R. Shimon, who does not hold that a prohibition makes something food. The same answer is given for a second mishnah requiring intent for a non-kosher carcass, and for a bird carcass or fat found in the villages."
+      },
+      {
+       "kind": "challenge",
+       "source": "mishnah",
+       "line": "10a.10",
+       "text": "The same mishnah goes on to say that a kosher animal's carcass needs no intent, which implies that a non-kosher one does. That earlier clause cannot be R. Shimon's, since its last clause is attributed to him by name. There he counts the camel, hare, rock badger and pig as food without intent because they have some kosher signs. So the Rabbis also require intent for forbidden meat."
+      }
+     ]
+    },
+    {
+     "outcome": "open",
+     "answer": {
+      "kind": "answer",
+      "who": "Rava",
+      "line": "10a.12",
+      "text": "No one holds that a prohibition makes something food, and once the donkey's neck is broken even the Rabbis agree it is not food. The baraita speaks of a donkey slaughtered to practice slaughtering. In that case the Rabbis and R. Shimon disagree as Nimos and R. Eliezer do."
+     },
+     "steps": [
+      {
+       "kind": "proof",
+       "source": "baraita",
+       "line": "10b.3",
+       "text": "Nimos says the blood of a crow slaughtered for practice prepares other food to contract impurity. R. Eliezer says the blood of slaughter always does so. Since the two agree about the blood, they must differ on the crow itself: for Nimos it needs intent to count as food, and for R. Eliezer it does not."
+      },
+      {
+       "kind": "deflection",
+       "line": "10b.6",
+       "text": "R. Eliezer's reason may be that a crow has some kosher signs. R. Shimon's ruling on the camel and the pig shows that such signs matter for food status. A donkey has no kosher signs, so practice slaughter would not make it food."
+      },
+      {
+       "kind": "note",
+       "line": "10b.8",
+       "text": "On this reading, R. Eliezer would count the crow as food even if it was slaughtered without any purpose at all. The case of practice slaughter is mentioned only because of Nimos's view."
+      }
+     ]
+    }
+   ],
+   "key_point": "Being forbidden to eat does not make something food; food status comes from intent or normal eating habits, and Rava's attempt to tie the donkey case to the Nimos and R. Eliezer dispute is left unproven.",
+   "id": "bekhorot_10-d1"
+  }
+ ],
+ "skipped": [],
+ "problems": [
+  "#1 Why do the Rabbis treat the donkey as fo context: long box (538 chars)"
+ ]
+}
