@@ -27,7 +27,7 @@
       who: "Who said it", whoD: "Match each sage or school to the position they hold.", whoQ: "Who holds this?", roundN: (i, n) => `Round ${i} of ${n}`, nextR: "Next round", review: "See it in the outline:", next1: "Next ›", peek: "See it in the outline", onDaf: "Show in the daf", according: "According to", section: "Outline section", navPrev: "Previous", navNext: "Skip to the next", skipped: (n) => n ? ` ${n} skipped.` : "", quiz: "Quiz", quizD: "Multiple-choice questions on the daf's main points.", qN: (i, n) => `Question ${i} of ${n}`,
       dg: "Build the sugya", dgD: "Drag each piece of the Gemara into its box in the sugya diagram.", dgN: (i, n) => `Diagram ${i} of ${n}`, nextD: "Next diagram",
       dgHint: "Drag each piece of the Gemara (or tap it, then tap its box) into the box of the diagram it belongs to. Gray text is connecting text, not a box of its own.",
-      dgGemara: "The Gemara", easy: "Boxes filled in", hard: "Some boxes blank", more: (n) => `+${n} more box${n > 1 ? "es" : ""}`, twice: (n) => `goes in ${n} boxes`,
+      dgGemara: "The Gemara", easy: "Boxes filled in", hard: "Some boxes blank",
       placed: (a, n) => `${a} of ${n} pieces placed`, fold: (n) => `⋯ ${n} lines of Gemara not in the diagram (show)`, langs: ["א", "אA", "A"], langT: ["Hebrew", "Hebrew and English", "English"] },
     he: { title: "תרגול", back: "› כל המשחקים", chart: "השלימו את הטבלה", chartD: "גררו כל כרטיס למקומו בטבלה.", match: "התאמת מושגים", matchD: "הפכו שני כרטיסים: מושג והפירוש שלו.",
       none: "אין עדיין מה לתרגל כאן.", again: "שוב", next: "הטבלה הבאה", done: "סיימתם!", slips: (n) => n ? `${n} טעויות` : "בלי טעויות",
@@ -36,7 +36,7 @@
       who: "מי אמר", whoD: "התאימו כל חכם או בית מדרש לעמדה שלו.", whoQ: "מי סבור כך?", roundN: (i, n) => `סבב ${i} מתוך ${n}`, nextR: "הסבב הבא", review: "ראו בסכמה:", next1: "‹ הבא", peek: "ראו בסכמה", onDaf: "הצגה בדף", according: "לדעת", section: "פרק בסכמה", navPrev: "הקודם", navNext: "דלגו לבא", skipped: (n) => n ? ` ${n} דולגו.` : "", quiz: "חידון", quizD: "שאלות אמריקאיות על עיקרי הדף.", qN: (i, n) => `שאלה ${i} מתוך ${n}`,
       dg: "בניית הסוגיה", dgD: "גררו כל קטע מהגמרא לתיבה שלו בתרשים הסוגיה.", dgN: (i, n) => `תרשים ${i} מתוך ${n}`, nextD: "התרשים הבא",
       dgHint: "גררו כל קטע מהגמרא (או הקישו עליו ואז על התיבה) לתיבה שלו בתרשים. טקסט אפור הוא טקסט מקשר, בלי תיבה משלו.",
-      dgGemara: "הגמרא", easy: "תיבות מלאות", hard: "חלק מהתיבות ריקות", more: (n) => `עוד ${n} תיבות`, twice: (n) => `שייך ל־${n} תיבות`,
+      dgGemara: "הגמרא", easy: "תיבות מלאות", hard: "חלק מהתיבות ריקות",
       placed: (a, n) => `${a} מתוך ${n} קטעים במקומם`, fold: (n) => `⋯ ${n} שורות גמרא שאינן בתרשים (הצגה)`, langs: ["א", "אA", "A"], langT: ["עברית", "עברית ואנגלית", "אנגלית"] },
   };
 
@@ -117,10 +117,11 @@
   }
 
   // Sugya diagrams with their pieces of Gemara. Each box (and each dispute outcome) that names a line, and
-  // perhaps phrases of it (`ph`, the flip cards' split of the line), is a target. The Gemara from the first to the
-  // last such line is cut at every phrase, and runs of phrases that belong to the same boxes become one piece:
-  // where two boxes share text (the same phrase, or a whole line and part of it), the piece goes into each of them.
-  // Phrases that belong to no box stay as gray connecting text. Diagrams with fewer than 3 targets are skipped.
+  // perhaps phrases of it (`ph`, the flip cards' split of the line), is a target, and its stretch of text is one
+  // piece. Boxes that cover the very same text share a piece: once it is in one of them a fresh copy appears for the
+  // next. Boxes whose stretches overlap without being the same (a whole line and part of it) each get their own
+  // piece, so that text shows twice. Text no box covers stays as gray connecting text, from the first line the
+  // diagram names to the last. Diagrams with fewer than 3 targets are skipped.
   function diagramSets(outline, items) {
     const out = [], byL = new Map((items || []).map((it, i) => [it.l, i]));
     (function walk(ns) { (ns || []).forEach((n) => {
@@ -134,26 +135,34 @@
         };
         tag(d);
         if (d.clash && d.clash_line) { d._clashGid = boxes.length; boxes.push({ kind: "clash", text: d.clash, line: d.clash_line }); }
-        const atoms = new Map();   // item index -> [{he, en, owners:Set}]
-        const atomsOf = (i) => { if (!atoms.has(i)) { const it = items[i];
-          atoms.set(i, Array.isArray(it.ph) && it.ph.length ? it.ph.map((p) => ({ he: p[0], en: p[1], owners: new Set() })) : [{ he: it.he, en: it.en, owners: new Set() }]); }
-          return atoms.get(i); };
+        const atomsOf = (i) => { const it = items[i];
+          return Array.isArray(it.ph) && it.ph.length ? it.ph.map((p) => ({ he: p[0] || "", en: p[1] || "" })) : [{ he: it.he || "", en: it.en || "" }]; };
+        const ranges = new Map();   // item index -> Map("a-z" -> {a, z, owners})
         const targets = [];
         boxes.forEach((b, g) => {
           const i = byL.get(b.line); if (i == null) return;
-          const at = atomsOf(i);
-          let a = 1, z = at.length;
-          if (Array.isArray(b.ph) && at.length > 1 && b.ph[0] >= 1 && b.ph[1] >= b.ph[0] && b.ph[1] <= at.length) { a = b.ph[0]; z = b.ph[1]; }
-          for (let k = a - 1; k < z; k++) at[k].owners.add(g);
-          targets.push(g);
+          const n = atomsOf(i).length;
+          let a = 1, z = n;
+          if (Array.isArray(b.ph) && n > 1 && b.ph[0] >= 1 && b.ph[1] >= b.ph[0] && b.ph[1] <= n) { a = +b.ph[0]; z = +b.ph[1]; }
+          if (!ranges.has(i)) ranges.set(i, new Map());
+          const m = ranges.get(i), k = a + "-" + z;
+          if (!m.has(k)) m.set(k, { a, z, owners: new Set() });
+          m.get(k).owners.add(g); targets.push(g);
         });
         if (targets.length < 3) return;
-        const idx = [...atoms.keys()], lo = Math.min(...idx), hi = Math.max(...idx), lines = [];
+        const idx = [...ranges.keys()], lo = Math.min(...idx), hi = Math.max(...idx), lines = [];
+        const join = (at, a, z) => ({ he: at.slice(a - 1, z).map((x) => x.he).join(" "), en: at.slice(a - 1, z).map((x) => x.en).join(" ") });
         for (let i = lo; i <= hi; i++) {
-          const at = atomsOf(i), runs = [];
-          at.forEach((x) => { const key = [...x.owners].sort((p, q) => p - q).join(","), last = runs[runs.length - 1];
-            if (last && last.key === key) { last.he += " " + x.he; last.en += " " + x.en; } else runs.push({ key, owners: x.owners, he: x.he || "", en: x.en || "" }); });
-          lines.push(runs);
+          const at = atomsOf(i), rs = [...(ranges.get(i) || new Map()).values()].sort((p, q) => p.a - q.a || q.z - p.z), toks = [];
+          for (let k = 1; k <= at.length; k++) {
+            rs.filter((r) => r.a === k).forEach((r) => toks.push({ owners: r.owners, ...join(at, r.a, r.z) }));
+            if (!rs.some((r) => r.a <= k && k <= r.z)) {
+              const last = toks[toks.length - 1];
+              if (last && !last.owners.size) { last.he += " " + at[k - 1].he; last.en += " " + at[k - 1].en; }
+              else toks.push({ owners: new Set(), he: at[k - 1].he, en: at[k - 1].en });
+            }
+          }
+          lines.push(toks);
         }
         out.push({ d, boxes, targets, lines, id: n.id, title: plain(d.title || n.title) });
       });
@@ -186,7 +195,7 @@
     const slotAt = (x, y) => slots.find((s) => { const r = s.getBoundingClientRect(); return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom; });
     const endDrag = (e) => {
       if (!drag) return; const d = drag; drag = null; slots.forEach((s) => s.classList.remove("over"));
-      if (d.ghost) { d.ghost.remove(); d.k.classList.remove("lifted"); tryIt(d.k, slotAt(e.clientX, e.clientY)); }
+      if (d.ghost) { tray._from = d.ghost.getBoundingClientRect(); d.ghost.remove(); d.k.classList.remove("lifted"); tryIt(d.k, slotAt(e.clientX, e.clientY)); }
     };
     tray.addEventListener("pointerup", endDrag); tray.addEventListener("pointercancel", () => { if (drag && drag.ghost) drag.ghost.remove(); if (drag) drag.k.classList.remove("lifted"); drag = null; });
   }
@@ -276,8 +285,8 @@
 
     // ---------- Build the sugya ----------
     // The diagram, drawn as in the outline, beside the Gemara cut into pieces; each piece goes into its box.
-    // A right drop lands in the box (its Hebrew shown there) and colors the piece in the box's color; a piece
-    // that belongs to two boxes keeps a "+1 more box" badge until it is in both. Hard: about half the boxes
+    // A right drop flies into the box (its Hebrew shown there) and colors the piece in the box's color, with a
+    // check mark; a piece two boxes share leaves a fresh copy behind for the second. Hard: about half the boxes
     // show only what kind of step they are, and their text appears once their pieces are in.
     let dgLevel = "easy", dgLang = 1;
     function dgGame(idx) {
@@ -317,16 +326,14 @@
       const tray = body.querySelector(".adg-dgtray");
       const pieceHTML = (r) => dgLang === 0 ? `<span class="he" lang="he" dir="rtl">${esc(r.he)}</span>` : dgLang === 2 ? `<span class="en">${md(r.en)}</span>`
         : `<span class="he" lang="he" dir="rtl">${esc(r.he)}</span><span class="en">${md(r.en)}</span>`;
-      function paintPiece(el, r) {
-        const cs = [...r.placed].map(color);
-        el.style.setProperty("--pc", cs[0] || "");
-        el.style.background = !cs.length ? "" : cs.length === 1 ? `color-mix(in srgb, ${cs[0]} 16%, var(--panel,#fff))`
-          : `repeating-linear-gradient(135deg, ${cs.map((c, k) => `color-mix(in srgb, ${c} 18%, var(--panel,#fff)) ${k * 10}px ${(k + 1) * 10}px`).join(", ")})`;
-        const left = r.owners.size - r.placed.size;
-        const badge = el.querySelector(".adg-badge");
-        if (badge) badge.textContent = left && r.placed.size ? W.more(left) : left > 1 ? W.twice(left) : "";
-        if (!left) { el.classList.remove("adg-card"); el.classList.add("adg-used"); el.removeAttribute("tabindex"); }
-      }
+      // a piece placed in a box stays where it is, in the box's color (stripes for two boxes) with a check mark;
+      // if another box still needs the same text, a fresh copy of it appears right after
+      const shade = (r) => { const cs = [...r.placed].map(color);
+        return cs.length === 1 ? `background:color-mix(in srgb, ${cs[0]} 17%, var(--panel,#fff));--pc:${cs[0]}`
+          : `background:repeating-linear-gradient(135deg, ${cs.map((c, k) => `color-mix(in srgb, ${c} 20%, var(--panel,#fff)) ${k * 10}px ${(k + 1) * 10}px`).join(", ")});--pc:${cs[0]}`; };
+      const chunkHTML = (i, fresh) => { const r = runs[i], left = r.owners.size - r.placed.size;
+        return (r.placed.size ? `<span class="adg-used" style="${shade(r)}">${pieceHTML(r)}<span class="adg-ok" aria-hidden="true">✓</span></span>` : "")
+          + (left ? `<span class="adg-card adg-piece${fresh ? " adg-new" : ""}" data-r="${i}" tabindex="0">${pieceHTML(r)}</span>` : ""); };
       function drawText() {
         tray.className = `adg-tray adg-dgtray adg-l${dgLang}`;
         tray.setAttribute("dir", dgLang === 2 ? "ltr" : "rtl");
@@ -334,7 +341,7 @@
         const html = S0.lines.map((rs) => { const glue = rs.every((r) => !r.owners.size);
           return { glue, h: `<p class="adg-dgline">${rs.map(() => { const r = runs[n], i = n++;
             if (!r.owners.size) return `<span class="adg-glue">${pieceHTML(r)}</span>`;
-            return `<span class="adg-card adg-piece" data-r="${i}" tabindex="0">${pieceHTML(r)}<span class="adg-badge" dir="${lang === "he" ? "rtl" : "ltr"}"></span></span>`; }).join(" ")}</p>` }; });
+            return `<span class="adg-chunk" data-c="${i}">${chunkHTML(i)}</span>`; }).join(" ")}</p>` }; });
         // a long stretch with no box of its own (the diagram's lines can sit far apart) folds away behind a button
         let out = "";
         for (let i = 0; i < html.length;) {
@@ -345,30 +352,53 @@
         }
         tray.innerHTML = out;
         tray.querySelectorAll(".adg-fold").forEach((b) => b.onclick = () => { b.nextElementSibling.hidden = false; b.remove(); });
-        tray.querySelectorAll(".adg-piece").forEach((el) => paintPiece(el, runs[+el.dataset.r]));
       }
       body.querySelectorAll("[data-lang]").forEach((b) => b.onclick = () => { dgLang = +b.dataset.lang; body.querySelectorAll("[data-lang]").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); drawText(); });
       const prog = body.querySelector(".adg-prog"), progress = () => { prog.textContent = W.placed(done, total); };
       drawText(); progress();
       const complete = (g) => pieces.every((r) => !r.owners.has(g) || r.placed.has(g));
-      function land(g) {
+      // the box's landing strip lists its pieces in Gemara order; the one just placed waits (hidden) for its flight
+      function land(g, ri) {
         const el = slotOf.get(g), L = el.querySelector(".adg-dland");
-        L.hidden = false; L.innerHTML = runs.filter((r) => r.placed.has(g)).map((r) => `<span lang="he" dir="rtl">${esc(r.he)}</span>`).join(" ");
-        if (complete(g)) {
-          el.classList.add("full", "good");
-          if (hidden.has(g)) { const b = boxes[g]; el.classList.remove("adg-dblank"); const t = el.querySelector(".ado-dtext"); if (t) t.innerHTML = O.md(b._t);
-            if (b._who) { const k = el.querySelector(".ado-dkick"); if (k) k.insertAdjacentHTML("afterbegin", `<span class="ado-dwho">${O.md(b._who)}</span> · `); } }
-          el.classList.add("adg-pop"); setTimeout(() => el.classList.remove("adg-pop"), 600);
-        }
+        L.hidden = false; L.innerHTML = runs.map((r, i) => r.placed.has(g) ? `<span lang="he" dir="rtl" data-r="${i}"${i === ri ? ' class="adg-wait"' : ""}>${esc(r.he)}</span>` : "").join(" ");
+        return L.querySelector(".adg-wait");
+      }
+      function arrived(g, span) {
+        if (span) span.classList.remove("adg-wait");
+        const el = slotOf.get(g);
+        if (!complete(g)) { el.classList.add("adg-pop"); setTimeout(() => el.classList.remove("adg-pop"), 500); return; }
+        el.classList.add("full", "good");
+        if (hidden.has(g)) { const b = boxes[g]; el.classList.remove("adg-dblank"); const t = el.querySelector(".ado-dtext"); if (t) t.innerHTML = O.md(b._t);
+          if (b._who) { const k = el.querySelector(".ado-dkick"); if (k) k.insertAdjacentHTML("afterbegin", `<span class="ado-dwho">${O.md(b._who)}</span> · `); } }
+        el.classList.add("adg-pop"); setTimeout(() => el.classList.remove("adg-pop"), 600);
+      }
+      // a copy of the piece flies from where it was dropped (or from its place in the text) into the box
+      function fly(from, html, to, cb) {
+        const t = to && to.getBoundingClientRect();
+        if (!from || !t || !t.width) return cb();   // shown even with reduced motion: the move is the point of the game
+        const f = document.createElement("div"); f.className = "adg-fly"; f.innerHTML = html;
+        Object.assign(f.style, { left: from.left + "px", top: from.top + "px", width: Math.min(from.width, 360) + "px" });
+        document.body.appendChild(f);
+        const fr = f.getBoundingClientRect(), sx = Math.min(1, t.width / fr.width), sy = Math.min(1, Math.max(t.height, 18) / fr.height);
+        void f.offsetWidth;   // start from here, then move (a reflow rather than animation frames, which a hidden tab skips)
+        f.style.transform = `translate(${t.left - fr.left}px, ${t.top - fr.top}px) scale(${sx}, ${sy})`; f.style.opacity = ".35";
+        let ok = false; const end = () => { if (ok) return; ok = true; f.remove(); cb(); };
+        f.addEventListener("transitionend", end); setTimeout(end, 700);
       }
       function tryPlace(card, slot) {
         if (!card || !slot) return false;
-        const r = runs[+card.dataset.r], g = +slot.dataset.gid;
+        const i = +card.dataset.r, r = runs[i], g = +slot.dataset.gid;
         if (r.owners.has(g) && !r.placed.has(g)) {
-          r.placed.add(g); done++; paintPiece(card, r); land(g); progress();
-          if (done === total) finish();
+          const from = tray._from || card.getBoundingClientRect(); tray._from = null;
+          const flying = `<span class="he" lang="he" dir="rtl">${esc(r.he)}</span>`;
+          r.placed.add(g); done++; progress();
+          const span = land(g, i);
+          const wrap = card.closest(".adg-chunk"); wrap.innerHTML = chunkHTML(i, true);
+          const u = wrap.querySelector(".adg-used"); if (u) { u.classList.add("adg-just"); setTimeout(() => u.classList.remove("adg-just"), 700); }
+          fly(from, flying, span, () => { arrived(g, span); if (done === total) finish(); });
           return true;
         }
+        tray._from = null;
         if (r.placed.has(g)) return false;
         slips++; r.slips++; slot.classList.add("bad"); card.classList.add("bad");
         setTimeout(() => { slot.classList.remove("bad"); card.classList.remove("bad"); }, 450);

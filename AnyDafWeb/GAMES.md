@@ -91,12 +91,14 @@ live-text layouts).
 
 **Build the sugya (built 2026-12-07, author's request).** The first diagram game: its aim is to reinforce how a sugya breaks down. The sugya diagram is drawn as in
 the outline beside the Gemara (from the first to the last line the diagram names), cut into pieces; the reader
-drags each piece (or taps it, then its box) into its box. A right drop lands there (the piece's Hebrew shown in
-the box) and colors the piece in the box's color; a wrong one shakes, and after three misses with one piece its box
-pulses. Pieces come from the boxes' `line` + `ph` (the flip cards' phrase split): the lines are cut at every
-phrase, and consecutive phrases owned by the same boxes form one piece, so text two boxes share (the same phrase,
-or a whole line and part of it) is one piece that goes into both ("goes in 2 boxes", then "+1 more box"); phrases
-no box owns stay as gray connecting text, and more than two such lines in a row fold behind a button. Levels:
+drags each piece (or taps it, then its box) into its box. A right drop flies a copy of the piece into the box (its
+Hebrew shown there; the flight runs even with reduced motion, since the move is the point), and the piece stays in
+the text in the box's color with a green check mark; a wrong one shakes, and after three misses with one piece its
+box pulses. Each box's stretch of text (`line` + `ph`, the flip cards' phrase split) is one piece, drawn as one
+rectangle however many lines it runs to. Boxes covering the very same text share a piece: once it is placed, it
+stays colored and a fresh uncolored copy appears right after it for the next box. Boxes whose stretches overlap
+without being the same (a whole line and part of it) get separate pieces, so that text shows twice. Text no box
+covers stays as gray connecting text, and more than two such lines in a row fold behind a button. Levels:
 "Boxes filled in" and "Some boxes blank" (about half the boxes, never the context or a dispute's outcomes, show only
 their kind with a "?" and are revealed when their pieces are in). Language switch א / אA / A for the pieces. The
 practice window widens while this game runs (`onWide` -> `pwinWide` in app.html). Diagrams need 3+ targets. Code:
