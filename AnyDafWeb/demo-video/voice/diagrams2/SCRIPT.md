@@ -24,3 +24,10 @@ So the files to record are: `topic`, `s1`, `s2`, `s3`, `s17`.
 
 Then: `python3 voice/import.py <folder> --edit diagrams2` brings in topic, s1, s2, s3; I copy s2, s3 and s17
 into the second linked-daf video's folder and render both.
+
+## Color the sugya (2026-12-07): two new scenes after s3
+
+- **s4** (a box clicked, then its answer, about 9 s): Click a box, and just its words light up on the daf: the challenge, then the answer that meets it.
+- **s5** (Color the sugya, about 10 s): Color the sugya marks every step at once, each in its box's color: the whole argument, mapped on the daf.
+
+Save as `s4.m4a` and `s5.m4a` (the same two lines as color1 and color2 for the Classic Daf video: one recording can serve both).

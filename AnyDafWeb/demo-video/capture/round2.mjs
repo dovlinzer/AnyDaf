@@ -112,6 +112,92 @@ const TAKES = {
       await L.sleep(500); await L.focus(s, "#gem", { fmt: "tall" }); await L.sleep(3500);
     });
   },
+  // 4b. (2026-12-07) A box marks its own words; then Color the sugya, in the Gemara and on the daf
+  async dgcolor(s) {
+    const p = s.page;
+    await p.evaluate(() => { prefs.tools = {}; applyTools(); setPane("text"); });
+    const d0 = await showDiagram(s, 0, 0.02); await L.sleep(800);
+    const box = (k, l) => d0.locator(`.ado-dk-${k}[data-line="${l}"]`).first();
+    await L.record(s, "R_dgcolor", async () => {
+      await wide(s); await L.sleep(1200); L.mark(s, "start");
+      await L.click(s, box("challenge", "3a.6"), C); L.mark(s, "box1");          // the Rabbis' challenge: its own words lit
+      await L.sleep(400); await L.focus(s, "#gem", { fmt: "tall" }); await L.sleep(2800);
+      await wide(s); await L.click(s, box("defense", "3a.7"), C); L.mark(s, "box2");   // and its defense, the next words
+      await L.sleep(400); await L.focus(s, "#gem", { fmt: "tall" }); await L.sleep(2800);
+      await wide(s); await L.sleep(600);
+      await L.click(s, d0.locator(".ado-dall"), C); L.mark(s, "color");            // Color the sugya
+      await L.sleep(400); await L.focus(s, "#gem", { fmt: "tall" }); await L.sleep(3500);
+      await L.glide(s, p.locator("#gem"), 700); await L.scrollBy(s, "#textPane", 260, 2200); await L.sleep(1200);
+      await wide(s);
+      await L.click(s, p.locator('#paneSeg button[data-p="page"]'), C); L.mark(s, "page");   // the same colors on the printed daf
+      await L.sleep(1500); await L.focus(s, "#gem", { fmt: "tall" }); await L.sleep(4500);
+      L.mark(s, "end");
+    });
+  },
+  // 4c. (2026-12-07) Build the sugya: three pieces of the Gemara dragged into their boxes
+  async build(s) {
+    const p = s.page;
+    const openGame = async () => {
+      if (await p.locator("#pwin").isHidden()) { await p.locator("#refMenuBtn").click(); await L.sleep(400); await p.locator('#refMenu [data-r="games"]').click(); await L.sleep(1200); }
+      await p.locator('#pgames [data-g="dg"]').click(); await L.sleep(2200);
+    };
+    // off the record: find which box each of the first pieces goes in (tap it, tap a box, see if the count moved)
+    await openGame();
+    const plan = [];
+    const nP = await p.locator("#pgames .adg-piece").count();
+    for (let i = 0; i < Math.min(nP, 8) && plan.length < 3; i++) {
+      const r = await p.locator("#pgames .adg-piece").nth(i).getAttribute("data-r"); if (r == null) continue;
+      const nS = await p.locator("#pgames .adg-dslot").count();
+      for (let k = 0; k < nS; k++) {
+        const before = await p.locator("#pgames .adg-prog").textContent();
+        const card = p.locator(`#pgames .adg-piece[data-r="${r}"]`).first(); if (!(await card.count())) break;
+        await card.click(); await L.sleep(120); await p.locator("#pgames .adg-dslot").nth(k).click(); await L.sleep(800);
+        if ((await p.locator("#pgames .adg-prog").textContent()) !== before) { plan.push({ r, k }); break; }
+      }
+    }
+    console.log("  plan", JSON.stringify(plan));
+    await p.evaluate(() => { const b = [...document.querySelectorAll("#pgames button, #pgames a")].find((x) => /All games/.test(x.textContent)); b && b.click(); }); await L.sleep(800);
+    await p.locator("#pwinClose").click(); await L.sleep(800);
+    await L.record(s, "R_build", async () => {
+      await wide(s); await L.sleep(800);
+      await L.click(s, p.locator("#refMenuBtn"), C); await L.sleep(900);
+      await L.click(s, p.locator('#refMenu [data-r="games"]'), C); await L.sleep(1500);
+      await L.focus(s, "#pwin", { pad: 10 }); L.mark(s, "games");
+      await L.click(s, p.locator('#pgames [data-g="dg"]'), C); await L.sleep(1500); L.mark(s, "board");
+      await L.focus(s, "#pwin", { pad: 10 }); await L.sleep(2500);
+      for (const x of plan) {
+        const card = p.locator(`#pgames .adg-piece[data-r="${x.r}"]`).first();
+        await card.evaluate((el) => el.scrollIntoView({ block: "center" })); await L.sleep(500);
+        const slot = p.locator("#pgames .adg-dslot").nth(x.k);
+        await slot.evaluate((el) => el.scrollIntoView({ block: "nearest" })); await L.sleep(400);
+        await drag(s, card, slot); L.mark(s, "placed"); await L.sleep(1200);
+      }
+      await L.sleep(1800); L.mark(s, "end");
+    });
+  },
+  // 4d. (2026-12-07) Print or export: what to print, what to include, the format, one visual
+  async print(s) {
+    const p = s.page;
+    await L.record(s, "R_print", async () => {
+      await wide(s); await L.focus(s, "#printBtn", { pad: 220, fmt: "tall" }); await L.sleep(800);
+      await L.click(s, p.locator("#printBtn"), C); await L.sleep(1200); L.mark(s, "open");
+      await L.focus(s, "#prDlg", { pad: 30 }); await L.sleep(2200);
+      await L.click(s, p.locator('#prDlg [name="prWhat"][value="range"]'), C); await L.sleep(1500); L.mark(s, "range");
+      await L.click(s, p.locator('#prDlg [name="prWhat"][value="daf"]'), C); await L.sleep(900);
+      await L.click(s, p.locator('#prDlg [data-inc="terms"]'), C); await L.sleep(700);
+      await L.click(s, p.locator('#prDlg [data-inc="gemara"]'), C); await L.sleep(1200); L.mark(s, "include");
+      await L.click(s, p.locator('#prFmt [data-f="docx"]'), C); await L.sleep(1800); L.mark(s, "word");
+      await L.click(s, p.locator('#prFmt [data-f="pdf"]'), C); await L.sleep(1200);
+      await L.click(s, p.locator('#prDlg [name="prWhat"][value="one"]'), C); await L.sleep(1800); L.mark(s, "one");
+      await L.glide(s, p.locator("#prOne"), 900); await L.sleep(1500);
+      await L.click(s, p.locator('#prOneFmt [data-f="pdf"]'), C); await L.sleep(1500);
+      await L.click(s, p.locator('#prDlg [name="prWhat"][value="daf"]'), C); await L.sleep(900);
+      await L.click(s, p.locator('#prDlg [data-inc="gemara"]'), C); await L.sleep(500);
+      await L.click(s, p.locator('#prDlg [data-inc="terms"]'), C); await L.sleep(500);
+      await L.click(s, p.locator("#prGo"), C); L.mark(s, "download");
+      await L.sleep(500); await L.focus(s, FULL, { fmt: "wide" }); await L.sleep(6000); L.mark(s, "end");
+    });
+  },
   // 5. Links in the text: turn them on; a sage in the Gemara, a coin, a term on the printed daf
   async links(s) {
     const p = s.page;

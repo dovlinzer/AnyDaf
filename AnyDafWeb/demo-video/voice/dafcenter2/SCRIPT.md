@@ -26,3 +26,12 @@ Right after "Well, now it is." (s3), a line of the daf is double-clicked and tur
 - **flip** (about 13 s): Double-click any line, and it turns over: the Hebrew, with its translation. Or the English alone.
 
 Ein Mishpat (s4) now opens only the Rambam window, with its book in transliteration (*To'en ve'Nit'an*); your s4 line still fits.
+
+## Color the sugya (2026-12-07), version 2 and the second half
+
+After the second diagram (s19), two new scenes on the daf at the center:
+
+- **color1** (a box clicked, then its answer, about 9 s): Click a box, and just its words light up on the daf: the challenge, then the answer that meets it.
+- **color2** (Color the sugya, about 10 s): Color the sugya marks every step at once, each in its box's color: the whole argument, mapped on the daf.
+
+Save as `color1.m4a` and `color2.m4a`. They run silent until recorded.

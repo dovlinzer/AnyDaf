@@ -17,12 +17,14 @@ Name the files by clip and line, e.g. `f1_topic.m4a`, `f1_s1.m4a`, `f1_s2.m4a` .
 - **f1_s2** (a chart, 13 s): Charts set the cases side by side, with an icon for each ruling. Tap a heading, and the Gemara goes right there.
 - **f1_s3** (an illustration, 7 s): Illustrations draw each case, and how each opinion rules.
 
-## f2. Sugya Diagrams (about 30 s)
+## f2. Sugya Diagrams (about 45 s)
 
 - **f2_topic**: Sugya diagrams.
 - **f2_s1** (the contest diagram, 9 s): A sugya diagram shows the shape of the argument: the positions, the challenges and defenses, and what stands.
-- **f2_s2** (boxes clicked, 11 s): Click any box, and its line lights up, in the Gemara or on the printed daf.
-- **f2_s3** (the search diagram, 8 s): Each sugya gets the shape that fits it. Here, a question, and the answers tried in turn.
+- **f2_s2** (boxes clicked, 10 s): Click a box, and just its words light up in the Gemara: the challenge, then the answer that meets it.
+- **f2_s3** (Color the sugya, 8 s): Color the sugya marks every step at once, each in its box's color.
+- **f2_s4** (the printed daf, 5 s): The same colors run across the printed daf.
+- **f2_s5** (the search diagram, 8 s): Each sugya gets the shape that fits it. Here, a question, and the answers tried in turn.
 
 ## f3. Sages, Measures and Terms, Right in the Gemara (about 35 s)
 
@@ -51,9 +53,17 @@ Name the files by clip and line, e.g. `f1_topic.m4a`, `f1_s1.m4a`, `f1_s2.m4a` .
 - **f6_s2** (the visuals panel, 11 s): Or give the visuals a panel of their own, right beside the outline.
 - **f6_s3** (the daf at the center, 21 s): Or put the daf itself at the center, with the study tools as windows around it. Move them, resize them, or dock them to the side, and learn the way that suits you.
 
-## f7. Quizzes, Games and Resources (about 31 s)
+## f7. Quizzes, Games and Resources (about 50 s)
 
 - **f7_topic**: Quizzes, games and resources.
 - **f7_s1** (a quiz, 12 s): Every daf has a quiz, and every answer comes with the reason behind it, and a link back to the Gemara.
 - **f7_s2** (fill in the chart, 10 s): Or rebuild a chart from memory: drag each card to its place.
-- **f7_s3** (Resources, 9 s): And Resources brings articles, teshuvot and shiurim from the YCT Torah Library, for the daf you're on.
+- **f7_s3** (Build the sugya, 20 s): Or build the sugya: the diagram beside the Gemara, cut into pieces. Drag each piece into its box, and watch the argument come together.
+- **f7_s4** (Resources, 9 s): And Resources brings articles, teshuvot and shiurim from the YCT Torah Library, for the daf you're on.
+
+## f8. Print and Export (about 28 s)
+
+- **f8_topic**: Print and export.
+- **f8_s1** (what to print, 12 s): Print an amud, a daf, or up to three, with just what you want: the outline, the visuals, the Gemara, the shiur.
+- **f8_s2** (the format, 6 s): As a PDF, a Word file you can edit, or PowerPoint slides.
+- **f8_s3** (one visual, 7 s): Or just one chart, illustration or sugya diagram, for a worksheet or a slide.

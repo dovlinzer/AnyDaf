@@ -43,10 +43,10 @@ Object.assign(VOICES, {
   dafcenter: reuse(VOICES.dafcenter, [...Array.from({ length: 11 }, (_, i) => "s" + (i + 1)), "term2", ...Array.from({ length: 7 }, (_, i) => "s" + (i + 12))], "topic"),
   // word, term, term2, sage, coin; "words" until recorded is silent ("")
   dafcenter2: reuse(VOICES.dafcenter2, ["s1", "s2", "s3", has2("flip"), ...Array.from({ length: 6 }, (_, i) => "s" + (i + 4)), has2("words"), "s11", "term2", "s10", "s12",
-    ...Array.from({ length: 7 }, (_, i) => "s" + (i + 13))], "topic"),
+    ...Array.from({ length: 7 }, (_, i) => "s" + (i + 13)), has2("color1"), has2("color2")], "topic"),
   // the two halves (unrecorded lines run silent until they are recorded: words, recap, recap2, topic_tools)
   dafcenterLinked: reuse(VOICES.dafcenter2, ["s1", "s2", "s3", has2("flip"), ...Array.from({ length: 6 }, (_, i) => "s" + (i + 4)), has2("words"), "s11", "term2", "s10", "s12"], "topic"),
-  dafcenterTools: reuse(VOICES.dafcenter2, [has2("recap"), has2("recap2"), ...Array.from({ length: 7 }, (_, i) => "s" + (i + 13))], VOICES.dafcenter2.dur.topic_tools ? "topic_tools" : undefined),
+  dafcenterTools: reuse(VOICES.dafcenter2, [has2("recap"), has2("recap2"), ...Array.from({ length: 7 }, (_, i) => "s" + (i + 13)), has2("color1"), has2("color2")], VOICES.dafcenter2.dur.topic_tools ? "topic_tools" : undefined),
 });
 export const featuresOf = (edit: string) => !!CALM[edit]?.features;
 // the whole timeline of an edit (silent or voiced): pieces and total frames

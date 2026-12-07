@@ -346,6 +346,33 @@ const TAKES = {
       L.mark(s, "column"); await L.sleep(1500);
     });
   },
+  // (2026-12-07) Color the sugya: the first diagram in the Visuals window; a box marks just its words, then the
+  // button colors every step on the daf, and the page pans down the colored lines
+  async dgcolor(s) {
+    await ready(s); await L.sleep(600);
+    await s.page.evaluate(() => { prefs.fwKinds = { charts: false, ills: false, diagrams: true }; prefs.fw = {}; savePrefs(); });
+    await zoomTo(s, 3.2, 50);
+    const W = ".fwin.fw-visuals";
+    await s.page.locator('#frail [data-fw="visuals"]').click(); await L.sleep(1200);
+    await s.page.locator(`${W} .fwh button[data-d="left"]`).click();
+    await s.page.evaluate(() => { FW.visuals._dw = 780; fwLayoutDocks(); }); await L.sleep(800);
+    const d1 = s.page.locator(`${W} .ado-diagram`).nth(0);
+    await d1.evaluate((el) => { let p = el; while (p && p !== document.body) { if (p.scrollHeight > p.clientHeight + 4 && getComputedStyle(p).overflowY !== "visible") break; p = p.parentElement; }
+      p.scrollTop += el.getBoundingClientRect().top - p.getBoundingClientRect().top - 10; });
+    // the first box's words in view on the page
+    const b = d1.locator('.ado-dk-challenge[data-line="3a.6"]').first();
+    await b.click(); await L.sleep(1500); await s.page.evaluate(() => { dgMark(null); markDiagramLine(null); }); await L.sleep(500);
+    await L.record(s, PFX + "_dgcolor", async () => {
+      await L.focus(s, FULL); await L.sleep(1800); L.mark(s, "start");
+      const mid = () => pageTo(s, 0.53, null, 700, null, 0.5);   // the Gemara column in the middle of the view
+      await L.click(s, b, { ms: 900, pause: 200 }); L.mark(s, "box"); await L.sleep(500); await mid(); await L.sleep(2200);
+      await L.click(s, d1.locator('.ado-dk-defense[data-line="3a.7"]').first(), { ms: 900, pause: 200 }); L.mark(s, "box2"); await L.sleep(500); await mid(); await L.sleep(2200);
+      await L.click(s, d1.locator(".ado-dall"), { ms: 1000, pause: 250 }); L.mark(s, "color"); await L.sleep(3500);
+      const r = await s.page.evaluate(() => { const ws = [...document.querySelectorAll("#pageLay .dallw")].map((e) => +e.getAttribute("y")); return ws.length ? [Math.min(...ws), Math.max(...ws)] : null; });
+      if (r) { await pageTo(s, 0.53, r[0] + 0.05, 1600, 0.35, 0.5); await L.sleep(1500); await pageTo(s, 0.53, r[1], 3500, 0.65, 0.5); }
+      L.mark(s, "pan"); await L.sleep(2500); L.mark(s, "end");
+    });
+  },
 };
 
 const want = process.argv.slice(2);

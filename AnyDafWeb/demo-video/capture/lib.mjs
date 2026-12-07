@@ -14,7 +14,7 @@ const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
 // the reader's settings for every take: outline beside the text, the text side at 40%
 export const PREFS = { layout: "both", pane: "text", split: false, gemw: 42, collapse: true, foldOpen: false, xrMode: "margin", terms: false, nav: true, tourSeen: true,
-  newSeen: { diagrams: 1, layouts: 1, links: 1, settings: 1 }, hintDiag: 1 };
+  newSeen: { diagrams: 1, layouts: 1, links: 1, settings: 1, colorsugya: 1, buildsugya: 1, print: 1, flip: 1, bookmenu: 1 }, hintDiag: 1 };
 
 const CURSOR = (touch) => `
 (() => {
