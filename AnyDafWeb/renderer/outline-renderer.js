@@ -351,12 +351,24 @@
     const pics = Array.isArray(c.pics) ? c.pics : null, groups = Array.isArray(c.groups) ? c.groups : [];
     const groupOf = (ri) => groups.find((g) => ri >= g.from && ri <= g.to);
     const ncol = (c.columns || []).length;
-    const rows = (c.rows || []).map((r, ri) => {
+    // a cell given as null continues the cell above it (rowspan): one category over two sub-rows, the sub-rows
+    // starting in a later column. Read aloud and the row heading take the cell above's text.
+    const R = c.rows || [], span = R.map((r, ri) => r.map((x, i) => {
+      if (x === null) return 0;
+      let n = 1; while (ri + n < R.length && (R[ri + n] || [])[i] === null) n++;
+      return n;
+    }));
+    const full = R.map((r) => r.slice());
+    full.forEach((r, ri) => r.forEach((x, i) => { if (x === null && ri) r[i] = full[ri - 1][i]; }));
+    const rows = R.map((r0, ri) => {
+      const r = full[ri];
       const g = groupOf(ri), head = g && g.from === ri && g.label
         ? `<tr class="ado-grow" style="--grp:${esc(g.color || "#5B6478")}"><td colspan="${ncol}">${md(g.label)}</td></tr>` : "";
       return head + `<tr${g ? ` class="ado-grp" style="--grp:${esc(g.color || "#5B6478")}"` : ""}>${r.map((x, i) => {
+        if (!span[ri][i]) return "";
+        const rs = span[ri][i] > 1 ? ` rowspan="${span[ri][i]}"` : "";
         const p = pics ? picsHTML((pics[ri] || [])[i]) : "";
-        if (!i) return `<th scope="row"${sayAttr(sayJoin(x))}>${p}${md(x)}</th>`;
+        if (!i) return `<th scope="row"${rs}${sayAttr(sayJoin(x))}>${p}${md(x)}</th>`;
         const t = tags ? tagsOf((tags[ri] || [])[i], he) : null;
         if (t) t.forEach((x) => used.set(x.name, x));
         const cell = cellHTML(x, tones ? ((tones[ri] || [])[i] ?? null) : (tags ? null : undefined), t);
@@ -364,7 +376,7 @@
         // a clicked cell says its row, its column and itself; Read all has said the row already (its heading
         // cell), so each cell there says only its column and itself (data-say-seq)
         const say = sayAttr(sayJoin(r[0], colSay, x)) + (colSay ? ` data-say-seq="${esc(sayJoin(colSay, x))}"` : "");
-        return cell.replace(/^<td([^>]*)>/, `<td$1${say}>${p}`);
+        return cell.replace(/^<td([^>]*)>/, `<td$1${rs}${say}>${p}`);
       }).join("")}</tr>`;
     }).join("");
     const title = c.title || c.caption || "";

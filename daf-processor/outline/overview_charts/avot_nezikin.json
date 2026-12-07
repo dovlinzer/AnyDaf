@@ -30,9 +30,16 @@
       [
         "*Keren*\n(goring)",
         "An animal that damages on purpose, out of the ordinary (goring, biting, kicking)",
-        "*Tam*: **half** the damage, and only from the animal itself. *Mu'ad* (gored three times, owner warned): **full**",
-        "*Tam*: none; even tied and locked in, **pays half**. *Mu'ad*: proper shemirah (tied with reins, locked in) **exempts**",
+        "*Tam*: **half** the damage, and only from the animal itself",
+        "*Tam*: none; even tied and locked in, **pays half**",
         "Liable even in the public domain"
+      ],
+      [
+        null,
+        null,
+        "*Mu'ad* (gored three times, owner warned): **full**",
+        "*Mu'ad*: proper shemirah (tied with reins, locked in) **exempts**",
+        null
       ],
       [
         "*Shen*\n(eating)",
@@ -75,7 +82,14 @@
         null,
         null,
         "pays:1/2",
-        "pays:1/2+exempt",
+        "pays:1/2",
+        null
+      ],
+      [
+        null,
+        null,
+        "pays",
+        "exempt",
         null
       ],
       [
@@ -120,6 +134,13 @@
         [
           "bull-gore"
         ],
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
         null,
         null,
         null,
@@ -179,19 +200,19 @@
         "label": "*Shor*: an animal that moves about and causes damage",
         "color": "#8B5A33",
         "from": 0,
-        "to": 2
+        "to": 3
       },
       {
         "label": "No life of its own: *bor* stays put, *esh* is carried by the wind",
         "color": "#4A6A9A",
-        "from": 3,
-        "to": 4
+        "from": 4,
+        "to": 5
       },
       {
         "label": "A person",
         "color": "#6A4C93",
-        "from": 5,
-        "to": 5
+        "from": 6,
+        "to": 6
       }
     ]
   },
