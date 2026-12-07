@@ -62,7 +62,7 @@ color at the edge). Colors distinguish kinds (ox vs. no life of its own; kodshei
 melakhot's processes), not right and wrong. The renderer draws them for any chart (`picsHTML` in
 outline-renderer.js); class `ado-nopics` on the outline hides the pictures, for a Settings switch when the charts
 reach the site. 37 new drawings were added to `outline/sprite.svg` (bull-gore, flame, pit, corpse, metzora,
-sheretz, dove, altar, bread, jug, tools for the melakhot...). Charts without `tags` carry empty `tones`, so the
+sheretz, dove, altar, bread, jug, tools for the melakhot...). Male and female symbols (`sex-m`, `sex-f`) attach to a figure with "+" ("goat+sex-f", "lamb+sex-m+sex-f" for male or female) and sit small beside it, two stacked; used in the korbanot chart for the animals and the male kohanim. Charts without `tags` carry empty `tones`, so the
 renderer doesn't color cells by reading their words.
 
 **Badges from iMishna (2026-12-07).** A share ("pays:1/2") is now drawn as iMishna's pay-half badge: a pill in the badges'

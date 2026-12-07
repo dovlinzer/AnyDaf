@@ -363,3 +363,6 @@
 .ado .ado-frac{display:inline-flex;flex-direction:column;align-items:center;font:700 12.5px/1.05 var(--ado-sans)}
 .ado .ado-frac span:first-child{border-bottom:1.6px solid currentColor;padding:0 2px}
 .ado .ado-fsep{width:1px;align-self:stretch;margin:3px 0;background:#8A6A44;opacity:.5}
+.ado .ado-chart .ado-pgrp{display:inline-flex;align-items:flex-end;gap:0}
+.ado .ado-chart .ado-psex{display:inline-flex;flex-direction:column;justify-content:flex-end;margin-inline-start:1px}
+.ado .ado-chart .ado-psex .ado-pic{height:13px;width:13px}

@@ -320,7 +320,13 @@
       const vb = (sym && sym.getAttribute("viewBox")) || "0 0 40 40", [, , w, h] = vb.split(/\s+/).map(Number);
       return `<svg class="ado-pic${h > w * 1.4 ? " ado-pic-tall" : ""}" viewBox="${vb}" style="aspect-ratio:${w}/${h}" aria-hidden="true"><use href="#${esc(id)}"/></svg>`;
     };
-    return `<span class="ado-pics">${list.map((x) => String(x).split("+").map(one).join("")).join("")}</span>`;
+    // "a+b" is one picture made of two; a sex symbol (sex-m, sex-f) in it sits small beside the figure, two stacked
+    const group = (x) => {
+      const parts = String(x).split("+"), sex = parts.filter((p) => /^sex-[mf]$/.test(p)), rest = parts.filter((p) => !sex.includes(p));
+      const marks = sex.length ? `<span class="ado-psex" title="${sex.map((p) => p === "sex-m" ? "male" : "female").join(" or ")}">${sex.map(one).join("")}</span>` : "";
+      return rest.length > 1 || marks ? `<span class="ado-pgrp">${rest.map(one).join("")}${marks}</span>` : rest.map(one).join("");
+    };
+    return `<span class="ado-pics">${list.map(group).join("")}</span>`;
   }
 
   // Charts and pictures carry a title and a number the page assigns in order ("Chart 2", "Illustration 3").

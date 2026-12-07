@@ -337,4 +337,8 @@
  </symbol>
  <linearGradient id="fire" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#E4572E"/><stop offset=".6" stop-color="#F3A712"/><stop offset="1" stop-color="#FFE08A"/></linearGradient>
  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9D6EA"/><stop offset="1" stop-color="#F3EBDD"/></linearGradient>
-</defs></svg>
+</defs>
+ <!-- sex symbols beside an animal or a person in a chart cell (korbanot: males only, male or female, male kohanim) -->
+ <symbol id="sex-m" viewBox="0 0 24 24"><circle cx="10" cy="14" r="6" fill="none" stroke="#2F5E9E" stroke-width="2.6"/><path d="M14.3 9.7 L20.5 3.5 M14.5 3.5 H20.5 V9.5" fill="none" stroke="#2F5E9E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="sex-f" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6" fill="none" stroke="#A3466A" stroke-width="2.6"/><path d="M12 15 V22.5 M8.2 19 H15.8" fill="none" stroke="#A3466A" stroke-width="2.6" stroke-linecap="round"/></symbol>
+</svg>
