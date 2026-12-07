@@ -288,7 +288,7 @@
     // A right drop flies into the box (its Hebrew shown there) and colors the piece in the box's color, with a
     // check mark; a piece two boxes share leaves a fresh copy behind for the second. Hard: about half the boxes
     // show only what kind of step they are, and their text appears once their pieces are in.
-    let dgLevel = "easy", dgLang = 1;
+    let dgLevel = "easy", dgLang = 0;   // the pieces start in Hebrew only
     function dgGame(idx) {
       const S0 = dgList[idx], O = global.AnyDafOutline;
       const d = JSON.parse(JSON.stringify(S0.d));
@@ -400,8 +400,8 @@
         }
         tray._from = null;
         if (r.placed.has(g)) return false;
-        slips++; r.slips++; slot.classList.add("bad"); card.classList.add("bad");
-        setTimeout(() => { slot.classList.remove("bad"); card.classList.remove("bad"); }, 450);
+        slips++; r.slips++; slot.classList.add("bad"); card.classList.remove("adg-shiver"); void card.offsetWidth; card.classList.add("adg-shiver");
+        setTimeout(() => { slot.classList.remove("bad"); card.classList.remove("adg-shiver"); }, 650);
         // after three misses with one piece, its box (one still waiting for it) pulses
         if (r.slips >= 3) { const want = [...r.owners].find((x) => !r.placed.has(x)); const w = slotOf.get(want);
           if (w) { w.classList.add("adg-hintbox"); w.scrollIntoView({ block: "nearest", behavior: "smooth" }); setTimeout(() => w.classList.remove("adg-hintbox"), 1800); } }
