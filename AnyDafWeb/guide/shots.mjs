@@ -139,6 +139,30 @@ const SHOTS = {
     await L.sleep(1800);
     await shot(s, "diagram", "#outline .ado-diagram");
   },
+  // Color the sugya: every box's words in its color, on the daf page beside the diagram
+  async colorsugya(s) {
+    const p = s.page;
+    await p.evaluate(() => { const d = document.querySelector("#outline .ado-diagram"); view.open(d.closest(".ado-node").dataset.id); setPane("page"); });
+    await L.sleep(1500);
+    await p.evaluate(() => document.querySelector("#outline .ado-diagram").scrollIntoView({ block: "start" }));
+    await L.sleep(800);
+    await p.evaluate(() => document.querySelector("#outline .ado-diagram .ado-dall").click());
+    await L.sleep(2500);
+    await shot(s, "colorsugya", "#outline .ado-diagram .ado-dall");
+  },
+  // the Print or export window
+  async print(s) {
+    const p = s.page;
+    await tap(p, "#printBtn"); await L.sleep(1200);
+    await shot(s, "print", "#prDlg");
+  },
+  // Build the sugya: the game, a couple of pieces placed
+  async buildsugya(s) {
+    const p = s.page;
+    await tap(p, "#refMenuBtn"); await L.sleep(400); await tap(p, '#refMenu [data-r="games"]'); await L.sleep(1000);
+    await tap(p, '#pgames [data-g="dg"]'); await L.sleep(2500);
+    await shot(s, "buildsugya", "#pwin");
+  },
   // Settings → Text → Links in the text: sages, measures and terms linked in the Gemara
   async textlinks(s) {
     const p = s.page;

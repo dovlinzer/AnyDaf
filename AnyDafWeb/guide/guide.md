@@ -4,13 +4,16 @@
 
 @group Start here: getting-started, things-you-might-miss
 @group Studying the daf: outline-charts-and-illustrations, sugya-diagrams, arranging-the-page, key-terms-sages-and-measures, the-text-side, dictionaries-and-cross-references
-@group More: shiur-and-resources, quizzes-games, settings, hebrew-phones-and-shortcuts
+@group More: shiur-and-resources, quizzes-games, printing-and-exporting, settings, hebrew-phones-and-shortcuts
 @howto Look up a word -> dictionaries-and-cross-references--word-lookup
 @howto Listen to the shiur -> shiur-and-resources--listening-to-the-shiur
 @howto Put the daf in the middle -> arranging-the-page--the-daf-at-the-center
 @howto See where a line is cited -> dictionaries-and-cross-references--margin-sources
 @howto See just the charts and pictures -> arranging-the-page--choosing-your-tools
 @howto Find out who a sage was -> key-terms-sages-and-measures--sages
+@howto See a sugya's structure on the daf -> sugya-diagrams--color-the-sugya
+@howto Print or export the daf -> printing-and-exporting--the-print-button
+@howto See a line in English on the daf -> the-text-side--english-on-the-daf
 
 ## Getting started
 
@@ -77,18 +80,30 @@ The outline, the charts, the illustrations and the sugya diagrams are four separ
 
 ## Sugya diagrams
 
-> How a sugya diagram shows the shape of a sugya, and clicking a box to find its line.
+> How a sugya diagram shows the shape of a sugya, and how it finds its words in the Gemara.
 @walk diagrams
 
 A sugya diagram lays out the shape of one sugya: what is asked, the answers and attempts, the challenges and defenses, and how each line of argument ends. It sits in the outline at the section where its sugya begins. [[show:diagram]]
 
-**Shapes.** Each sugya gets the shape that fits it: a question and the answers tried, one source read several ways, two positions each tested by challenges, several sources for one rule, or two sources that contradict.
+**Shapes.** Each sugya gets the shape that fits it: a question and the answers tried, one source read several ways, one or more positions each tested by challenges, several sources for one rule, or two sources that contradict.
 
-**Colors.** A box's color says what it does: a question, an answer, a challenge (red) and its defense (green), a proof and its deflection. A position takes the color of who holds it (purple for a tanna, amber for an amora). A box from a source names it in its label ("Challenge · Mishnah").
+**Reading a column.** Read each column from the top down. Every reply sits indented under the box it answers, joined to it by a line in the reply's color, so you can follow a challenge to its answer and the answer to the next challenge.
+
+**Colors.** A box's color says what it does: a question, a challenge (red) and the answer or defense that meets it (green), a proof brought in support (olive, with a wide edge) and the deflection that turns it aside (brick red). Teal marks an assumption the Gemara starts from and the new understanding it moves to when the assumption falls. A position takes the color of who holds it (purple for a tanna, amber for an amora). A box from a source names it in its label ("Challenge · Mishnah"). In a column, green and olive are always for the position at its head, red and brick against it.
 
 **How it ends.** Each line of argument ends with how it came out: a ✓ for what stands, *Refuted* for what falls. The halakha, where the sugya rules, is a navy pill below.
 
-**From a box to the Gemara.** Click a box and the line it comes from is marked in the box's color on the daf page, in the Gemara and in the shiur, and each one scrolls there. The outline and the audio stay where they are. A box from a sugya that runs on into the next daf opens that daf at its line. [[show:diagramline|Show me]]
+**From a box to the Gemara.** Click a box and its words are marked in the box's color on the daf page, in the Gemara and in the shiur, and each one scrolls there. A box marks just its own step, not the whole line, so you can see exactly where the question ends and the answer begins. The outline and the audio stay where they are. A box from a sugya that runs on into the next daf opens that daf at its line. [[show:diagramline|Show me]]
+
+**Color the sugya.** *Color the sugya*, in the diagram's header, marks every box's words at once, each in its box's color, on the daf page, in the Gemara and in the shiur. The whole sugya shows up as one map on the page: the question, the challenges in red, the answers in green. Words that belong to two boxes are striped in both colors. Click it again to clear. [[show:colorsugya|Show me]]
+
+![Color the sugya: every step of the diagram marked in its color on the daf page](img/colorsugya.png)
+
+**Sources.** A *Source* chip in a box points to the passage it draws on (a Mishnah, a baraita, an earlier line of Gemara). Click it to mark those lines in gray, without moving the outline or the audio.
+
+**Wide diagrams.** A diagram with many columns keeps them side by side and scrolls sideways; the arrows in its header step a column at a time. Settings → Study tools → *Stack diagram columns on narrow screens* stacks them instead.
+
+**Practice.** *Build the sugya*, in Quizzes & Games, gives you the diagram and the Gemara cut into pieces: drag each piece into its box. See Quizzes & Games.
 
 ![A diagram of a sugya: a box clicked, and its line marked on the daf beside it](img/diagram.png)
 
@@ -225,7 +240,7 @@ Any source opens in a window with its full chapter, the cited passage marked. A 
 
 ## Quizzes & Games
 
-> Five ways to review the daf.
+> Six ways to review the daf.
 
 **Quizzes & Games** (in the book button's menu on the bar) reviews the daf you are on. Each game ends with links back to the outline sections it drew from. [[show:games]]
 
@@ -236,6 +251,11 @@ Any source opens in a window with its full chapter, the cited passage marked. A 
 | Term match | Flip two cards at a time to pair a key term with its meaning |
 | Kosher or pasul | Swipe right or left (or tap) to rule on each case |
 | Who said it | Match each sage or school to the position they hold |
+| Build the sugya | Drag each piece of the Gemara into its box in a sugya diagram. *Boxes filled in* shows every box's text; *Some boxes blank* hides about half, which fill in as you place their pieces. A piece that belongs to two boxes shows *+1 more box* until it is in both |
+
+[[show:buildsugya|Try Build the sugya]]
+
+![Build the sugya: the diagram beside the Gemara, cut into pieces](img/buildsugya.png)
 
 ![The Quizzes & Games window](img/games.png)
 
@@ -260,6 +280,21 @@ Any source opens in a window with its full chapter, the cited passage marked. A 
 **Resources** (in the book button's menu) lists what the YCT Torah Library has on this daf: articles, teshuvot from psak.yctorah.org, and audio shiurim and podcasts. Items are grouped as on this daf, within two dafim, or elsewhere in the tractate, and open on the library's site. [[show:resources]]
 
 ![Resources from the YCT Torah Library](img/resources.png)
+
+## Printing and exporting
+
+> Take the outline, the visuals or the Gemara with you: PDF, Word or PowerPoint.
+@walk print
+
+**The print button** on the bar (the printer) opens *Print or export* for the daf you are on. It needs a daf with an outline. [[show:print|Show me]]
+
+**What to print.** *This amud*, *This daf*, or a run of up to three *Dafim*. Or *One visual*: a single illustration, chart or sugya diagram, as an image (PNG), a PDF, or a drawing (SVG) you can enlarge without blurring.
+
+**What to include.** The outline, charts, illustrations, sugya diagrams, the daf summary, the key terms, the Gemara text and the written shiur, each on or off. The outline prints at the detail level you have chosen in Settings, with or without the shiur insights. Charts, pictures and diagrams can sit in the outline where they belong or all come after it, in the daf's order or grouped by type. Each visual is fitted to its page: shrunk, turned to landscape, or (a long diagram) split between pages. The Gemara, the shiur and the visuals each start a new page.
+
+**Formats.** *PDF* (Letter or A4, portrait or landscape) is ready to print. *Word* gives real headings, bullets and tables you can edit, with the pictures and diagrams as images. *PowerPoint* makes a slide for each chart, picture, diagram and summary; it is offered for the visuals, the summary and the key terms, so to choose it, uncheck the outline, the Gemara text and the written shiur. *Download* makes the file; a window shows while it is prepared.
+
+![The Print or export window](img/print.png)
 
 ## Settings
 
@@ -343,17 +378,20 @@ Add `?lang=he` or `?lang=en` to a link to open it in that language.
 
 > Quick tips.
 
-1. **Click a box in a sugya diagram** to see the line of Gemara it comes from, marked on the daf page and in the text.
-2. **Right-click a word** on the daf page or in the Gemara (or long-press it) to see its meaning, with its whole line in translation.
-3. **Click any line to start the shiur there.** You don't need to scrub through the audio.
-4. **Turn on Links in the text** to tap sages, measures and terms right in the Gemara and on the printed page.
-5. **Section pills move everything at once:** the text, the outline and the audio.
-6. **Fold the whole outline** to see the daf's argument as headings only, then open just the step you need.
-7. **Put the daf at the center** (Settings → Layout → Daf) and open the outline, the visuals and the glossary as windows around it.
-8. **Two panes:** the daf page beside the Gemara, kept on the same line.
-9. **Margin sources open in place.** Read Rambam or the parallel sugya without leaving the daf, and jump to that daf with one click.
-10. **The relationship map re-centers** on whichever sage you click, so you can walk from teacher to student across generations.
-11. **Chart icons have a key** under each chart. Shared outcomes (e.g. ½, ½) show each party's portion.
-12. **Daf links are shareable**, including the outline version (`/M`, `/H`) and language (`?lang=he`).
-13. **The audio keeps going** when you browse another daf, and offers to bring you back.
-14. **Keyboard ← →** steps through the dafim.
+1. **Click a box in a sugya diagram** to see the words of Gemara it comes from, marked on the daf page and in the text.
+2. **Color the sugya** marks the whole sugya on the daf at once, every step in its box's color.
+3. **Double-click a line of the daf page** to turn it over and read it in English.
+4. **Print or export** an outline, a chart or a sugya diagram as a PDF, a Word file or slides.
+5. **Right-click a word** on the daf page or in the Gemara (or long-press it) to see its meaning, with its whole line in translation.
+6. **Click any line to start the shiur there.** You don't need to scrub through the audio.
+7. **Turn on Links in the text** to tap sages, measures and terms right in the Gemara and on the printed page.
+8. **Section pills move everything at once:** the text, the outline and the audio.
+9. **Fold the whole outline** to see the daf's argument as headings only, then open just the step you need.
+10. **Put the daf at the center** (Settings → Layout → Daf) and open the outline, the visuals and the glossary as windows around it.
+11. **Two panes:** the daf page beside the Gemara, kept on the same line.
+12. **Margin sources open in place.** Read Rambam or the parallel sugya without leaving the daf, and jump to that daf with one click.
+13. **The relationship map re-centers** on whichever sage you click, so you can walk from teacher to student across generations.
+14. **Chart icons have a key** under each chart. Shared outcomes (e.g. ½, ½) show each party's portion.
+15. **Daf links are shareable**, including the outline version (`/M`, `/H`) and language (`?lang=he`).
+16. **The audio keeps going** when you browse another daf, and offers to bring you back.
+17. **Keyboard ← →** steps through the dafim.

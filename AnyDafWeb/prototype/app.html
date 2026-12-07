@@ -198,6 +198,7 @@ body.xr-dots .xtick:hover,.xtick.open{background:var(--grey-soft)}
 .item.xflash,.quote.xflash{background:var(--range)}
 /* the source window (as on the YCT Torah Library site) */
 .xsrc.tourshow{position:fixed;inset:10vh 0 auto;margin:0 auto;z-index:2147483400}
+#prDlg.tourshow{position:fixed;inset:6vh 0 auto;margin:0 auto;z-index:2147483400;max-height:70vh;overflow:auto}
 .xsrc{width:min(640px,calc(100vw - 2rem));max-height:min(78vh,720px);padding:0;border:0;border-radius:12px;box-shadow:var(--shadow);color:var(--ink);background:var(--panel);overflow:hidden;display:none;flex-direction:column}
 .xsrc[open]{display:flex}
 .xsrc::backdrop{background:rgba(10,12,40,.45)}
@@ -4086,11 +4087,12 @@ $('helpGrip').addEventListener('pointerdown',e=>{e.preventDefault();const mv=ev=
 // The guide, one chapter at a time (author, 2026-12-02: a flat document read as "read all of this").
 // Front page: "How do I…?" questions, the chapters in groups, the tour and the walkthroughs. A chapter lists its
 // parts at the top and ends with its walkthrough and the chapters either side. Search lists the parts that match.
-const WALK_INFO={diagrams:{t:'Sugya diagrams',x:'How a diagram shows a sugya’s shape, and finding a box’s line'},
+const WALK_INFO={diagrams:{t:'Sugya diagrams',x:'Reading a diagram, finding a box’s words, and coloring the whole sugya'},
  layouts:{t:'Layouts and windows',x:'Tools on and off, the visuals panel, the daf at the center'},
  links:{t:'Terms, sages and measures',x:'The links in the outline and in the Gemara'},
  gemara:{t:'Word lookup and margin sources',x:'Looking up a word, and the sources beside each line'},
  listen:{t:'Listening',x:'The shiur, with the text following along'},
+ print:{t:'Printing and exporting',x:'PDF, Word and PowerPoint, or one chart or diagram'},
  settings:{t:'Settings',x:'Every setting, tab by tab'}};
 const HB=$('helpBody'),META=JSON.parse($('helpMeta').textContent),CH=[...HB.querySelectorAll('.hsec')],home=$('helpHome'),res=$('helpResults');
 const chapName=s=>s.querySelector('h2').textContent;
@@ -4141,6 +4143,10 @@ res.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.s
 if(!RTL&&prefs.helpOpen)setHelp(true);
 // ---- the ? button opens a menu: the guide, the tour, the walkthroughs, What's new ----
 const WHATSNEW=[
+ {id:'colorsugya',d:'December 2026',t:'Color the sugya',x:'Sugya diagrams now mark each box’s own words on the daf and in the Gemara, and “Color the sugya” colors the whole sugya at once, every step in its box’s color.',walk:'diagrams'},
+ {id:'buildsugya',d:'December 2026',t:'Build the sugya',x:'A new game in Quizzes & Games: drag each piece of the Gemara into its box in the sugya diagram.'},
+ {id:'print',d:'December 2026',t:'Print and export',x:'The printer on the bar makes a PDF, a Word file or PowerPoint slides of the outline, its visuals, the Gemara and the shiur, or downloads a single chart or diagram.',walk:'print'},
+ {id:'flip',d:'December 2026',t:'English on the daf',x:'Double-click a line of the daf page and it turns over to show its Hebrew with its English.'},
  {id:'bookmenu',d:'December 2026',t:'One button for the reference tools',x:'The book button on the bar now opens Quizzes & Games, Key terms, Sages, Measures and Resources. On a phone, Study / Daf / Gemara / Shiur sits at the top of the panel with the masechet, daf and amud pickers.'},
  {id:'diagrams',d:'December 2026',t:'Sugya diagrams',x:'The shape of each sugya at a glance: positions, challenges and defenses, and how it ends. Click a box to see its line in the Gemara.',walk:'diagrams'},
  {id:'layouts',d:'December 2026',t:'New ways to arrange the page',x:'Put the daf at the center with the study tools as windows, or the visuals in a panel of their own.',walk:'layouts'},
@@ -4151,7 +4157,7 @@ const seenNew=k=>!!((prefs.newSeen||{})[k]||(prefs.walked||{})[k]);
 const M=$('helpMenu');
 function updNew(){B.classList.toggle('hasnew',!RTL&&WHATSNEW.some(n=>!(prefs.newSeen||{})[n.id]));
  // "New" beside a feature until the reader has opened What's new or walked through it
- [['diagrams','#tools [data-tool="diagrams"]'],['layouts','#stabs [data-st="layout"]'],['links','#textLinksTog']].forEach(([k,sel])=>{
+ [['colorsugya','#tools [data-tool="diagrams"]'],['layouts','#stabs [data-st="layout"]'],['links','#textLinksTog']].forEach(([k,sel])=>{
   let el=document.querySelector(sel);if(!el)return;if(el.tagName==='INPUT')el=el.closest('label');
   const tag=el.querySelector('.newtag');if(seenNew(k)||RTL){tag&&tag.remove()}else if(!tag)el.insertAdjacentHTML('beforeend','<i class="newtag">New</i>')})}
 const walkBtns=()=>Object.entries(WALK_INFO).map(([k,w])=>`<button type="button" role="menuitem" data-walk="${k}"><b>${esc(w.t)}</b></button>`).join('');
@@ -4237,6 +4243,11 @@ const HELP_SHOW={
  diagram:async()=>{const d=await inOutline('.ado-diagram');if(!d)return ring('#tools','No sugya diagrams on this daf yet');ring(d,'A sugya diagram')},
  diagramline:async()=>{const b=await dgBox();if(!b)return ring('#tools','No sugya diagrams on this daf yet');await ring(b,'Click a box…');b.click();
   await sleep(1200);const m=document.querySelector('#pageLay .dhlp')||[...document.querySelectorAll('.dhl')].find(vis);if(m)ring(m,'…and its line is marked')},
+ colorsugya:async()=>{const d=await inOutline('.ado-diagram');if(!d)return ring('#tools','No sugya diagrams on this daf yet');needText();if(mode!=='page')setPane('page');await sleep(500);
+  const b=d.querySelector('.ado-dall');d.scrollIntoView({block:'start',behavior:'smooth'});await sleep(500);await ring(b,'Color the sugya…');if(b.getAttribute('aria-pressed')!=='true')b.click()},
+ print:()=>{const b=$('printBtn');ring(b,'Print or export');setTimeout(()=>b.click(),1200)},
+ buildsugya:async()=>{const b=$('practiceBtn');if(b.hidden)return ring('#refMenuBtn','No games for this daf yet');if($('pwin').hidden)b.click();
+  const g=await until(()=>document.querySelector('#pwin .adg-game[data-g="dg"]'),3000);if(g)ring(g,'Build the sugya');else ring('#pwin','No sugya diagrams on this daf yet')},
  textlayout:async()=>{setMore(false);setView('text');await sleep(500);ring('#frail','Open the study tools from here')},
  textlinks:async()=>{if(!prefs.textLinks){setMore(true);setSTab('text');return ring($('textLinksTog').closest('label'),'Turn this on')}
   needText();if(mode!=='text')setPane('text');const a=await until(()=>[...document.querySelectorAll('#text .ado-sage,#text .mu,#text .ado-term')].find(vis));
@@ -4268,6 +4279,8 @@ const TOUR=[
  {t:'Sugya diagrams',x:'A sugya diagram shows the shape of a sugya: the question, the answers tried, the challenges and defenses, and how each one ends. Each box is colored by what it does.',el:()=>inOutline('.ado-diagram')},
  {t:'From a box to the Gemara',x:'Click a box and the line it comes from is marked, in the box’s color, on the daf page and in the text. The outline and the audio stay where they are.',
   el:async()=>{const b=await dgBox();if(!b)return null;b.click();await sleep(400);return b},leave:()=>{if(typeof markDiagramLine==='function')markDiagramLine(null);if(typeof dgMark==='function')dgMark(null)}},
+ {t:'Color the sugya',x:'This button marks every box’s words at once, each in its box’s color, so the whole sugya shows on the daf as one map. Click it again to clear.',
+  el:async()=>{const b=await dgAllBtn(true);if(!b)return null;needText();setPane('page');await sleep(700);return b},leave:dgAllOff},
  {t:'Key terms',x:'Underlined terms open their definition. Settings can show every term on the daf, not only the key ones.',el:()=>inOutline('.ado-term')},
  {t:'Sages',x:'A sage’s name opens a card on who they were, when and where they lived, and their teachers and students.',
   el:async()=>{const t=await inOutline('.ado-sage');if(!t)return null;t.click();return shown('#swin')},leave:()=>{$('swin').hidden=true}},
@@ -4293,6 +4306,8 @@ const TOUR=[
    const d=await shown('dialog.xsrc[open]');if(d){d.close();d.classList.add('tourshow');d.show()}   // not modal, so the tour card stays on top and usable
    return d},leave:()=>{if(xrDlg){xrDlg.classList.remove('tourshow');if(xrDlg.open)xrDlg.close()}}},
  {t:'Listen',x:'Play the shiur. The text follows the audio as it is read.',el:()=>{const b=$('aListen');return b&&!b.hidden&&vis(b)?b:null}},
+ {t:'Print or export',x:'The printer makes a PDF, a Word file or PowerPoint slides of the outline, its charts, illustrations and sugya diagrams, the Gemara and the shiur, or downloads a single chart or diagram.',
+  el:()=>{const b=$('printBtn');return b&&vis(b)?b:null}},
  {t:'The book button',x:'One button for the reference tools: Quizzes & Games, Key terms (the daf’s glossary), Sages, Measures and Resources. The next steps open each one.',
   el:async()=>{await sleep(80);if($('refMenu').hidden)$('refMenuBtn').click();return shown('#refMenu')},leave:()=>{if(!$('refMenu').hidden)$('refMenuBtn').click()}},
  {t:'Measures',x:'From the book button: weights, measures and money: each one shown against things you know, in U.S. or metric units. Measures named in the outline open it too.',
@@ -4349,6 +4364,12 @@ const lbl=id=>()=>$(id).closest('label');
 async function diagN(n,sel){await stage({layout:'both',tools:{outline:true,diagrams:true}});
  const d=[...document.querySelectorAll('#outline .ado-diagram')][n];if(!d)return null;openTo(d);await sleep(250);
  const el=sel?d.querySelector(sel):d;if(el)el.scrollIntoView({block:'center',behavior:'smooth'});await sleep(450);return el}
+// the first diagram on this daf that has a part (a proof, a source chip …), opened and scrolled to it
+async function diagWith(sel){await stage({layout:'both',tools:{outline:true,diagrams:true}});
+ const ds=[...document.querySelectorAll('#outline .ado-diagram')],i=ds.findIndex(d=>d.querySelector(sel));return i<0?null:diagN(i,sel)}
+// "Color the sugya" on the first diagram, on (or just shown)
+async function dgAllBtn(on){const b=await diagN(0,'.ado-dall');if(!b)return null;if(on&&b.getAttribute('aria-pressed')!=='true')b.click();return b}
+function dgAllOff(){if(typeof dgAll!=='undefined'&&dgAll){dgAll=null;paintSugya()}}
 // a box's line marked in a pane: click the box with that pane showing
 async function dgClick(pane){const b=await diagN(0,'.ado-dbox[data-line]');if(!b)return null;await stage({pane});dgMark(null);b.click();await sleep(1100);return b}
 // a word's window, opened from the Gemara text and left non-modal so the card stays usable
@@ -4359,6 +4380,12 @@ const firstIn=(sel,root=document)=>[...root.querySelectorAll(sel)].find(vis);
 // a line of the daf page turned over to its English (the flip card), for the tour, a walkthrough and Show me
 async function flipDemo(){await stage({pane:'page'});await sleep(600);const L=layOf(amudShown);if(!L||!D)return null;
  const l=(D.items||[]).map(x=>x.l).find(k=>L.g[k]&&L.g[k].length);if(!l)return null;flipClose();flipOpen(l);await sleep(1100);return document.querySelector('.flipcard.open')||document.querySelector('.flipcard')}
+// the print window, opened non-modal so the walkthrough card stays usable
+async function prOpen(what){if($('prDlg').open&&!$('prDlg').classList.contains('tourshow'))$('prDlg').close();
+ if(!$('prDlg').open){$('printBtn').click();await sleep(150);const d=$('prDlg');if(d.open){d.close();d.classList.add('tourshow');d.show()}}
+ const d=$('prDlg');if(!d.open)return null;if(what){const r=d.querySelector(`[name="prWhat"][value="${what}"]`);if(r&&!r.disabled){r.checked=true;r.dispatchEvent(new Event('change'))}}return d}
+function prClose(){const d=$('prDlg');d.querySelector('[name="prWhat"][value="daf"]').checked=true;d.querySelector('[name="prWhat"][value="daf"]').dispatchEvent(new Event('change'));
+ if(d.open)d.close();d.classList.remove('tourshow')}
 async function linksOn(){if(!prefs.textLinks){prefs.textLinks=true;$('textLinksTog').checked=true;renderDaf(D);await sleep(900)}}
 
 const WALKS={
@@ -4367,17 +4394,27 @@ const WALKS={
   {t:'A sugya diagram',x:'Each sugya diagram is numbered and sits in the outline at the section where its sugya begins. Its title is the question the sugya asks.',el:()=>diagN(0)},
   {t:'The context',x:'The tinted band at the top sets the scene: the case, and the earlier ruling or dispute the sugya builds on.',el:()=>diagN(0,'.ado-dk-context')},
   {t:'Positions',x:'Here the Gemara weighs two positions side by side. A position takes the color of who holds it: purple for a tanna, amber for an amora.',el:()=>diagN(0,'.ado-dk-position')},
-  {t:'Challenges and defenses',x:'Under each position, what is raised against it (red) and the answer that defends it (green). Read each column down: green is always for its position, red against it.',el:()=>diagN(0,'.ado-dk-challenge')},
+  {t:'Challenges and defenses',x:'Under each position, what is raised against it (red) and the answer that defends it (green). Each reply is indented under the box it answers, joined by a line in its own color. Read each column down: green is always for its position, red against it.',el:()=>diagN(0,'.ado-dk-challenge')},
+  {t:'Proofs and deflections',x:'A source brought in support is a proof (olive, with a wide edge); the answer that turns it aside is a deflection (brick red). Its label names the source: “Proof · Mishnah”.',el:()=>diagWith('.ado-dk-proof')},
   {t:'How it ends',x:'Each column ends with how it came out: Stands, or a red Refuted. Where the sugya rules, the halakha appears below the diagram in a navy pill.',el:()=>diagN(0,'.ado-dend')},
   {t:'The key point',x:'Under the diagram, the one idea the sugya turns on.',el:()=>diagN(0,'.ado-dkey')},
-  {t:'Click a box',x:'Every box comes from a line of the Gemara. Click one and that line is found for you.',el:()=>dgClick('page')},
-  {t:'On the daf',x:'The line is outlined on the printed page, in the box’s color, and the page scrolls to it. The outline and the audio stay where they were.',
-   el:async()=>{await dgClick('page');return document.querySelector('#pageLay .dhlp')||firstIn('#pageLay rect.dhl')}},
-  {t:'In the Gemara text',x:'The same click marks the line in the Gemara text and the written shiur, whichever is showing.',el:async()=>{await dgClick('text');return firstIn('#text .item.dhl')}},
+  {t:'Click a box',x:'Every box comes from the Gemara. Click one and its words are found for you.',el:()=>dgClick('page')},
+  {t:'On the daf',x:'The box’s own words are marked on the printed page, in the box’s color, and the page scrolls to them: just that step, not the whole line. The outline and the audio stay where they were.',
+   el:async()=>{await dgClick('page');return firstIn('#pageLay .dhlw')||document.querySelector('#pageLay .dhlp')||firstIn('#pageLay rect.dhl')}},
+  {t:'In the Gemara text',x:'The same click marks the words in the Gemara text and the written shiur, whichever is showing.',el:async()=>{await dgClick('text');return firstIn('#text .item.dhl')||firstIn('#text .item')}},
+  {t:'Color the sugya',x:'This button, in the diagram’s header, marks every box’s words at once, each in its box’s color.',el:()=>dgAllBtn(false),leave:dgAllOff},
+  {t:'The sugya on the daf',x:'Now the whole sugya shows on the printed page as one map: the question, the challenges in red, the answers in green. Words two boxes share are striped in both colors.',
+   el:async()=>{const b=await dgAllBtn(true);if(!b)return null;await stage({pane:'page'});await sleep(900);return $('gem')},leave:dgAllOff},
+  {t:'And in the Gemara',x:'The same colors run through the Gemara text and the shiur. Click the button again to clear them.',
+   el:async()=>{const b=await dgAllBtn(true);if(!b)return null;await stage({pane:'text'});await sleep(900);return $('gem')},leave:dgAllOff},
+  {t:'Sources',x:'A Source chip in a box points to the passage it draws on, a Mishnah, a baraita or an earlier line. Click it to mark those lines in gray.',el:()=>diagWith('.ado-dsee')},
   {t:'Other shapes',x:'Not every sugya is two positions. This one asks a question and tries answers in turn; each answer is challenged, and you see which one holds.',el:()=>diagN(1,'.ado-dk-question')},
   {t:'When the Gemara changes its mind',x:'Teal boxes mark an assumption the Gemara starts from, and the new understanding it moves to once that assumption falls.',el:async()=>(await diagN(2,'.ado-dk-shift'))||diagN(2,'.ado-dk-assumption')},
   {t:'Sugya diagrams on their own',x:'Turn the outline off and the sugya diagrams (with the charts and illustrations) show on their own, each under its section’s heading. A click moves the text there.',
    el:async()=>{await stage({layout:'both',tools:{outline:false,diagrams:true}});return firstIn('#vis .ado-diagram')||$('vis')}},
+  {t:'Build the sugya',x:'In Quizzes & Games, Build the sugya cuts the Gemara into pieces: drag each one into its box in the diagram. “Some boxes blank” makes it harder.',
+   el:async()=>{await stage({layout:'both',tools:{outline:true}});const b=$('practiceBtn');if(b.hidden)return null;if($('pwin').hidden)b.click();return until(()=>document.querySelector('#pwin .adg-game[data-g="dg"]'),3000)},
+   leave:()=>{if(!$('pwin').hidden)$('pwinClose').click()}},
   {t:'The Sugya diagrams switch',x:'This switch turns sugya diagrams on or off wherever they appear. That’s sugya diagrams!',el:async()=>{await stage({layout:'both',tools:{outline:true}});return $('tools').querySelector('[data-tool="diagrams"]')}},
  ],{name:'Sugya diagrams'}),
 
@@ -4467,6 +4504,21 @@ const WALKS={
    el:async()=>{if($('abar').hidden)$('aListen').click();await sleep(200);return $('abar')}},
  ],{name:'Listening',end:()=>{if(!$('abar').hidden)$('aClose').click()}}),
 
+ print:Object.assign([
+  {t:'Printing and exporting',x:'Take the daf with you: the outline, its charts, illustrations and sugya diagrams, the Gemara and the shiur, as a PDF, a Word file or PowerPoint slides.',el:()=>null},
+  {t:'The print button',x:'The printer on the bar opens Print or export for the daf you are on.',el:()=>{const b=$('printBtn');return b&&vis(b)?b:null}},
+  {t:'What to print',x:'This amud, this daf, or a run of up to three dafim.',el:()=>prOpen('daf'),leave:prClose},
+  {t:'What to include',x:'Outline, charts, illustrations, sugya diagrams, the daf summary, key terms, the Gemara text and the written shiur, each on or off. The outline prints at the detail level you chose in Settings.',
+   el:async()=>{const d=await prOpen('daf');return d&&d.querySelector('[data-inc="outline"]').closest('.prchk')},leave:prClose},
+  {t:'Where the visuals go',x:'Charts, pictures and diagrams in the outline where they belong, or all after it, in the daf’s order or grouped by type. Each one is fitted to its page.',
+   el:async()=>{const d=await prOpen('daf');return d&&$('prVis')},leave:prClose},
+  {t:'Format',x:'PDF to print, on Letter or A4, portrait or landscape. Word, with real headings, bullets and tables to edit. PowerPoint, a slide for each chart, picture, diagram and summary.',
+   el:async()=>{const d=await prOpen('daf');return d&&$('prFmt')},leave:prClose},
+  {t:'One visual',x:'Or just one illustration, chart or sugya diagram: as an image for a worksheet or slide, a PDF, or the drawing itself (SVG) to edit.',
+   el:async()=>{const d=await prOpen('one');const r=$('prOneRow');return r&&!r.hidden&&vis(r)?r:null},leave:prClose},
+  {t:'Download',x:'Download makes the file; a window shows while it is prepared. That’s printing and exporting!',el:async()=>{const d=await prOpen('daf');return d&&$('prGo')},leave:prClose},
+ ],{name:'Printing and exporting',end:()=>prClose()}),
+
  settings:Object.assign([
   {t:'Settings',x:'The gear opens Settings. Its choices are in five tabs, each with a line saying what it does, and every choice is remembered in this browser. Here is each one.',el:async()=>{setMore(true);await sleep(200);return $('more')}},
   {t:'What the page shows',x:'Daf: the daf or text in the center, with the study tools as windows. Outlines and Visuals: the study tools alone. Both: the study tools beside the text.',el:inSet('layout','#showSeg')},
@@ -4475,6 +4527,7 @@ const WALKS={
   {t:'Detail level',x:'Headlines, Standard or Detailed: how much of each section shows. Shiur insights adds the points drawn from the shiur, marked as such.',el:inSet('outline',()=>$('levels').closest('.grp'))},
   {t:'Folding',x:'Collapsible outline gives each heading an arrow that opens its section; off shows the whole outline with an At a glance list. Start with sections open opens every daf unfolded.',el:inSet('outline',()=>$('optCollapse').closest('.grp'))},
   {t:'Terms',x:'Key terms links only the few the sugya turns on; All terms adds the rest. The list option shows the terms at the top of the outline.',el:inSet('outline',()=>$('termSeg').closest('.grp'))},
+  {t:'Wide sugya diagrams',x:'A diagram with many columns scrolls sideways on a narrow screen; this stacks its columns instead.',el:inSet('outline',lbl('dgStackTog'))},
   {t:'Icons in charts',x:'An icon for each outcome in a chart (permitted, forbidden, pays, divides…). The words show either way.',el:inSet('outline',lbl('optBadges'))},
   {t:'Follow the outline',x:'The text moves to each section as you read the outline. Turn it off to keep the text where you leave it.',el:inSet('text',lbl('syncTog'))},
   {t:'Links in the text',x:'Sages, measures and key terms linked in the Gemara, the shiur and on the daf page.',el:inSet('text',lbl('textLinksTog'))},
@@ -4505,7 +4558,7 @@ async function tourGo(i,dir=1){const tok=++tourTok;tourGoing=i;const pv=T[tourAt
   <div class="tnav"><span class="n">${tourAt+1} of ${shown}</span>${tourAt>0?'<button data-t="back">Back</button>':''}<button class="next" data-t="next">${tourAt===T.length-1?'Done':'Next'}</button></div>`;
  tourCard.querySelector('.next').focus({preventScroll:true})}
 async function tourStart(name){tourEnd();setHelp(false);setMenu(false);setMore(false);T=typeof name==='string'&&WALKS[name]||TOUR;tourThisLoad=true;document.querySelectorAll('.touroffer').forEach(o=>o.remove());
- if(T!==TOUR){prefs.walked={...(prefs.walked||{}),[name]:1};savePrefs();updNew()}
+ if(T!==TOUR){prefs.walked={...(prefs.walked||{}),[name]:1,...(name==='diagrams'?{colorsugya:1}:{})};savePrefs();updNew()}
  // the tour needs a daf with an outline: the example (again if the page's own first load lands after it)
  wtSave();if((prefs.pageZoom??1)>1)wtZoom(1);   // the reader's page comes back when the tour ends; meanwhile the daf at Fit
  for(let k=0;k<4&&!(D&&D.outline&&secs.length);k++){goDaf('Bava Metzia',3,'Example');await until(()=>D&&D.outline&&secs.length,4000);await sleep(700)}
