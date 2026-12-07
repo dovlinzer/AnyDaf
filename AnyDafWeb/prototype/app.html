@@ -40,6 +40,7 @@ __SAGES_CSS__
 .mu:hover,.mu:focus-visible{border-bottom-style:solid}
 #pwin{width:min(640px,calc(100vw - 32px));height:min(640px,calc(100% - 120px));inset-inline-end:72px;top:96px}
 #pwin .adg{flex:1}
+#pwin.pwide{width:min(1280px,calc(100vw - 32px));height:calc(100% - 110px);inset-inline-end:16px;top:86px}
 .bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--panel)}
 .bar h1{font:600 1.25rem/1.2 var(--serif);margin:0;margin-inline-end:8px;white-space:nowrap}
 .bar h1.brand{display:flex;align-items:center;gap:10px;margin-inline-end:4px}
@@ -1387,7 +1388,7 @@ function renderDaf(d){
   return d.quiz.map(x=>{const p=at(x.line);let best=null;
    if(p!=null)view.sections.forEach(s=>{const a=at(s.from),b=at(s.to);if(a!=null&&b!=null&&a<=p&&p<=b&&(!best||b-a<=best.b-best.a))best={id:s.id,a,b,t:s.title}});
    return {...x,id:best&&best.id,crumb:best&&String(best.t||'').replace(/\*+/g,'')}})}
- if(d.outline&&!d.outline.visOnly){games=AnyDafGames.mount($('pgames'),{outline:d.outline,keyTerms:terms.filter(t=>!t.from&&!t.more),sages:d.sages,title:dispTitle(d),quiz:quizFor(d)},{lang:he?'he':'en',onReview:id=>{if(narrow.matches){setPractice(false);setView('outline')}setCurrent(id,true)},onDaf:quizToDaf});
+ if(d.outline&&!d.outline.visOnly){games=AnyDafGames.mount($('pgames'),{outline:d.outline,keyTerms:terms.filter(t=>!t.from&&!t.more),sages:d.sages,title:dispTitle(d),quiz:quizFor(d),items:d.items},{lang:he?'he':'en',onWide:pwinWide,onReview:id=>{if(narrow.matches){setPractice(false);setView('outline')}setCurrent(id,true)},onDaf:quizToDaf});
   $('pwinTitle').textContent=he?'חידונים ומשחקים':'Quizzes & Games'}
  $('practiceBtn').hidden=!(games&&games.hasGames);if($('practiceBtn').hidden){$('pwin').hidden=true}
  countResources();if(!$('rwin').hidden)showResources();
@@ -2872,6 +2873,10 @@ $('sideBtn').onclick=()=>{setSide(!$('main').classList.contains('textleft'));app
 
 // ---------- practice (games) pop-out ----------
 let games=null;
+// "Build the sugya" needs room for the diagram beside the Gemara: the window widens while it runs and goes back after
+function pwinWide(on){const w=$('pwin');if(!w)return;if(on===w.classList.contains('pwide'))return;w.classList.toggle('pwide',on);
+ if(on){w._was=[w.style.width,w.style.height,w.style.left,w.style.top,w.style.right];w.style.width=w.style.height=w.style.left=w.style.top=w.style.right=''}
+ else if(w._was){[w.style.width,w.style.height,w.style.left,w.style.top,w.style.right]=w._was;w._was=null}}
 function setPractice(open){$('pwin').hidden=!open;$('practiceBtn').setAttribute('aria-pressed',String(open));if(open)front($('pwin'),true)}
 $('practiceBtn').onclick=()=>setPractice($('pwin').hidden);
 $('pwinClose').onclick=()=>setPractice(false);
@@ -3336,14 +3341,14 @@ addEventListener('resize',()=>{clearTimeout(dgSc);dgSc=setTimeout(dgCheckAll,200
 document.addEventListener('click',e=>{const a=e.target.closest('.ado-dscr button');if(a){e.stopImmediatePropagation();e.preventDefault();
   const f=a.closest('.ado-diagram'),b=f.querySelector('.ado-dbody'),c=f.querySelector('.ado-dcols>.ado-dcol'),w=(c?c.getBoundingClientRect().width:200)+14;
   b.scrollBy({left:(RTL?-1:1)*(+a.dataset.dir)*w,behavior:'smooth'});return}
- const c=e.target.closest('.ado-dsee');if(!c||!D)return;e.stopImmediatePropagation();e.preventDefault();
+ const c=e.target.closest('.ado-dsee');if(!c||!D||c.closest('.adg'))return;e.stopImmediatePropagation();e.preventDefault();
  const o0=D.order[c.dataset.from],o1=D.order[c.dataset.to]??o0;if(o0==null)return;
  markDiagramLine(null);dgMark(null);document.documentElement.style.setProperty('--dhl','#6B7280');
  itemOrd.forEach((o,i)=>{if(o>=o0&&o<=o1)itemEls[i].classList.add('dhl')});
  quoteEls.forEach(q=>{const o=+q.dataset.o;if(o>=o0&&o<=o1)q.classList.add('dhl')});
  const scan=()=>$('pageLay').querySelectorAll('rect.g').forEach(r=>{const o=D.order[r.dataset.l];if(o>=o0&&o<=o1)r.classList.add('dhl')});
  textHold=Date.now()+2500;outHold=Date.now()+2000;visibleModes().forEach(m=>paneToLine(m,c.dataset.from,o0,false));scan();setTimeout(scan,600)},true);
-document.addEventListener('click',e=>{const b=e.target.closest('.ado-diagram .ado-dbox[data-line],.ado-diagram .ado-dout[data-line]');if(!b||!D)return;
+document.addEventListener('click',e=>{const b=e.target.closest('.ado-diagram .ado-dbox[data-line],.ado-diagram .ado-dout[data-line]');if(!b||!D||b.closest('.adg'))return;
  const l=b.dataset.line,o=D.order[l],c=getComputedStyle(b).getPropertyValue('--c').trim(),ph=b.dataset.ph?b.dataset.ph.split('-').map(Number):null;
  // a line on another daf, or on an amud this daf only shows at its edge (its page isn't this daf's): open that daf
  const am=l.split('.')[0],offPage=o!=null&&visibleModes().includes('page')&&!(D.images||{})[am];

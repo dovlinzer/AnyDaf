@@ -413,7 +413,7 @@
       text = text.replace(/\s*\((\d+[ab]\.\d+)(?:\s*[–-]\s*((?:\d+[ab]\.)?\d+))?\)/g, (_, a, z) => {
         sees.push([a, z ? (/[ab]\./.test(z) ? z : a.replace(/\d+$/, z)) : a]); return ""; });
       const see = sees.map(([a, z]) => `<button type="button" class="ado-dsee" data-from="${esc(a)}" data-to="${esc(z)}">${D.source}</button>`).join("");
-      return `<div class="ado-dbox ado-dk-${k}${era}${rej ? " ado-drej" : ""} ${cls}"${b.line ? ` data-line="${esc(b.line)}"` : ""}${b.line && Array.isArray(b.ph) ? ` data-ph="${b.ph.map(Number).join("-")}"` : ""}>${mk}<span class="ado-dkick">${kick}</span>${he}<span class="ado-dtext">${md(text)}</span>${assign}${see}</div>`;
+      return `<div class="ado-dbox ado-dk-${k}${era}${rej ? " ado-drej" : ""} ${cls}"${b._gid != null ? ` data-gid="${b._gid}"` : ""}${b.line ? ` data-line="${esc(b.line)}"` : ""}${b.line && Array.isArray(b.ph) ? ` data-ph="${b.ph.map(Number).join("-")}"` : ""}>${mk}<span class="ado-dkick">${kick}</span>${he}<span class="ado-dtext">${md(text)}</span>${assign}${see}</div>`;
     };
     const lineKind = (b) => { const k = kindOf(b); return (k === "challenge" || k === "refuted" || k === "deflection") ? " ado-dred" : (k === "answer" || k === "defense" || k === "proof" || k === "reasoning") ? " ado-dgreen" : k === "deflection" ? " ado-dred" : k === "rule" ? " ado-druling" : ""; };
     const stub = (next) => `<div class="ado-dstub${next ? lineKind(next) : ""}"></div>`;
@@ -466,7 +466,7 @@
         const sd = d.sides || [];
         body = (sd.length === 2 ? `<div class="ado-dvs">${box(sd[0])}<div class="ado-dvsm" aria-hidden="true"><span class="ado-dvsr"></span><span class="ado-dvsd"></span></div>${box(sd[1])}</div>`
           : cols(sd.map((b) => box(b)), "ado-djoin")) + stub({ kind: "challenge" })
-          + box({ kind: "clash", text: d.clash, line: d.clash_line }) + stub() + cols((d.tries || []).map(tryCol), "ado-dsplit");
+          + box({ kind: "clash", text: d.clash, line: d.clash_line, _gid: d._clashGid }) + stub() + cols((d.tries || []).map(tryCol), "ado-dsplit");
         break;
       case "dispute": {
         const pos = d.positions || [];
@@ -480,7 +480,7 @@
           const rc = !lead ? "" : lead.tone === "ok" || lead.tone === "no" ? lead.tone : `p${lead.pair}`;
           const marked = /<b>/.test(h);
           const body = rc && marked ? h.replace(/<b>/g, `<b class="ado-rul ado-rul-${rc}">`) : rc ? `<span class="ado-rul-${rc}">${h}</span>` : h;
-          return `<div class="ado-dtie"></div><div class="ado-dout"${ln ? ` data-line="${esc(ln)}"` : ""}>${body}</div>`;
+          return `<div class="ado-dtie"></div><div class="ado-dout"${o._gid != null ? ` data-gid="${o._gid}"` : ""}${ln ? ` data-line="${esc(ln)}"` : ""}>${body}</div>`;
         };
         const fill = cases.length ? `<div class="ado-dtie ado-dfill"></div>` : "";
         // narrow screens: each position's outcomes sit under it; wide: in rows across, aligned to the positions

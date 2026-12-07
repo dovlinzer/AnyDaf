@@ -105,3 +105,51 @@
 .adg-quiz .adg-fb{max-width:none;text-align:start;min-height:0;line-height:1.45}
 .adg-quiz .adg-after{display:flex;flex-direction:column;gap:10px}
 .adg-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+/* Build the sugya: the diagram beside the Gemara, cut into pieces */
+.adg{container-type:inline-size}
+.adg-dgtools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 10px}
+.adg-prog{font-size:12.5px;color:var(--muted,#5B6478)}
+.adg-seg{display:inline-flex;border:1px solid var(--line,#DCE0EA);border-radius:999px;overflow:hidden}
+.adg-seg button{font:500 12.5px var(--sans,system-ui);border:0;background:var(--panel,#fff);color:inherit;padding:4px 11px;cursor:pointer}
+.adg-seg button+button{border-inline-start:1px solid var(--line,#DCE0EA)}
+.adg-seg button[aria-pressed="true"]{background:var(--blue,#1B3A8A);color:var(--panel,#fff)}
+.adg-dg{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:14px;align-items:start}
+@container (max-width:760px){.adg-dg{grid-template-columns:1fr}.adg-dgtext{position:static;max-height:none}}
+.adg-dgfig{min-width:0}
+.adg-dgfig .ado-diagram{margin:0}
+.adg-dgfig .ado-dbody{overflow-x:auto}
+.adg-dgtext{position:sticky;top:48px;max-height:calc(100vh - 220px);overflow-y:auto;border:1px solid var(--line,#DCE0EA);border-radius:10px;background:var(--gem-bg,var(--panel,#fff))}
+.adg-dghead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;border-bottom:1px solid var(--line,#DCE0EA);position:sticky;top:0;background:inherit;z-index:1;direction:ltr}
+.adg-dghead b{font:600 13px var(--sans,system-ui);color:var(--muted,#5B6478)}
+.adg .adg-dgtray{display:block;margin:0;padding:8px 10px 12px;border:0;touch-action:pan-y}
+.adg-dgline{margin:0 0 6px;line-height:2.1}
+.adg-dgtray .he{font:1.12rem/1.9 var(--hebrew,"Frank Ruhl Libre",serif)}
+.adg-dgtray .en{font-size:13px;line-height:1.5}
+.adg-dgtray.adg-l1 .adg-dgline{line-height:1.4}
+.adg-dgtray.adg-l1 .adg-piece,.adg-dgtray.adg-l1 .adg-glue{display:block;margin:0 0 5px}
+.adg-dgtray.adg-l1 .en{display:block;direction:ltr;text-align:left;color:var(--muted,#5B6478);margin-top:2px}
+.adg-dgtray.adg-l1 .he{display:block}
+.adg .adg-piece{display:inline;max-width:none;padding:2px 5px;border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone;background:var(--term,#E4EAF8);border:1px solid color-mix(in srgb,var(--blue,#1B3A8A) 30%,transparent);touch-action:pan-y;font-size:inherit}
+.adg-dgtray.adg-l1 .adg-piece{padding:6px 8px}
+.adg .adg-piece:hover{border-color:var(--blue,#1B3A8A)}
+.adg .adg-used{display:inline;padding:2px 5px;border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone;border:1px solid var(--pc,transparent);cursor:default}
+.adg-dgtray.adg-l1 .adg-used{display:block;margin:0 0 5px;padding:6px 8px}
+.adg-glue{color:var(--muted,#5B6478);opacity:.75}
+.adg-badge{font:600 10.5px var(--sans,system-ui);color:var(--blue,#1B3A8A);margin-inline-start:6px;white-space:nowrap;unicode-bidi:isolate}
+.adg-badge:empty{display:none}
+.adg-dgtray.adg-l1 .adg-badge{display:block;margin:3px 0 0;text-align:left}
+.adg-dgtray.adg-l1 .adg-badge:empty{display:none}
+.adg .adg-dslot{cursor:pointer;transition:box-shadow .15s}
+.adg .adg-dslot.over{box-shadow:0 0 0 3px var(--blue,#1B3A8A)}
+.adg .adg-dslot.bad{animation:adg-shake .4s;box-shadow:0 0 0 3px var(--g-no)}
+.adg .adg-dslot.good{box-shadow:0 0 0 2px var(--c)}
+.adg .adg-dslot.adg-pop{animation:adg-pop .5s}
+.adg .adg-dslot.adg-hintbox{animation:adg-pulse .6s 3}
+@keyframes adg-pop{40%{transform:scale(1.04)}}
+@keyframes adg-pulse{50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--blue,#1B3A8A) 55%,transparent)}}
+.adg .adg-dblank .ado-dtext{display:block;min-height:1.6em;border:1.5px dashed color-mix(in srgb,var(--c) 55%,transparent);border-radius:6px;text-align:center;margin-top:3px}
+.adg-dq{font:600 1.1em var(--serif,Georgia,serif);color:color-mix(in srgb,var(--c) 70%,var(--muted,#5B6478))}
+.adg-dland{margin-top:6px;padding-top:5px;border-top:1px dashed color-mix(in srgb,var(--c) 45%,transparent);font:1.02em/1.6 var(--hebrew,"Frank Ruhl Libre",serif);direction:rtl;text-align:right;color:var(--ink,#1A1F2E);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.adg-ghost.adg-piece{max-width:320px;display:block}
+.adg-fold{display:block;width:100%;margin:2px 0 8px;font:500 12px var(--sans,system-ui);color:var(--muted,#5B6478);background:none;border:1px dashed var(--line,#DCE0EA);border-radius:6px;padding:4px 8px;cursor:pointer;text-align:start}
+.adg-fold:hover{color:var(--blue,#1B3A8A);border-color:var(--blue,#1B3A8A)}

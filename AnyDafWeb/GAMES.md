@@ -89,7 +89,23 @@ artifact `room` capability, or Supabase realtime on the Vercel site); a kids' le
 cards and the Headlines view; "find it on the daf" (tap the line on the Vilna page, using the
 live-text layouts).
 
-**Games from the diagrams and illustrations (author, 2026-12-04, not started).** A game or quiz built on the
+**Build the sugya (built 2026-12-07, author's request).** The first diagram game, and a deliberate exception to
+"no shakla ve'tarya games" above: its aim is to reinforce how a sugya breaks down. The sugya diagram is drawn as in
+the outline beside the Gemara (from the first to the last line the diagram names), cut into pieces; the reader
+drags each piece (or taps it, then its box) into its box. A right drop lands there (the piece's Hebrew shown in
+the box) and colors the piece in the box's color; a wrong one shakes, and after three misses with one piece its box
+pulses. Pieces come from the boxes' `line` + `ph` (the flip cards' phrase split): the lines are cut at every
+phrase, and consecutive phrases owned by the same boxes form one piece, so text two boxes share (the same phrase,
+or a whole line and part of it) is one piece that goes into both ("goes in 2 boxes", then "+1 more box"); phrases
+no box owns stay as gray connecting text, and more than two such lines in a row fold behind a button. Levels:
+"Boxes filled in" and "Some boxes blank" (about half the boxes, never the context or a dispute's outcomes, show only
+their kind with a "?" and are revealed when their pieces are in). Language switch א / אA / A for the pieces. The
+practice window widens while this game runs (`onWide` -> `pwinWide` in app.html). Diagrams need 3+ targets. Code:
+`diagramSets()` and `dgGame()` in games.js; the renderer writes `data-gid` on each box (`_gid`, set by the game on
+its copy). App.html's diagram click handlers ignore clicks inside `.adg`. Not yet: dafim with diagrams but no
+outline (BM 21–22, BK 10, 27) don't mount the games.
+
+**Games from the diagrams and illustrations (author, 2026-12-04; the first is "Build the sugya" above).** A game or quiz built on the
 sugya diagrams (e.g. a diagram with some boxes blank, or its rulings hidden, to fill in: which answer stands,
 which is refuted, what the ruling is), and perhaps one on the illustrations: the picture shown with its
 rulings removed, and the reader fills them in (like "Fill in the chart", for pictures). Material is already
