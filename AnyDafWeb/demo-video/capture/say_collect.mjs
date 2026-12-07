@@ -14,7 +14,7 @@ for (const k of keys) {
     const el = document.createElement('div'); document.body.appendChild(el);
     try {
       window.AnyDafOutline.render(el, { outline: d.outline, glance: false, collapsible: false });
-      return [...el.querySelectorAll('[data-say]')].map((x) => x.getAttribute('data-say'));
+      return [...el.querySelectorAll('[data-say]')].flatMap((x) => [x.getAttribute('data-say'), x.getAttribute('data-say-seq')].filter(Boolean));
     } catch (e) { return { error: String(e) }; } finally { el.remove(); }
   }, k);
   if (r) res[k] = r; else console.log('skip', k);

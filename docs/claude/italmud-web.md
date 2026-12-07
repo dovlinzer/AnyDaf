@@ -291,6 +291,7 @@ changes need a new version folder (`V`). Page: on dafim with audio, each chart c
 button (Listen: a click on a cell or box reads it, and resting the mouse 0.7 s on one reads it, Settings → Study tools →
 "Read a cell or box when I point at it") and a play button (Read all, in order; becomes stop). The part being read is
 ringed amber. Voice in Settings (`prefs.sayVoice`, `prefs.sayOn`, `prefs.sayHover`). English interface only.
+**Read all skips the repeated row heading (author, 2026-12-07):** a clicked or hovered cell says row, column, cell (`data-say`); in Read all each cell says only its column and itself (`data-say-seq`; `sayPlay` uses it while `sayAllBtn` is set), the row heading cell having said the row once. `say_collect.mjs` gathers both strings, so a daf's audio must be made after this change or Read all skips cells (a missing mp3 is skipped). **Plain words in charts:** the outline prompt now says legalese ("bailee", "bailment", "tortfeasor") is written as the Talmudic term (*shomer*, *shomer chinam*/*sachar*, *shemirah*) or plain English; the existing outlines still say "bailee" about 470 times across 61 dafim (repair like `fix_key_term_english.py` is pending the author's OK, and must precede the audio run since text changes the hashes).
 Cost measured: 0.22 credits a character; Bava Metzia 3 (Example), both voices, 15,104 characters = 3,330 credits.
 All 87 English outlines on the site: 4,496 unique strings, 784,770 characters for both voices (~173,000 credits).
 Only BM 3 (Example) has audio so far.

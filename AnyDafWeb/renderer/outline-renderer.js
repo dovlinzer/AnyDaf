@@ -355,7 +355,10 @@
         const t = tags ? tagsOf((tags[ri] || [])[i], he) : null;
         if (t) t.forEach((x) => used.set(x.name, x));
         const cell = cellHTML(x, tones ? ((tones[ri] || [])[i] ?? null) : (tags ? null : undefined), t);
-        const say = sayAttr(sayJoin(r[0], (c.columns || [])[i] ? sayText(c.columns[i]).replace(/([^?.!:])$/, "$1:") : "", x));
+        const colSay = (c.columns || [])[i] ? sayText(c.columns[i]).replace(/([^?.!:])$/, "$1:") : "";
+        // a clicked cell says its row, its column and itself; Read all has said the row already (its heading
+        // cell), so each cell there says only its column and itself (data-say-seq)
+        const say = sayAttr(sayJoin(r[0], colSay, x)) + (colSay ? ` data-say-seq="${esc(sayJoin(colSay, x))}"` : "");
         return cell.replace(/^<td([^>]*)>/, `<td$1${say}>${p}`);
       }).join("")}</tr>`;
     }).join("");

@@ -2939,7 +2939,7 @@ async function sayHash(t){const b=await crypto.subtle.digest('SHA-1',new TextEnc
 function sayMark(el){if(sayEl)sayEl.classList.remove('say-now');sayEl=el;if(el){el.classList.add('say-now');const r=el.getBoundingClientRect();if(r.bottom>innerHeight||r.top<0)el.scrollIntoView({block:'nearest',behavior:'smooth'})}}
 function sayStop(){sayQ=[];sayAud.pause();sayMark(null);if(sayAllBtn){sayAllBtn.setAttribute('aria-pressed','false');sayAllBtn.innerHTML=PLAYI+'<span>'+tr('Read all')+'</span>';sayAllBtn.title=sayAllBtn.ariaLabel=tr('Read the whole chart or diagram aloud');sayAllBtn=null}}
 async function sayPlay(el){if(!el||!sayVoice())return;sayMark(el);
- sayAud.src=SAY_BASE+sayVoice()+'/'+await sayHash(el.getAttribute('data-say'))+'.mp3';sayAud.play().catch(()=>sayNext())}
+ sayAud.src=SAY_BASE+sayVoice()+'/'+await sayHash((sayAllBtn&&el.getAttribute('data-say-seq'))||el.getAttribute('data-say'))+'.mp3';sayAud.play().catch(()=>sayNext())}
 function sayNext(){const n=sayQ.shift();if(n)sayPlay(n);else sayStop()}
 sayAud.onended=sayNext;sayAud.onerror=()=>{if(sayQ.length)sayNext();else sayMark(null)};
 const SPK='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 4V5L7 9H3zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM13 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
