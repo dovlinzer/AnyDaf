@@ -4,34 +4,177 @@
   "title": "The four *shomrim*: who pays for what",
   "intro": "Each kind of bailee carries a different degree of responsibility for the object in his care, set by the Torah's three passages on bailees (Exodus 22:6–14) and laid out in the Mishnah.",
   "scope": [
-    {"tractate": "Bava Metzia", "perakim": [3, 6, 7, 8], "note": "ch. 7 ends with the list (93a); ch. 8 is the borrower (94a–99b); ch. 3 the unpaid and paid bailee"},
-    {"tractate": "Shevuot", "perakim": [8]},
-    {"tractate": "Bava Kamma", "perakim": [4], "note": "4:9, a bailee who takes over the owner's liability for the animal's damage"}
+    {
+      "tractate": "Bava Metzia",
+      "perakim": [
+        3,
+        6,
+        7,
+        8
+      ],
+      "note": "ch. 7 ends with the list (93a); ch. 8 is the borrower (94a–99b); ch. 3 the unpaid and paid bailee"
+    },
+    {
+      "tractate": "Shevuot",
+      "perakim": [
+        8
+      ]
+    },
+    {
+      "tractate": "Bava Kamma",
+      "perakim": [
+        4
+      ],
+      "note": "4:9, a bailee who takes over the owner's liability for the animal's damage"
+    }
   ],
   "chart": {
     "title": "What each *shomer* pays when the object is gone",
-    "columns": ["Bailee", "Negligence (*peshi'ah*)", "Theft or loss (*geneivah va'aveidah*)", "Unavoidable accident (*ones*): died, captured, broken"],
+    "columns": [
+      "Bailee",
+      "Negligence (*peshi'ah*)",
+      "Theft or loss (*geneivah va'aveidah*)",
+      "Unavoidable accident (*ones*): died, captured, broken"
+    ],
     "rows": [
-      ["*Shomer chinam*\n(unpaid bailee)", "**Pays**", "**Swears** he was not negligent, and is **exempt**", "**Swears** and is **exempt**"],
-      ["*Shomer sakhar*\n(paid bailee)", "**Pays**", "**Pays**: he was paid to guard against exactly this", "**Swears** it was beyond his control, and is **exempt**"],
-      ["*Sokher*\n(renter)", "**Pays**", "**Pays**, like a paid bailee (R. Yehuda; R. Meir treats him as unpaid)", "**Swears** and is **exempt**, like a paid bailee"],
-      ["*Sho'el*\n(borrower)", "**Pays**", "**Pays**", "**Pays**, since all the benefit is his. Exempt only if the animal died from the work it was borrowed for, or if the owner was in his service at the time (*be'alav imo*)"]
+      [
+        "*Shomer chinam*\n(unpaid bailee)",
+        "**Pays**",
+        "**Swears** he was not negligent, and is **exempt**",
+        "**Swears** and is **exempt**"
+      ],
+      [
+        "*Shomer sakhar*\n(paid bailee)",
+        "**Pays**",
+        "**Pays**: he was paid to guard against exactly this",
+        "**Swears** it was beyond his control, and is **exempt**"
+      ],
+      [
+        "*Sokher*\n(renter)",
+        "**Pays**",
+        "**Pays**, like a paid bailee (R. Yehuda; R. Meir treats him as unpaid)",
+        "**Swears** and is **exempt**, like a paid bailee"
+      ],
+      [
+        "*Sho'el*\n(borrower)",
+        "**Pays**",
+        "**Pays**",
+        "**Pays**, since all the benefit is his. Exempt only if the animal died from the work it was borrowed for, or if the owner was in his service at the time (*be'alav imo*)"
+      ]
     ],
     "tags": [
-      [null, "pays", "oath+exempt", "oath+exempt"],
-      [null, "pays", "pays", "oath+exempt"],
-      [null, "pays", "pays", "oath+exempt"],
-      [null, "pays", "pays", "pays"]
+      [
+        null,
+        "pays",
+        "oath+exempt",
+        "oath+exempt"
+      ],
+      [
+        null,
+        "pays",
+        "pays",
+        "oath+exempt"
+      ],
+      [
+        null,
+        "pays",
+        "pays",
+        "oath+exempt"
+      ],
+      [
+        null,
+        "pays",
+        "pays",
+        "pays"
+      ]
     ],
-    "caption": "The more the bailee benefits from the arrangement, the more he is responsible for. The renter's place is a dispute (Bava Metzia 80b, 93a); Rambam rules that he is like a paid bailee."
+    "caption": "The more the bailee benefits from the arrangement, the more he is responsible for. The renter's place is a dispute (Bava Metzia 80b, 93a); Rambam rules that he is like a paid bailee.",
+    "pics": [
+      [
+        [
+          "man",
+          "garment"
+        ],
+        null,
+        null,
+        null
+      ],
+      [
+        [
+          "man",
+          "garment",
+          "coins"
+        ],
+        null,
+        null,
+        null
+      ],
+      [
+        [
+          "man",
+          "bull",
+          "coins"
+        ],
+        null,
+        null,
+        null
+      ],
+      [
+        [
+          "man",
+          "bull"
+        ],
+        null,
+        null,
+        null
+      ]
+    ],
+    "groups": [
+      {
+        "label": "Only the owner benefits",
+        "color": "#2F7F7A",
+        "from": 0,
+        "to": 0
+      },
+      {
+        "label": "Both sides benefit",
+        "color": "#6A4C93",
+        "from": 1,
+        "to": 2
+      },
+      {
+        "label": "Only the bailee benefits",
+        "color": "#A9741E",
+        "from": 3,
+        "to": 3
+      }
+    ]
   },
   "sources": [
-    {"ref": "Exodus 22:6–14", "note": "the three passages: unpaid bailee (6–8), paid bailee (9–12), borrower (13–14)"},
-    {"ref": "Mishnah Bava Metzia 7:8", "note": "the list of four and their rules"},
-    {"ref": "Mishnah Shevuot 8:1", "note": "the same list, with the oaths"},
-    {"ref": "Bava Metzia 93a", "note": "R. Meir and R. Yehuda on the renter"},
-    {"ref": "Bava Metzia 94a–97a", "note": "the borrower's exemptions: *meitah machmat melakhah*, *be'alav imo*"},
-    {"ref": "Mishneh Torah, Hiring 1:1–2", "note": "Rambam's summary: a renter is like a paid bailee"}
+    {
+      "ref": "Exodus 22:6–14",
+      "note": "the three passages: unpaid bailee (6–8), paid bailee (9–12), borrower (13–14)"
+    },
+    {
+      "ref": "Mishnah Bava Metzia 7:8",
+      "note": "the list of four and their rules"
+    },
+    {
+      "ref": "Mishnah Shevuot 8:1",
+      "note": "the same list, with the oaths"
+    },
+    {
+      "ref": "Bava Metzia 93a",
+      "note": "R. Meir and R. Yehuda on the renter"
+    },
+    {
+      "ref": "Bava Metzia 94a–97a",
+      "note": "the borrower's exemptions: *meitah machmat melakhah*, *be'alav imo*"
+    },
+    {
+      "ref": "Mishneh Torah, Hiring 1:1–2",
+      "note": "Rambam's summary: a renter is like a paid bailee"
+    }
   ],
   "review": [
     "Negligence column: all four pay. Worth a word on whether an unpaid bailee's negligence (*peshi'ah*) covers what the Gemara calls *shemirah pechutah* (Bava Metzia 93b)? Left out for now.",

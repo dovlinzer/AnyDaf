@@ -54,3 +54,13 @@ renderer draws it, tags included), `sources`, `review` (questions for the author
 `build_overview_review.py` -> `review.html`, https://claude.ai/artifact/45X7SyDrfTDFkgyguk9wa2. Not on the site yet;
 the plan is to show a masechet's charts from the reference (book) menu when reading that masechet, once approved.
 Tags only where a cell states one outcome (a cell covering a *tam* and a *mu'ad* gets none).
+
+**Pictures and colored groups (2026-12-07, author: accessibility and differentiated learning).** Charts may carry
+`pics` (the rows' shape; sprite ids per cell, the row label included; "a+b" draws two as one) and `groups`
+([{label, color, from, to}], rows from 0: a colored band names each group above its first row, its rows keep the
+color at the edge). Colors distinguish kinds (ox vs. no life of its own; kodshei kodashim vs. kodashim kalim; the
+melakhot's processes), not right and wrong. The renderer draws them for any chart (`picsHTML` in
+outline-renderer.js); class `ado-nopics` on the outline hides the pictures, for a Settings switch when the charts
+reach the site. 37 new drawings were added to `outline/sprite.svg` (bull-gore, flame, pit, corpse, metzora,
+sheretz, dove, altar, bread, jug, tools for the melakhot...). Charts without `tags` carry empty `tones`, so the
+renderer doesn't color cells by reading their words.

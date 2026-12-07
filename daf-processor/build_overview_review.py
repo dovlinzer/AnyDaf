@@ -45,6 +45,7 @@ section.ov{{padding:28px 0;border-bottom:1px solid var(--line)}}
 .cols ul{{margin:0;padding-inline-start:18px;font-size:14px}}.cols li{{margin:3px 0}}
 .rev{{background:#fff8ec;border:1px solid #f0dcb4;border-radius:10px;padding:12px 14px}}
 .rev h3{{color:var(--amber)}}
+.pt{{margin-inline-start:auto;display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-weight:500;cursor:pointer}}
 .draft{{display:inline-block;font:600 11px/1 Inter,sans-serif;padding:4px 8px;border-radius:99px;background:#fff3dc;color:var(--amber);vertical-align:middle;margin-inline-start:8px}}
 .ado .ado-node{{border:0}}
 </style>
@@ -52,8 +53,8 @@ section.ov{{padding:28px 0;border-bottom:1px solid var(--line)}}
 </head><body>
 <div hidden>{(DP / "outline" / "sprite.svg").read_text()}</div>
 <header><h1>Overview charts <span class="draft">Drafts for review</span></h1>
-<p>Reference charts for topics that run through a whole masechet or perek, drawn as they would appear on the site. Each lists its sources and the questions I have for you. The cells were written from the Mishnah, Gemara and Rambam cited beside them.</p></header>
-<nav>{nav}</nav>
+<p>Reference charts for topics that run through a whole masechet or perek, drawn as they would appear on the site. Pictures and colored row groups show how a chart can look; the switch above turns the pictures off, as a reader could in Settings. Each chart lists its sources and the questions I have for you. The cells were written from the Mishnah, Gemara and Rambam cited beside them.</p></header>
+<nav>{nav}<label class="pt"><input type="checkbox" id="picTog" checked> Pictures</label></nav>
 <main id="list"></main>
 <script>{(R / "outline-renderer.js").read_text()}</script>
 <script>
@@ -65,6 +66,7 @@ const main=document.getElementById('list');
 main.innerHTML=CH.map(c=>`<section class="ov" id="${{c.id.replace(/_/g,'-')}}"><p class="scope">For: ${{scope(c)}}</p><div class="chart"></div>
 <div class="cols"><div><h3>Sources</h3><ul>${{c.sources.map(s=>'<li><b>'+esc(s.ref)+'</b>'+(s.note?': '+md(s.note):'')+'</li>').join('')}}</ul></div>
 <div class="rev"><h3>Questions for you</h3><ul>${{(c.review||[]).map(r=>'<li>'+md(r)+'</li>').join('')}}</ul></div></div></section>`).join('');
+document.getElementById('picTog').onchange=e=>main.classList.toggle('ado-nopics',!e.target.checked);
 CH.forEach((c,i)=>O.render(main.children[i].querySelector('.chart'),{{outline:{{sections:[{{id:c.id,title:c.title,gist:c.intro,chart:c.chart}}]}},glance:false}}));
 }}
 </script>

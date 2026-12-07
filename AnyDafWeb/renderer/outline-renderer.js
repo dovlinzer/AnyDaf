@@ -304,18 +304,43 @@
     return tone ? `<td class="ado-cell-${tone}">${h}</td>` : `<td>${rulings(h)}</td>`;
   }
 
+  // Small drawings from the page's sprite (outline/sprite.svg), sized by each symbol's own proportions;
+  // "a+b" draws two side by side as one picture. A reader can hide them all (class ado-nopics).
+  function picsHTML(ids) {
+    if (!ids) return "";
+    const list = (Array.isArray(ids) ? ids : [ids]).filter(Boolean);
+    if (!list.length) return "";
+    const one = (id) => {
+      const sym = typeof document !== "undefined" && document.getElementById(id);
+      const vb = (sym && sym.getAttribute("viewBox")) || "0 0 40 40", [, , w, h] = vb.split(/\s+/).map(Number);
+      return `<svg class="ado-pic${h > w * 1.4 ? " ado-pic-tall" : ""}" viewBox="${vb}" style="aspect-ratio:${w}/${h}" aria-hidden="true"><use href="#${esc(id)}"/></svg>`;
+    };
+    return `<span class="ado-pics">${list.map((x) => String(x).split("+").map(one).join("")).join("")}</span>`;
+  }
+
   // Charts and pictures carry a title and a number the page assigns in order ("Chart 2", "Illustration 3").
   function chartHTML(c, num, W, he) {
     const cols = (c.columns || []).map((h) => `<th scope="col">${md(h)}</th>`).join("");
     const tags = Array.isArray(c.tags) ? c.tags : null, tones = !tags && Array.isArray(c.tones) ? c.tones : null;
     const used = new Map();
-    const rows = (c.rows || []).map((r, ri) =>
-      `<tr>${r.map((x, i) => {
-        if (!i) return `<th scope="row">${md(x)}</th>`;
+    // optional pictures (chart.pics, the rows' shape: sprite ids per cell, the row label included) and
+    // colored row groups (chart.groups: [{label, color, from, to}], rows counted from 0): a group's
+    // label runs across the chart above its first row, and its rows carry its color at the edge
+    const pics = Array.isArray(c.pics) ? c.pics : null, groups = Array.isArray(c.groups) ? c.groups : [];
+    const groupOf = (ri) => groups.find((g) => ri >= g.from && ri <= g.to);
+    const ncol = (c.columns || []).length;
+    const rows = (c.rows || []).map((r, ri) => {
+      const g = groupOf(ri), head = g && g.from === ri && g.label
+        ? `<tr class="ado-grow" style="--grp:${esc(g.color || "#5B6478")}"><td colspan="${ncol}">${md(g.label)}</td></tr>` : "";
+      return head + `<tr${g ? ` class="ado-grp" style="--grp:${esc(g.color || "#5B6478")}"` : ""}>${r.map((x, i) => {
+        const p = pics ? picsHTML((pics[ri] || [])[i]) : "";
+        if (!i) return `<th scope="row">${p}${md(x)}</th>`;
         const t = tags ? tagsOf((tags[ri] || [])[i], he) : null;
         if (t) t.forEach((x) => used.set(x.name, x));
-        return cellHTML(x, tones ? ((tones[ri] || [])[i] ?? null) : (tags ? null : undefined), t);
-      }).join("")}</tr>`).join("");
+        const cell = cellHTML(x, tones ? ((tones[ri] || [])[i] ?? null) : (tags ? null : undefined), t);
+        return p ? cell.replace(/^<td([^>]*)>/, `<td$1>${p}`) : cell;
+      }).join("")}</tr>`;
+    }).join("");
     const title = c.title || c.caption || "";
     const note = c.title && c.caption ? `<p class="ado-cnote">${md(c.caption)}</p>` : "";
     // tags sharing one icon (keeps it / permitted) share one key entry: "✓ Permitted / Keeps it"

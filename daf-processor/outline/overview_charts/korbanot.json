@@ -49,63 +49,247 @@
     ],
     "rows": [
       [
-        "*Olah*\n(burnt offering)\n*kodshei kodashim*",
+        "*Olah*\n(burnt offering)",
         "Free-will (*nedavah*, *neder*); communal: the daily *tamid* and the *musafim*; required of a woman after childbirth and of a pilgrim (*re'iyah*)",
         "Males only: cattle, sheep or goats. Also turtledoves or young pigeons, male or female",
         "North of the courtyard; two placements that make four, on the altar's corners",
         "**No one**: burned whole on the altar, except the hide, which goes to the kohanim"
       ],
       [
-        "*Chatat*\n(sin offering)\n*kodshei kodashim*",
+        "*Chatat*\n(sin offering)",
         "For an unwitting sin whose deliberate violation carries *karet*; also some purifications (after childbirth, a *zav*, a *metzora*)",
         "An individual: a female goat or ewe. A *nasi*: a male goat. The anointed kohen: a bull. Communal: male goats or bulls. Purifications and the poor: birds",
         "North; four placements, one on each corner",
         "**Male kohanim**, in the courtyard, the day and night until midnight. The bulls and goats whose blood goes inside are **burned**, not eaten"
       ],
       [
-        "*Asham*\n(guilt offering)\n*kodshei kodashim*",
+        "*Asham*\n(guilt offering)",
         "For theft denied under oath, *me'ilah*, the betrothed maidservant, a doubtful sin (*asham taluy*); a *nazir* who became impure; a *metzora*",
         "Male sheep only: a ram (second year) for most; a lamb (first year) for a *nazir* and a *metzora*",
         "North; two placements that make four",
         "**Male kohanim**, in the courtyard, the day and night until midnight"
       ],
       [
-        "*Shelamim*\n(peace offering)\n*kodashim kalim*",
+        "*Shelamim*\n(peace offering)",
         "Free-will; the festival *chagigah*; the two Shavuot lambs (communal, and *kodshei kodashim*)",
         "Cattle, sheep or goats, male or female. Never birds",
         "Anywhere in the courtyard; two placements that make four",
         "**Anyone pure**, anywhere in Jerusalem, two days and the night between. Chest and thigh to the kohanim"
       ],
       [
-        "*Todah*\n(thanksgiving)\n*kodashim kalim*",
+        "*Todah*\n(thanksgiving)",
         "Thanks for rescue: crossing the sea or the desert, release from prison, recovery from illness",
         "Like the *shelamim*, with forty loaves of four kinds",
         "Anywhere in the courtyard; two placements that make four",
         "**Anyone pure**, in Jerusalem, one day and the night, until midnight"
       ],
       [
-        "*Bekhor*\n(firstborn)\n*kodashim kalim*",
+        "*Bekhor*\n(firstborn)",
         "Every firstborn male of a cow, ewe or goat",
         "The firstborn itself",
         "Anywhere in the courtyard; one placement, over the base",
         "**Kohanim** and their households, in Jerusalem, two days and the night between"
       ],
       [
-        "*Ma'aser behemah*\n(animal tithe)\n*kodashim kalim*",
+        "*Ma'aser behemah*\n(animal tithe)",
         "Every tenth animal born that year, counted out of the pen",
         "Cattle, sheep or goats",
         "Anywhere in the courtyard; one placement, over the base",
         "**The owner** and anyone pure, in Jerusalem, two days and the night between"
       ],
       [
-        "*Pesach*\n*kodashim kalim*",
+        "*Pesach*",
         "The afternoon of 14 Nisan",
         "A male lamb or kid in its first year",
         "Anywhere in the courtyard; one placement, over the base",
         "**Only those registered** for it, roasted, that night until midnight"
       ]
     ],
-    "caption": "Ages: a \"lamb\" (*keves*) is in its first year, a \"ram\" (*ayil*) in its second; for cattle, \"small\" is under a year and \"large\" up to three (Rambam). \"Until midnight\" is the Sages' fence; by Torah law the deadline is dawn."
+    "caption": "Ages: a \"lamb\" (*keves*) is in its first year, a \"ram\" (*ayil*) in its second; for cattle, \"small\" is under a year and \"large\" up to three (Rambam). \"Until midnight\" is the Sages' fence; by Torah law the deadline is dawn.",
+    "pics": [
+      [
+        null,
+        null,
+        [
+          "bull",
+          "ram",
+          "goat",
+          "dove"
+        ],
+        null,
+        [
+          "altar"
+        ]
+      ],
+      [
+        null,
+        null,
+        [
+          "goat",
+          "lamb",
+          "bull",
+          "dove"
+        ],
+        null,
+        [
+          "kohen"
+        ]
+      ],
+      [
+        null,
+        null,
+        [
+          "ram"
+        ],
+        null,
+        [
+          "kohen"
+        ]
+      ],
+      [
+        null,
+        null,
+        [
+          "bull",
+          "lamb",
+          "goat"
+        ],
+        null,
+        [
+          "man",
+          "woman"
+        ]
+      ],
+      [
+        null,
+        null,
+        [
+          "bull",
+          "lamb",
+          "goat",
+          "bread"
+        ],
+        null,
+        [
+          "man",
+          "woman",
+          "bread"
+        ]
+      ],
+      [
+        null,
+        null,
+        [
+          "bull",
+          "lamb",
+          "goat"
+        ],
+        null,
+        [
+          "kohen"
+        ]
+      ],
+      [
+        null,
+        null,
+        [
+          "bull",
+          "lamb",
+          "goat"
+        ],
+        null,
+        [
+          "man",
+          "woman"
+        ]
+      ],
+      [
+        null,
+        null,
+        [
+          "lamb",
+          "goat"
+        ],
+        null,
+        [
+          "man",
+          "woman",
+          "child"
+        ]
+      ]
+    ],
+    "groups": [
+      {
+        "label": "*Kodshei kodashim*: slaughtered in the north, eaten in the courtyard",
+        "color": "#6A4C93",
+        "from": 0,
+        "to": 2
+      },
+      {
+        "label": "*Kodashim kalim*: slaughtered anywhere in the courtyard, eaten in Jerusalem",
+        "color": "#2F7F7A",
+        "from": 3,
+        "to": 7
+      }
+    ],
+    "tones": [
+      [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    ]
   },
   "sources": [
     {

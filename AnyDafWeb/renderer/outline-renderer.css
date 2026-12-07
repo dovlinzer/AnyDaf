@@ -346,3 +346,12 @@
   .ado-stack .ado .ado-dwide{display:none}.ado-stack .ado .ado-dnarrow{display:block}.ado-stack .ado .ado-dnarrow .ado-dcase{text-align:start;margin:8px 0 4px}
 }
 @media (max-width:600px){.ado .ado-diagram{margin-inline-start:6px;padding:8px}.ado .ado-dbody{padding:10px}}
+
+/* chart pictures and colored row groups (chart.pics, chart.groups) */
+.ado .ado-chart .ado-pics{display:flex;flex-wrap:wrap;align-items:flex-end;gap:2px 6px;margin-bottom:5px}
+.ado .ado-chart .ado-pic{height:30px;width:auto;flex:none}
+.ado .ado-chart .ado-pic.ado-pic-tall{height:44px}.ado .ado-chart th[scope=row] .ado-pics{flex-wrap:nowrap}.ado .ado-chart th[scope=row] .ado-pic{height:34px}.ado .ado-chart th[scope=row] .ado-pic.ado-pic-tall{height:50px}
+.ado.ado-nopics .ado-pics,.ado-nopics .ado .ado-pics{display:none}
+.ado .ado-chart tr.ado-grp>th[scope=row]{box-shadow:inset 4px 0 0 var(--grp);background:color-mix(in srgb,var(--grp) 9%,transparent)}
+.ado[dir="rtl"] .ado-chart tr.ado-grp>th[scope=row]{box-shadow:inset -4px 0 0 var(--grp)}
+.ado .ado-chart tr.ado-grow>td{font:600 12px/1.3 var(--ado-sans);color:var(--grp);background:color-mix(in srgb,var(--grp) 12%,transparent);border-top:2px solid var(--grp);padding:5px 12px}
