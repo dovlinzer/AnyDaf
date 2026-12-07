@@ -11,7 +11,7 @@ const C = { ms: 1000, pause: 250 };
 const FULL = [0, 0, 1600, 900];
 // the reader's settings for these takes: daf at the center, links in the text, Gemara references open as the daf page
 const SET = { layout: "text", pane: "page", textLinks: true, xrRefView: "page", xrMode: "dots", pgShut: false, pageZoom: 1, fw: {},
-  rmNames: "tr", flipEn: true, flipLang: "both" };   // Rambam's books transliterated (author, 2026-12-04); the flip card on
+  rmNames: "tr", flipEn: true, flipLang: "both", flipUnit: "phrase", secMark: "marks", secMarkV2: 1 };   // Rambam's books transliterated (author, 2026-12-04); the flip card on
 
 async function open() {
   const s = await L.open();
@@ -210,10 +210,13 @@ const TAKES = {
       await L.sleep(1000); L.mark(s, "jastrow"); await L.focus(s, "dialog.xsrc[open]", { pad: 20 }); await L.sleep(4200);
       // a word from the verse the baraita quotes: its BDB entry, at that verse
       L.mark(s, "verse");
-      await L.click(s, p.locator("dialog.xsrc[open]").getByText("Show the passage").first(), C); await L.sleep(1600);
-      const vw = p.locator("dialog.xsrc[open] .hw", { hasText: "וְכִסָּהוּ" }).first();
-      await vw.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "smooth" })); await L.sleep(1000);
-      await L.click(s, vw, C);
+      await closeAll(s); await L.focus(s, FULL); await L.sleep(500);
+      // the verse's own word, earlier on the same line (״וכסהו״, word 2): right-clicked on the page, BDB opens at that verse
+      b = await box(2); if (!b) throw new Error("no verse word box");
+      await L.focus(s, [b.x - 360, b.y - 200, 720, 400]);
+      await L.glide(s, [b.x, b.y], 900); await L.sleep(700);
+      await p.mouse.down({ button: "right" }); await L.sleep(60); await p.mouse.up({ button: "right" });
+      await L.sleep(1000); await L.focus(s, "dialog.xsrc[open]", { pad: 20 });
       L.mark(s, "bdb"); await L.sleep(4500);
     });
   },
@@ -371,6 +374,72 @@ const TAKES = {
       const r = await s.page.evaluate(() => { const ws = [...document.querySelectorAll("#pageLay .dallw")].map((e) => +e.getAttribute("y")); return ws.length ? [Math.min(...ws), Math.max(...ws)] : null; });
       if (r) { await pageTo(s, 0.53, r[0] + 0.05, 1600, 0.35, 0.5); await L.sleep(1500); await pageTo(s, 0.53, r[1], 3500, 0.65, 0.5); }
       L.mark(s, "pan"); await L.sleep(2500); L.mark(s, "end");
+    });
+  },
+  // (2026-12-07) the games from inside the visuals: "Fill it in" on the chart, then "Build it" on the first sugya diagram
+  async play(s) {
+    const p = s.page, W = ".fwin.fw-visuals";
+    await ready(s); await L.sleep(600);
+    await p.evaluate(() => { prefs.fwKinds = { charts: true, ills: false, diagrams: false }; prefs.fw = {}; savePrefs(); });
+    await zoomTo(s, 3.2, 50);
+    await p.locator('#frail [data-fw="visuals"]').click(); await L.sleep(1200);
+    await p.locator(`${W} .fwh button[data-d="left"]`).click();
+    await p.evaluate(() => { FW.visuals._dw = 780; fwLayoutDocks(); }); await L.sleep(800);
+    await pageTo(s, 0.5, null, 10, null, 0.5);
+    const kind = (k) => p.locator(`${W} .toolrow [data-vk="${k}"]`);
+    const top = (loc) => loc.evaluate((el) => { let q = el; while (q && q !== document.body) { if (q.scrollHeight > q.clientHeight + 4 && getComputedStyle(q).overflowY !== "visible") break; q = q.parentElement; }
+      q.scrollTop += el.getBoundingClientRect().top - q.getBoundingClientRect().top - 10; });
+    // off the record: the build plan for the first diagram (which box each of the first pieces goes in)
+    await kind("charts").click(); await kind("diagrams").click(); await L.sleep(1200);
+    await p.locator(`${W} .ado-diagram`).first().locator(".ado-play").click(); await L.sleep(2200);
+    const plan = [];
+    const nP = await p.locator("#pgames .adg-piece").count();
+    for (let i = 0; i < Math.min(nP, 8) && plan.length < 2; i++) {
+      const r = await p.locator("#pgames .adg-piece").nth(i).getAttribute("data-r"); if (r == null) continue;
+      const nS = await p.locator("#pgames .adg-dslot").count();
+      for (let k = 0; k < nS; k++) {
+        const before = await p.locator("#pgames .adg-prog").textContent();
+        const card = p.locator(`#pgames .adg-piece[data-r="${r}"]`).first(); if (!(await card.count())) break;
+        await card.click(); await L.sleep(120); await p.locator("#pgames .adg-dslot").nth(k).click(); await L.sleep(800);
+        if ((await p.locator("#pgames .adg-prog").textContent()) !== before) { plan.push({ r, k }); break; }
+      }
+    }
+    console.log("  plan", JSON.stringify(plan));
+    await p.locator("#pwinClose").click(); await L.sleep(600);
+    await kind("diagrams").click(); await kind("charts").click(); await L.sleep(1200);
+    const ch = p.locator(`${W} .ado-chartw`).first(); await top(ch); await L.sleep(800);
+    const drag = async (from, to) => { await L.glide(s, from, 900); await L.sleep(250); await p.mouse.down(); await L.sleep(150); await L.glide(s, to, 1300); await L.sleep(150); await p.mouse.up(); await L.sleep(900); };
+    await L.record(s, PFX + "_play", async () => {
+      await L.focus(s, FULL); await L.sleep(1500);
+      await L.click(s, ch.locator(".ado-play"), C); L.mark(s, "fill"); await L.sleep(1800);
+      await L.focus(s, "#pwin", { pad: 10 }); await L.sleep(800);
+      const cp = await p.evaluate(() => {
+        const strip = (t) => String(t).replace(/\*+/g, "").replace(/\s+/g, " ").trim();
+        const cap = document.querySelector("#pgames .adg-cap").textContent.trim();
+        const all = []; (function walk(ns) { (ns || []).forEach((n) => { (n.charts || (n.chart ? [n.chart] : [])).forEach((c) => all.push(c)); walk(n.children || n.sections); }); })(D.outline.sections);
+        const c = all.find((x) => cap.includes(strip(x.title || x.caption || "").slice(0, 25))) || all[0];
+        const cards = [...document.querySelectorAll("#pgames .adg-card")], used = new Set();
+        return [...document.querySelectorAll("#pgames .slot")].map((sl) => {
+          const want = strip(c.rows[+sl.dataset.r][+sl.dataset.c]);
+          const k = cards.find((x) => !used.has(x) && (strip(x.textContent) === want || strip(x.textContent).startsWith(want.slice(0, 18))));
+          if (k) used.add(k); return { r: sl.dataset.r, c: sl.dataset.c, i: k ? k.dataset.i : null };
+        }).filter((x) => x.i != null);
+      });
+      for (const x of cp.slice(0, 2)) await drag(p.locator(`#pgames .adg-card[data-i="${x.i}"]`), p.locator(`#pgames .slot[data-r="${x.r}"][data-c="${x.c}"]`));
+      await L.sleep(1000);
+      await L.click(s, p.locator("#pwinClose"), C); await L.focus(s, FULL); await L.sleep(500);
+      await L.click(s, kind("charts"), C); await L.click(s, kind("diagrams"), C); await L.sleep(1300);
+      const dg = p.locator(`${W} .ado-diagram`).first(); await top(dg); await L.sleep(1200);
+      await L.click(s, dg.locator(".ado-play"), C); L.mark(s, "build"); await L.sleep(1800);
+      await L.focus(s, "#pwin", { pad: 10 }); await L.sleep(1500);
+      for (const x of plan) {
+        const card = p.locator(`#pgames .adg-piece[data-r="${x.r}"]`).first();
+        await card.evaluate((el) => el.scrollIntoView({ block: "center" })); await L.sleep(500);
+        const slot = p.locator("#pgames .adg-dslot").nth(x.k);
+        await slot.evaluate((el) => el.scrollIntoView({ block: "nearest" })); await L.sleep(400);
+        await drag(card, slot); L.mark(s, "placed"); await L.sleep(1000);
+      }
+      await L.sleep(1600); L.mark(s, "end");
     });
   },
 };

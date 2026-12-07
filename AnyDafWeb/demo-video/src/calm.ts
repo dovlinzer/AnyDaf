@@ -99,6 +99,10 @@ export const BEATS: Record<string, Beat> = {
   r_dgc1:   { kicker: "Sugya diagrams", caption: "Click a box, and just its words light up in the Gemara: the challenge, then the answer that meets it.", clip: "R_dgcolor" },
   r_dgc2:   { kicker: "Sugya diagrams", caption: "Color the sugya marks every step at once, each in its box's color.", clip: "R_dgcolor" },
   r_dgc3:   { kicker: "Sugya diagrams", caption: "The same colors run across the printed daf.", clip: "R_dgcolor" },
+  r_fillin: { kicker: "Charts", caption: "Every chart has its own game: tap Fill it in, and rebuild it right where it is.", clip: "R_play" },
+  r_buildit:{ kicker: "Sugya diagrams", caption: "Build it turns any diagram into a game: drag each piece of the Gemara into its box.", clip: "R_play" },
+  b_buildit:{ kicker: "Sugya diagrams", caption: "Build it turns any diagram into a game: drag each piece of the Gemara into its box.", clip: "B_play" },
+  b_play:   { kicker: "Interactive", caption: "Every chart and diagram comes alive: Fill it in rebuilds the chart; Build it puts the sugya together, piece by piece.", clip: "B_play" },
   r_play:   { kicker: "Quizzes & games", caption: "Every chart and sugya diagram has its own game, right where it is: Fill it in, or Build it.", clip: "R_play" },
   r_build:  { kicker: "Quizzes & games", caption: "Build the sugya: drag each piece of the Gemara into its box in the diagram.", clip: "R_build" },
   r_pr1:    { kicker: "Print and export", caption: "Print an amud, a daf, or up to three, with just what you want: the outline, the visuals, the Gemara, the shiur.", clip: "R_print" },
@@ -196,8 +200,8 @@ export const CALM: Record<string, Edit> = {
 export const REACH = ["Illustrated.", "Interactive.", "In reach."];
 const clip = (names: string[], topic: string, rate = 1.15, take?: string): Edit => ({ ...edit(names, rate, 2.2, 5.0, false, 0.8, topic, take), words: REACH });
 export const FEATURE_CLIPS: Record<string, Edit> = {
-  f1study:     clip(["r_open@0.3-3.6,10.2-24.6", "r_chart@0.5-16.0", "r_ill@0.5-8.3"], "Study Outlines,\nCharts and Illustrations"),
-  f2diagrams:  clip(["r_dg1@0.3-10.9", "r_dgc1@1.0-12.6", "r_dgc2@12.6-22.3", "r_dgc3@22.3-28.3", "r_dg3@23.8-33.0"], "Sugya Diagrams"),
+  f1study:     clip(["r_open@0.3-3.6,10.2-24.6", "r_chart@0.5-16.0", "r_fillin@2.0-14.6", "r_ill@0.5-8.3", "r_dg1@0.3-11.0"], "Study Outlines,\nCharts and Illustrations"),
+  f2diagrams:  clip(["r_dg1@0.3-10.9", "r_dgc1@1.0-12.6", "r_dgc2@12.6-22.3", "r_dgc3@22.3-28.3", "r_dg3@24.0-33.1", "r_buildit@19.8-32.0"], "Sugya Diagrams"),
   f3links:     clip(["r_lk1@0.3-11.4", "r_lk2@11.4-23.2", "r_lk3@23.2-29.0", "r_lk4@29.0-40.1"], "Sages, Measures and Terms,\nRight in the Gemara"),
   f4words:     clip(["r_words@0.5-13.7", "r_src1@0.3-12.4", "r_src2@12.4-23.1"], "Every Word,\nEvery Source"),
   f5listen:    clip(["r_listen@0.5-20.2"], "Learn Along\nwith the Shiur"),
@@ -207,7 +211,7 @@ export const FEATURE_CLIPS: Record<string, Edit> = {
 };
 Object.assign(CALM, FEATURE_CLIPS);
 // sugya diagrams, simple then complex, on the daf-at-the-center layout (author, 2026-12-03)
-CALM.diagrams2 = clip(["g_dg1@0.3-12.4", "g_dg2@12.4-22.6", "g_dg3@22.6-37.2*1.4", "b_dgc1@1.6-12.8", "b_dgc2@12.8-25.4"], "Sugya Diagrams,\nSimple and Complex");
+CALM.diagrams2 = clip(["g_dg1@0.3-12.4", "g_dg2@12.4-22.6", "g_dg3@22.6-37.2*1.4", "b_dgc1@1.6-12.8", "b_dgc2@12.8-25.4", "b_buildit@21.0-38.5"], "Sugya Diagrams,\nSimple and Complex");
 // the overview: voice lines title, s1..s7, end (voice/overview/SCRIPT.md); public/voice/overview
 CALM.overview = { ...edit(["o_open@0.3-3.6,10.2-21.0", "o_chart@0.5-11.5", "o_ill@0.5-8.3", "o_dg1@0.3-10.9", "o_dg2@10.9-23.8", "o_links@11.4-20.6,23.2-29.0", "o_listen@4.5-20.2"], 1.15, 2.6, 5.6, false, 0.8), words: REACH };
 
@@ -224,11 +228,11 @@ CALM.dafcenter = clip(DAFCENTER, "The Classic Daf,\nFully Linked", 1.3, "B");   
 // second version: the diagrams part from the two-diagram take (simple, then complex), narrated s17-s19
 // (2026-12-04) plus a word lookup (Jastrow, then BDB), and the links reordered: word, terms, sage, coin
 const at = (n: string) => DAFCENTER.find((b) => b.startsWith(n + "@"))!;
-CALM.dafcenter2 = clip([...DAFCENTER.slice(0, 3), "b_flip@0.3-17.7", ...DAFCENTER.slice(3, 9), "b_words@0.3-18.6*1.15", at("a_term"), at("a_term2"), at("a_sage"), at("a_coin"),
-  ...DAFCENTER.slice(13, -2), "g_dg1x@0.3-12.4", "g_dg2@12.4-22.6", "g_dg3@22.6-37.2*1.4", "b_dgc1@1.6-12.8", "b_dgc2@12.8-25.4"], "The Classic Daf,\nFully Linked", 1.3, "B");
+CALM.dafcenter2 = clip([...DAFCENTER.slice(0, 9), "b_flip@0.3-17.7", "b_words@0.3-16.3*1.15", at("a_term"), at("a_term2"), at("a_sage"), at("a_coin"),
+  ...DAFCENTER.slice(13, -2), "g_dg1x@0.3-12.4", "g_dg2@12.4-22.6", "g_dg3@22.6-37.2*1.4", "b_dgc1@1.6-12.8", "b_dgc2@12.8-25.4", "b_play@1.5-13.5,21.0-38.5*1.2"], "The Classic Daf,\nFully Linked", 1.3, "B");
 
 // (2026-12-04) the second version in two halves: the linked daf alone, and the study tools with a quick recap of the daf first
-CALM.dafcenterLinked = clip([...DAFCENTER.slice(0, 3), "b_flip@0.3-17.7", ...DAFCENTER.slice(3, 9), "b_words@0.3-18.6*1.15", at("a_term"), at("a_term2"), at("a_sage"), at("a_coin")], "The Classic Daf,\nFully Linked", 1.3, "B");
-CALM.dafcenterTools = clip(["t_reveal@6.7-12.4", "t_words@2.6-9.0", ...DAFCENTER.slice(13, -2), "g_dg1x@0.3-12.4", "g_dg2@12.4-22.6", "g_dg3@22.6-37.2*1.4", "b_dgc1@1.6-12.8", "b_dgc2@12.8-25.4"],
+CALM.dafcenterLinked = clip([...DAFCENTER.slice(0, 9), "b_flip@0.3-17.7", "b_words@0.3-16.3*1.15", at("a_term"), at("a_term2"), at("a_sage"), at("a_coin")], "The Classic Daf,\nFully Linked", 1.3, "B");
+CALM.dafcenterTools = clip(["t_reveal@6.7-12.4", "t_words@2.6-9.0", ...DAFCENTER.slice(13, -2), "g_dg1x@0.3-12.4", "g_dg2@12.4-22.6", "g_dg3@22.6-37.2*1.4", "b_dgc1@1.6-12.8", "b_dgc2@12.8-25.4", "b_play@1.5-13.5,21.0-38.5*1.2"],
   "The Study Tools,\nAround the Daf", 1.3, "B");
 

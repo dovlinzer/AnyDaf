@@ -4,12 +4,14 @@ Record each line as its own file, named by the id in bold (e.g. `color1.m4a`). T
 
 ## 1. The Classic Daf, Fully Linked (and its two halves)
 
-- **flip** (a line double-clicked on the daf turns over, about 13 s):
-  Double-click any line, and it turns over: the Hebrew, with its translation. Or the English alone.
+- **flip** (right after the margin sources, a phrase double-clicked on the daf turns over, about 13 s):
+  Double-click any phrase, and it turns over: the Hebrew, with its translation. Or the English alone.
 - **words** (a word right-clicked on the daf, then a word of the verse it quotes, about 14 s):
   Right-click any word for its meaning and its dictionary entry: Jastrow for the Gemara, and BDB for a verse it quotes.
 - **s17** (Diagram 1; only if your current take isn't these words):
   And sugya diagrams, which map every sugya. Some are simple: two positions, each challenged and defended. Click a box, and its line lights up on the daf.
+- **play** (after Color the sugya, the two games opened in place, about 22 s):
+  And every chart and diagram comes alive. Fill it in, to rebuild the chart; Build it, to put the sugya together, piece by piece.
 
 Second half only ("The Study Tools, Around the Daf"):
 
@@ -17,12 +19,19 @@ Second half only ("The Study Tools, Around the Daf"):
 - **recap** (the linked page): The classic daf, fully linked: every source, word, term and sage, a tap away.
 - **recap2** (a word looked up): Tap anything on the page, and it opens in place.
 
-## 2. The eight feature clips
+## 2. Sugya Diagrams, Simple and Complex
+
+- **s6** (Build it, about 15 s): And Build it turns any diagram into a game: drag each piece of the Gemara into its box.
+
+## 3. The eight feature clips
 
 Name the files by clip and line: `f1_topic.m4a`, `f1_s1.m4a`, and so on.
 
 ### f1. Study Outlines, Charts and Illustrations
-- **f1_topic**: Study outlines, charts and illustrations. (Its three scene lines are recorded.)
+- **f1_topic**: Study outlines, charts and illustrations.
+- **f1_s3** (Fill it in, after the chart, 11 s): And every chart has its own game: tap Fill it in, and rebuild it, right where it is.
+- **f1_s5** (a sugya diagram, at the end, 9 s): And sugya diagrams map the argument itself: the positions, the challenges and defenses, and what stands.
+- (Your outline, chart and illustration lines are in.)
 
 ### f2. Sugya Diagrams
 - **f2_topic**: Sugya diagrams.
@@ -31,6 +40,7 @@ Name the files by clip and line: `f1_topic.m4a`, `f1_s1.m4a`, and so on.
 - **f2_s3** (Color the sugya, 8 s): Color the sugya marks every step at once, each in its box's color.
 - **f2_s4** (the printed daf, 5 s): The same colors run across the printed daf.
 - **f2_s5** (the search diagram, 8 s): Each sugya gets the shape that fits it. Here, a question, and the answers tried in turn.
+- **f2_s6** (Build it, 10 s): And Build it turns any diagram into a game: drag each piece of the Gemara into its box.
 
 ### f3. Sages, Measures and Terms, Right in the Gemara
 - **f3_topic**: Sages, measures and terms, right in the Gemara.

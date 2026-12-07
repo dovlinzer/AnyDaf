@@ -2647,7 +2647,8 @@ if(prefs.flipEn===undefined)prefs.flipEn=true;   // on by default (author, 2026-
 if(!prefs.flipUnit)prefs.flipUnit='phrase';
 function secMarkSet(v){prefs.secMark=v;savePrefs();$('secMarkSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===v)));
  if(typeof current!=='undefined'&&current&&typeof secs!=='undefined')markLayout(secs.find(x=>x.id===current))}
-$('secMarkSeg').querySelectorAll('button').forEach(b=>b.onclick=()=>secMarkSet(b.dataset.m));secMarkSet(prefs.secMark||'border');
+$('secMarkSeg').querySelectorAll('button').forEach(b=>b.onclick=()=>secMarkSet(b.dataset.m));if(!prefs.secMarkV2){prefs.secMarkV2=1;prefs.secMark='marks'}   // corner marks became the default (author, 2026-12-07)
+secMarkSet(prefs.secMark||'marks');
 function flipUnitSet(v){prefs.flipUnit=v;savePrefs();$('flipUnitSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.u===v)));flipClose()}
 $('flipUnitSeg').querySelectorAll('button').forEach(b=>b.onclick=()=>flipUnitSet(b.dataset.u));flipUnitSet(prefs.flipUnit);
 if(RTL){$('flipUnitSeg').hidden=true;$('flipUnitSeg').nextElementSibling.hidden=true}   // the Hebrew page turns over to Steinsaltz, a whole line
