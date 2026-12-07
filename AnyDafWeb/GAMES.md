@@ -14,9 +14,9 @@ and nothing at stake.
 
 ## Decided
 
-**Focus on the bottom line and the themes, not the shakla ve'tarya.** No games about who asked
-which question or gave which answer, and no "put the steps of the sugya in order" or
-"match the kushya to its teirutz".
+Games may cover both the bottom line and themes and the shakla ve'tarya (how a sugya breaks down; see
+"Build the sugya" below). An earlier rule against games about the give-and-take was withdrawn by the author,
+2026-12-07.
 
 Build these first, on one test daf:
 
@@ -89,8 +89,7 @@ artifact `room` capability, or Supabase realtime on the Vercel site); a kids' le
 cards and the Headlines view; "find it on the daf" (tap the line on the Vilna page, using the
 live-text layouts).
 
-**Build the sugya (built 2026-12-07, author's request).** The first diagram game, and a deliberate exception to
-"no shakla ve'tarya games" above: its aim is to reinforce how a sugya breaks down. The sugya diagram is drawn as in
+**Build the sugya (built 2026-12-07, author's request).** The first diagram game: its aim is to reinforce how a sugya breaks down. The sugya diagram is drawn as in
 the outline beside the Gemara (from the first to the last line the diagram names), cut into pieces; the reader
 drags each piece (or taps it, then its box) into its box. A right drop lands there (the piece's Hebrew shown in
 the box) and colors the piece in the box's color; a wrong one shakes, and after three misses with one piece its box
