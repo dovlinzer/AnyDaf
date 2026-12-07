@@ -72,5 +72,5 @@ more than a whole. A cell with the half pays icon doesn't also carry the full on
 Exempt is the pays scale faded and crossed out with a red X (the empty scale was too close to pays).
 iMishna's other badges (keeps, no claim, returns, holds, follows, pays what it benefited) already have flat equivalents
 in our sprite, in the same frame. Not used here: iMishna's clay badges and clay scenes (the avot nezikin scenes bk1-1a..d,
-the melakhot pictures): they are photographic in style and would clash with the flat sprite drawings; a candidate
-for the overview charts if the author prefers that look.
+the melakhot pictures): they are photographic in style and would clash with the flat sprite drawings. The author
+chose to keep the charts flat (2026-12-07), and approved the one-share tag and the crossed-out exempt icon.
