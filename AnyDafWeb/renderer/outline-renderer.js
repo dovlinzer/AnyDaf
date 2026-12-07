@@ -514,7 +514,10 @@
       default:
         body = tree(d.tree || []);
     }
-    const ctx = d.context ? box(d.context) + stub() : "";
+    const ctx = (d.context ? box(d.context) + stub() : "")
+      // lead: a short exchange the Gemara has before the sugya's own question (a challenge on the source and its
+      // answer), drawn in a chain between the context and the shape
+      + (d.lead || []).map((b) => box(b) + stub()).join("");
     // the ruling a sugya ends in, drawn apart from the argument (no line), unless the shape already joins it in
     if (d.rule && d.shape !== "sources") body += `<div class="ado-druleap"></div>` + box({ kind: "rule", ...d.rule });
     return `<figure class="ado-diagram" data-shape="${esc(d.shape || "other")}"${d.id ? ` data-diagram="${esc(d.id)}"` : ""}>

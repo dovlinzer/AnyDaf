@@ -100,6 +100,7 @@ Every box is {"kind": ..., "text": ..., "who": optional sage or group, "he": opt
 Every diagram also has:
 - `title`: the question the sugya answers, or its point, in at most ten words ("Why doesn't R. Yosi hold back the garment?").
 - `context`: a box of kind "context" (or "mishnah"/"baraita" when it simply restates that source) that sets up the case and the earlier dispute or ruling the sugya builds on, so a reader who opens the diagram cold knows what is going on. Leave it out (null) only when the sugya's own first box already does this, for example when the sugya opens on the Mishnah that states the case.
+- `lead`: optional, a list of boxes for a short exchange the Gemara has before the sugya's own question (a challenge on the source and its answer), drawn in a chain between the context and the shape. Keep that exchange out of the context box, which only sets up the case or states the source.
 - `rule`: optional, a box of kind "rule" for the halakhic ruling the sugya ends in, when the Gemara states one (for example "the *halakha* follows Abaye"). It is drawn below the diagram, apart from the argument. Do not put it inside a tree or a try. (The sources shape has its own `rule` slot; use that.)
 - `key_point`: one sentence a learner should take away: the principle or distinction the sugya turns on.
 
@@ -312,6 +313,8 @@ def check(spec, data):
             check_box(s["context"], f"{w} context", labs, probs, ["context", "mishnah", "baraita", "verse"])
         elif not (sh in ("search", "answers") and (s.get("question") or {}).get("kind") in ("mishnah", "baraita")):
             probs.append(f"{w}: no context box")
+        for i, b in enumerate(s.get("lead") or []):
+            check_box(b, f"{w} lead {i + 1}", labs, probs)
         for k in ("question", "source", "rule"):
             if s.get(k):
                 check_box(s[k], f"{w} {k}", labs, probs)
