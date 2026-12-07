@@ -476,6 +476,15 @@ body.dragging{cursor:col-resize;user-select:none}
 .ado-play svg{width:14px;height:14px;flex:none}
 .gwin header .ado-play{width:auto;height:auto;font:500 12px/1 var(--sans);color:var(--blue);border-radius:99px}
 caption .ado-play{margin-inline-start:8px}
+/* read aloud (chart cells, diagram boxes): Listen and Read all in the header; the part being read is ringed */
+.saybtn[aria-pressed="true"]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.saybtn[aria-pressed="true"]:hover{background:color-mix(in srgb,var(--blue) 85%,#000)}
+body.saying .ado-chart [data-say],body.saying .ado-diagram [data-say]{cursor:pointer}
+body.saying .ado-chart td[data-say]:hover,body.saying .ado-chart th[data-say]:hover{background:color-mix(in srgb,var(--blue) 7%,transparent)}
+/* icon only: the headers are tight (the title, Build it, Color the sugya); the tooltip names each */
+.saybtn{padding:4px 7px}.saybtn span{display:none}
+.say-now{outline:3px solid #E0A526!important;outline-offset:-2px;border-radius:4px}
+.ado-dbox.say-now,.ado-dout.say-now{outline-offset:2px}
 .ado-sumsec h3 .ado-play{margin-inline-start:10px}
 @media print{.ado-play{display:none!important}}
 .gwin .search{padding:8px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -936,6 +945,11 @@ __SPRITE__
    <div class="grp"><span class="gl">Quizzes &amp; Games</span>
     <label class="tog"><input type="checkbox" id="gameMotionTog"> Follow my device’s “reduce motion” setting</label>
     <p class="sh">Off (the default): pieces fly into place, shake or shiver when wrong, even if your device asks for less motion, since that is how the games show right and wrong. On: no movement in the games when your device asks for less.</p>
+   </div>
+   <div class="grp" id="sayGrp"><span class="gl">Read aloud</span>
+    <div class="seg" role="group" aria-label="Voice"><button type="button" data-voice="eve">Female voice</button><button type="button" data-voice="adam">Male voice</button></div>
+    <label class="tog"><input type="checkbox" id="sayHoverTog"> Read a cell or box when I point at it</label>
+    <p class="sh">With Listen on (the speaker button on a chart or sugya diagram), a cell or box is read when you click it, or when you rest the pointer on it for a moment.</p>
    </div>
    <div class="grp"><span class="gl">Terms</span>
     <div class="seg" id="termSeg" role="group" aria-label="Terms"><button data-tm="key">Key terms</button><button data-tm="all">All terms on the daf</button></div>
@@ -2905,18 +2919,58 @@ const PLAY_WORD={dg:'Build it',chart:'Fill it in',match:'Match terms'},PLAY_TIP=
 function playBtn(kind,id,k){const b=document.createElement('button');b.type='button';b.className='ado-play';b.dataset.play=kind;if(id!=null)b.dataset.id=id;if(k!=null)b.dataset.k=k;b.title=tr(PLAY_TIP[kind]);b.innerHTML=PLAY_ICON+'<span>'+tr(PLAY_WORD[kind])+'</span>';return b}
 function decoratePlay(){
  const g=$('gwinPlay');g.hidden=!(games&&games.can('match'));if(!g.hidden&&!g.innerHTML)g.replaceWith(Object.assign(playBtn('match'),{id:'gwinPlay'}));
- document.querySelectorAll('.ado-play[data-id]').forEach(b=>{if(!games)b.remove()});if(!games)return;
+ document.querySelectorAll('.ado-play[data-id]:not(.saybtn)').forEach(b=>{if(!games)b.remove()});if(!games)return;
  const secOf=x=>x.closest('[data-id]');
- document.querySelectorAll('figure.ado-diagram').forEach(f=>{if(f.closest('.adg,#pwin')||f.querySelector('.ado-play'))return;const sec=secOf(f);if(!sec)return;
+ document.querySelectorAll('figure.ado-diagram').forEach(f=>{if(f.closest('.adg,#pwin')||f.querySelector('.ado-play:not(.saybtn)'))return;const sec=secOf(f);if(!sec)return;
   const k=[...sec.querySelectorAll('figure.ado-diagram')].filter(x=>secOf(x)===sec).indexOf(f),h=f.querySelector('.ado-dhead');
   if(h&&games.can('dg',{id:sec.dataset.id,k}))h.insertBefore(playBtn('dg',sec.dataset.id,k),h.querySelector('.ado-dall'))});
- document.querySelectorAll('.ado-chartw').forEach(c=>{if(c.closest('.adg,#pwin')||c.querySelector('.ado-play'))return;const sec=secOf(c),cap=c.querySelector('caption');
+ document.querySelectorAll('.ado-chartw').forEach(c=>{if(c.closest('.adg,#pwin')||c.querySelector('.ado-play:not(.saybtn)'))return;const sec=secOf(c),cap=c.querySelector('caption');
   if(sec&&cap&&games.can('chart',{id:sec.dataset.id}))cap.appendChild(playBtn('chart',sec.dataset.id))});
  if(games.can('match'))document.querySelectorAll('.ado-sumsec').forEach(x=>{const h=x.querySelector(':scope>h3');if(h&&x.querySelector('.ado-sumterms')&&!h.querySelector('.ado-play'))h.appendChild(playBtn('match'))});
 }
-let playT=0;function queuePlay(){clearTimeout(playT);playT=setTimeout(decoratePlay,60)}
+let playT=0;function queuePlay(){clearTimeout(playT);playT=setTimeout(()=>{decoratePlay();decorateSay()},60)}
+// ---------- read aloud: chart cells and diagram boxes (daf-processor/say_audio.py made the audio) ----------
+// Each cell/box carries what it says (data-say, from the renderer); its audio is <voice>/<sha1 of that string>.mp3.
+const SAY=__SAY__,SAY_BASE='https://pub-eb334b82c1044383990a6d6eba5d0956.r2.dev/italmud-say/v1/';
+const sayAud=new Audio();let sayQ=[],sayEl=null,sayAllBtn=null,sayHoverT=0;
+const sayVoices=()=>(D&&SAY[D.key])||[];
+const sayVoice=()=>{const v=sayVoices();return v.includes(prefs.sayVoice)?prefs.sayVoice:v[0]};
+async function sayHash(t){const b=await crypto.subtle.digest('SHA-1',new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function sayMark(el){if(sayEl)sayEl.classList.remove('say-now');sayEl=el;if(el){el.classList.add('say-now');const r=el.getBoundingClientRect();if(r.bottom>innerHeight||r.top<0)el.scrollIntoView({block:'nearest',behavior:'smooth'})}}
+function sayStop(){sayQ=[];sayAud.pause();sayMark(null);if(sayAllBtn){sayAllBtn.setAttribute('aria-pressed','false');sayAllBtn.innerHTML=PLAYI+'<span>'+tr('Read all')+'</span>';sayAllBtn.title=sayAllBtn.ariaLabel=tr('Read the whole chart or diagram aloud');sayAllBtn=null}}
+async function sayPlay(el){if(!el||!sayVoice())return;sayMark(el);
+ sayAud.src=SAY_BASE+sayVoice()+'/'+await sayHash(el.getAttribute('data-say'))+'.mp3';sayAud.play().catch(()=>sayNext())}
+function sayNext(){const n=sayQ.shift();if(n)sayPlay(n);else sayStop()}
+sayAud.onended=sayNext;sayAud.onerror=()=>{if(sayQ.length)sayNext();else sayMark(null)};
+const SPK='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 4V5L7 9H3zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM13 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+const STOPI='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5" fill="currentColor"/></svg>';
+const PLAYI='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>';
+function sayBtns(){const l=document.createElement('button');l.type='button';l.className='ado-play saybtn saylisten';l.setAttribute('aria-pressed',String(!!prefs.sayOn));
+ l.title=tr('Listen: click a cell or box to hear it read');l.setAttribute('aria-label',l.title);l.innerHTML=SPK+'<span>'+tr('Listen')+'</span>';
+ const a=document.createElement('button');a.type='button';a.className='ado-play saybtn sayall';a.setAttribute('aria-pressed','false');a.title=tr('Read the whole chart or diagram aloud');a.setAttribute('aria-label',a.title);a.innerHTML=PLAYI+'<span>'+tr('Read all')+'</span>';return[l,a]}
+function decorateSay(){const on=!RTL&&sayVoices().length;if(sayEl&&!sayEl.isConnected)sayStop();document.querySelectorAll('.saybtn').forEach(b=>{if(!on)b.remove()});$('sayGrp').hidden=!on;if(!on)return;
+ document.querySelectorAll('.ado-chartw caption, figure.ado-diagram .ado-dhead').forEach(h=>{if(h.closest('.adg,#pwin')||h.querySelector('.saybtn'))return;
+  const[l,a]=sayBtns();const at=h.querySelector('.ado-dall');if(at){h.insertBefore(l,at);h.insertBefore(a,at)}else{h.append(l,a)}})}
+function setSayOn(v){prefs.sayOn=v;savePrefs();document.body.classList.toggle('saying',v);document.querySelectorAll('.saylisten').forEach(b=>b.setAttribute('aria-pressed',String(v)));if(!v)sayStop()}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('.saybtn');
+ if(b){e.preventDefault();e.stopPropagation();
+  if(b.classList.contains('saylisten'))return setSayOn(!prefs.sayOn);
+  if(b===sayAllBtn)return sayStop();
+  sayStop();const box=b.closest('.ado-chartw,figure.ado-diagram');sayQ=[...box.querySelectorAll('[data-say]')];if(!sayQ.length)return;
+  sayAllBtn=b;b.setAttribute('aria-pressed','true');b.innerHTML=STOPI+'<span>'+tr('Stop')+'</span>';b.title=b.ariaLabel=tr('Stop reading');sayNext();return}
+ if(!prefs.sayOn)return;const el=e.target.closest('.ado-chartw [data-say], figure.ado-diagram [data-say]');
+ if(el&&!e.target.closest('button,a')&&!el.closest('.adg,#pwin')){sayStop();sayPlay(el)}},true);
+document.addEventListener('pointerover',e=>{if(!prefs.sayOn||prefs.sayHover===false||e.pointerType!=='mouse')return;
+ const el=e.target.closest('.ado-chartw [data-say], figure.ado-diagram [data-say]');clearTimeout(sayHoverT);
+ if(!el||el===sayEl||sayAllBtn||el.closest('.adg,#pwin'))return;sayHoverT=setTimeout(()=>{sayStop();sayPlay(el)},700)});
+document.addEventListener('pointerout',e=>{if(e.target.closest&&e.target.closest('[data-say]'))clearTimeout(sayHoverT)});
+document.addEventListener('pointerdown',e=>{if(e.target.closest('.saybtn'))e.stopPropagation()},true);
+function applySayPrefs(){document.querySelectorAll('[data-voice]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.voice===(prefs.sayVoice||'eve'))));$('sayHoverTog').checked=prefs.sayHover!==false;document.body.classList.toggle('saying',!!prefs.sayOn)}
+document.querySelectorAll('[data-voice]').forEach(b=>b.onclick=()=>{prefs.sayVoice=b.dataset.voice;savePrefs();applySayPrefs()});
+$('sayHoverTog').onchange=()=>{prefs.sayHover=$('sayHoverTog').checked;savePrefs()};applySayPrefs();
 new MutationObserver(ms=>{if(ms.some(m=>m.addedNodes.length&&!(m.target.closest&&m.target.closest('.ado-play'))))queuePlay()}).observe(document.body,{childList:true,subtree:true});
-document.addEventListener('click',e=>{const b=e.target.closest('.ado-play');if(!b)return;e.preventDefault();e.stopPropagation();if(!games)return;
+document.addEventListener('click',e=>{const b=e.target.closest('.ado-play:not(.saybtn)');if(!b)return;e.preventDefault();e.stopPropagation();if(!games)return;
  setPractice(true);games.start(b.dataset.play,{id:b.dataset.id,k:+b.dataset.k||0})},true);
 document.addEventListener('pointerdown',e=>{if(e.target.closest('.ado-play'))e.stopPropagation()},true);   // not a window drag (glossary header)
 function setPractice(open){$('pwin').hidden=!open;$('practiceBtn').setAttribute('aria-pressed',String(open));if(open)front($('pwin'),true)}

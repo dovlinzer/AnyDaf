@@ -64,3 +64,10 @@ outline-renderer.js); class `ado-nopics` on the outline hides the pictures, for 
 reach the site. 37 new drawings were added to `outline/sprite.svg` (bull-gore, flame, pit, corpse, metzora,
 sheretz, dove, altar, bread, jug, tools for the melakhot...). Charts without `tags` carry empty `tones`, so the
 renderer doesn't color cells by reading their words.
+
+**Badges from iMishna (2026-12-07).** A share ("pays:1/2") is now drawn as iMishna's pay-half badge: a pill in the badges'
+frame with the scale and the fraction stacked (`sharesHTML` in outline-renderer.js); several shares sit side by side.
+iMishna's other badges (keeps, no claim, returns, holds, follows, pays what it benefited) already have flat equivalents
+in our sprite, in the same frame. Not used here: iMishna's clay badges and clay scenes (the avot nezikin scenes bk1-1a..d,
+the melakhot pictures): they are photographic in style and would clash with the flat sprite drawings; a candidate
+for the overview charts if the author prefers that look.

@@ -2087,6 +2087,25 @@ Word gets a section of the other orientation for each turned visual and page bre
 ignores both. Seen on the sample: Bava Metzia 8's wide diagram 3 and Bekhorot 14's chart 2 and 17's diagrams turn;
 Bava Metzia 3 and 6's long diagrams now fit one page (at .57/.60).
 
+#### Read aloud for charts and diagrams (2026-12-07)
+For readers who learn better by hearing. The renderer puts what each chart cell, row label, caption, diagram box, dispute
+outcome and diagram title says on it as `data-say` (`sayText`/`sayJoin` in outline-renderer.js: a cell reads its row,
+its column and itself, "The garment (our Mishnah). Ruling: Each swears and they divide it"; a box its speaker and kind,
+then its text). `AnyDafWeb/demo-video/capture/say_collect.mjs OUT.json key...` (served site on :7830) gathers the strings
+per daf; `daf-processor/say_audio.py OUT.json --keys k1,k2 [--dry-run]` speaks each unique string with the YCT read-aloud
+voices (ElevenLabs `eleven_v4_turbo`, `mp3_44100_64`, Female eve / Male adam, as on the YCT site), cleaned for speech
+first (R. -> Rabbi or Rav, b. -> ben, ! -> .), saves `outline/say_audio/<voice>/<sha1>.mp3` (gitignored), uploads to R2
+`italmud-say/v1/<voice>/<sha1>.mp3` (public r2.dev), and records which dafim have audio in `outline/say_audio/dafim.json`
+(inlined by the build as `SAY`). The hash is SHA-1 of the displayed string, which the page computes too, so **changing
+what a cell says (renderer wording, outline text) silently drops its audio until say_audio.py runs again**; cleanup
+changes need a new version folder (`V`). Page: on dafim with audio, each chart caption and diagram header gets a speaker
+button (Listen: a click on a cell or box reads it, and resting the mouse 0.7 s on one reads it, Settings → Study tools →
+"Read a cell or box when I point at it") and a play button (Read all, in order; becomes stop). The part being read is
+ringed amber. Voice in Settings (`prefs.sayVoice`, `prefs.sayOn`, `prefs.sayHover`). English interface only.
+Cost measured: 0.22 credits a character; Bava Metzia 3 (Example), both voices, 15,104 characters = 3,330 credits.
+All 87 English outlines on the site: 4,496 unique strings, 784,770 characters for both voices (~173,000 credits).
+Only BM 3 (Example) has audio so far.
+
 #### About page and oversight line (2026-12-07)
 Under the bar's "Illustrated Talmud" a line reads "Under the Torah and educational oversight of Rabbi Dov Linzer, Rosh HaYeshiva" (`.btw`/`.ov` in app.html; Hebrew in `HEW`), linking to the site's own About page. `about.html` (`/about`) is written by `build_prototype.py` (`ABOUT_BODY`, `about_page()`): the site's approach, Rabbi Linzer (photo hotlinked from yctorah.org), sources and thanks, then YCT. The help menu's About item opens it (the YCT page it used to open is password-protected).
 

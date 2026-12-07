@@ -825,6 +825,9 @@ def main():
                 .replace("__SPRITE__", (DP / "outline" / "sprite.svg").read_text(encoding="utf-8"))
                 .replace("__DAFIM__", json.dumps(index, ensure_ascii=False))
                 .replace("__TRACTATES__", json.dumps(tractates(), ensure_ascii=False))
+                # dafim whose chart cells and diagram boxes have read-aloud audio (daf-processor/say_audio.py)
+                .replace("__SAY__", (DP / "outline" / "say_audio" / "dafim.json").read_text(encoding="utf-8")
+                         if (DP / "outline" / "say_audio" / "dafim.json").exists() else "{}")
                 # Reading the Gemara and shiur of dafim without an outline (public tables, anon key).
                 .replace("__READ__", json.dumps({"url": SUPABASE_URL, "key": anon_key()}) if args.feedback else "null")
                 .replace("__FEEDBACK__", json.dumps({"url": SUPABASE_URL, "key": anon_key()}) if args.feedback else "null"))

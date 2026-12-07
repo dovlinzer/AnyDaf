@@ -279,9 +279,14 @@
   // a cell may carry two outcomes that go together: "oath+takes", "no-oath+divides:1/2,1/2"
   const tagsOf = (tag, he) => tag ? String(tag).split("+").map((x) => tagInfo(x.trim(), he)).filter(Boolean) : [];
   const svgOf = (t) => `<svg viewBox="0 0 40 40" aria-hidden="true"><use href="#badge-${t.art}"/></svg>`;
+  // a share as iMishna's pill badge: the icon, then the fraction stacked (1 over 2), one per share
+  const sharesHTML = (sh) => `<span class="ado-share">${sh.split(/,\s*/).map((f) => {
+    const m = f.match(/^(\d+)\/(\d+)$/);
+    return m ? `<span class="ado-frac"><span>${m[1]}</span><span>${m[2]}</span></span>` : `<span>${esc(f)}</span>`;
+  }).join('<span class="ado-fsep"></span>')}</span>`;
   // in a cell: the icon and any shares, nothing else (a tag with no artwork yet falls back to its word)
   const badgeHTML = (t) => t.art
-    ? `<span class="ado-badge ado-b-${esc(t.name)}" title="${esc(t.word)}" role="img" aria-label="${esc(t.word + (t.shares ? " " + t.shares : ""))}">${svgOf(t)}${t.shares ? `<span class="ado-share">${esc(t.shares)}</span>` : ""}</span>`
+    ? `<span class="ado-badge ado-b-${esc(t.name)}${t.shares ? " ado-pill" : ""}" title="${esc(t.word)}" role="img" aria-label="${esc(t.word + (t.shares ? " " + t.shares : ""))}">${svgOf(t)}${t.shares ? sharesHTML(t.shares) : ""}</span>`
     : `<span class="ado-badge ado-badge-w ado-b-${esc(t.name)}"><span>${esc(t.word)}</span></span>`;
   // in the key: icon and word
   const keyHTML = (t) => `<span class="ado-kitem">${t.art ? svgOf(t) : ""}<span>${esc(t.word)}</span></span>`;
@@ -319,6 +324,12 @@
   }
 
   // Charts and pictures carry a title and a number the page assigns in order ("Chart 2", "Illustration 3").
+  // what a chart cell or a diagram box says when read aloud (data-say; daf-processor/say_audio.py makes the audio
+  // from exactly these strings, so change them only together with a new audio run)
+  const sayText = (x) => String(x == null ? "" : x).replace(/<[^>]+>/g, " ").replace(/\*\*|\*|__|`/g, "")
+    .replace(/\s*[·•]\s*/g, ", ").replace(/\s*\n\s*/g, ", ").replace(/\s+/g, " ").replace(/\s+([,.;:])/g, "$1").trim();
+  const sayJoin = (...parts) => parts.map(sayText).filter(Boolean).map((t, i, a) => i < a.length - 1 && !/[.:?!]$/.test(t) ? t + "." : t).join(" ");
+  const sayAttr = (t) => t ? ` data-say="${esc(t)}"` : "";
   function chartHTML(c, num, W, he) {
     const cols = (c.columns || []).map((h) => `<th scope="col">${md(h)}</th>`).join("");
     const tags = Array.isArray(c.tags) ? c.tags : null, tones = !tags && Array.isArray(c.tones) ? c.tones : null;
@@ -334,11 +345,12 @@
         ? `<tr class="ado-grow" style="--grp:${esc(g.color || "#5B6478")}"><td colspan="${ncol}">${md(g.label)}</td></tr>` : "";
       return head + `<tr${g ? ` class="ado-grp" style="--grp:${esc(g.color || "#5B6478")}"` : ""}>${r.map((x, i) => {
         const p = pics ? picsHTML((pics[ri] || [])[i]) : "";
-        if (!i) return `<th scope="row">${p}${md(x)}</th>`;
+        if (!i) return `<th scope="row"${sayAttr(sayJoin(x))}>${p}${md(x)}</th>`;
         const t = tags ? tagsOf((tags[ri] || [])[i], he) : null;
         if (t) t.forEach((x) => used.set(x.name, x));
         const cell = cellHTML(x, tones ? ((tones[ri] || [])[i] ?? null) : (tags ? null : undefined), t);
-        return p ? cell.replace(/^<td([^>]*)>/, `<td$1>${p}`) : cell;
+        const say = sayAttr(sayJoin(r[0], (c.columns || [])[i] ? sayText(c.columns[i]).replace(/([^?.!:])$/, "$1:") : "", x));
+        return cell.replace(/^<td([^>]*)>/, `<td$1${say}>${p}`);
       }).join("")}</tr>`;
     }).join("");
     const title = c.title || c.caption || "";
@@ -350,7 +362,7 @@
     const ORDER = Object.keys(TAGS), entries = [...byArt.values()].sort((x, y) => ORDER.indexOf(x.name) - ORDER.indexOf(y.name));
     const key = entries.length ? `<div class="ado-key"><span class="ado-keyl">${W.key}:</span>${entries.map(keyHTML).join("")}</div>` : "";
     // the key sits in a box of its own just below the chart
-    return `<div class="ado-chartw"><div class="ado-chart"><table><caption><span class="ado-num">${W.chart} ${num}</span>${md(title)}</caption><thead><tr>${cols}</tr></thead><tbody>${rows}</tbody></table>${note}</div>${key}</div>`;
+    return `<div class="ado-chartw"><div class="ado-chart"><table><caption${sayAttr(sayJoin(`${W.chart} ${num}:`, title))}><span class="ado-num">${W.chart} ${num}</span>${md(title)}</caption><thead><tr>${cols}</tr></thead><tbody>${rows}</tbody></table>${note}</div>${key}</div>`;
   }
 
   function illHTML(il, num, W) {
@@ -438,7 +450,8 @@
       text = text.replace(/\s*\((\d+[ab]\.\d+)(?:\s*[–-]\s*((?:\d+[ab]\.)?\d+))?\)/g, (_, a, z) => {
         sees.push([a, z ? (/[ab]\./.test(z) ? z : a.replace(/\d+$/, z)) : a]); return ""; });
       const see = sees.map(([a, z]) => `<button type="button" class="ado-dsee" data-from="${esc(a)}" data-to="${esc(z)}">${D.source}</button>`).join("");
-      return `<div class="ado-dbox ado-dk-${k}${era}${rej ? " ado-drej" : ""} ${cls}"${b._gid != null ? ` data-gid="${b._gid}"` : ""}${b.line ? ` data-line="${esc(b.line)}"` : ""}${b.line && Array.isArray(b.ph) ? ` data-ph="${b.ph.map(Number).join("-")}"` : ""}>${mk}<span class="ado-dkick">${kick}</span>${he}<span class="ado-dtext">${md(text)}</span>${assign}${see}</div>`;
+      const say = sayJoin([b.who, label === undefined ? D[k] : label, src ? D[b.source] : ""].filter(Boolean).map(sayText).join(", "), text, ...(Array.isArray(b.assign) ? b.assign : []));
+      return `<div${sayAttr(say)} class="ado-dbox ado-dk-${k}${era}${rej ? " ado-drej" : ""} ${cls}"${b._gid != null ? ` data-gid="${b._gid}"` : ""}${b.line ? ` data-line="${esc(b.line)}"` : ""}${b.line && Array.isArray(b.ph) ? ` data-ph="${b.ph.map(Number).join("-")}"` : ""}>${mk}<span class="ado-dkick">${kick}</span>${he}<span class="ado-dtext">${md(text)}</span>${assign}${see}</div>`;
     };
     const lineKind = (b) => { const k = kindOf(b); return (k === "challenge" || k === "refuted" || k === "deflection") ? " ado-dred" : (k === "answer" || k === "defense" || k === "proof" || k === "reasoning") ? " ado-dgreen" : k === "deflection" ? " ado-dred" : k === "rule" ? " ado-druling" : ""; };
     const stub = (next) => `<div class="ado-dstub${next ? lineKind(next) : ""}"></div>`;
@@ -498,20 +511,20 @@
         const cases = d.cases || [];
         // every outcome is a ruling, tied to its position by a dotted line. Its tag (the charts' outcome list)
         // colors the ruling words as in a chart cell: green/red for a good/bad outcome, blue/amber for a pair
-        const outChip = (o, i) => {
+        const outChip = (o, i, cl) => {
           const ln = o.line || (pos[i] || {}).line;
           const t = tagsOf(o.tag, lang === "he"), h = md(o.text);
           const lead = t.find((x) => x.tone === "ok" || x.tone === "no") || t.find((x) => x.pair);
           const rc = !lead ? "" : lead.tone === "ok" || lead.tone === "no" ? lead.tone : `p${lead.pair}`;
           const marked = /<b>/.test(h);
           const body = rc && marked ? h.replace(/<b>/g, `<b class="ado-rul ado-rul-${rc}">`) : rc ? `<span class="ado-rul-${rc}">${h}</span>` : h;
-          return `<div class="ado-dtie"></div><div class="ado-dout"${o._gid != null ? ` data-gid="${o._gid}"` : ""}${ln ? ` data-line="${esc(ln)}"` : ""}>${body}</div>`;
+          return `<div class="ado-dtie"></div><div class="ado-dout"${sayAttr(sayJoin(cl || "", (pos[i] || {}).who || "", o.text))}${o._gid != null ? ` data-gid="${o._gid}"` : ""}${ln ? ` data-line="${esc(ln)}"` : ""}>${body}</div>`;
         };
         const fill = cases.length ? `<div class="ado-dtie ado-dfill"></div>` : "";
         // narrow screens: each position's outcomes sit under it; wide: in rows across, aligned to the positions
         body = box(d.source) + stub() + cols(pos.map((p, i) => box({ kind: "position", ...p }, p.kind ? {} : { label: "" }) + fill
-            + cases.map((c) => (c.outcomes || [])[i] ? `<div class="ado-dnarrow"><span class="ado-dcase">${md(c.label)}</span>${outChip(c.outcomes[i], i)}</div>` : "").join("")), "ado-dsplit")
-          + cases.map((c) => `<div class="ado-dwide"><div class="ado-dcase">${md(c.label)}</div><div class="ado-dcols" style="--n:${pos.length}">${(c.outcomes || []).map((o, i) => `<div class="ado-dcol">${outChip(o, i)}</div>`).join("")}</div></div>`).join("");
+            + cases.map((c) => (c.outcomes || [])[i] ? `<div class="ado-dnarrow"><span class="ado-dcase">${md(c.label)}</span>${outChip(c.outcomes[i], i, c.label)}</div>` : "").join("")), "ado-dsplit")
+          + cases.map((c) => `<div class="ado-dwide"><div class="ado-dcase">${md(c.label)}</div><div class="ado-dcols" style="--n:${pos.length}">${(c.outcomes || []).map((o, i) => `<div class="ado-dcol">${outChip(o, i, c.label)}</div>`).join("")}</div></div>`).join("");
         break;
       }
       // positions tested by sources: under each position, in order, what is brought against it (challenge,
@@ -534,7 +547,7 @@
       }
       case "sources":
         body = cols((d.sources || []).map((b) => box(b)), "ado-djoin") + stub(d.rule) + box(d.rule || { kind: "rule", text: "" })
-          + (d.why_all ? `<div class="ado-dnote"><span class="ado-dkick">${D.why}</span>${md(d.why_all)}</div>` : "");
+          + (d.why_all ? `<div class="ado-dnote"${sayAttr(sayJoin(D.why + ":", d.why_all))}><span class="ado-dkick">${D.why}</span>${md(d.why_all)}</div>` : "");
         break;
       default:
         body = tree(d.tree || []);
@@ -546,7 +559,7 @@
     // the ruling a sugya ends in, drawn apart from the argument (no line), unless the shape already joins it in
     if (d.rule && d.shape !== "sources") body += `<div class="ado-druleap"></div>` + box({ kind: "rule", ...d.rule });
     return `<figure class="ado-diagram" data-shape="${esc(d.shape || "other")}"${d.id ? ` data-diagram="${esc(d.id)}"` : ""}>
-      <div class="ado-dhead"><span class="ado-dtitle"><span class="ado-num">${D.diagram}${num ? " " + num : ""}</span>${md(d.title || "")}</span><span class="ado-dscr" role="group" aria-label="${D.more}"><button type="button" data-dir="-1" aria-label="‹">‹</button><button type="button" data-dir="1" aria-label="›">›</button></span><button type="button" class="ado-dall" aria-pressed="false" title="${D.colorAllTip}"><span class="ado-dalldots" aria-hidden="true"><i></i><i></i><i></i></span>${D.colorAll}</button></div>
+      <div class="ado-dhead"><span class="ado-dtitle"${sayAttr(sayJoin(`${D.diagram}${num ? " " + num : ""}:`, d.title || ""))}><span class="ado-num">${D.diagram}${num ? " " + num : ""}</span>${md(d.title || "")}</span><span class="ado-dscr" role="group" aria-label="${D.more}"><button type="button" data-dir="-1" aria-label="‹">‹</button><button type="button" data-dir="1" aria-label="›">›</button></span><button type="button" class="ado-dall" aria-pressed="false" title="${D.colorAllTip}"><span class="ado-dalldots" aria-hidden="true"><i></i><i></i><i></i></span>${D.colorAll}</button></div>
       <div class="ado-dbody">${ctx}${body}</div>
       ${d.key_point ? `<p class="ado-dkey"><b>${D.key}</b>${md(d.key_point)}</p>` : ""}
     </figure>`;
