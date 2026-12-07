@@ -2087,6 +2087,9 @@ Word gets a section of the other orientation for each turned visual and page bre
 ignores both. Seen on the sample: Bava Metzia 8's wide diagram 3 and Bekhorot 14's chart 2 and 17's diagrams turn;
 Bava Metzia 3 and 6's long diagrams now fit one page (at .57/.60).
 
+#### About page and oversight line (2026-12-07)
+Under the bar's "Illustrated Talmud" a line reads "Under the Torah and educational oversight of Rabbi Dov Linzer, Rosh HaYeshiva" (`.btw`/`.ov` in app.html; Hebrew in `HEW`), linking to the site's own About page. `about.html` (`/about`) is written by `build_prototype.py` (`ABOUT_BODY`, `about_page()`): the site's approach, Rabbi Linzer (photo hotlinked from yctorah.org), sources and thanks, then YCT. The help menu's About item opens it (the YCT page it used to open is password-protected).
+
 #### Session history
 `AnyDafWeb/SESSION_LOG.md` is a dated index of the long Sept–Dec 2026 build session ("iTalmud web build"): topics, decisions, and which CLAUDE.md section records each. New features go in their own sessions, named for the topic.
 
