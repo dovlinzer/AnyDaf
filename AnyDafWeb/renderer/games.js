@@ -1,6 +1,8 @@
 /* AnyDaf study games — shared by the web app and (later) the phone WebViews.
  *
- *   const g = AnyDafGames.mount(el, { outline, keyTerms, sages, title }, { lang });
+ *   const g = AnyDafGames.mount(el, { outline, keyTerms, sages, title }, { lang, still });
+ *   (still: no animations; the page decides, from its setting and the system's reduce motion. Toggling
+ *   the class "adg-still" on el later works too.)
  *   g.destroy();
  *
  * Nothing is stored and nothing is at stake: right answers light up, wrong ones bounce back.
@@ -202,7 +204,7 @@
 
   function mount(el, data, opts = {}) {
     const lang = opts.lang === "he" ? "he" : "en", W = WORDS[lang];
-    el.classList.add("adg"); el.setAttribute("dir", lang === "he" ? "rtl" : "ltr"); if (lang === "he") el.lang = "he";
+    el.classList.add("adg"); el.classList.toggle("adg-still", !!opts.still); el.setAttribute("dir", lang === "he" ? "rtl" : "ltr"); if (lang === "he") el.lang = "he";
     const chartList = charts(data.outline);
     const terms = (data.keyTerms || []).filter((t) => t.term && (t.sense || t.definition));
     const verdictList = verdicts(data.outline), roundList = partyRounds(data.outline, data.sages);
@@ -375,7 +377,7 @@
       // a copy of the piece flies from where it was dropped (or from its place in the text) into the box
       function fly(from, html, to, cb) {
         const t = to && to.getBoundingClientRect();
-        if (!from || !t || !t.width) return cb();   // shown even with reduced motion: the move is the point of the game
+        if (!from || !t || !t.width || el.classList.contains("adg-still")) return cb();   // "adg-still": the reader asked games to follow reduce motion
         const f = document.createElement("div"); f.className = "adg-fly"; f.innerHTML = html;
         Object.assign(f.style, { left: from.left + "px", top: from.top + "px", width: Math.min(from.width, 360) + "px" });
         document.body.appendChild(f);

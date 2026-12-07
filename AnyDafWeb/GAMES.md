@@ -92,7 +92,7 @@ live-text layouts).
 **Build the sugya (built 2026-12-07, author's request).** The first diagram game: its aim is to reinforce how a sugya breaks down. The sugya diagram is drawn as in
 the outline beside the Gemara (from the first to the last line the diagram names), cut into pieces; the reader
 drags each piece (or taps it, then its box) into its box. A right drop flies a copy of the piece into the box (its
-Hebrew shown there; the flight runs even with reduced motion, since the move is the point), and the piece stays in
+Hebrew shown there), and the piece stays in
 the text in the box's color with a green check mark; on a wrong one the piece shivers, tinted red, and the box shakes, and after three misses with one piece its
 box pulses. Each box's stretch of text (`line` + `ph`, the flip cards' phrase split) is one piece, drawn as one
 rectangle however many lines it runs to. Boxes covering the very same text share a piece: once it is placed, it
@@ -100,7 +100,7 @@ stays colored and a fresh uncolored copy appears right after it for the next box
 without being the same (a whole line and part of it) get separate pieces, so that text shows twice. Text no box
 covers stays as gray connecting text, and more than two such lines in a row fold behind a button. Levels:
 "Boxes filled in" and "Some boxes blank" (about half the boxes, never the context or a dispute's outcomes, show only
-their kind with a "?" and are revealed when their pieces are in). Language switch א / אA / A for the pieces, Hebrew only by default. Reduced motion (games.css) stills the other games but not this one, whose moves are its feedback. The
+their kind with a "?" and are revealed when their pieces are in). Language switch א / אA / A for the pieces, Hebrew only by default. Motion: all games animate even when the device asks for reduced motion, since their moves are the feedback (author, 2026-12-07); Settings → Study tools → Quizzes & Games, "Follow my device's reduce motion setting" (`prefs.gameCalm`, off by default) stills them then (`still` option / class `adg-still` on the games element; the fly-in is skipped too). The
 practice window widens while this game runs (`onWide` -> `pwinWide` in app.html). Diagrams need 3+ targets. Code:
 `diagramSets()` and `dgGame()` in games.js; the renderer writes `data-gid` on each box (`_gid`, set by the game on
 its copy). App.html's diagram click handlers ignore clicks inside `.adg`. Not yet: dafim with diagrams but no

@@ -77,7 +77,9 @@
 .adg-fb.good b{color:var(--g-ok)}.adg-fb.bad b{color:var(--g-no)}
 @media (max-width:560px){.adg-grid{grid-template-columns:repeat(2,1fr)}.adg-card{max-width:100%}}
 /* reduced motion stills the games, except Build the sugya, whose moves (the shiver, the landing) are its feedback */
-@media (prefers-reduced-motion:reduce){.adg :not(.adg-dg, .adg-dg *){animation:none!important;transition:none!important}}
+/* Games animate even with the system's reduce motion (their moves are the feedback); the page sets
+   adg-still when the reader asks games to follow it (Settings, iTalmud). */
+.adg.adg-still, .adg.adg-still *{animation:none!important;transition:none!important}
 
 .adg-crumb{display:block;margin:0 0 2px;font:600 10.5px var(--sans,system-ui);letter-spacing:.05em;text-transform:uppercase;color:var(--muted,#5B6478)}
 .adg-q{margin:2px 0 4px;font-size:13.5px}

@@ -921,6 +921,10 @@ __SPRITE__
     <label class="tog" id="foldOpenOpt" title="Off: each daf opens with every section folded, headings only"><input type="checkbox" id="optFoldOpen"> Start with sections open</label>
     <label class="tog" title="Off: a diagram keeps its columns side by side and scrolls sideways when the panel is narrow"><input type="checkbox" id="dgStackTog"> Stack diagram columns on narrow screens</label>
    </div>
+   <div class="grp"><span class="gl">Quizzes &amp; Games</span>
+    <label class="tog"><input type="checkbox" id="gameMotionTog"> Follow my device’s “reduce motion” setting</label>
+    <p class="sh">Off (the default): pieces fly into place, shake or shiver when wrong, even if your device asks for less motion, since that is how the games show right and wrong. On: no movement in the games when your device asks for less.</p>
+   </div>
    <div class="grp"><span class="gl">Terms</span>
     <div class="seg" id="termSeg" role="group" aria-label="Terms"><button data-tm="key">Key terms</button><button data-tm="all">All terms on the daf</button></div>
     <p class="sh">Key terms are the few the sugya turns on. All terms adds the other legal terms, background and everyday words, in the glossary and as links.</p>
@@ -1389,7 +1393,7 @@ function renderDaf(d){
   return d.quiz.map(x=>{const p=at(x.line);let best=null;
    if(p!=null)view.sections.forEach(s=>{const a=at(s.from),b=at(s.to);if(a!=null&&b!=null&&a<=p&&p<=b&&(!best||b-a<=best.b-best.a))best={id:s.id,a,b,t:s.title}});
    return {...x,id:best&&best.id,crumb:best&&String(best.t||'').replace(/\*+/g,'')}})}
- if(d.outline&&!d.outline.visOnly){games=AnyDafGames.mount($('pgames'),{outline:d.outline,keyTerms:terms.filter(t=>!t.from&&!t.more),sages:d.sages,title:dispTitle(d),quiz:quizFor(d),items:d.items},{lang:he?'he':'en',onWide:pwinWide,onReview:id=>{if(narrow.matches){setPractice(false);setView('outline')}setCurrent(id,true)},onDaf:quizToDaf});
+ if(d.outline&&!d.outline.visOnly){games=AnyDafGames.mount($('pgames'),{outline:d.outline,keyTerms:terms.filter(t=>!t.from&&!t.more),sages:d.sages,title:dispTitle(d),quiz:quizFor(d),items:d.items},{lang:he?'he':'en',still:gamesStill(),onWide:pwinWide,onReview:id=>{if(narrow.matches){setPractice(false);setView('outline')}setCurrent(id,true)},onDaf:quizToDaf});
   $('pwinTitle').textContent=he?'חידונים ומשחקים':'Quizzes & Games'}
  $('practiceBtn').hidden=!(games&&games.hasGames);if($('practiceBtn').hidden){$('pwin').hidden=true}
  countResources();if(!$('rwin').hidden)showResources();
@@ -2848,6 +2852,9 @@ narrow.addEventListener('change',()=>{applyView();if(current){const c=current;cu
 prefs.rail=false;   // Contents is out of Settings (author, 2026-12-04)
 function setRail(on){$('main').classList.toggle('rail',on);$('railBtn').setAttribute('aria-pressed',String(on));prefs.rail=on;savePrefs()}
 $('railBtn').onclick=()=>setRail(!$('main').classList.contains('rail'));
+function gamesStill(){return !!prefs.gameCalm&&matchMedia('(prefers-reduced-motion:reduce)').matches}   // games animate unless the reader asks them to follow reduce motion
+function applyGameMotion(){$('gameMotionTog').checked=!!prefs.gameCalm;$('pgames').classList.toggle('adg-still',gamesStill())}
+$('gameMotionTog').onchange=()=>{prefs.gameCalm=$('gameMotionTog').checked;savePrefs();applyGameMotion()};matchMedia('(prefers-reduced-motion:reduce)').addEventListener('change',applyGameMotion);applyGameMotion();
 function applyDgStack(){document.body.classList.toggle('ado-stack',!!prefs.dgStack);$('dgStackTog').checked=!!prefs.dgStack}
 $('dgStackTog').onchange=()=>{prefs.dgStack=$('dgStackTog').checked;savePrefs();applyDgStack()};applyDgStack();
 function applySecPills(){document.body.classList.toggle('secpills',!!prefs.secPills);$('secPillsTog').checked=!!prefs.secPills}
@@ -4528,6 +4535,7 @@ const WALKS={
   {t:'Folding',x:'Collapsible outline gives each heading an arrow that opens its section; off shows the whole outline with an At a glance list. Start with sections open opens every daf unfolded.',el:inSet('outline',()=>$('optCollapse').closest('.grp'))},
   {t:'Terms',x:'Key terms links only the few the sugya turns on; All terms adds the rest. The list option shows the terms at the top of the outline.',el:inSet('outline',()=>$('termSeg').closest('.grp'))},
   {t:'Wide sugya diagrams',x:'A diagram with many columns scrolls sideways on a narrow screen; this stacks its columns instead.',el:inSet('outline',lbl('dgStackTog'))},
+  {t:'Motion in the games',x:'The games move pieces and shake wrong answers even if your device asks for less motion. Check this to have them follow your device instead.',el:inSet('outline',lbl('gameMotionTog'))},
   {t:'Icons in charts',x:'An icon for each outcome in a chart (permitted, forbidden, pays, divides…). The words show either way.',el:inSet('outline',lbl('optBadges'))},
   {t:'Follow the outline',x:'The text moves to each section as you read the outline. Turn it off to keep the text where you leave it.',el:inSet('text',lbl('syncTog'))},
   {t:'Links in the text',x:'Sages, measures and key terms linked in the Gemara, the shiur and on the daf page.',el:inSet('text',lbl('textLinksTog'))},
