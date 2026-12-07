@@ -366,3 +366,9 @@
 .ado .ado-chart .ado-pgrp{display:inline-flex;align-items:flex-end;gap:0}
 .ado .ado-chart .ado-psex{display:inline-flex;flex-direction:column;justify-content:flex-end;margin-inline-start:1px}
 .ado .ado-chart .ado-psex .ado-pic{height:13px;width:13px}
+/* one share on the icon itself ("pays:1/2"): the fraction in a small tag on the icon's upper corner, so the
+   scale still shows and the icon keeps its usual size */
+.ado .ado-badge.ado-sh1{position:relative;gap:0;margin:4px 8px 3px 0}
+.ado .ado-sh1 .ado-share{position:absolute;right:-9px;top:-5px;padding:0 2px;border-radius:5px;background:#F6EEDC;border:1.5px solid #8A6A44}
+.ado .ado-sh1 .ado-frac{font:700 9.5px/1 var(--ado-sans)}
+.ado .ado-sh1 .ado-frac span:first-child{border-bottom-width:1.2px;padding:0 1px}

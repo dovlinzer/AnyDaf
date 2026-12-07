@@ -285,7 +285,12 @@
     return m ? `<span class="ado-frac"><span>${m[1]}</span><span>${m[2]}</span></span>` : `<span>${esc(f)}</span>`;
   }).join('<span class="ado-fsep"></span>')}</span>`;
   // in a cell: the icon and any shares, nothing else (a tag with no artwork yet falls back to its word)
-  const badgeHTML = (t) => t.art
+  // one share ("pays:1/2") sits on the icon itself, which keeps its usual size: a share is not more than the
+  // whole (author, 2026-12-07); two or more ("divides:1/2,1/2") take the pill
+  const oneShare = (t) => t.art && /^\d+\/\d+$/.test(t.shares);
+  const badgeHTML = (t) => oneShare(t)
+    ? `<span class="ado-badge ado-b-${esc(t.name)} ado-sh1" title="${esc(t.word + " " + t.shares)}" role="img" aria-label="${esc(t.word + " " + t.shares)}">${svgOf(t)}${sharesHTML(t.shares)}</span>`
+    : t.art
     ? `<span class="ado-badge ado-b-${esc(t.name)}${t.shares ? " ado-pill" : ""}" title="${esc(t.word)}" role="img" aria-label="${esc(t.word + (t.shares ? " " + t.shares : ""))}">${svgOf(t)}${t.shares ? sharesHTML(t.shares) : ""}</span>`
     : `<span class="ado-badge ado-badge-w ado-b-${esc(t.name)}"><span>${esc(t.word)}</span></span>`;
   // in the key: icon and word
