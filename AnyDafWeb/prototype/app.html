@@ -4238,6 +4238,7 @@ res.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.s
 if(!RTL&&prefs.helpOpen)setHelp(true);
 // ---- the ? button opens a menu: the guide, the tour, the walkthroughs, What's new ----
 const WHATSNEW=[
+ {id:'readaloud',d:'December 2026',t:'Hear the charts and diagrams',x:'On Bava Metzia 2 to 11, Listen reads any chart cell or diagram box aloud when you click it, and Read all goes through the whole chart or diagram in order. Voice in Settings → Study tools.'},
  {id:'colorsugya',d:'December 2026',t:'Color the sugya',x:'Sugya diagrams now mark each box’s own words on the daf and in the Gemara, and “Color the sugya” colors the whole sugya at once, every step in its box’s color.',walk:'diagrams'},
  {id:'buildsugya',d:'December 2026',t:'Build the sugya',x:'A new game: drag each piece of the Gemara into its box in the sugya diagram. Build it on any diagram starts it, and Fill it in on any chart starts that game.'},
  {id:'print',d:'December 2026',t:'Print and export',x:'The printer on the bar makes a PDF, a Word file or PowerPoint slides of the outline, its visuals, the Gemara and the shiur, or downloads a single chart or diagram.',walk:'print'},
@@ -4302,6 +4303,7 @@ async function pageRef(){needText();if(prefs.xrMode==='off')xrSetMode('under');i
  return until(()=>[...document.querySelectorAll('#pageMg .pgm')].find(x=>x.querySelector('a[data-ref]')&&x.getBoundingClientRect().height>0))}
 const HELP_SHOW={
  example:()=>goDaf('Bava Metzia',3,'Example'),
+ readaloud:async()=>{await goDaf('Bava Metzia',3,'Example');ring(await inOutline('.sayall'),'Read all')},
  picker:()=>ring('#outPick','The daf menu'),
  dafyomi:()=>{needText();ring('#gToday','Today’s daf')},
  fold:async()=>ring(await inOutline('.ado-fold'),'Open or fold a section'),

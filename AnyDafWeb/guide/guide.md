@@ -103,6 +103,8 @@ A sugya diagram lays out the shape of one sugya: what is asked, the answers and 
 
 **Wide diagrams.** A diagram with many columns keeps them side by side and scrolls sideways; the arrows in its header step a column at a time. Settings → Study tools → *Stack diagram columns on narrow screens* stacks them instead.
 
+**Hear it.** On Bava Metzia 2 to 11, a chart's or diagram's header has *Listen* and *Read all* buttons, for when hearing works better than reading. With *Listen* on, click a cell or box (or rest the mouse on it for a moment) to hear it; a chart cell says its row and column first. *Read all* goes through the whole chart or diagram in order, saying each row once and then each column and its cell. Choose the voice, and whether pointing alone reads, in Settings → Study tools. English only. [[show:readaloud|Show me]]
+
 **Practice.** *Build it*, in a diagram's header (or *Build the sugya* in Quizzes & Games), gives you the diagram and the Gemara cut into pieces: drag each piece into its box. See Quizzes & Games.
 
 ![A diagram of a sugya: a box clicked, and its line marked on the daf beside it](img/diagram.png)

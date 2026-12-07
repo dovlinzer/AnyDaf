@@ -1,437 +1,437 @@
 {
- "daf": "bava_metzia_5",
- "spec": "bava_metzia_5:opus55_medium",
- "diagrams": [
-  {
-   "lines": {
-    "from": "4b.11",
-    "to": "4b.15"
-   },
-   "section": "s2",
-   "title": "Does the vessels-and-land Mishnah imply heilakh obligates?",
-   "shape": "search",
-   "context": {
-    "kind": "context",
-    "text": "R. Chiya holds that a defendant who admits part of a claim and hands it over on the spot (*heilakh*, \"here it is\") must still swear on the rest. Rav Sheshet holds such a defendant is exempt. A Mishnah in Shevuot: one claimed vessels and land. If the defendant admits one category and denies the other, he is exempt from an oath. If he admits part of the land, he is exempt. If he admits part of the vessels, he must swear."
-   },
-   "question": {
-    "kind": "question",
-    "who": "Mar Zutra son of Rav Nachman",
-    "line": "4b.12",
-    "text": "The Mishnah exempts the defendant because land is not subject to an oath. Why does it build the case on land at all, rather than on two sets of vessels?",
-    "ph": [
-     1,
-     2
-    ]
-   },
-   "tries": [
+  "daf": "bava_metzia_5",
+  "spec": "bava_metzia_5:opus55_medium",
+  "diagrams": [
     {
-     "outcome": "rejected",
-     "answer": {
-      "kind": "answer",
-      "who": "Mar Zutra son of Rav Nachman",
-      "line": "4b.12",
-      "text": "The land case implies that with two sets of vessels he would have to swear. That case must be one where he hands over the vessels he admits, so *heilakh* obligates an oath, against Rav Sheshet.",
-      "ph": [
-       3,
-       5
+      "lines": {
+        "from": "4b.11",
+        "to": "4b.15"
+      },
+      "section": "s2",
+      "title": "Does the vessels-and-land Mishnah imply heilakh obligates?",
+      "shape": "search",
+      "context": {
+        "kind": "context",
+        "text": "R. Chiya holds that a defendant who admits part of a claim and hands it over on the spot (*heilakh*, \"here it is\") must still swear on the rest. Rav Sheshet holds such a defendant is exempt. A Mishnah in Shevuot: one claimed vessels and land. If the defendant admits one category and denies the other, he is exempt from an oath. If he admits part of the land, he is exempt. If he admits part of the vessels, he must swear."
+      },
+      "question": {
+        "kind": "question",
+        "who": "Mar Zutra son of Rav Nachman",
+        "line": "4b.12",
+        "text": "The Mishnah exempts the defendant because land is not subject to an oath. Why does it build the case on land at all, rather than on two sets of vessels?",
+        "ph": [
+          1,
+          2
+        ]
+      },
+      "tries": [
+        {
+          "outcome": "rejected",
+          "answer": {
+            "kind": "answer",
+            "who": "Mar Zutra son of Rav Nachman",
+            "line": "4b.12",
+            "text": "The land case implies that with two sets of vessels he would have to swear. That case must be one where he hands over the vessels he admits, so *heilakh* obligates an oath, against Rav Sheshet.",
+            "ph": [
+              3,
+              5
+            ]
+          },
+          "steps": [
+            {
+              "kind": "deflection",
+              "line": "4b.13",
+              "text": "No: with two sets of vessels he is also exempt. The Mishnah uses land for a different lesson, given in the next answer.",
+              "ph": [
+                1,
+                1
+              ],
+              "re": 0
+            }
+          ]
+        },
+        {
+          "outcome": "stands",
+          "answer": {
+            "kind": "answer",
+            "line": "4b.13",
+            "text": "It teaches that once he must swear because he admitted part of the vessels, he must also swear about the land he denied, even though land alone carries no oath.",
+            "ph": [
+              2,
+              5
+            ]
+          },
+          "steps": [
+            {
+              "kind": "challenge",
+              "line": "4b.14",
+              "text": "This rule, *zokekin* (an oath on movables \"binds\" land into it), is already taught in a Mishnah in Kiddushin. Why repeat it?",
+              "re": 0
+            },
+            {
+              "kind": "defense",
+              "line": "4b.15",
+              "text": "Shevuot, the tractate on oaths, is the rule's main place. Kiddushin mentions it only in passing, within a survey of the two kinds of property.",
+              "re": 1
+            }
+          ]
+        }
+      ],
+      "key_point": "The Mishnah's use of land teaches that an oath on vessels draws in the land, not that heilakh obligates, so Rav Sheshet's view survives.",
+      "id": "bava_metzia_5-d1"
+    },
+    {
+      "lines": {
+        "from": "5a.1",
+        "to": "5a.3"
+      },
+      "section": "s4",
+      "title": "If heilakh exempts, why must a verse exempt land?",
+      "shape": "answers",
+      "context": {
+        "kind": "context",
+        "text": "The verse on oaths (Exodus 22:8) lists movables, and from it land is excluded from the oath of one who admits part of a claim. Rav Sheshet holds that *heilakh*, handing over the part one admits, exempts from an oath."
+      },
+      "question": {
+        "kind": "question",
+        "line": "5a.1",
+        "text": "Land always stays where it is, so admitting part of a land claim is always *heilakh*. According to Rav Sheshet that alone exempts, so the verse's exclusion of land seems unnecessary.",
+        "ph": [
+          1,
+          2
+        ]
+      },
+      "tries": [
+        {
+          "outcome": "stands",
+          "answer": {
+            "kind": "answer",
+            "line": "5a.2",
+            "text": "The verse is needed where he dug pits, ditches and caves in the land. He is not returning it as it was, so it is not *heilakh*."
+          },
+          "steps": []
+        },
+        {
+          "outcome": "stands",
+          "answer": {
+            "kind": "answer",
+            "line": "5a.3",
+            "text": "The verse is needed where he was claimed vessels and land, admitted the vessels and denied the land. The denied land is not handed over, yet he does not swear on it."
+          },
+          "steps": []
+        }
+      ],
+      "key_point": "Land is not automatically heilakh: damaged land, or land that is denied rather than admitted, still needs the verse's exemption.",
+      "id": "bava_metzia_5-d2"
+    },
+    {
+      "lines": {
+        "from": "5a.7",
+        "to": "5a.13"
+      },
+      "section": "s6",
+      "title": "How do the two sides read \"it\" and \"this\"?",
+      "shape": "dispute",
+      "context": {
+        "kind": "context",
+        "text": "R. Chiya's first *halakha*: if one claims 100, the other denies everything, and witnesses testify to 50, he must swear on the other 50."
+      },
+      "source": {
+        "kind": "verse",
+        "ref": "Exodus 22:8",
+        "he": "אֲשֶׁר יֹאמַר כִּי הוּא זֶה",
+        "line": "5a.8",
+        "text": "\"For any lost item about which one shall say: **this is it**.\" The verse has two words, \"it\" and \"this\"; both sides take one of them for the basic oath of one who admits part of a claim.",
+        "ph": [
+          1,
+          1
+        ]
+      },
+      "positions": [
+        {
+          "who": "Father of R. Aptoriki",
+          "line": "5a.11",
+          "era": "tanna",
+          "kind": "position",
+          "text": "The second word teaches that when witnesses, not his own mouth, establish part of the claim, he is exempt."
+        },
+        {
+          "who": "R. Chiya",
+          "line": "5a.12",
+          "era": "tanna",
+          "kind": "position",
+          "text": "The second word teaches that the admission must be of the same kind as the claim."
+        }
+      ],
+      "cases": [
+        {
+          "label": "Claimed 100, denied all, witnesses testify to 50",
+          "outcomes": [
+            {
+              "text": "**No oath** on the other 50",
+              "tag": "no-oath",
+              "line": "5a.8",
+              "ph": [
+                2,
+                3
+              ]
+            },
+            {
+              "text": "**Swears** on the other 50",
+              "tag": "oath",
+              "line": "5a.9"
+            }
+          ]
+        },
+        {
+          "label": "Claimed wheat, admitted barley",
+          "outcomes": [
+            {
+              "text": "**Swears**, following Rabban Gamliel",
+              "tag": "oath",
+              "line": "5a.13",
+              "ph": [
+                3,
+                5
+              ]
+            },
+            {
+              "text": "**No oath**: not the same kind",
+              "tag": "no-oath",
+              "line": "5a.12"
+            }
+          ]
+        }
+      ],
+      "key_point": "Each side spends the verse's extra word on a different exclusion, so one exempts partial testimony and the other exempts an admission of a different kind.",
+      "id": "bava_metzia_5-d3",
+      "lead": [
+        {
+          "kind": "challenge",
+          "source": "baraita",
+          "who": "Father of R. Aptoriki",
+          "line": "5a.7",
+          "text": "In the same case he does not swear: the verse obligates an oath when he admits part of the claim himself, not when witnesses establish it."
+        },
+        {
+          "kind": "answer",
+          "line": "5a.9",
+          "text": "R. Chiya is himself a *tanna*, so he may disagree with a baraita."
+        }
       ]
-     },
-     "steps": [
-      {
-       "kind": "deflection",
-       "line": "4b.13",
-       "text": "No: with two sets of vessels he is also exempt. The Mishnah uses land for a different lesson, given in the next answer.",
-       "ph": [
-        1,
-        1
-       ],
-       "re": 0
-      }
-     ]
     },
     {
-     "outcome": "stands",
-     "answer": {
-      "kind": "answer",
-      "line": "4b.13",
-      "text": "It teaches that once he must swear because he admitted part of the vessels, he must also swear about the land he denied, even though land alone carries no oath.",
-      "ph": [
-       2,
-       5
+      "lines": {
+        "from": "5a.14",
+        "to": "5b.3"
+      },
+      "section": "s9",
+      "title": "The shepherd who denied: who swears on the rest?",
+      "shape": "contest",
+      "context": {
+        "kind": "context",
+        "line": "5a.14",
+        "text": "Owners handed animals to a shepherd daily before witnesses. One day they gave them without witnesses, and he said he never received any. Witnesses then testified that he ate two of them.",
+        "ph": [
+          1,
+          5
+        ]
+      },
+      "key_point": "R. Chiya's first halakha matters here because only a Torah-level oath, when the defendant cannot take it, passes to the owners to swear and collect.",
+      "id": "bava_metzia_5-d4",
+      "positions": [
+        {
+          "position": {
+            "kind": "statement",
+            "who": "R. Zeira",
+            "line": "5a.14",
+            "text": "By R. Chiya's first *halakha*, witnesses to part of the claim obligate an oath on the rest, so an oath is owed on the remaining animals.",
+            "era": "amora",
+            "ph": [
+              7,
+              7
+            ]
+          },
+          "steps": [
+            {
+              "kind": "challenge",
+              "who": "Abaye",
+              "line": "5a.15",
+              "text": "The witnesses have shown he is a robber, and a robber cannot be trusted to swear.",
+              "ph": [
+                2,
+                3
+              ],
+              "re": 0
+            },
+            {
+              "kind": "defense",
+              "who": "R. Zeira",
+              "line": "5a.15",
+              "text": "I meant the owners swear in his place and collect (*she'kenegdo nishba ve'notel*).",
+              "ph": [
+                4,
+                4
+              ],
+              "re": 1
+            },
+            {
+              "kind": "challenge",
+              "line": "5a.17",
+              "text": "Even without R. Chiya, Rav Nachman requires an oath of inducement (*shevuat heset*) from one who denies everything, so the owners should swear and collect anyway.",
+              "re": 2
+            },
+            {
+              "kind": "defense",
+              "line": "5b.1",
+              "text": "Rav Nachman's oath is a rabbinic ordinance, and so is the opponent swearing in place of a suspect. One rabbinic ordinance is not built on another.",
+              "re": 3
+            },
+            {
+              "kind": "challenge",
+              "line": "5b.2",
+              "text": "Rav Yehuda says an ordinary shepherd is disqualified. He should be barred from swearing simply for being a shepherd, without the witnesses.",
+              "re": 0
+            },
+            {
+              "kind": "defense",
+              "line": "5b.3",
+              "text": "That is a shepherd of his own animals. One hired for others' flocks gains nothing by trespassing, and a person does not sin for no gain. Otherwise handing animals to a shepherd would be forbidden as \"a stumbling block before the blind.\"",
+              "re": 5
+            }
+          ],
+          "outcome": "stands"
+        }
       ]
-     },
-     "steps": [
-      {
-       "kind": "challenge",
-       "line": "4b.14",
-       "text": "This rule, *zokekin* (an oath on movables \"binds\" land into it), is already taught in a Mishnah in Kiddushin. Why repeat it?",
-       "re": 0
-      },
-      {
-       "kind": "defense",
-       "line": "4b.15",
-       "text": "Shevuot, the tractate on oaths, is the rule's main place. Kiddushin mentions it only in passing, within a survey of the two kinds of property.",
-       "re": 1
-      }
-     ]
-    }
-   ],
-   "key_point": "The Mishnah's use of land teaches that an oath on vessels draws in the land, not that heilakh obligates, so Rav Sheshet's view survives.",
-   "id": "bava_metzia_5-d1"
-  },
-  {
-   "lines": {
-    "from": "5a.1",
-    "to": "5a.3"
-   },
-   "section": "s4",
-   "title": "If heilakh exempts, why must a verse exempt land?",
-   "shape": "answers",
-   "context": {
-    "kind": "context",
-    "text": "The verse on oaths (Exodus 22:8) lists movables, and from it land is excluded from the oath of one who admits part of a claim. Rav Sheshet holds that *heilakh*, handing over the part one admits, exempts from an oath."
-   },
-   "question": {
-    "kind": "question",
-    "line": "5a.1",
-    "text": "Land always stays where it is, so admitting part of a land claim is always *heilakh*. According to Rav Sheshet that alone exempts, so the verse's exclusion of land seems unnecessary.",
-    "ph": [
-     1,
-     2
-    ]
-   },
-   "tries": [
-    {
-     "outcome": "stands",
-     "answer": {
-      "kind": "answer",
-      "line": "5a.2",
-      "text": "The verse is needed where he dug pits, ditches and caves in the land. He is not returning it as it was, so it is not *heilakh*."
-     },
-     "steps": []
     },
     {
-     "outcome": "stands",
-     "answer": {
-      "kind": "answer",
-      "line": "5a.3",
-      "text": "The verse is needed where he was claimed vessels and land, admitted the vessels and denied the land. The denied land is not handed over, yet he does not swear on it."
-     },
-     "steps": []
+      "lines": {
+        "from": "5b.4",
+        "to": "5b.7"
+      },
+      "section": "s13",
+      "title": "What exactly does each holder of the tallit swear?",
+      "shape": "search",
+      "context": {
+        "kind": "mishnah",
+        "line": "5b.4",
+        "text": "Two hold a tallit and each says all of it is his. Each swears that he does not have less than half of it, and they divide it.",
+        "ph": [
+          1,
+          1
+        ]
+      },
+      "question": {
+        "kind": "question",
+        "line": "5b.4",
+        "text": "\"I do not have less than half\" could be sworn truthfully by someone with no share at all. What wording makes him swear to his share?",
+        "ph": [
+          2,
+          3
+        ]
+      },
+      "tries": [
+        {
+          "outcome": "stands",
+          "answer": {
+            "kind": "answer",
+            "who": "Rav Huna",
+            "line": "5b.4",
+            "text": "He swears: \"I have a share in it, and I do not have less than half of it.\"",
+            "ph": [
+              5,
+              5
+            ]
+          },
+          "steps": [
+            {
+              "kind": "challenge",
+              "line": "5b.7",
+              "text": "This too undercuts his own claim that the whole tallit is his.",
+              "ph": [
+                1,
+                1
+              ],
+              "re": 0
+            },
+            {
+              "kind": "defense",
+              "line": "5b.7",
+              "text": "He says: \"All of it is mine, but by your ruling I swear that I have a share and not less than half.\" He keeps his claim and swears only to what the court grants.",
+              "ph": [
+                2,
+                3
+              ],
+              "re": 1
+            }
+          ]
+        },
+        {
+          "outcome": "rejected",
+          "answer": {
+            "kind": "answer",
+            "line": "5b.5",
+            "text": "Let him swear \"all of it is mine,\" which is his actual claim.",
+            "ph": [
+              1,
+              1
+            ]
+          },
+          "steps": [
+            {
+              "kind": "challenge",
+              "line": "5b.5",
+              "text": "The court will not give him all of it, so it should not have him swear to that.",
+              "ph": [
+                2,
+                2
+              ],
+              "re": 0
+            }
+          ]
+        },
+        {
+          "outcome": "rejected",
+          "answer": {
+            "kind": "answer",
+            "line": "5b.6",
+            "text": "Let him swear \"half of it is mine.\"",
+            "ph": [
+              1,
+              1
+            ]
+          },
+          "steps": [
+            {
+              "kind": "challenge",
+              "line": "5b.6",
+              "text": "That contradicts his own claim that the whole tallit is his.",
+              "ph": [
+                2,
+                2
+              ],
+              "re": 0
+            }
+          ]
+        }
+      ],
+      "key_point": "The oath must fit what the court awards without contradicting the claimant: he affirms a share and a floor of half, not a ceiling.",
+      "id": "bava_metzia_5-d5"
     }
-   ],
-   "key_point": "Land is not automatically heilakh: damaged land, or land that is denied rather than admitted, still needs the verse's exemption.",
-   "id": "bava_metzia_5-d2"
-  },
-  {
-   "lines": {
-    "from": "5a.7",
-    "to": "5a.13"
-   },
-   "section": "s6",
-   "title": "How do the two sides read \"it\" and \"this\"?",
-   "shape": "dispute",
-   "context": {
-    "kind": "context",
-    "text": "R. Chiya's first *halakha*: if one claims 100, the other denies everything, and witnesses testify to 50, he must swear on the other 50."
-   },
-   "source": {
-    "kind": "verse",
-    "ref": "Exodus 22:8",
-    "he": "אֲשֶׁר יֹאמַר כִּי הוּא זֶה",
-    "line": "5a.8",
-    "text": "\"For any lost item about which one shall say: **this is it**.\" The verse has two words, \"it\" and \"this\"; both sides take one of them for the basic oath of one who admits part of a claim.",
-    "ph": [
-     1,
-     1
-    ]
-   },
-   "positions": [
+  ],
+  "skipped": [
     {
-     "who": "Father of R. Aptoriki",
-     "line": "5a.11",
-     "era": "tanna",
-     "kind": "position",
-     "text": "The second word teaches that when witnesses, not his own mouth, establish part of the claim, he is exempt."
-    },
-    {
-     "who": "R. Chiya",
-     "line": "5a.12",
-     "era": "tanna",
-     "kind": "position",
-     "text": "The second word teaches that the admission must be of the same kind as the claim."
+      "title": "Rami bar Chama's four *shomrim*: proof that heilakh obligates?",
+      "lines": {
+        "from": "5a.4",
+        "to": "5a.6"
+      },
+      "section": "s5",
+      "reason": "A single proof from a baraita and its deflection (the *shomer* owes for a cow that died, so nothing is handed back); too small for a diagram."
     }
-   ],
-   "cases": [
-    {
-     "label": "Claimed 100, denied all, witnesses testify to 50",
-     "outcomes": [
-      {
-       "text": "**No oath** on the other 50",
-       "tag": "no-oath",
-       "line": "5a.8",
-       "ph": [
-        2,
-        3
-       ]
-      },
-      {
-       "text": "**Swears** on the other 50",
-       "tag": "oath",
-       "line": "5a.9"
-      }
-     ]
-    },
-    {
-     "label": "Claimed wheat, admitted barley",
-     "outcomes": [
-      {
-       "text": "**Swears**, following Rabban Gamliel",
-       "tag": "oath",
-       "line": "5a.13",
-       "ph": [
-        3,
-        5
-       ]
-      },
-      {
-       "text": "**No oath**: not the same kind",
-       "tag": "no-oath",
-       "line": "5a.12"
-      }
-     ]
-    }
-   ],
-   "key_point": "Each side spends the verse's extra word on a different exclusion, so one exempts partial testimony and the other exempts an admission of a different kind.",
-   "id": "bava_metzia_5-d3",
-   "lead": [
-    {
-     "kind": "challenge",
-     "source": "baraita",
-     "who": "Father of R. Aptoriki",
-     "line": "5a.7",
-     "text": "In the same case he does not swear: the verse obligates an oath when he admits part of the claim himself, not when witnesses establish it."
-    },
-    {
-     "kind": "answer",
-     "line": "5a.9",
-     "text": "R. Chiya is himself a *tanna*, so he may disagree with a baraita."
-    }
-   ]
-  },
-  {
-   "lines": {
-    "from": "5a.14",
-    "to": "5b.3"
-   },
-   "section": "s9",
-   "title": "The shepherd who denied: who swears on the rest?",
-   "shape": "contest",
-   "context": {
-    "kind": "context",
-    "line": "5a.14",
-    "text": "Owners handed animals to a shepherd daily before witnesses. One day they gave them without witnesses, and he said he never received any. Witnesses then testified that he ate two of them.",
-    "ph": [
-     1,
-     5
-    ]
-   },
-   "key_point": "R. Chiya's first halakha matters here because only a Torah-level oath, when the defendant cannot take it, passes to the owners to swear and collect.",
-   "id": "bava_metzia_5-d4",
-   "positions": [
-    {
-     "position": {
-      "kind": "statement",
-      "who": "R. Zeira",
-      "line": "5a.14",
-      "text": "By R. Chiya's first *halakha*, witnesses to part of the claim obligate an oath on the rest, so an oath is owed on the remaining animals.",
-      "era": "amora",
-      "ph": [
-       7,
-       7
-      ]
-     },
-     "steps": [
-      {
-       "kind": "challenge",
-       "who": "Abaye",
-       "line": "5a.15",
-       "text": "The witnesses have shown he is a robber, and a robber cannot be trusted to swear.",
-       "ph": [
-        2,
-        3
-       ],
-       "re": 0
-      },
-      {
-       "kind": "defense",
-       "who": "R. Zeira",
-       "line": "5a.15",
-       "text": "I meant the owners swear in his place and collect (*she'kenegdo nishba ve'notel*).",
-       "ph": [
-        4,
-        4
-       ],
-       "re": 1
-      },
-      {
-       "kind": "challenge",
-       "line": "5a.17",
-       "text": "Even without R. Chiya, Rav Nachman requires an oath of inducement (*shevuat heset*) from one who denies everything, so the owners should swear and collect anyway.",
-       "re": 2
-      },
-      {
-       "kind": "defense",
-       "line": "5b.1",
-       "text": "Rav Nachman's oath is a rabbinic ordinance, and so is the opponent swearing in place of a suspect. One rabbinic ordinance is not built on another.",
-       "re": 3
-      },
-      {
-       "kind": "challenge",
-       "line": "5b.2",
-       "text": "Rav Yehuda says an ordinary shepherd is disqualified. He should be barred from swearing simply for being a shepherd, without the witnesses.",
-       "re": 0
-      },
-      {
-       "kind": "defense",
-       "line": "5b.3",
-       "text": "That is a shepherd of his own animals. One hired for others' flocks gains nothing by trespassing, and a person does not sin for no gain. Otherwise handing animals to a shepherd would be forbidden as \"a stumbling block before the blind.\"",
-       "re": 5
-      }
-     ],
-     "outcome": "stands"
-    }
-   ]
-  },
-  {
-   "lines": {
-    "from": "5b.4",
-    "to": "5b.7"
-   },
-   "section": "s13",
-   "title": "What exactly does each holder of the tallit swear?",
-   "shape": "search",
-   "context": {
-    "kind": "mishnah",
-    "line": "5b.4",
-    "text": "Two hold a tallit and each says all of it is his. Each swears that he does not have less than half of it, and they divide it.",
-    "ph": [
-     1,
-     1
-    ]
-   },
-   "question": {
-    "kind": "question",
-    "line": "5b.4",
-    "text": "\"I do not have less than half\" could be sworn truthfully by someone with no share at all. What wording makes him swear to his share?",
-    "ph": [
-     2,
-     3
-    ]
-   },
-   "tries": [
-    {
-     "outcome": "stands",
-     "answer": {
-      "kind": "answer",
-      "who": "Rav Huna",
-      "line": "5b.4",
-      "text": "He swears: \"I have a share in it, and I do not have less than half of it.\"",
-      "ph": [
-       5,
-       5
-      ]
-     },
-     "steps": [
-      {
-       "kind": "challenge",
-       "line": "5b.7",
-       "text": "This too undercuts his own claim that the whole tallit is his.",
-       "ph": [
-        1,
-        1
-       ],
-       "re": 0
-      },
-      {
-       "kind": "defense",
-       "line": "5b.7",
-       "text": "He says: \"All of it is mine, but by your ruling I swear that I have a share and not less than half.\" He keeps his claim and swears only to what the court grants.",
-       "ph": [
-        2,
-        3
-       ],
-       "re": 1
-      }
-     ]
-    },
-    {
-     "outcome": "rejected",
-     "answer": {
-      "kind": "answer",
-      "line": "5b.5",
-      "text": "Let him swear \"all of it is mine,\" which is his actual claim.",
-      "ph": [
-       1,
-       1
-      ]
-     },
-     "steps": [
-      {
-       "kind": "challenge",
-       "line": "5b.5",
-       "text": "The court will not give him all of it, so it should not have him swear to that.",
-       "ph": [
-        2,
-        2
-       ],
-       "re": 0
-      }
-     ]
-    },
-    {
-     "outcome": "rejected",
-     "answer": {
-      "kind": "answer",
-      "line": "5b.6",
-      "text": "Let him swear \"half of it is mine.\"",
-      "ph": [
-       1,
-       1
-      ]
-     },
-     "steps": [
-      {
-       "kind": "challenge",
-       "line": "5b.6",
-       "text": "That contradicts his own claim that the whole tallit is his.",
-       "ph": [
-        2,
-        2
-       ],
-       "re": 0
-      }
-     ]
-    }
-   ],
-   "key_point": "The oath must fit what the court awards without contradicting the claimant: he affirms a share and a floor of half, not a ceiling.",
-   "id": "bava_metzia_5-d5"
-  }
- ],
- "skipped": [
-  {
-   "title": "Rami bar Chama's four bailees: proof that heilakh obligates?",
-   "lines": {
-    "from": "5a.4",
-    "to": "5a.6"
-   },
-   "section": "s5",
-   "reason": "A single proof from a baraita and its deflection (the bailee owes for a cow that died, so nothing is handed back); too small for a diagram."
-  }
- ],
- "problems": [
-  "#1 Does the vessels-and-land Mishnah imply  context: long box (422 chars)",
-  "#5 The shepherd who denied: who swears on t: no context box"
- ]
+  ],
+  "problems": [
+    "#1 Does the vessels-and-land Mishnah imply  context: long box (422 chars)",
+    "#5 The shepherd who denied: who swears on t: no context box"
+  ]
 }

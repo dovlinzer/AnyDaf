@@ -1,326 +1,326 @@
 {
- "daf": "bava_metzia_3",
- "spec": "bava_metzia_3:example",
- "diagrams": [
-  {
-   "lines": {
-    "from": "3a.3",
-    "to": "3a.9"
-   },
-   "section": "s2",
-   "title": "Why divide the garment instead of holding it back?",
-   "shape": "contest",
-   "context": {
-    "kind": "context",
-    "text": "The Mishnah has two people holding a garment swear and split it. Elsewhere (37a), two people left 100 and 200 with one bailee, and each now says the 200 is his. The Rabbis give each 100 and hold back the other 100 'until Eliyahu comes.' R. Yosi holds back the whole 300, so that the liar loses something."
-   },
-   "positions": [
+  "daf": "bava_metzia_3",
+  "spec": "bava_metzia_3:example",
+  "diagrams": [
     {
-     "position": {
-      "kind": "position",
-      "who": "The Rabbis",
-      "era": "tanna",
-      "line": "3a.4",
-      "text": "The Mishnah follows the Rabbis, who split what is undisputed and hold back what is disputed.",
-      "ph": [
-       1,
-       1
-      ]
-     },
-     "steps": [
-      {
-       "kind": "challenge",
-       "line": "3a.4",
-       "text": "The garment is as uncertain as the disputed 100. Since the Rabbis hold back that 100, they should hold back the garment too.",
-       "ph": [
-        2,
-        4
-       ],
-       "re": 0
+      "lines": {
+        "from": "3a.3",
+        "to": "3a.9"
       },
-      {
-       "kind": "defense",
-       "line": "3a.5",
-       "text": "The disputed 100 certainly belongs to only one of the two, so splitting it would surely be wrong. The garment may really belong to both, so the Rabbis split it, with an oath.",
-       "re": 1
-      }
-     ],
-     "outcome": "stands"
+      "section": "s2",
+      "title": "Why divide the garment instead of holding it back?",
+      "shape": "contest",
+      "context": {
+        "kind": "context",
+        "text": "The Mishnah has two people holding a garment swear and split it. Elsewhere (37a), two people left 100 and 200 with one *shomer*, and each now says the 200 is his. The Rabbis give each 100 and hold back the other 100 'until Eliyahu comes.' R. Yosi holds back the whole 300, so that the liar loses something."
+      },
+      "positions": [
+        {
+          "position": {
+            "kind": "position",
+            "who": "The Rabbis",
+            "era": "tanna",
+            "line": "3a.4",
+            "text": "The Mishnah follows the Rabbis, who split what is undisputed and hold back what is disputed.",
+            "ph": [
+              1,
+              1
+            ]
+          },
+          "steps": [
+            {
+              "kind": "challenge",
+              "line": "3a.4",
+              "text": "The garment is as uncertain as the disputed 100. Since the Rabbis hold back that 100, they should hold back the garment too.",
+              "ph": [
+                2,
+                4
+              ],
+              "re": 0
+            },
+            {
+              "kind": "defense",
+              "line": "3a.5",
+              "text": "The disputed 100 certainly belongs to only one of the two, so splitting it would surely be wrong. The garment may really belong to both, so the Rabbis split it, with an oath.",
+              "re": 1
+            }
+          ],
+          "outcome": "stands"
+        },
+        {
+          "position": {
+            "kind": "position",
+            "who": "R. Yosi",
+            "era": "tanna",
+            "line": "3a.6",
+            "text": "The Mishnah could follow R. Yosi, who holds back property to penalize a swindler.",
+            "ph": [
+              1,
+              1
+            ]
+          },
+          "steps": [
+            {
+              "kind": "challenge",
+              "line": "3a.6",
+              "text": "R. Yosi holds back even the 100 that each person certainly owns. The garment may belong wholly to one of them, so he should certainly hold it back.",
+              "ph": [
+                2,
+                5
+              ],
+              "re": 0
+            },
+            {
+              "kind": "defense",
+              "line": "3a.7",
+              "text": "In the deposit case one of the two is certainly lying. With the garment no one need be lying, since both may have picked it up at the same moment.",
+              "re": 1
+            },
+            {
+              "kind": "challenge",
+              "line": "3a.8",
+              "text": "A second answer is offered: holding back a found garment costs the liar nothing, so it would not pressure him. It is rejected because the Mishnah also covers two buyers who both paid. The first answer stands (3a.9).",
+              "re": 2,
+              "kind_was": "note"
+            }
+          ],
+          "outcome": "stands"
+        }
+      ],
+      "key_point": "The court divides only where the division may be true and no one is certainly lying; it holds property back where one claimant is surely a swindler.",
+      "id": "bava_metzia_3-d1"
     },
     {
-     "position": {
-      "kind": "position",
-      "who": "R. Yosi",
-      "era": "tanna",
-      "line": "3a.6",
-      "text": "The Mishnah could follow R. Yosi, who holds back property to penalize a swindler.",
-      "ph": [
-       1,
-       1
-      ]
-     },
-     "steps": [
-      {
-       "kind": "challenge",
-       "line": "3a.6",
-       "text": "R. Yosi holds back even the 100 that each person certainly owns. The garment may belong wholly to one of them, so he should certainly hold it back.",
-       "ph": [
-        2,
-        5
-       ],
-       "re": 0
+      "lines": {
+        "from": "3b.3",
+        "to": "4a.10"
       },
-      {
-       "kind": "defense",
-       "line": "3a.7",
-       "text": "In the deposit case one of the two is certainly lying. With the garment no one need be lying, since both may have picked it up at the same moment.",
-       "re": 1
+      "section": "s13",
+      "title": "Where does R. Chiyya's oath come from?",
+      "shape": "search",
+      "context": {
+        "kind": "context",
+        "line": "3a.14",
+        "text": "R. Chiyya teaches: A claims 100, B denies it all, and witnesses prove B owes 50. B pays the 50 and swears on the other 50. He learns this by an a fortiori argument from *modeh be'miktzat* (one who admits part of a claim must swear)."
       },
-      {
-       "kind": "challenge",
-       "line": "3a.8",
-       "text": "A second answer is offered: holding back a found garment costs the liar nothing, so it would not pressure him. It is rejected because the Mishnah also covers two buyers who both paid. The first answer stands (3a.9).",
-       "re": 2,
-       "kind_was": "note"
-      }
-     ],
-     "outcome": "stands"
+      "question": {
+        "kind": "question",
+        "line": "3b.3",
+        "text": "What source does R. Chiyya's a fortiori argument rest on, so that two witnesses to part of a claim obligate an oath on the rest?",
+        "ph": [
+          1,
+          1
+        ]
+      },
+      "tries": [
+        {
+          "outcome": "rejected",
+          "answer": {
+            "kind": "answer",
+            "line": "3b.3",
+            "text": "Learn it from admission. One's own mouth cannot make him pay, yet it obligates an oath. Witnesses can make him pay, so they should obligate an oath too.",
+            "ph": [
+              2,
+              4
+            ]
+          },
+          "steps": [
+            {
+              "kind": "challenge",
+              "line": "3b.4",
+              "text": "A litigant's admission does make him pay; it counts like 100 witnesses.",
+              "re": 0
+            },
+            {
+              "kind": "defense",
+              "line": "3b.5",
+              "text": "The payment meant is a *kenas* (a fine). Admission cannot impose a fine, but witnesses can.",
+              "re": 1
+            },
+            {
+              "kind": "challenge",
+              "line": "3b.6",
+              "text": "Admission is stronger in another way: it obligates an offering, which witnesses do not. It likewise obligates an *asham* and the added fifth.",
+              "re": 2
+            },
+            {
+              "kind": "defense",
+              "line": "3b.7",
+              "who": "R. Meir",
+              "text": "R. Chiyya holds like R. Meir, for whom witnesses also obligate an offering, an *asham* and the fifth (3b.8–3b.11).",
+              "re": 3
+            },
+            {
+              "kind": "challenge",
+              "line": "3b.12",
+              "text": "Admission cannot be contradicted or refuted by *hazamah*, while witnesses can. So admission is stronger after all.",
+              "re": 0
+            }
+          ]
+        },
+        {
+          "outcome": "rejected",
+          "answer": {
+            "kind": "answer",
+            "line": "3b.13",
+            "text": "Learn it from one witness. One witness cannot make him pay, yet he obligates an oath. Two witnesses, who can make him pay, should certainly obligate one."
+          },
+          "steps": [
+            {
+              "kind": "challenge",
+              "line": "3b.14",
+              "text": "With one witness, the defendant swears about what the witness testified. Here he would swear about the part he denied, which the witnesses did not address.",
+              "re": 0
+            }
+          ]
+        },
+        {
+          "outcome": "rejected",
+          "answer": {
+            "kind": "answer",
+            "who": "Rav Pappa",
+            "line": "4a.2",
+            "text": "Learn it from *gilgul shevuah*: once one witness obligates an oath, it extends to other claims."
+          },
+          "steps": [
+            {
+              "kind": "challenge",
+              "line": "4a.3",
+              "text": "There, one oath leads to another oath. Two witnesses obligate payment, and liability to pay part does not extend to the rest.",
+              "re": 0
+            }
+          ]
+        },
+        {
+          "outcome": "stands",
+          "answer": {
+            "kind": "answer",
+            "line": "4a.4",
+            "text": "Combine the two sources. Admission shows that an oath can be on a denied part; one witness shows that a source open to contradiction can obligate one. Both arise from a claim and a denial, as does R. Chiyya's case (4a.6)."
+          },
+          "steps": [
+            {
+              "kind": "challenge",
+              "line": "4a.7",
+              "text": "In both sources the defendant was not shown to be a liar. Here two witnesses prove him a *kafran* (a false denier), so his oath cannot be trusted.",
+              "re": 0
+            },
+            {
+              "kind": "defense",
+              "line": "4a.8",
+              "who": "Rav Chisda",
+              "text": "One who denies a loan remains fit to testify, since he may only be buying time to pay.",
+              "re": 1
+            },
+            {
+              "kind": "challenge",
+              "line": "4a.9",
+              "text": "Neither admission nor one witness carries the punishment for false witnesses (*hazamah*); two witnesses do.",
+              "re": 2
+            },
+            {
+              "kind": "defense",
+              "line": "4a.10",
+              "text": "R. Chiyya does not accept this distinction.",
+              "re": 3
+            }
+          ]
+        }
+      ],
+      "key_point": "Neither admission nor one witness alone yields R. Chiyya's oath, but together they share what matters: a claim and a denial that lead to an oath.",
+      "id": "bava_metzia_3-d2"
+    },
+    {
+      "lines": {
+        "from": "4a.11",
+        "to": "4a.14"
+      },
+      "section": "s22",
+      "title": "Which R. Chiyya teaching does the garment Mishnah support?",
+      "shape": "search",
+      "context": {
+        "kind": "context",
+        "line": "3a.16",
+        "text": "Two people hold a garment, and the Mishnah has each swear. The Gemara had said this matches R. Chiyya's teaching that witnesses to 50 of a denied 100 obligate an oath. Its reason was that each holder is like someone with witnesses to his half."
+      },
+      "question": {
+        "kind": "question",
+        "line": "4a.11",
+        "text": "Which teaching of R. Chiyya does the garment Mishnah parallel?",
+        "ph": [
+          1,
+          1
+        ]
+      },
+      "tries": [
+        {
+          "outcome": "rejected",
+          "answer": {
+            "kind": "assumption",
+            "line": "3a.16",
+            "text": "It parallels his witnesses teaching: each holder's grip is like witnesses to part of his claim, yet he swears.",
+            "ph": [
+              2,
+              4
+            ]
+          },
+          "steps": [
+            {
+              "kind": "challenge",
+              "line": "4a.11",
+              "text": "In R. Chiyya's case only the creditor has witnesses. Had the debtor witnesses too, he would not swear. With the garment, both sides have the same proof, yet both swear.",
+              "ph": [
+                2,
+                8
+              ],
+              "re": 0
+            }
+          ]
+        },
+        {
+          "outcome": "stands",
+          "answer": {
+            "kind": "shift",
+            "line": "4a.12",
+            "text": "It parallels his other teaching. Someone who says 'you have only 50, and here it is (*heilakh*)' and hands it over still swears on the rest. Handing over the admitted part still counts as a partial admission (4a.13). Each holder of the garment is like that (4a.14)."
+          },
+          "steps": []
+        }
+      ],
+      "key_point": "Holding half the garment is like having already handed over the admitted part, not like having witnesses against the other side.",
+      "id": "bava_metzia_3-d3"
     }
-   ],
-   "key_point": "The court divides only where the division may be true and no one is certainly lying; it holds property back where one claimant is surely a swindler.",
-   "id": "bava_metzia_3-d1"
-  },
-  {
-   "lines": {
-    "from": "3b.3",
-    "to": "4a.10"
-   },
-   "section": "s13",
-   "title": "Where does R. Chiyya's oath come from?",
-   "shape": "search",
-   "context": {
-    "kind": "context",
-    "line": "3a.14",
-    "text": "R. Chiyya teaches: A claims 100, B denies it all, and witnesses prove B owes 50. B pays the 50 and swears on the other 50. He learns this by an a fortiori argument from *modeh be'miktzat* (one who admits part of a claim must swear)."
-   },
-   "question": {
-    "kind": "question",
-    "line": "3b.3",
-    "text": "What source does R. Chiyya's a fortiori argument rest on, so that two witnesses to part of a claim obligate an oath on the rest?",
-    "ph": [
-     1,
-     1
-    ]
-   },
-   "tries": [
+  ],
+  "skipped": [
     {
-     "outcome": "rejected",
-     "answer": {
-      "kind": "answer",
-      "line": "3b.3",
-      "text": "Learn it from admission. One's own mouth cannot make him pay, yet it obligates an oath. Witnesses can make him pay, so they should obligate an oath too.",
-      "ph": [
-       2,
-       4
-      ]
-     },
-     "steps": [
-      {
-       "kind": "challenge",
-       "line": "3b.4",
-       "text": "A litigant's admission does make him pay; it counts like 100 witnesses.",
-       "re": 0
+      "title": "Even Sumkhos requires the garment oath",
+      "lines": {
+        "from": "3a.2",
+        "to": "3a.2"
       },
-      {
-       "kind": "defense",
-       "line": "3b.5",
-       "text": "The payment meant is a *kenas* (a fine). Admission cannot impose a fine, but witnesses can.",
-       "re": 1
-      },
-      {
-       "kind": "challenge",
-       "line": "3b.6",
-       "text": "Admission is stronger in another way: it obligates an offering, which witnesses do not. It likewise obligates an *asham* and the added fifth.",
-       "re": 2
-      },
-      {
-       "kind": "defense",
-       "line": "3b.7",
-       "who": "R. Meir",
-       "text": "R. Chiyya holds like R. Meir, for whom witnesses also obligate an offering, an *asham* and the fifth (3b.8–3b.11).",
-       "re": 3
-      },
-      {
-       "kind": "challenge",
-       "line": "3b.12",
-       "text": "Admission cannot be contradicted or refuted by *hazamah*, while witnesses can. So admission is stronger after all.",
-       "re": 0
-      }
-     ]
+      "section": "s1",
+      "reason": "This is only the closing answer of a sugya that began on the previous daf. R. Yochanan says the oath is a rabbinic enactment against seizing others' garments. A single answer needs no diagram."
     },
     {
-     "outcome": "rejected",
-     "answer": {
-      "kind": "answer",
-      "line": "3b.13",
-      "text": "Learn it from one witness. One witness cannot make him pay, yet he obligates an oath. Two witnesses, who can make him pay, should certainly obligate one."
-     },
-     "steps": [
-      {
-       "kind": "challenge",
-       "line": "3b.14",
-       "text": "With one witness, the defendant swears about what the witness testified. Here he would swear about the part he denied, which the witnesses did not address.",
-       "re": 0
-      }
-     ]
+      "title": "Why the storekeeper and the laborer both collect",
+      "lines": {
+        "from": "3a.10",
+        "to": "3a.13"
+      },
+      "section": "s8",
+      "reason": "This is one question with one answer: each deals only with the employer, who trusted them without witnesses. A short clarification like this does not need a picture."
     },
     {
-     "outcome": "rejected",
-     "answer": {
-      "kind": "answer",
-      "who": "Rav Pappa",
-      "line": "4a.2",
-      "text": "Learn it from *gilgul shevuah*: once one witness obligates an oath, it extends to other claims."
-     },
-     "steps": [
-      {
-       "kind": "challenge",
-       "line": "4a.3",
-       "text": "There, one oath leads to another oath. Two witnesses obligate payment, and liability to pay part does not extend to the rest.",
-       "re": 0
-      }
-     ]
-    },
-    {
-     "outcome": "stands",
-     "answer": {
-      "kind": "answer",
-      "line": "4a.4",
-      "text": "Combine the two sources. Admission shows that an oath can be on a denied part; one witness shows that a source open to contradiction can obligate one. Both arise from a claim and a denial, as does R. Chiyya's case (4a.6)."
-     },
-     "steps": [
-      {
-       "kind": "challenge",
-       "line": "4a.7",
-       "text": "In both sources the defendant was not shown to be a liar. Here two witnesses prove him a *kafran* (a false denier), so his oath cannot be trusted.",
-       "re": 0
+      "title": "R. Chiyya: witnesses to part of a debt obligate an oath",
+      "lines": {
+        "from": "3a.14",
+        "to": "3b.2"
       },
-      {
-       "kind": "defense",
-       "line": "4a.8",
-       "who": "Rav Chisda",
-       "text": "One who denies a loan remains fit to testify, since he may only be buying time to pay.",
-       "re": 1
-      },
-      {
-       "kind": "challenge",
-       "line": "4a.9",
-       "text": "Neither admission nor one witness carries the punishment for false witnesses (*hazamah*); two witnesses do.",
-       "re": 2
-      },
-      {
-       "kind": "defense",
-       "line": "4a.10",
-       "text": "R. Chiyya does not accept this distinction.",
-       "re": 3
-      }
-     ]
+      "section": "s9",
+      "reason": "The passage gives a baraita, a comparison to the Mishnah, and Rabba's explanation of why the a fortiori argument is needed. These are statements and explanation, not a structured argument. The comparison to the Mishnah is revisited and drawn at 4a.11."
     }
-   ],
-   "key_point": "Neither admission nor one witness alone yields R. Chiyya's oath, but together they share what matters: a claim and a denial that lead to an oath.",
-   "id": "bava_metzia_3-d2"
-  },
-  {
-   "lines": {
-    "from": "4a.11",
-    "to": "4a.14"
-   },
-   "section": "s22",
-   "title": "Which R. Chiyya teaching does the garment Mishnah support?",
-   "shape": "search",
-   "context": {
-    "kind": "context",
-    "line": "3a.16",
-    "text": "Two people hold a garment, and the Mishnah has each swear. The Gemara had said this matches R. Chiyya's teaching that witnesses to 50 of a denied 100 obligate an oath. Its reason was that each holder is like someone with witnesses to his half."
-   },
-   "question": {
-    "kind": "question",
-    "line": "4a.11",
-    "text": "Which teaching of R. Chiyya does the garment Mishnah parallel?",
-    "ph": [
-     1,
-     1
-    ]
-   },
-   "tries": [
-    {
-     "outcome": "rejected",
-     "answer": {
-      "kind": "assumption",
-      "line": "3a.16",
-      "text": "It parallels his witnesses teaching: each holder's grip is like witnesses to part of his claim, yet he swears.",
-      "ph": [
-       2,
-       4
-      ]
-     },
-     "steps": [
-      {
-       "kind": "challenge",
-       "line": "4a.11",
-       "text": "In R. Chiyya's case only the creditor has witnesses. Had the debtor witnesses too, he would not swear. With the garment, both sides have the same proof, yet both swear.",
-       "ph": [
-        2,
-        8
-       ],
-       "re": 0
-      }
-     ]
-    },
-    {
-     "outcome": "stands",
-     "answer": {
-      "kind": "shift",
-      "line": "4a.12",
-      "text": "It parallels his other teaching. Someone who says 'you have only 50, and here it is (*heilakh*)' and hands it over still swears on the rest. Handing over the admitted part still counts as a partial admission (4a.13). Each holder of the garment is like that (4a.14)."
-     },
-     "steps": []
-    }
-   ],
-   "key_point": "Holding half the garment is like having already handed over the admitted part, not like having witnesses against the other side.",
-   "id": "bava_metzia_3-d3"
-  }
- ],
- "skipped": [
-  {
-   "title": "Even Sumkhos requires the garment oath",
-   "lines": {
-    "from": "3a.2",
-    "to": "3a.2"
-   },
-   "section": "s1",
-   "reason": "This is only the closing answer of a sugya that began on the previous daf. R. Yochanan says the oath is a rabbinic enactment against seizing others' garments. A single answer needs no diagram."
-  },
-  {
-   "title": "Why the storekeeper and the laborer both collect",
-   "lines": {
-    "from": "3a.10",
-    "to": "3a.13"
-   },
-   "section": "s8",
-   "reason": "This is one question with one answer: each deals only with the employer, who trusted them without witnesses. A short clarification like this does not need a picture."
-  },
-  {
-   "title": "R. Chiyya: witnesses to part of a debt obligate an oath",
-   "lines": {
-    "from": "3a.14",
-    "to": "3b.2"
-   },
-   "section": "s9",
-   "reason": "The passage gives a baraita, a comparison to the Mishnah, and Rabba's explanation of why the a fortiori argument is needed. These are statements and explanation, not a structured argument. The comparison to the Mishnah is revisited and drawn at 4a.11."
-  }
- ],
- "problems": [
-  "#5 Where does R. Chiyya's oath come from?: 17 boxes"
- ]
+  ],
+  "problems": [
+    "#5 Where does R. Chiyya's oath come from?: 17 boxes"
+  ]
 }

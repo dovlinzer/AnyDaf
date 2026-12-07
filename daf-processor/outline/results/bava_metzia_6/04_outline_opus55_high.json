@@ -73,12 +73,12 @@
                 "He is buying time until he can pay (Rabba)"
               ],
               [
-                "Four bailees (Rami bar Chama's baraita)",
+                "Four *shomrim* (Rami bar Chama's baraita)",
                 "Oath on partial denial with partial admission",
                 "He hopes to catch the thief, or to find the animal in the marsh"
               ],
               [
-                "Bailee who offers to pay (Rav Huna)",
+                "*shomer* who offers to pay (Rav Huna)",
                 "Oath that the deposit is not in his possession",
                 "\"I'm paying for it\": people read *lo tachmod* as taking without payment"
               ],
@@ -93,7 +93,7 @@
                 "None given. Abaye: perhaps he is unsure whether he is owed an old loan"
               ],
               [
-                "Unpaid bailee claiming theft (Rav Sheshet)",
+                "*shomer chinam* claiming theft (Rav Sheshet)",
                 "Three oaths: not negligent, did not misuse it, not in his possession",
                 "None given. Abaye: perhaps he is unsure whether he is owed an old loan"
               ]
@@ -184,7 +184,7 @@
                 "from": "5b.12",
                 "to": "5b.16"
               },
-              "gist": "Rav Chisda: a refuted denial of a loan leaves one fit to testify, but a refuted denial of a deposit disqualifies. So why do bailees swear? They too may be buying time, unless witnesses saw the deposit in their house.",
+              "gist": "Rav Chisda: a refuted denial of a loan leaves one fit to testify, but a refuted denial of a deposit disqualifies. So why do *shomrim* swear? They too may be buying time, unless witnesses saw the deposit in their house.",
               "bullets": [
                 {
                   "text": "Rav Idi bar Avin in the name of Rav Chisda: one who denies a loan and is refuted by witnesses remains fit to testify. One who denies a deposit and is refuted is disqualified.",
@@ -197,7 +197,7 @@
                   "source": "gemara"
                 },
                 {
-                  "text": "Challenge from Rami bar Chama's baraita: all four bailees swear when they deny part of a claim and admit part. A bailee has no need to buy time, so why is his oath accepted?",
+                  "text": "Challenge from Rami bar Chama's baraita: all four *shomrim* swear when they deny part of a claim and admit part. A *shomer* has no need to buy time, so why is his oath accepted?",
                   "detail": 2,
                   "source": "gemara"
                 },
@@ -221,16 +221,16 @@
             },
             {
               "id": "s6",
-              "title": "Rav Huna's Bailee Who Pays: 'I Gave Him Money' and *Lo Tachmod*",
+              "title": "Rav Huna's *shomer* Who Pays: 'I Gave Him Money' and *Lo Tachmod*",
               "amud": "5b",
               "text": {
                 "from": "5b.17",
                 "to": "5b.20"
               },
-              "gist": "A bailee who offers to pay still swears the deposit isn't with him. If he kept it, he can tell himself that paying makes it no wrong, since people read *lo tachmod* as taking without payment.",
+              "gist": "A *shomer* who offers to pay still swears the deposit isn't with him. If he kept it, he can tell himself that paying makes it no wrong, since people read *lo tachmod* as taking without payment.",
               "bullets": [
                 {
-                  "text": "Rav Huna: a bailee who says the deposit was lost or stolen and offers to pay must still swear that it is not in his possession. If we suspect him of keeping it, why trust his oath?",
+                  "text": "Rav Huna: a *shomer* who says the deposit was lost or stolen and offers to pay must still swear that it is not in his possession. If we suspect him of keeping it, why trust his oath?",
                   "detail": 2,
                   "source": "gemara"
                 },
@@ -259,7 +259,7 @@
             },
             {
               "id": "s7",
-              "title": "Three Oaths With No Way Out: *Heset*, the Storekeeper, a Bailee's Three Oaths",
+              "title": "Three Oaths With No Way Out: *Heset*, the Storekeeper, a *shomer*'s Three Oaths",
               "amud": "6a",
               "text": {
                 "from": "6a.1",
@@ -278,7 +278,7 @@
                   "source": "gemara"
                 },
                 {
-                  "text": "Rav Sheshet: an unpaid bailee who claims the deposit was stolen swears three oaths: that he was not negligent, that he did not misuse it, and that it is not in his possession. The court suspects him of theft, yet takes his oath.",
+                  "text": "Rav Sheshet: a *shomer chinam* who claims the deposit was stolen swears three oaths: that he was not negligent, that he did not misuse it, and that it is not in his possession. The court suspects him of theft, yet takes his oath.",
                   "detail": 2,
                   "source": "gemara"
                 },
@@ -1006,7 +1006,7 @@
     "Abaye's old-loan answer (s8) responds to the three rulings in s7 and could be nested under s3. It is kept as a sibling of s3 because it reframes the whole question of why the oath works; a returns_to link marks the connection.",
     "The consecration question (s13) is framed conditionally on R. Zeira's question and could be nested under s9. It is made its own top-level section because it grows into a separate discussion (bathhouse, firstborns, tithe); s14 carries a returns_to link to s10.",
     "The tithe discussion (s19) could stand as a top-level section on its own theme. It is kept under the consecration question because it serves only to support Rabba's premise in rejecting Rav Hamnuna's proof about the bathhouse.",
-    "Rav Chisda's loan/deposit distinction and Rami bar Chama's bailees are grouped in one subsection (s5), since the bailee challenge and the witness-disqualification answer turn on the same distinction; they could have been two sections.",
+    "Rav Chisda's loan/deposit distinction and Rami bar Chama's *shomrim* are grouped in one subsection (s5), since the *shomer* challenge and the witness-disqualification answer turn on the same distinction; they could have been two sections.",
     "7a.1 ('a certain tenth') is placed in s22 as the conclusion of Abaye's retraction, although the text does not name the speaker."
   ],
   "coverage_notes": [
@@ -1053,7 +1053,7 @@
       },
       {
         "section": "s5",
-        "subject": "A bailee hoping to find the lost animal in the marsh",
+        "subject": "A *shomer* hoping to find the lost animal in the marsh",
         "why_not": "A single rationalization, easy to picture from the text."
       }
     ]
