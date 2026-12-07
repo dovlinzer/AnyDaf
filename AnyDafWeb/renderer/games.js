@@ -127,7 +127,7 @@
   function diagramSets(outline, items) {
     const out = [], byL = new Map((items || []).map((it, i) => [it.l, i]));
     (function walk(ns) { (ns || []).forEach((n) => {
-      (n.diagrams || []).forEach((d0) => {
+      (n.diagrams || []).forEach((d0, k) => {
         const d = JSON.parse(JSON.stringify(d0)), boxes = [];
         const tag = (x) => {
           if (Array.isArray(x)) return x.forEach(tag);
@@ -166,7 +166,7 @@
           }
           lines.push(toks);
         }
-        out.push({ d, boxes, targets, lines, id: n.id, title: plain(d.title || n.title) });
+        out.push({ d, boxes, targets, lines, id: n.id, k, title: plain(d.title || n.title) });
       });
       walk(n.children || n.sections); }); })(outline && outline.sections);
     return out;
@@ -567,7 +567,17 @@
     }
 
     menu();
-    return { destroy() { clear(); el.innerHTML = ""; el.classList.remove("adg"); }, menu, hasGames: games.length > 0 };
+    // Open one game straight away from the page: a sugya diagram (section id + its place among that section's
+    // diagrams), a section's chart, or the term match. can() says whether that one is playable.
+    const find = (kind, ref) => kind === "dg" ? dgList.findIndex((x) => x.id === ref.id && x.k === (ref.k || 0))
+      : kind === "chart" ? chartList.findIndex((x) => x.id === ref.id) : kind === "match" ? (terms.length >= 3 ? 0 : -1) : -1;
+    const can = (kind, ref = {}) => find(kind, ref) >= 0;
+    function start(kind, ref = {}) {
+      const i = find(kind, ref); if (i < 0) return false;
+      if (kind === "dg") dgGame(i); else if (kind === "chart") chartGame(i); else matchGame();
+      return true;
+    }
+    return { destroy() { clear(); el.innerHTML = ""; el.classList.remove("adg"); }, menu, can, start, hasGames: games.length > 0 };
   }
 
   global.AnyDafGames = { mount, _items: { verdicts, partyRounds, diagramSets } };

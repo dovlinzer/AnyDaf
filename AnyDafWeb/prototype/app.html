@@ -467,6 +467,14 @@ body.dragging{cursor:col-resize;user-select:none}
 .gwin header h2{font:600 13px var(--sans);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:0;flex:1}
 .gwin header button{font:500 18px/1 var(--sans);border:0;background:none;color:var(--muted);width:28px;height:28px;border-radius:6px;cursor:pointer}
 .gwin header button:hover{background:var(--grey-soft)}
+/* "Play" buttons on a diagram, a chart, and the key-term lists: open that one game (queuePlay) */
+.ado-play{display:inline-flex;align-items:center;gap:5px;flex:none;font:500 12px/1 var(--sans);padding:4px 9px;border:1px solid color-mix(in srgb,var(--blue) 35%,transparent);border-radius:99px;background:color-mix(in srgb,var(--blue) 8%,#fff);color:var(--blue);cursor:pointer;white-space:nowrap;text-transform:none;letter-spacing:0;vertical-align:middle}
+.ado-play:hover{background:color-mix(in srgb,var(--blue) 16%,#fff)}
+.ado-play svg{width:14px;height:14px;flex:none}
+.gwin header .ado-play{width:auto;height:auto;font:500 12px/1 var(--sans);color:var(--blue);border-radius:99px}
+caption .ado-play{margin-inline-start:8px}
+.ado-sumsec h3 .ado-play{margin-inline-start:10px}
+@media print{.ado-play{display:none!important}}
 .gwin .search{padding:8px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .gwin .search input{flex:1 1 160px}
 .gwin input{width:100%;box-sizing:border-box;font:14px var(--sans);padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--ground);color:var(--ink)}
@@ -1057,7 +1065,7 @@ __SPRITE__
  <audio id="aud" preload="none"></audio>
 </div>
 <div class="gwin" id="gwin" hidden role="dialog" aria-labelledby="gwinTitle">
- <header id="gwinBar"><h2 id="gwinTitle">Key terms</h2><button type="button" id="gwinClose" aria-label="Close glossary">×</button></header>
+ <header id="gwinBar"><h2 id="gwinTitle">Key terms</h2><button type="button" class="ado-play" data-play="match" id="gwinPlay" hidden></button><button type="button" id="gwinClose" aria-label="Close glossary">×</button></header>
  <div class="search"><input id="gq" type="search" placeholder="Filter terms" aria-label="Filter terms">
   <div class="seg" id="gOrder" role="group" aria-label="Order"><button data-o="daf" aria-pressed="true">As they appear</button><button data-o="alpha">A–Z</button></div></div>
  <div class="glist" id="glist"></div>
@@ -1206,7 +1214,7 @@ function savePrefs(){try{localStorage.setItem('adw',JSON.stringify(prefs))}catch
 // the code goes through tr(), keyed by the English.
 const UI=(()=>{const q=new URLSearchParams(location.search).get('lang');if(q==='he'||q==='en'){prefs.ui=q;savePrefs()}return prefs.ui==='he'?'he':'en'})();
 const RTL=UI==='he';
-const HEW={'All tools':'כל הכלים','The Gemara text in a window beside the daf':'טקסט הגמרא בחלון לצד הדף','The daf page in a window beside the text':'דף הגמרא בחלון לצד הטקסט','Show the charts, illustrations and sugya diagrams in their own panel':'הטבלאות, האיורים ותרשימי הסוגיה בחלונית משלהם','Put the charts, illustrations and sugya diagrams back in the outline':'החזרת הטבלאות, האיורים ותרשימי הסוגיה אל המתווה','Gemara references open as':'מראי מקום לגמרא נפתחים כ','The text':'טקסט','The daf page':'דף הגמרא','For the other Gemarot in the margin sources and the references in Rashi and Tosafot. The window has a Daf / Text switch either way.':'למראי המקום לגמרא בשולי הטקסט ולמראי המקום ברש״י ובתוספות. בחלון אפשר לעבור בין דף לטקסט בכל מקרה.','Previous amud':'העמוד הקודם','Next amud':'העמוד הבא','Zoom in':'הגדלה','Zoom out':'הקטנה','No scan of this page.':'אין סריקה של דף זה.','Illustrations':'איורים','Sugya diagrams':'תרשימי סוגיה','Study':'לימוד','Charts and illustrations in their own panel':'טבלאות ואיורים בחלונית נפרדת',
+const HEW={'Build it':'בנו אותה','Fill it in':'השלימו','Match terms':'התאמת מושגים','Build this sugya: drag each piece of the Gemara into its box':'בניית הסוגיה: גררו כל קטע מהגמרא לתיבה שלו','Fill in this chart: drag each card to its place':'השלמת הטבלה: גררו כל כרטיס למקומו','Match the key terms to what they mean':'התאימו כל מושג מפתח לפירושו','All tools':'כל הכלים','The Gemara text in a window beside the daf':'טקסט הגמרא בחלון לצד הדף','The daf page in a window beside the text':'דף הגמרא בחלון לצד הטקסט','Show the charts, illustrations and sugya diagrams in their own panel':'הטבלאות, האיורים ותרשימי הסוגיה בחלונית משלהם','Put the charts, illustrations and sugya diagrams back in the outline':'החזרת הטבלאות, האיורים ותרשימי הסוגיה אל המתווה','Gemara references open as':'מראי מקום לגמרא נפתחים כ','The text':'טקסט','The daf page':'דף הגמרא','For the other Gemarot in the margin sources and the references in Rashi and Tosafot. The window has a Daf / Text switch either way.':'למראי המקום לגמרא בשולי הטקסט ולמראי המקום ברש״י ובתוספות. בחלון אפשר לעבור בין דף לטקסט בכל מקרה.','Previous amud':'העמוד הקודם','Next amud':'העמוד הבא','Zoom in':'הגדלה','Zoom out':'הקטנה','No scan of this page.':'אין סריקה של דף זה.','Illustrations':'איורים','Sugya diagrams':'תרשימי סוגיה','Study':'לימוד','Charts and illustrations in their own panel':'טבלאות ואיורים בחלונית נפרדת',
  'The outline in one panel and its charts, illustrations and sugya diagrams in another beside it, following the section you’re reading. On wide screens.':'המתווה בחלונית אחת, והטבלאות, האיורים והתרשימים בחלונית לצדה, העוקבת אחרי הקטע שקוראים. במסכים רחבים.',
  '(trial): the daf, Gemara or shiur fills the page, and the outline, charts, illustrations and sugya diagrams open as windows you can move, resize or dock to a side.':'(ניסיוני): הדף, הגמרא או השיעור ממלאים את העמוד, והמתווה, הטבלאות, האיורים והתרשימים נפתחים בחלונות שאפשר להזיז, לשנות את גודלם או להצמיד לצד.',
  'The daf in the middle; the study tools open as windows (trial)':'הדף במרכז; כלי הלימוד נפתחים בחלונות (ניסיוני)',
@@ -1395,7 +1403,7 @@ function renderDaf(d){
    return {...x,id:best&&best.id,crumb:best&&String(best.t||'').replace(/\*+/g,'')}})}
  if(d.outline&&!d.outline.visOnly){games=AnyDafGames.mount($('pgames'),{outline:d.outline,keyTerms:terms.filter(t=>!t.from&&!t.more),sages:d.sages,title:dispTitle(d),quiz:quizFor(d),items:d.items},{lang:he?'he':'en',still:gamesStill(),onWide:pwinWide,onReview:id=>{if(narrow.matches){setPractice(false);setView('outline')}setCurrent(id,true)},onDaf:quizToDaf});
   $('pwinTitle').textContent=he?'חידונים ומשחקים':'Quizzes & Games'}
- $('practiceBtn').hidden=!(games&&games.hasGames);if($('practiceBtn').hidden){$('pwin').hidden=true}
+ $('practiceBtn').hidden=!(games&&games.hasGames);queuePlay();if($('practiceBtn').hidden){$('pwin').hidden=true}
  countResources();if(!$('rwin').hidden)showResources();
  lastLine=null;audioForDaf(d);
  if(secs.length){
@@ -2885,6 +2893,27 @@ let games=null;
 function pwinWide(on){const w=$('pwin');if(!w)return;if(on===w.classList.contains('pwide'))return;w.classList.toggle('pwide',on);
  if(on){w._was=[w.style.width,w.style.height,w.style.left,w.style.top,w.style.right];w.style.width=w.style.height=w.style.left=w.style.top=w.style.right=''}
  else if(w._was){[w.style.width,w.style.height,w.style.left,w.style.top,w.style.right]=w._was;w._was=null}}
+// A play button on each sugya diagram ("Build it"), each chart ("Fill it in") and the key-term lists ("Match terms")
+// opens the games window on that one game. Added wherever the outline, the visuals panel or a window draws them.
+const PLAY_ICON='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5h4v2a1.5 1.5 0 1 0 3 0v-2h.5a1 1 0 0 1 1 1V13a1 1 0 0 1-1 1H10v-2a1.5 1.5 0 1 0-3 0v2H2.5a1 1 0 0 1-1-1V8.5H3a1.5 1.5 0 1 0 0-3H1.5V3.5a1 1 0 0 1 1-1H6z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>';
+const PLAY_WORD={dg:'Build it',chart:'Fill it in',match:'Match terms'},PLAY_TIP={dg:'Build this sugya: drag each piece of the Gemara into its box',chart:'Fill in this chart: drag each card to its place',match:'Match the key terms to what they mean'};
+function playBtn(kind,id,k){const b=document.createElement('button');b.type='button';b.className='ado-play';b.dataset.play=kind;if(id!=null)b.dataset.id=id;if(k!=null)b.dataset.k=k;b.title=tr(PLAY_TIP[kind]);b.innerHTML=PLAY_ICON+'<span>'+tr(PLAY_WORD[kind])+'</span>';return b}
+function decoratePlay(){
+ const g=$('gwinPlay');g.hidden=!(games&&games.can('match'));if(!g.hidden&&!g.innerHTML)g.replaceWith(Object.assign(playBtn('match'),{id:'gwinPlay'}));
+ document.querySelectorAll('.ado-play[data-id]').forEach(b=>{if(!games)b.remove()});if(!games)return;
+ const secOf=x=>x.closest('[data-id]');
+ document.querySelectorAll('figure.ado-diagram').forEach(f=>{if(f.closest('.adg,#pwin')||f.querySelector('.ado-play'))return;const sec=secOf(f);if(!sec)return;
+  const k=[...sec.querySelectorAll('figure.ado-diagram')].filter(x=>secOf(x)===sec).indexOf(f),h=f.querySelector('.ado-dhead');
+  if(h&&games.can('dg',{id:sec.dataset.id,k}))h.insertBefore(playBtn('dg',sec.dataset.id,k),h.querySelector('.ado-dall'))});
+ document.querySelectorAll('.ado-chartw').forEach(c=>{if(c.closest('.adg,#pwin')||c.querySelector('.ado-play'))return;const sec=secOf(c),cap=c.querySelector('caption');
+  if(sec&&cap&&games.can('chart',{id:sec.dataset.id}))cap.appendChild(playBtn('chart',sec.dataset.id))});
+ if(games.can('match'))document.querySelectorAll('.ado-sumsec').forEach(x=>{const h=x.querySelector(':scope>h3');if(h&&x.querySelector('.ado-sumterms')&&!h.querySelector('.ado-play'))h.appendChild(playBtn('match'))});
+}
+let playT=0;function queuePlay(){clearTimeout(playT);playT=setTimeout(decoratePlay,60)}
+new MutationObserver(ms=>{if(ms.some(m=>m.addedNodes.length&&!(m.target.closest&&m.target.closest('.ado-play'))))queuePlay()}).observe(document.body,{childList:true,subtree:true});
+document.addEventListener('click',e=>{const b=e.target.closest('.ado-play');if(!b)return;e.preventDefault();e.stopPropagation();if(!games)return;
+ setPractice(true);games.start(b.dataset.play,{id:b.dataset.id,k:+b.dataset.k||0})},true);
+document.addEventListener('pointerdown',e=>{if(e.target.closest('.ado-play'))e.stopPropagation()},true);   // not a window drag (glossary header)
 function setPractice(open){$('pwin').hidden=!open;$('practiceBtn').setAttribute('aria-pressed',String(open));if(open)front($('pwin'),true)}
 $('practiceBtn').onclick=()=>setPractice($('pwin').hidden);
 $('pwinClose').onclick=()=>setPractice(false);

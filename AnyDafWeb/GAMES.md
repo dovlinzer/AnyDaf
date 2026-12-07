@@ -106,6 +106,13 @@ practice window widens while this game runs (`onWide` -> `pwinWide` in app.html)
 its copy). App.html's diagram click handlers ignore clicks inside `.adg`. Not yet: dafim with diagrams but no
 outline (BM 21–22, BK 10, 27) don't mount the games.
 
+**Play buttons on the page (2026-12-07, author's request).** Each sugya diagram has "Build it" in its header (beside
+Color the sugya), each chart "Fill it in" at the end of its title, and the key-term lists (the glossary window's header
+and the daf summary's Key terms) "Match terms"; each opens the games window on that one game (`games.can(kind, ref)` /
+`games.start(kind, ref)`: `dg` with {id: section id, k: its place among the section's diagrams}, `chart` with {id},
+`match`). App.html adds them wherever diagrams and charts are drawn (outline, visuals panel, windows) with a
+MutationObserver (`decoratePlay`), only where that game is playable; hidden in print.
+
 **Games from the diagrams and illustrations (author, 2026-12-04; the first is "Build the sugya" above).** A game or quiz built on the
 sugya diagrams (e.g. a diagram with some boxes blank, or its rulings hidden, to fill in: which answer stands,
 which is refuted, what the ruling is), and perhaps one on the illustrations: the picture shown with its
