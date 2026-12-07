@@ -65,6 +65,11 @@ reach the site. 37 new drawings were added to `outline/sprite.svg` (bull-gore, f
 sheretz, dove, altar, bread, jug, tools for the melakhot...). Male and female symbols (`sex-m`, `sex-f`) attach to a figure with "+" ("goat+sex-f", "lamb+sex-m+sex-f" for male or female) and sit small beside it, two stacked; used in the korbanot chart for the animals and the male kohanim. Charts without `tags` carry empty `tones`, so the
 renderer doesn't color cells by reading their words.
 
+**Sub-rows (2026-12-07, author).** A cell given as `null` in `rows` continues the cell above it (rowspan), so one
+category can head two sub-rows that start in a later column: avot nezikin's *keren* is one row label and description
+over a *tam* row and a *mu'ad* row. `tags` and `pics` keep the rows' shape (null there for the merged cells);
+`groups` count the sub-rows as rows.
+
 **Badges from iMishna (2026-12-07).** Several shares ("divides:1/2,1/2") are drawn as iMishna's pill: the icon and the
 fractions stacked side by side (`sharesHTML` in outline-renderer.js). One share ("pays:1/2") sits as a small tag on the
 icon's upper corner and the icon keeps its usual size (`.ado-sh1`): the author found the wider pill made a half look
