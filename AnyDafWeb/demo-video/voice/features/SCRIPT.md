@@ -59,7 +59,8 @@ Name the files by clip and line, e.g. `f1_topic.m4a`, `f1_s1.m4a`, `f1_s2.m4a` .
 - **f7_s1** (a quiz, 12 s): Every daf has a quiz, and every answer comes with the reason behind it, and a link back to the Gemara.
 - **f7_s2** (fill in the chart, 10 s): Or rebuild a chart from memory: drag each card to its place.
 - **f7_s3** (Build the sugya, 20 s): Or build the sugya: the diagram beside the Gemara, cut into pieces. Drag each piece into its box, and watch the argument come together.
-- **f7_s4** (Resources, 9 s): And Resources brings articles, teshuvot and shiurim from the YCT Torah Library, for the daf you're on.
+- **f7_s4** (the games in place, 20 s): Every chart and diagram has its own game, right where it is. Fill in the chart, or build the sugya, without leaving the page.
+- **f7_s5** (Resources, 9 s): And Resources brings articles, teshuvot and shiurim from the YCT Torah Library, for the daf you're on.
 
 ## f8. Print and Export (about 28 s)
 

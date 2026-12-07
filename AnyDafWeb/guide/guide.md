@@ -103,7 +103,7 @@ A sugya diagram lays out the shape of one sugya: what is asked, the answers and 
 
 **Wide diagrams.** A diagram with many columns keeps them side by side and scrolls sideways; the arrows in its header step a column at a time. Settings → Study tools → *Stack diagram columns on narrow screens* stacks them instead.
 
-**Practice.** *Build the sugya*, in Quizzes & Games, gives you the diagram and the Gemara cut into pieces: drag each piece into its box. See Quizzes & Games.
+**Practice.** *Build it*, in a diagram's header (or *Build the sugya* in Quizzes & Games), gives you the diagram and the Gemara cut into pieces: drag each piece into its box. See Quizzes & Games.
 
 ![A diagram of a sugya: a box clicked, and its line marked on the daf beside it](img/diagram.png)
 
@@ -252,6 +252,8 @@ Any source opens in a window with its full chapter, the cited passage marked. A 
 | Kosher or pasul | Swipe right or left (or tap) to rule on each case |
 | Who said it | Match each sage or school to the position they hold |
 | Build the sugya | Drag each piece of the Gemara into its box in a sugya diagram. *Boxes filled in* shows every box's text; *Some boxes blank* hides about half, which fill in as you place their pieces. A piece that belongs to two boxes shows *+1 more box* until it is in both |
+
+**Play where you are.** Some games start right from what they practice: *Fill it in* beside a chart's title, *Build it* in a sugya diagram's header, and *Match terms* on the key-term lists. Each opens that one game, on that chart or diagram.
 
 [[show:buildsugya|Try Build the sugya]]
 

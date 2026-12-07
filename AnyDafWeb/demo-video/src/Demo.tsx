@@ -8,8 +8,9 @@ import VOICE_OVERVIEW from "../public/voice/overview/durations.json";
 import VOICE_DAFCENTER from "../public/voice/dafcenter/durations.json";
 import VOICE_DAFCENTER2 from "../public/voice/dafcenter2/durations.json";
 import VOICE_DIAGRAMS2 from "../public/voice/diagrams2/durations.json";
+import VOICE_FEATURES from "../public/voice/features/durations.json";
 import { SCENES90 } from "./cut90";
-import { CALM } from "./calm";
+import { CALM, FEATURE_CLIPS } from "./calm";
 import { FEAT_ADD, FEAT_VOICE_IN, layout } from "./pieces";
 
 export const EDITS: Record<string, Scene[]> = { "45": SCENES, "90": SCENES90, ...Object.fromEntries(Object.entries(CALM).map(([k, e]) => [k, e.scenes])) };
@@ -47,6 +48,9 @@ Object.assign(VOICES, {
   // the two halves (unrecorded lines run silent until they are recorded: words, recap, recap2, topic_tools)
   dafcenterLinked: reuse(VOICES.dafcenter2, ["s1", "s2", "s3", has2("flip"), ...Array.from({ length: 6 }, (_, i) => "s" + (i + 4)), has2("words"), "s11", "term2", "s10", "s12"], "topic"),
   dafcenterTools: reuse(VOICES.dafcenter2, [has2("recap"), has2("recap2"), ...Array.from({ length: 7 }, (_, i) => "s" + (i + 13)), has2("color1"), has2("color2")], VOICES.dafcenter2.dur.topic_tools ? "topic_tools" : undefined),
+  // the feature clips: lines f<N>_topic, f<N>_s1.. (voice/features/SCRIPT.md); a line not yet recorded runs silent
+  ...Object.fromEntries(Object.keys(FEATURE_CLIPS).map((k) => { const n = k.match(/^f(\d+)/)![1], F = vo("voice/features", VOICE_FEATURES), has = (id: string) => (F.dur[id] ? id : "");
+    return [k, reuse(F, CALM[k].scenes.map((_, i) => has(`f${n}_s${i + 1}`)), has(`f${n}_topic`) || undefined)]; })),
 });
 export const featuresOf = (edit: string) => !!CALM[edit]?.features;
 // the whole timeline of an edit (silent or voiced): pieces and total frames

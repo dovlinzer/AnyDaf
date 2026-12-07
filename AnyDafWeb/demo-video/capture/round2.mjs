@@ -352,6 +352,61 @@ const TAKES = {
       await L.sleep(1800);
     });
   },
+  // 9b. (2026-12-07) The games in place: "Fill it in" on a chart, "Build it" on a sugya diagram
+  async play(s) {
+    const p = s.page, ch = `${node("s2")} .ado-chartw`;
+    const chartPlan = () => p.evaluate(() => {
+      const strip = (t) => String(t).replace(/\*+/g, "").replace(/\s+/g, " ").trim();
+      const cap = document.querySelector("#pgames .adg-cap").textContent.trim();
+      const all = []; (function walk(ns) { (ns || []).forEach((n) => { (n.charts || (n.chart ? [n.chart] : [])).forEach((c) => all.push(c)); walk(n.children || n.sections); }); })(D.outline.sections);
+      const c = all.find((x) => cap.includes(strip(x.title || x.caption || "").slice(0, 25))) || all[0];
+      const cards = [...document.querySelectorAll("#pgames .adg-card")], used = new Set();
+      return [...document.querySelectorAll("#pgames .slot")].map((sl) => {
+        const want = strip(c.rows[+sl.dataset.r][+sl.dataset.c]);
+        const k = cards.find((x) => !used.has(x) && (strip(x.textContent) === want || strip(x.textContent).startsWith(want.slice(0, 18))));
+        if (k) used.add(k); return { r: sl.dataset.r, c: sl.dataset.c, i: k ? k.dataset.i : null };
+      }).filter((x) => x.i != null);
+    });
+    // off the record: which box the diagram's first pieces go in, from its own Build it button
+    const dg = await showDiagram(s, 0);
+    await dg.locator(".ado-play").click(); await L.sleep(2200);
+    const plan = [];
+    const nP = await p.locator("#pgames .adg-piece").count();
+    for (let i = 0; i < Math.min(nP, 8) && plan.length < 2; i++) {
+      const r = await p.locator("#pgames .adg-piece").nth(i).getAttribute("data-r"); if (r == null) continue;
+      const nS = await p.locator("#pgames .adg-dslot").count();
+      for (let k = 0; k < nS; k++) {
+        const before = await p.locator("#pgames .adg-prog").textContent();
+        const card = p.locator(`#pgames .adg-piece[data-r="${r}"]`).first(); if (!(await card.count())) break;
+        await card.click(); await L.sleep(120); await p.locator("#pgames .adg-dslot").nth(k).click(); await L.sleep(800);
+        if ((await p.locator("#pgames .adg-prog").textContent()) !== before) { plan.push({ r, k }); break; }
+      }
+    }
+    console.log("  plan", JSON.stringify(plan));
+    await p.locator("#pwinClose").click(); await L.sleep(800);
+    await p.evaluate(() => view.open("s2"));
+    await L.scrollToEl(s, "#outPane", ch, 0.08, 10); await L.sleep(800);
+    await L.record(s, "R_play", async () => {
+      await L.focus(s, ch, { pad: 40 }); await L.sleep(1500);
+      await L.click(s, p.locator(`${ch} .ado-play`).first(), C); L.mark(s, "fill"); await L.sleep(1800);
+      await L.focus(s, "#pwin", { pad: 10 }); await L.sleep(800);
+      for (const x of (await chartPlan()).slice(0, 2)) await drag(s, p.locator(`#pgames .adg-card[data-i="${x.i}"]`), p.locator(`#pgames .slot[data-r="${x.r}"][data-c="${x.c}"]`));
+      await L.sleep(1200);
+      await L.click(s, p.locator("#pwinClose"), C); await L.sleep(600); await wide(s);
+      const d = await showDiagram(s, 0); await L.sleep(600);
+      await L.focus(s, `#outline .ado-diagram >> nth=0`, { pad: 30 }); await L.sleep(1200);
+      await L.click(s, d.locator(".ado-play"), C); L.mark(s, "build"); await L.sleep(1800);
+      await L.focus(s, "#pwin", { pad: 10 }); await L.sleep(1500);
+      for (const x of plan) {
+        const card = p.locator(`#pgames .adg-piece[data-r="${x.r}"]`).first();
+        await card.evaluate((el) => el.scrollIntoView({ block: "center" })); await L.sleep(500);
+        const slot = p.locator("#pgames .adg-dslot").nth(x.k);
+        await slot.evaluate((el) => el.scrollIntoView({ block: "nearest" })); await L.sleep(400);
+        await drag(s, card, slot); L.mark(s, "placed"); await L.sleep(1000);
+      }
+      await L.sleep(1600); L.mark(s, "end");
+    });
+  },
   // 10. Resources from the YCT Torah Library
   async resources(s) {
     const p = s.page;

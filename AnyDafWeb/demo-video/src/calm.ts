@@ -99,6 +99,7 @@ export const BEATS: Record<string, Beat> = {
   r_dgc1:   { kicker: "Sugya diagrams", caption: "Click a box, and just its words light up in the Gemara: the challenge, then the answer that meets it.", clip: "R_dgcolor" },
   r_dgc2:   { kicker: "Sugya diagrams", caption: "Color the sugya marks every step at once, each in its box's color.", clip: "R_dgcolor" },
   r_dgc3:   { kicker: "Sugya diagrams", caption: "The same colors run across the printed daf.", clip: "R_dgcolor" },
+  r_play:   { kicker: "Quizzes & games", caption: "Every chart and sugya diagram has its own game, right where it is: Fill it in, or Build it.", clip: "R_play" },
   r_build:  { kicker: "Quizzes & games", caption: "Build the sugya: drag each piece of the Gemara into its box in the diagram.", clip: "R_build" },
   r_pr1:    { kicker: "Print and export", caption: "Print an amud, a daf, or up to three, with just what you want: the outline, the visuals, the Gemara, the shiur.", clip: "R_print" },
   r_pr2:    { kicker: "Print and export", caption: "As a PDF, a Word file you can edit, or PowerPoint slides.", clip: "R_print" },
@@ -201,7 +202,7 @@ export const FEATURE_CLIPS: Record<string, Edit> = {
   f4words:     clip(["r_words@0.5-13.7", "r_src1@0.3-12.4", "r_src2@12.4-23.1"], "Every Word,\nEvery Source"),
   f5listen:    clip(["r_listen@0.5-20.2"], "Learn Along\nwith the Shiur"),
   f6layouts:   clip(["r_ly1@0.3-17.8", "r_ly2@17.8-32.5", "r_ly3@32.5-60.4"], "Arrange the Page\nYour Way", 1.3),
-  f7practice:  clip(["r_quiz@0.3-14.3", "r_fill@14.3-25.4", "r_build@6.0-30.9*1.2", "r_res@0.5-11.3"], "Quizzes, Games\nand Resources"),
+  f7practice:  clip(["r_quiz@0.3-14.3", "r_fill@14.3-25.4", "r_build@6.0-30.9*1.2", "r_play@2.0-15.2,19.8-32.0*1.2", "r_res@0.5-11.3"], "Quizzes, Games\nand Resources"),
   f8print:     clip(["r_pr1@1.8-16.2", "r_pr2@16.2-23.4", "r_pr3@23.4-32.0"], "Print and Export"),
 };
 Object.assign(CALM, FEATURE_CLIPS);
