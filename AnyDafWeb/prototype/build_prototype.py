@@ -658,6 +658,72 @@ def reference_page(html):
             + measures_embed() + "</body></html>")
 
 
+ABOUT_BODY = """
+<header class="ab-top"><a href="./" class="ab-brand"><img class="lg-c" src="brand/yct-logo-color.png" alt="YCT" height="40"><img class="lg-w" src="brand/yct-logo-white.png" alt="YCT" height="40"><span>Illustrated Talmud</span></a>
+<a class="ab-back" href="./">Back to the Talmud</a></header>
+<main class="ab">
+<h1>About the Illustrated Talmud</h1>
+<p class="ab-lead">The Illustrated Talmud opens up the daf. Beside the Gemara and a teacher&rsquo;s shiur, it shows the shape of each sugya&rsquo;s argument in outlines, diagrams, charts and illustrations, and lets learners test and play with what they learn. It is free, in English and in Hebrew.</p>
+
+<h2>Why we built it</h2>
+<p>The Talmud is at the heart of Jewish learning, and for most people it remains closed. ArtScroll, Steinsaltz and Sefaria put the words within reach, and that was a revolution. But a translation tells you what each line says, not where the argument is going or why it matters. Students often find the page dense and remote, and many adults who want to learn give up within weeks, or never start. The Illustrated Talmud is built to open the Gemara up and bring it alive, for students, for adults learning in daf yomi or on their own, and for anyone curious about the Talmud.</p>
+
+<h2>Our approach</h2>
+<div class="ab-grid">
+<div><h3>See the argument</h3><p>An outline follows the Gemara&rsquo;s own reasoning, and a diagram maps each sugya: the question, the answers, the challenges, and what stands. The Gemara is colored to match, so you see the structure in the text itself.</p></div>
+<div><h3>Picture it</h3><p>Charts set the cases against the positions, and illustrations show each scenario at a glance. Many people learn best by seeing, and pictures help everyone understand and remember.</p></div>
+<div><h3>Learn actively</h3><p>Quizzes and games on each daf, and links to every term, sage and source, turn reading into active learning that stays with you.</p></div>
+<div><h3>Hear a teacher</h3><p>Rabbi Linzer&rsquo;s shiur on every daf, written and recorded, follows the text line by line, the way Gemara has always been learned best.</p></div>
+<div><h3>Stay with the text</h3><p>Every point is tied to the lines it explains, so you can always check it against the Gemara. The text always wins over any summary of it.</p></div>
+<div><h3>Checked by people</h3><p>We use AI to draft, so that all of Shas can be done in years rather than decades. Every daf is then reviewed by a Torah scholar before it goes up, and readers can flag anything we got wrong.</p></div>
+</div>
+
+<h2 id="linzer">Under the guidance of Rabbi Dov Linzer</h2>
+<div class="ab-person">
+<img src="https://yctorah.org/wp-content/uploads/2016/02/rdl-square.jpg" alt="Rabbi Dov Linzer" width="180" height="180">
+<div>
+<p>The Illustrated Talmud is created under the Torah and educational oversight of Rabbi Dov Linzer, Rosh HaYeshiva of Yeshivat Chovevei Torah. His daf yomi shiurim on all of Shas are its foundation, and he sets both its Torah standard and its educational design: what an outline includes, how a sugya is drawn, how a chart or picture should teach, and what a good question asks.</p>
+<p>Rabbi Linzer has been Rosh HaYeshiva of YCT since its founding in 1999, training more than a generation of rabbis, and for more than thirty years he has taught Torah at every level, from first-time learners to advanced students. A leading Torah and halakha scholar, he has written hundreds of teshuvot and articles and hosted widely followed Torah podcasts, including his daf yomi shiur. He served as YCT&rsquo;s President from 2019 to 2026 and now directs its Torah Center.</p>
+<p class="ab-quiet">Few projects bring together deep Torah knowledge, the ability to make it clear to every learner, educational expertise, and the careful use of technology. That combination is what the Illustrated Talmud is built on.</p>
+</div>
+</div>
+
+<h2>Sources and thanks</h2>
+<p>The Gemara&rsquo;s text and English translation come from Sefaria (the William Davidson Edition, Koren Publishers, CC BY-NC), as does Rabbi Adin Steinsaltz&rsquo;s Hebrew explanation. The dictionaries are Jastrow, Klein and Brown-Driver-Briggs, via Sefaria. We are grateful to all of them; the Illustrated Talmud stands on their shoulders.</p>
+
+<hr>
+
+<h1 class="ab-h1b">About Yeshivat Chovevei Torah</h1>
+<p class="ab-lead">Yeshivat Chovevei Torah (YCT) trains and supports religious leaders, and connects communities through Torah and halakha that speak to the realities of life and the world.</p>
+<p>Founded in 1999 in Riverdale, New York, YCT is a yeshiva and a Torah center. It ordains rabbis who serve communities, schools, campuses and hospitals, trains Israeli rabbis and rabbaniyot through its Rikmah program, and shares its Torah widely through the YCT Torah Library, podcasts, books and programs for the whole community.</p>
+<p>Anchored in emunah, Torah and halakha, YCT stands for an Orthodoxy that is welcoming and centered on people; that brings joy and intellectual openness to the service of God; that opens the fullest participation to women; that serves all of Am Yisrael; that supports Medinat Yisrael; and that works for a better world.</p>
+<p>The Illustrated Talmud is part of that mission: serious Torah learning, open to everyone.</p>
+<p class="ab-links"><a href="https://yctorah.org" target="_blank" rel="noopener">yctorah.org</a><a href="https://library.yctorah.org" target="_blank" rel="noopener">The YCT Torah Library</a><a href="https://form-renderer-app.donorperfect.io/give/yctorahgiving" target="_blank" rel="noopener">Support YCT</a></p>
+</main>
+"""
+
+
+def about_page(html):
+    """about.html: the Illustrated Talmud and its approach, Rabbi Linzer, then YCT (in the site's theme)."""
+    head = re.sub(r"<title>.*?</title>", "<title>About the Illustrated Talmud</title>", html[:html.index("</style>")], count=1)
+    css = (".ab-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:0}"
+           ".ab-brand{display:flex;align-items:center;gap:10px;text-decoration:none}.ab-brand span{font:600 1.2rem/1.1 var(--serif);color:var(--blue)}"
+           ".ab-back{color:var(--link);font:500 14px var(--sans)}"
+           "body{overflow:auto}.ab{max-width:880px;margin:0 auto;padding:28px 22px 80px;font:17px/1.6 var(--sans);color:var(--ink)}"
+           ".ab h1{font:600 2.2rem/1.15 var(--serif);color:var(--blue);margin:10px 0 12px}.ab .ab-h1b{margin-top:8px}"
+           ".ab h2{font:600 1.45rem/1.2 var(--serif);color:var(--ink);margin:36px 0 10px}"
+           ".ab h3{font:600 1.05rem/1.25 var(--sans);color:var(--blue);margin:0 0 4px}"
+           ".ab p{margin:0 0 12px}.ab .ab-lead{font-size:1.2rem;line-height:1.5;color:var(--ink)}"
+           ".ab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px 26px;margin-top:6px}"
+           ".ab-grid>div{border-top:3px solid var(--amber,#C98A1E);padding-top:10px}.ab-grid p{font-size:15.5px;color:var(--muted)}"
+           ".ab-person{display:flex;gap:24px;align-items:flex-start}.ab-person img{border-radius:14px;flex:none;object-fit:cover;background:var(--ground)}"
+           ".ab .ab-quiet{color:var(--muted);font-style:italic}"
+           ".ab hr{border:0;border-top:1px solid var(--line);margin:44px 0 20px}"
+           ".ab-links{display:flex;flex-wrap:wrap;gap:10px 22px}.ab-links a{color:var(--link);font-weight:600}"
+           "@media (max-width:640px){.ab-person{flex-direction:column}.ab h1{font-size:1.8rem}}")
+    return head + "\n" + css + "\n</style>" + ABOUT_BODY + "</body></html>"
+
+
 def sages_page(html):
     """sages.html: the Shas-wide chart of the sages on a page of its own (shared kit)."""
     head = re.sub(r"<title>.*?</title>", "<title>Sages of the Talmud</title>", html[:html.index("</style>")], count=1)
@@ -791,6 +857,7 @@ def main():
             "cleanUrls": True}, indent=1))
     (out / "reference.html").write_text(reference_page(html), encoding="utf-8")
     (out / "sages.html").write_text(sages_page(html), encoding="utf-8")
+    (out / "about.html").write_text(about_page(html), encoding="utf-8")
     html = html.replace("__MEASURES__", measures_embed())
     # the Help panel: the user's guide (AnyDafWeb/guide/guide.md) and its screenshots
     sys.path.insert(0, str(HERE.parent / "guide"))
@@ -817,7 +884,7 @@ def main():
         (out / "voices" / f.name).write_bytes(f.read_bytes())
     check_scripts(html, "index.html")
     (out / "index.html").write_text(html, encoding="utf-8")
-    for extra in ("reference.html", "sages.html"):
+    for extra in ("reference.html", "sages.html", "about.html"):
         if (out / extra).exists():
             check_scripts((out / extra).read_text(encoding="utf-8"), extra)
     size = sum(f.stat().st_size for f in out.rglob("*") if f.is_file())
