@@ -100,7 +100,7 @@ Every box is {"kind": ..., "text": ..., "who": optional sage or group, "he": opt
 Every diagram also has:
 - `title`: the question the sugya answers, or its point, in at most ten words ("Why doesn't R. Yosi hold back the garment?").
 - `context`: a box of kind "context" (or "mishnah"/"baraita" when it simply restates that source) that sets up the case and the earlier dispute or ruling the sugya builds on, so a reader who opens the diagram cold knows what is going on. Leave it out (null) only when the sugya's own first box already does this, for example when the sugya opens on the Mishnah that states the case.
-- `lead`: optional, a list of boxes for a short exchange the Gemara has before the sugya's own question (a challenge on the source and its answer), drawn in a chain between the context and the shape. Keep that exchange out of the context box, which only sets up the case or states the source.
+- `lead`: optional, a list of boxes for a short exchange the Gemara has before the sugya's own question (a challenge on the source and its answer), drawn in a chain between the context and the shape. Keep that exchange out of the context box, which only sets up the case or states the source: when the Gemara challenges the baraita and answers before asking the sugya's question, that challenge and answer are two lead boxes (challenge, answer), not sentences in the context. Never write line labels like (13b.8) into a box's text; a box's `line` says where it is.
 - `rule`: optional, a box of kind "rule" for the halakhic ruling the sugya ends in, when the Gemara states one (for example "the *halakha* follows Abaye"). It is drawn below the diagram, apart from the argument. Do not put it inside a tree or a try. (The sources shape has its own `rule` slot; use that.)
 - `key_point`: one sentence a learner should take away: the principle or distinction the sugya turns on.
 
@@ -311,8 +311,14 @@ def check(spec, data):
         labs = all_labels
         if s.get("context"):
             check_box(s["context"], f"{w} context", labs, probs, ["context", "mishnah", "baraita", "verse"])
+            # the context sets up the case; an exchange inside the sugya's own lines belongs in `lead`
+            if re.search(r"\bThe Gemara (answers|replies|responds|rejects|explains)\b|\b(first|second) answer\b", s["context"].get("text", "")):
+                probs.append(f"{w}: context carries the Gemara's back-and-forth (move it to lead)")
         elif not (sh in ("search", "answers") and (s.get("question") or {}).get("kind") in ("mishnah", "baraita")):
             probs.append(f"{w}: no context box")
+        for nm, b in [("context", s.get("context"))] + [(f"lead {i + 1}", b) for i, b in enumerate(s.get("lead") or [])]:
+            if isinstance(b, dict) and re.search(r"\(\d+[ab]\.\d+", b.get("text", "")):
+                probs.append(f"{w} {nm}: a line reference in the text (it becomes a source chip)")
         for i, b in enumerate(s.get("lead") or []):
             check_box(b, f"{w} lead {i + 1}", labs, probs)
         for k in ("question", "source", "rule"):
