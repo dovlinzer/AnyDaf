@@ -190,7 +190,7 @@
     tray.addEventListener("pointermove", (e) => {
       if (!drag) return;
       if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 6) return;
-      if (!drag.moved) { drag.moved = true; const g = drag.k.cloneNode(true); g.classList.add("adg-ghost"); g.style.width = drag.k.offsetWidth + "px"; document.body.appendChild(g); drag.ghost = g; drag.k.classList.add("lifted"); }
+      if (!drag.moved) { drag.moved = true; const g = drag.k.cloneNode(true); g.classList.add("adg-ghost"); tray.classList.forEach((c) => { if (/^adg-l\d$/.test(c)) g.classList.add(c); }); g.style.width = drag.k.offsetWidth + "px"; document.body.appendChild(g); drag.ghost = g; drag.k.classList.add("lifted"); }
       drag.ghost.style.left = e.clientX - drag.ghost.offsetWidth / 2 + "px"; drag.ghost.style.top = e.clientY - 16 + "px";
       const over = slotAt(e.clientX, e.clientY); slots.forEach((s) => s.classList.toggle("over", s === over));
     });

@@ -32,7 +32,7 @@
 .adg-card.sel{outline:2px solid var(--blue,#1B3A8A);background:var(--panel,#fff)}
 .adg-card.lifted{opacity:.35}
 .adg-card.bad{border-color:var(--g-no);background:var(--g-nobg);animation:adg-shake .4s}
-.adg-ghost{position:fixed;z-index:60;pointer-events:none;box-shadow:var(--shadow,0 8px 24px rgba(0,0,0,.25));cursor:grabbing}
+.adg-ghost{position:fixed;z-index:2147483000;pointer-events:none;box-shadow:var(--shadow,0 8px 24px rgba(0,0,0,.25));cursor:grabbing}
 @keyframes adg-shake{20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
 .adg-end{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .adg-end p{margin:0;flex:1 0 100%}
@@ -145,7 +145,7 @@
 .adg .adg-just{animation:adg-glow .7s ease-out}
 @keyframes adg-in{from{opacity:0;transform:translateY(-6px)}}
 @keyframes adg-glow{0%{box-shadow:0 0 0 4px color-mix(in srgb,var(--g-ok) 45%,transparent)}}
-.adg-fly{position:fixed;z-index:70;pointer-events:none;transform-origin:0 0;background:var(--term,#E4EAF8);border:1px solid var(--blue,#1B3A8A);border-radius:8px;padding:6px 9px;box-shadow:0 8px 22px rgba(0,0,0,.22);
+.adg-fly{position:fixed;z-index:2147483000;pointer-events:none;transform-origin:0 0;background:var(--term,#E4EAF8);border:1px solid var(--blue,#1B3A8A);border-radius:8px;padding:6px 9px;box-shadow:0 8px 22px rgba(0,0,0,.22);
   font:1.05rem/1.6 var(--hebrew,"Frank Ruhl Libre",serif);direction:rtl;text-align:right;transition:transform .5s cubic-bezier(.4,.1,.2,1),opacity .5s ease-in;max-height:7.5em;overflow:hidden}
 .adg-dland .adg-wait{visibility:hidden}
 .adg-glue{color:var(--muted,#5B6478);opacity:.75}
@@ -160,7 +160,12 @@
 .adg .adg-dblank .ado-dtext{display:block;min-height:1.6em;border:1.5px dashed color-mix(in srgb,var(--c) 55%,transparent);border-radius:6px;text-align:center;margin-top:3px}
 .adg-dq{font:600 1.1em var(--serif,Georgia,serif);color:color-mix(in srgb,var(--c) 70%,var(--muted,#5B6478))}
 .adg-dland{margin-top:6px;padding-top:5px;border-top:1px dashed color-mix(in srgb,var(--c) 45%,transparent);font:1.02em/1.6 var(--hebrew,"Frank Ruhl Libre",serif);direction:rtl;text-align:right;color:var(--ink,#1A1F2E);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.adg-ghost.adg-piece{max-width:320px;display:block}
+/* the dragged copy lives on the page body, outside .adg, so it takes the pieces' type here */
+.adg-ghost.adg-piece{max-width:none;display:block;padding:3px 7px;line-height:1.8;cursor:grabbing}
+.adg-ghost .he{font:1.12rem/1.9 var(--hebrew,"Frank Ruhl Libre",serif)}
+.adg-ghost .en{font-size:13px;line-height:1.5}
+.adg-ghost.adg-l1 .he{display:block}
+.adg-ghost.adg-l1 .en{display:block;direction:ltr;text-align:left;color:var(--muted,#5B6478);margin-top:2px}
 .adg-fold{display:block;width:100%;margin:2px 0 8px;font:500 12px var(--sans,system-ui);color:var(--muted,#5B6478);background:none;border:1px dashed var(--line,#DCE0EA);border-radius:6px;padding:4px 8px;cursor:pointer;text-align:start}
 .adg-fold:hover{color:var(--blue,#1B3A8A);border-color:var(--blue,#1B3A8A)}
 /* a wrong drop: the piece shivers in place, tinted red for a moment */
