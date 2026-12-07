@@ -3758,11 +3758,19 @@ function downloadSvg(f,name){const src=f.querySelector('.ado-art svg');if(!src)r
  const saved=()=>prefs.print||{};
  // PDF to print; Word to edit the text and charts (real headings, bullets and tables); PowerPoint to teach from
  // (a slide per section, chart, picture and diagram; the Gemara text stays out of slides)
- const FMT_NOTE={pdf:'Ready to print or share.',docx:'To edit: real headings and bullets, charts as Word tables, pictures and diagrams as images.',pptx:'Slides to teach from: a slide for each section, chart, illustration and diagram, and a question to a slide. Charts are PowerPoint tables. The Gemara text and the shiur aren’t put on slides.'};
+ const FMT_NOTE={pdf:'Ready to print or share.',docx:'To edit: real headings and bullets, charts as Word tables, pictures and diagrams as images.',pptx:'Slides to teach from: a slide for each chart, illustration and diagram, plus the daf summary and key terms if chosen. Charts are PowerPoint tables.'};
+ // PowerPoint is for the visuals (and the summary and key terms): not offered with the outline, the Gemara
+ // text or the shiur, and choosing it takes those off
+ const NO_PPT=['outline','gemara','shiur'];
+ const PPT_WHY='PowerPoint is for the charts, illustrations and diagrams (with the summary and key terms if you like). To choose it, uncheck Outline, Gemara text and Written shiur.';
+ const pptOk=()=>!NO_PPT.some(k=>{const c=dlg.querySelector(`[data-inc="${k}"]`);return c.checked&&!c.closest('label').hidden});
  let fmt='pdf';
  const setFmt=f=>{fmt=FMT_NOTE[f]?f:'pdf';dlg.querySelectorAll('#prFmt button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===fmt)));
-  $('prFmtNote').textContent=tr(FMT_NOTE[fmt]);$('prPage').hidden=fmt==='pptx';
-  dlg.querySelectorAll('[data-inc="gemara"],[data-inc="shiur"]').forEach(g=>{g.disabled=fmt==='pptx';g.closest('label').style.opacity=fmt==='pptx'?.45:''});
+  if(fmt==='pptx')NO_PPT.forEach(k=>dlg.querySelector(`[data-inc="${k}"]`).checked=false);
+  const ok=pptOk(),pb=dlg.querySelector('#prFmt [data-f="pptx"]');pb.disabled=!ok;pb.title=ok?'':tr(PPT_WHY);
+  $('prFmtNote').textContent=tr(FMT_NOTE[fmt])+(ok||fmt==='pptx'?'':' '+tr(PPT_WHY));$('prPage').hidden=fmt==='pptx';
+  NO_PPT.forEach(k=>{const g=dlg.querySelector(`[data-inc="${k}"]`);g.disabled=fmt==='pptx';g.closest('label').style.opacity=fmt==='pptx'?.45:''});
+  visOpts&&visOpts();
   $('prGo').textContent=tr({pdf:'Download PDF',docx:'Download Word file',pptx:'Download PowerPoint'}[fmt])};
  $('prFmt').onclick=e=>{const b=e.target.closest('[data-f]');if(b)setFmt(b.dataset.f)};
  // one visual: every chart, illustration and diagram on this daf, the one where the reader is chosen first
@@ -3797,7 +3805,7 @@ function downloadSvg(f,name){const src=f.querySelector('.ado-art svg');if(!src)r
  const visOpts=()=>{const vis=['charts','ills','diagrams'].filter(incOn),out=incOn('outline');
   $('prVisAtW').hidden=!(out&&vis.length);$('prGrpW').hidden=!(vis.length>1&&(!out||$('prVisAt').value==='after'));
   $('prVis').hidden=$('prVisAtW').hidden&&$('prGrpW').hidden};
- dlg.querySelectorAll('[data-inc]').forEach(c=>c.addEventListener('change',visOpts));$('prVisAt').onchange=visOpts;
+ dlg.querySelectorAll('[data-inc]').forEach(c=>c.addEventListener('change',()=>{visOpts();setFmt(fmt)}));$('prVisAt').onchange=visOpts;
  $('printBtn').onclick=()=>{if(!D||!D.outline||D.outline.visOnly||!navAt){alert(tr('Printing needs a daf with an outline.'));return}
   const am=ownAmudim(D);$('prAmud').innerHTML=am.map(a=>`<option value="${a}">${esc(amudName(D,a))}</option>`).join('');
   const sh=amudShown&&am.includes(amudShown)?amudShown:am[0];if(sh)$('prAmud').value=sh;
@@ -3826,7 +3834,7 @@ function downloadSvg(f,name){const src=f.querySelector('.ado-art svg');if(!src)r
    try{await fetchFile({k:el.dataset.vk||D.key,only:el.dataset.vi,fmt:oneFmt,name},`${name}.${oneFmt}`);dlg.open&&dlg.close();busy.done(tr('Downloaded'))}
    catch(err){busy.fail(err.message)}finally{$('prGo').disabled=false}
    return}
-  if(fmt==='pptx')['gemara','shiur'].forEach(k=>{const i=inc.indexOf(k);if(i>=0)inc.splice(i,1)})
+  if(fmt==='pptx')NO_PPT.forEach(k=>{const i=inc.indexOf(k);if(i>=0)inc.splice(i,1)})
   if(!['outline','charts','ills','diagrams','terms','gemara','shiur','quiz'].some(k=>inc.includes(k))){msg.className='msg err';msg.textContent=tr('Choose at least one thing to print.');return}
   prefs.print={inc,fmt,paper:$('prPaper').value,orient:$('prOrient').value,vis:$('prVisAt').value,grp:$('prGrp').value};savePrefs();
   let keys=[D.key],label=D.title.replace(/ \([^)]*\)$/,''),amud='';
