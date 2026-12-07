@@ -65,8 +65,11 @@ reach the site. 37 new drawings were added to `outline/sprite.svg` (bull-gore, f
 sheretz, dove, altar, bread, jug, tools for the melakhot...). Male and female symbols (`sex-m`, `sex-f`) attach to a figure with "+" ("goat+sex-f", "lamb+sex-m+sex-f" for male or female) and sit small beside it, two stacked; used in the korbanot chart for the animals and the male kohanim. Charts without `tags` carry empty `tones`, so the
 renderer doesn't color cells by reading their words.
 
-**Badges from iMishna (2026-12-07).** A share ("pays:1/2") is now drawn as iMishna's pay-half badge: a pill in the badges'
-frame with the scale and the fraction stacked (`sharesHTML` in outline-renderer.js); several shares sit side by side.
+**Badges from iMishna (2026-12-07).** Several shares ("divides:1/2,1/2") are drawn as iMishna's pill: the icon and the
+fractions stacked side by side (`sharesHTML` in outline-renderer.js). One share ("pays:1/2") sits as a small tag on the
+icon's upper corner and the icon keeps its usual size (`.ado-sh1`): the author found the wider pill made a half look
+more than a whole. A cell with the half pays icon doesn't also carry the full one (the cell's text gives the rest).
+Exempt is the pays scale faded and crossed out with a red X (the empty scale was too close to pays).
 iMishna's other badges (keeps, no claim, returns, holds, follows, pays what it benefited) already have flat equivalents
 in our sprite, in the same frame. Not used here: iMishna's clay badges and clay scenes (the avot nezikin scenes bk1-1a..d,
 the melakhot pictures): they are photographic in style and would clash with the flat sprite drawings; a candidate
