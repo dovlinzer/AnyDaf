@@ -70,6 +70,13 @@ category can head two sub-rows that start in a later column: avot nezikin's *ker
 over a *tam* row and a *mu'ad* row. `tags` and `pics` keep the rows' shape (null there for the merged cells);
 `groups` count the sub-rows as rows.
 
+**Wording in the cells (author, 2026-12-07).** The marked words (`**…**`) are the halakhic category itself, enough to
+stand without context: "**Exempt for people** (killed) **and vessels** (damaged)", "**exempt for *tamun*** (things
+hidden in the stack)", never a bare "**Exempt**"; glosses in parentheses stay unmarked. Technical terms come first,
+italic, with the translation in parentheses (*tamun* (things hidden in the stack), *tzerorot* (pebbles kicked up));
+words that are clear and short in English (public domain, people, vessels) stay English. A tagged cell with no marked
+words takes its outcome's color whole, so every tagged cell marks its ruling words.
+
 **Badges from iMishna (2026-12-07).** Several shares ("divides:1/2,1/2") are drawn as iMishna's pill: the icon and the
 fractions stacked side by side (`sharesHTML` in outline-renderer.js). One share ("pays:1/2") sits as a small tag on the
 icon's upper corner and the icon keeps its usual size (`.ado-sh1`): the author found the wider pill made a half look
