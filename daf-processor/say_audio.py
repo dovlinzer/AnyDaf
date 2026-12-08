@@ -36,8 +36,17 @@ def sha(text):
     return hashlib.sha1(text.encode("utf-8")).hexdigest()
 
 
+# Transliterated terms the voice mispronounces, sent to it as pointed Hebrew instead (the hash stays that of the
+# displayed string, so adding a term re-voices only the strings that contain it). Longest phrases first.
+HEBREW = {"modeh be'miktzat": "מוֹדֶה בְּמִקְצָת", "mah ha'tzad": "מַה הַצַּד", "gilgul shevuah": "גִּלְגּוּל שְׁבוּעָה",
+          "modeh": "מוֹדֶה", "kenas": "קְנָס", "korban": "קָרְבָּן", "asham": "אָשָׁם", "kafran": "כּוֹפֵר",
+          "hazamah": "הַזָּמָה"}
+_HEB = re.compile(r"\b(" + "|".join(sorted(map(re.escape, HEBREW), key=len, reverse=True)) + r")\b", re.I)
+
+
 def spoken(text):
     """The displayed string as the voice should get it (ported from class-read-aloud.php's English rules)."""
+    text = _HEB.sub(lambda m: HEBREW[m.group(1).lower()], re.sub(r"[׳‘’′]", "'", text))
     t = re.sub(r"[״“”″„]", '"', text)
     t = re.sub(r"[׳‘’′]", "'", t)
     t = re.sub(r"\bs\.\s?v\.,?", "dibbur ha'matchil", t)
