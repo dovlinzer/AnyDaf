@@ -340,7 +340,10 @@
   const sayText = (x) => String(x == null ? "" : x).replace(/<[^>]+>/g, " ").replace(/\*\*|\*|__|`/g, "")
     .replace(/\s*[·•]\s*/g, ", ").replace(/\s*\n\s*/g, ", ").replace(/\s+/g, " ").replace(/\s+([,.;:])/g, "$1").trim();
   const sayJoin = (...parts) => parts.map(sayText).filter(Boolean).map((t, i, a) => i < a.length - 1 && !/[.:?!]$/.test(t) ? t + "." : t).join(" ");
-  const sayAttr = (t) => t ? ` data-say="${esc(t)}"` : "";
+  // esc() leaves double quotes alone, which cut a data-say at the first quotation mark (BM 2: say "I found it");
+  // attribute values escape them
+  const escA = (s) => esc(s).replace(/"/g, "&quot;");
+  const sayAttr = (t) => t ? ` data-say="${escA(t)}"` : "";
   function chartHTML(c, num, W, he) {
     const cols = (c.columns || []).map((h) => `<th scope="col">${md(h)}</th>`).join("");
     const tags = Array.isArray(c.tags) ? c.tags : null, tones = !tags && Array.isArray(c.tones) ? c.tones : null;
@@ -375,7 +378,7 @@
         const colSay = (c.columns || [])[i] ? sayText(c.columns[i]).replace(/([^?.!:])$/, "$1:") : "";
         // a clicked cell says its row, its column and itself; Read all has said the row already (its heading
         // cell), so each cell there says only its column and itself (data-say-seq)
-        const say = sayAttr(sayJoin(r[0], colSay, x)) + (colSay ? ` data-say-seq="${esc(sayJoin(colSay, x))}"` : "");
+        const say = sayAttr(sayJoin(r[0], colSay, x)) + (colSay ? ` data-say-seq="${escA(sayJoin(colSay, x))}"` : "");
         return cell.replace(/^<td([^>]*)>/, `<td$1${rs}${say}>${p}`);
       }).join("")}</tr>`;
     }).join("");

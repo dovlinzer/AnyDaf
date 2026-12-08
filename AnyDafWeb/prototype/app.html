@@ -2940,6 +2940,7 @@ function sayMark(el){if(sayEl)sayEl.classList.remove('say-now');sayEl=el;if(el){
 function sayStop(){sayQ=[];sayAud.pause();sayMark(null);if(sayAllBtn){sayAllBtn.setAttribute('aria-pressed','false');sayAllBtn.innerHTML=PLAYI+'<span>'+tr('Read all')+'</span>';sayAllBtn.title=sayAllBtn.ariaLabel=tr('Read the whole chart or diagram aloud');sayAllBtn=null}}
 async function sayPlay(el){if(!el||!sayVoice())return;sayMark(el);
  sayAud.src=SAY_BASE+sayVoice()+'/'+await sayHash((sayAllBtn&&el.getAttribute('data-say-seq'))||el.getAttribute('data-say'))+'.mp3';sayAud.play().catch(()=>sayNext())}
+const sayBusy=()=>!!sayEl&&!sayAud.paused&&!sayAud.ended;
 function sayNext(){const n=sayQ.shift();if(n)sayPlay(n);else sayStop()}
 sayAud.onended=sayNext;sayAud.onerror=()=>{if(sayQ.length)sayNext();else sayMark(null)};
 const SPK='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 4V5L7 9H3zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM13 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
@@ -2963,7 +2964,8 @@ document.addEventListener('click',e=>{
  if(el&&!e.target.closest('button,a')&&!el.closest('.adg,#pwin')){sayStop();sayPlay(el)}},true);
 document.addEventListener('pointerover',e=>{if(!prefs.sayOn||prefs.sayHover===false||e.pointerType!=='mouse')return;
  const el=e.target.closest('.ado-chartw [data-say], figure.ado-diagram [data-say]');clearTimeout(sayHoverT);
- if(!el||el===sayEl||sayAllBtn||el.closest('.adg,#pwin'))return;sayHoverT=setTimeout(()=>{sayStop();sayPlay(el)},700)});
+ // while a cell or box is being read, pointing at another does nothing (a nudged mouse used to cut it off); a click still moves on
+ if(!el||el===sayEl||sayAllBtn||sayBusy()||el.closest('.adg,#pwin'))return;sayHoverT=setTimeout(()=>{if(sayBusy())return;sayStop();sayPlay(el)},700)});
 document.addEventListener('pointerout',e=>{if(e.target.closest&&e.target.closest('[data-say]'))clearTimeout(sayHoverT)});
 document.addEventListener('pointerdown',e=>{if(e.target.closest('.saybtn'))e.stopPropagation()},true);
 function applySayPrefs(){document.querySelectorAll('[data-voice]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.voice===(prefs.sayVoice||'eve'))));$('sayHoverTog').checked=prefs.sayHover!==false;document.body.classList.toggle('saying',!!prefs.sayOn)}
