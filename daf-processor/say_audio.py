@@ -21,7 +21,7 @@ OUT = DP / "outline" / "say_audio"
 ENV = DP.parent.parent / "AnyYCTorah" / "scripts" / "content_index" / ".env"
 MODEL, FORMAT = "eleven_v4_turbo", "mp3_44100_64"            # as YCT_TL_Read_Aloud on the YCT site
 VOICES = {"eve": "UQHKaPIsnu6XebhUDDKk", "adam": "TLHd3XWAGqpJNKv8pGt3"}
-V = "v1"
+V = "v2"
 PREFIX = f"italmud-say/{V}/"
 RAV = {"Ashi", "Papa", "Pappa", "Huna", "Hisda", "Chisda", "Nachman", "Nahman", "Sheshet", "Kahana", "Hamnuna",
        "Safra", "Zevid", "Zebid", "Amram", "Ada", "Dimi", "Idi", "Yeimar", "Ravina", "Mesharsheya"}

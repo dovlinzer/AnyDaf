@@ -3027,7 +3027,7 @@ function decoratePlay(){
 let playT=0;function queuePlay(){clearTimeout(playT);playT=setTimeout(()=>{decoratePlay();decorateSay()},60)}
 // ---------- read aloud: chart cells and diagram boxes (daf-processor/say_audio.py made the audio) ----------
 // Each cell/box carries what it says (data-say, from the renderer); its audio is <voice>/<sha1 of that string>.mp3.
-const SAY=__SAY__,SAY_BASE='https://pub-eb334b82c1044383990a6d6eba5d0956.r2.dev/italmud-say/v1/';
+const SAY=__SAY__,SAY_BASE='https://pub-eb334b82c1044383990a6d6eba5d0956.r2.dev/italmud-say/v2/';
 const sayAud=new Audio();let sayQ=[],sayEl=null,sayAllBtn=null,sayHoverT=0;
 const sayVoices=()=>(D&&SAY[D.key])||[];
 const sayVoice=()=>{const v=sayVoices(),w=prefs.sayVoice||'eve';return v.includes(w)?w:v[0]};
