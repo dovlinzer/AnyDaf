@@ -376,22 +376,22 @@ const TAKES = {
       L.mark(s, "pan"); await L.sleep(2500); L.mark(s, "end");
     });
   },
-  // (2026-12-07) the games from inside the visuals: "Fill it in" on the chart, then "Build it" on the first sugya diagram
+  // (2026-12-07) the games from inside the visuals: "Build it" on the first sugya diagram, then "Fill it in" on the chart
   async play(s) {
     const p = s.page, W = ".fwin.fw-visuals";
     await ready(s); await L.sleep(600);
     await p.evaluate(() => { prefs.fwKinds = { charts: true, ills: false, diagrams: false }; prefs.fw = {}; savePrefs(); });
     await zoomTo(s, 3.2, 50);
-    await p.locator('#frail [data-fw="visuals"]').click(); await L.sleep(1200);
-    await p.locator(`${W} .fwh button[data-d="left"]`).click();
+    await p.evaluate(() => document.querySelector('#frail [data-fw="visuals"]').click()); await L.sleep(1200);
+    await p.locator(`${W} .fwh button[data-d="left"]`).click({ force: true });
     await p.evaluate(() => { FW.visuals._dw = 780; fwLayoutDocks(); }); await L.sleep(800);
     await pageTo(s, 0.5, null, 10, null, 0.5);
     const kind = (k) => p.locator(`${W} .toolrow [data-vk="${k}"]`);
     const top = (loc) => loc.evaluate((el) => { let q = el; while (q && q !== document.body) { if (q.scrollHeight > q.clientHeight + 4 && getComputedStyle(q).overflowY !== "visible") break; q = q.parentElement; }
       q.scrollTop += el.getBoundingClientRect().top - q.getBoundingClientRect().top - 10; });
     // off the record: the build plan for the first diagram (which box each of the first pieces goes in)
-    await kind("charts").click(); await kind("diagrams").click(); await L.sleep(1200);
-    await p.locator(`${W} .ado-diagram`).first().locator(".ado-play").click(); await L.sleep(2200);
+    await kind("charts").click({ force: true }); await kind("diagrams").click({ force: true }); await L.sleep(1200);
+    await p.locator(`${W} .ado-diagram`).first().locator(".ado-play[data-play]").click({ force: true }); await L.sleep(2200);
     const plan = [];
     const nP = await p.locator("#pgames .adg-piece").count();
     for (let i = 0; i < Math.min(nP, 8) && plan.length < 2; i++) {
@@ -400,18 +400,34 @@ const TAKES = {
       for (let k = 0; k < nS; k++) {
         const before = await p.locator("#pgames .adg-prog").textContent();
         const card = p.locator(`#pgames .adg-piece[data-r="${r}"]`).first(); if (!(await card.count())) break;
-        await card.click(); await L.sleep(120); await p.locator("#pgames .adg-dslot").nth(k).click(); await L.sleep(800);
+        await card.click({ force: true }); await L.sleep(120); await p.locator("#pgames .adg-dslot").nth(k).click({ force: true }); await L.sleep(800);
         if ((await p.locator("#pgames .adg-prog").textContent()) !== before) { plan.push({ r, k }); break; }
       }
     }
     console.log("  plan", JSON.stringify(plan));
-    await p.locator("#pwinClose").click(); await L.sleep(600);
-    await kind("diagrams").click(); await kind("charts").click(); await L.sleep(1200);
-    const ch = p.locator(`${W} .ado-chartw`).first(); await top(ch); await L.sleep(800);
+    await p.locator("#pwinClose").click({ force: true }); await L.sleep(600);
+    const dg = p.locator(`${W} .ado-diagram`).first(); await top(dg); await L.sleep(800);
     const drag = async (from, to) => { await L.glide(s, from, 900); await L.sleep(250); await p.mouse.down(); await L.sleep(150); await L.glide(s, to, 1300); await L.sleep(150); await p.mouse.up(); await L.sleep(900); };
+    // (2026-12-07, author) Build it first, since the diagrams are already in view; each box scrolled near the top of its
+    // pane, so the piece dropped into it stays clear of the video's caption
+    const high = (loc, off) => loc.evaluate((el, off) => { let q = el.parentElement; while (q && q !== document.body) { if (q.scrollHeight > q.clientHeight + 4 && getComputedStyle(q).overflowY !== "visible") break; q = q.parentElement; }
+      q.scrollTop += el.getBoundingClientRect().top - q.getBoundingClientRect().top - off; }, off);
     await L.record(s, PFX + "_play", async () => {
       await L.focus(s, FULL); await L.sleep(1500);
-      await L.click(s, ch.locator(".ado-play"), C); L.mark(s, "fill"); await L.sleep(1800);
+      await L.click(s, dg.locator(".ado-play[data-play]"), C); L.mark(s, "build"); await L.sleep(1800);
+      await L.focus(s, "#pwin", { pad: 10 }); await L.sleep(1500);
+      for (const x of plan) {
+        const card = p.locator(`#pgames .adg-piece[data-r="${x.r}"]`).first();
+        await high(card, 60); await L.sleep(500);
+        const slot = p.locator("#pgames .adg-dslot").nth(x.k);
+        await high(slot, 40); await L.sleep(400);
+        await drag(card, slot); L.mark(s, "placed"); await L.sleep(1000);
+      }
+      await L.sleep(1000);
+      await L.click(s, p.locator("#pwinClose"), C); await L.focus(s, FULL); await L.sleep(500);
+      await L.click(s, kind("diagrams"), C); await L.click(s, kind("charts"), C); await L.sleep(1300);
+      const ch = p.locator(`${W} .ado-chartw`).first(); await top(ch); await L.sleep(1200);
+      await L.click(s, ch.locator(".ado-play[data-play]"), C); L.mark(s, "fill"); await L.sleep(1800);
       await L.focus(s, "#pwin", { pad: 10 }); await L.sleep(800);
       const cp = await p.evaluate(() => {
         const strip = (t) => String(t).replace(/\*+/g, "").replace(/\s+/g, " ").trim();
@@ -427,18 +443,6 @@ const TAKES = {
       });
       for (const x of cp.slice(0, 2)) await drag(p.locator(`#pgames .adg-card[data-i="${x.i}"]`), p.locator(`#pgames .slot[data-r="${x.r}"][data-c="${x.c}"]`));
       await L.sleep(1000);
-      await L.click(s, p.locator("#pwinClose"), C); await L.focus(s, FULL); await L.sleep(500);
-      await L.click(s, kind("charts"), C); await L.click(s, kind("diagrams"), C); await L.sleep(1300);
-      const dg = p.locator(`${W} .ado-diagram`).first(); await top(dg); await L.sleep(1200);
-      await L.click(s, dg.locator(".ado-play"), C); L.mark(s, "build"); await L.sleep(1800);
-      await L.focus(s, "#pwin", { pad: 10 }); await L.sleep(1500);
-      for (const x of plan) {
-        const card = p.locator(`#pgames .adg-piece[data-r="${x.r}"]`).first();
-        await card.evaluate((el) => el.scrollIntoView({ block: "center" })); await L.sleep(500);
-        const slot = p.locator("#pgames .adg-dslot").nth(x.k);
-        await slot.evaluate((el) => el.scrollIntoView({ block: "nearest" })); await L.sleep(400);
-        await drag(card, slot); L.mark(s, "placed"); await L.sleep(1000);
-      }
       await L.sleep(1600); L.mark(s, "end");
     });
   },
@@ -449,5 +453,5 @@ for (const [k, fn] of Object.entries(TAKES)) {
   if (want.length && !want.includes(k)) continue;
   const s = await open();
   console.log(k);
-  try { await fn(s); await L.still(s, `${PFX}_${k}_end`); } catch (e) { console.log("  FAILED:", e.message.split("\n")[0]); await L.still(s, `${PFX}_${k}_fail`); } finally { await s.browser.close(); }
+  try { await fn(s); await L.still(s, `${PFX}_${k}_end`); } catch (e) { console.log("  FAILED:", e.message.split("\n").slice(0,6).join(" | ")); await L.still(s, `${PFX}_${k}_fail`); } finally { await s.browser.close(); }
 }

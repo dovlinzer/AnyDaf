@@ -102,7 +102,7 @@ export const BEATS: Record<string, Beat> = {
   r_fillin: { kicker: "Charts", caption: "Every chart has its own game: tap Fill it in, and rebuild it right where it is.", clip: "R_play" },
   r_buildit:{ kicker: "Sugya diagrams", caption: "Build it turns any diagram into a game: drag each piece of the Gemara into its box.", clip: "R_play" },
   b_buildit:{ kicker: "Sugya diagrams", caption: "Build it turns any diagram into a game: drag each piece of the Gemara into its box.", clip: "B_play" },
-  b_play:   { kicker: "Interactive", caption: "Every chart and diagram comes alive: Fill it in rebuilds the chart; Build it puts the sugya together, piece by piece.", clip: "B_play" },
+  b_play:   { kicker: "Interactive", caption: "Every chart and diagram comes alive: Build it puts the sugya together, piece by piece; Fill it in rebuilds the chart.", clip: "B_play" },
   r_play:   { kicker: "Quizzes & games", caption: "Every chart and sugya diagram has its own game, right where it is: Fill it in, or Build it.", clip: "R_play" },
   r_build:  { kicker: "Quizzes & games", caption: "Build the sugya: drag each piece of the Gemara into its box in the diagram.", clip: "R_build" },
   r_pr1:    { kicker: "Print and export", caption: "Print an amud, a daf, or up to three, with just what you want: the outline, the visuals, the Gemara, the shiur.", clip: "R_print" },
@@ -229,10 +229,10 @@ CALM.dafcenter = clip(DAFCENTER, "The Classic Daf,\nFully Linked", 1.3, "B");   
 // (2026-12-04) plus a word lookup (Jastrow, then BDB), and the links reordered: word, terms, sage, coin
 const at = (n: string) => DAFCENTER.find((b) => b.startsWith(n + "@"))!;
 CALM.dafcenter2 = clip([...DAFCENTER.slice(0, 9), "b_flip@0.3-17.7", "b_words@0.3-16.3*1.15", at("a_term"), at("a_term2"), at("a_sage"), at("a_coin"),
-  ...DAFCENTER.slice(13, -2), "g_dg1x@0.3-12.4", "g_dg2@12.4-22.6", "g_dg3@22.6-37.2*1.4", "b_dgc1@1.6-12.8", "b_dgc2@12.8-25.4", "b_play@1.5-12.5,21.0-38.5*1.5"], "The Classic Daf,\nFully Linked", 1.3, "B");
+  ...DAFCENTER.slice(13, -2), "g_dg1x@0.3-12.4", "g_dg2@12.4-22.6", "g_dg3@22.6-37.2*1.4", "b_dgc2@12.8-25.4", "b_play@1.5-19.0,26.5-40.0*1.5"], "The Classic Daf,\nFully Linked", 1.3, "B");
 
 // (2026-12-04) the second version in two halves: the linked daf alone, and the study tools with a quick recap of the daf first
 CALM.dafcenterLinked = clip([...DAFCENTER.slice(0, 9), "b_flip@0.3-17.7", "b_words@0.3-16.3*1.15", at("a_term"), at("a_term2"), at("a_sage"), at("a_coin")], "The Classic Daf,\nFully Linked", 1.3, "B");
-CALM.dafcenterTools = clip(["t_reveal@6.7-12.4", "t_words@2.6-9.0", ...DAFCENTER.slice(13, -2), "g_dg1x@0.3-12.4", "g_dg2@12.4-22.6", "g_dg3@22.6-37.2*1.4", "b_dgc1@1.6-12.8", "b_dgc2@12.8-25.4", "b_play@1.5-12.5,21.0-38.5*1.5"],
+CALM.dafcenterTools = clip(["t_reveal@6.7-12.4", "t_words@2.6-9.0", ...DAFCENTER.slice(13, -2), "g_dg1x@0.3-12.4", "g_dg2@12.4-22.6", "g_dg3@22.6-37.2*1.4", "b_dgc2@12.8-25.4", "b_play@1.5-19.0,26.5-40.0*1.5"],
   "The Study Tools,\nAround the Daf", 1.3, "B");
 

@@ -41,7 +41,7 @@ const DEMO_CSS = `#dedLine{display:none!important} #dedDlg{display:none!importan
 export async function open({ width = 1600, height = 900, scale = 2, mobile = false } = {}) {
   const browser = await chromium.launch({ channel: "chrome", headless: true });
   const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: scale, isMobile: mobile, hasTouch: mobile });
-  const today = new Date().toISOString().slice(0, 10);
+  const d = new Date(), today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;   // local date, as the app keys it
   await ctx.addInitScript(({ prefs, today }) => {
     try {
       if (!sessionStorage.getItem("demoInit")) { localStorage.setItem("adw", JSON.stringify(prefs)); sessionStorage.setItem("demoInit", "1"); }
