@@ -2934,7 +2934,7 @@ let playT=0;function queuePlay(){clearTimeout(playT);playT=setTimeout(()=>{decor
 const SAY=__SAY__,SAY_BASE='https://pub-eb334b82c1044383990a6d6eba5d0956.r2.dev/italmud-say/v1/';
 const sayAud=new Audio();let sayQ=[],sayEl=null,sayAllBtn=null,sayHoverT=0;
 const sayVoices=()=>(D&&SAY[D.key])||[];
-const sayVoice=()=>{const v=sayVoices();return v.includes(prefs.sayVoice)?prefs.sayVoice:v[0]};
+const sayVoice=()=>{const v=sayVoices(),w=prefs.sayVoice||'eve';return v.includes(w)?w:v[0]};
 async function sayHash(t){const b=await crypto.subtle.digest('SHA-1',new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 function sayMark(el){if(sayEl)sayEl.classList.remove('say-now');sayEl=el;if(el){el.classList.add('say-now');const r=el.getBoundingClientRect();if(r.bottom>innerHeight||r.top<0)el.scrollIntoView({block:'nearest',behavior:'smooth'})}}
 function sayStop(){sayQ=[];sayAud.pause();sayMark(null);if(sayAllBtn){sayAllBtn.setAttribute('aria-pressed','false');sayAllBtn.innerHTML=PLAYI+'<span>'+tr('Read all')+'</span>';sayAllBtn.title=sayAllBtn.ariaLabel=tr('Read the whole chart or diagram aloud');sayAllBtn=null}}
