@@ -68,7 +68,9 @@ renderer doesn't color cells by reading their words.
 **Sub-rows (2026-12-07, author).** A cell given as `null` in `rows` continues the cell above it (rowspan), so one
 category can head two sub-rows that start in a later column: avot nezikin's *keren* is one row label and description
 over a *tam* row and a *mu'ad* row. `tags` and `pics` keep the rows' shape (null there for the merged cells);
-`groups` count the sub-rows as rows.
+`groups` count the sub-rows as rows. In the korbanot chart, *olah*, *chatat* and *shelamim* split this way: the upper
+line individual, the lower communal (author). Overview charts set `"plain": true`: no word in a cell is colored by
+reading it (the outlines' `rulings` turned "betrothed" green in the *asham* row); only the chart's own tags color.
 
 **Wording in the cells (author, 2026-12-07).** The marked words (`**…**`) are the halakhic category itself, enough to
 stand without context: "**Exempt for people** (killed) **and vessels** (damaged)", "**exempt for *tamun*** (things

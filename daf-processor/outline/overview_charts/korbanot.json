@@ -50,31 +50,52 @@
     "rows": [
       [
         "*Olah*\n(burnt offering)",
-        "Free-will (*nedavah*, *neder*); communal: the daily *tamid* and the *musafim*; required of a woman after childbirth and of a pilgrim (*re'iyah*)",
+        "Individual: free-will (*nedavah*, *neder*); required of a woman after childbirth and of a pilgrim (*re'iyah*)",
         "Males only: cattle, sheep or goats. Also turtledoves or young pigeons, male or female",
         "North of the courtyard; two placements that make four, on the altar's corners",
         "**No one**: burned whole on the altar, except the hide, which goes to the kohanim"
       ],
       [
+        null,
+        "Communal: the daily *tamid* and the *musafim*",
+        null,
+        null,
+        null
+      ],
+      [
         "*Chatat*\n(sin offering)",
-        "For an unwitting sin whose deliberate violation carries *karet*; also some purifications (after childbirth, a *zav*, a *metzora*)",
-        "An individual: a female goat or ewe. A *nasi*: a male goat. The anointed kohen: a bull. Communal: male goats or bulls. Purifications and the poor: birds",
+        "Individual: an unwitting sin whose deliberate violation carries *karet*; also some purifications (after childbirth, a *zav*, a *metzora*)",
+        "An individual: a female goat or ewe. A *nasi*: a male goat. The anointed kohen: a bull. Purifications and the poor: birds",
         "North; four placements, one on each corner",
         "**Male kohanim**, in the courtyard, the day and night until midnight. The bulls and goats whose blood goes inside are **burned**, not eaten"
       ],
       [
+        null,
+        "Communal: the goats of the *musafim*; a bull when the community sinned following the court's erroneous ruling",
+        "Male goats or bulls",
+        null,
+        null
+      ],
+      [
         "*Asham*\n(guilt offering)",
-        "For theft denied under oath, *me'ilah*, the betrothed maidservant, a doubtful sin (*asham taluy*); a *nazir* who became impure; a *metzora*",
+        "For theft denied under oath, *me'ilah* (misuse of sacred property), *shifchah charufah* (the betrothed maidservant), *asham taluy* (a doubtful sin); a *nazir* who became impure; a *metzora*",
         "Male sheep only: a ram (second year) for most; a lamb (first year) for a *nazir* and a *metzora*",
         "North; two placements that make four",
         "**Male kohanim**, in the courtyard, the day and night until midnight"
       ],
       [
         "*Shelamim*\n(peace offering)",
-        "Free-will; the festival *chagigah*; the two Shavuot lambs (communal, and *kodshei kodashim*)",
+        "Individual: free-will; the festival *chagigah*",
         "Cattle, sheep or goats, male or female. Never birds",
         "Anywhere in the courtyard; two placements that make four",
         "**Anyone pure**, anywhere in Jerusalem, two days and the night between. Chest and thigh to the kohanim"
+      ],
+      [
+        null,
+        "Communal: the two Shavuot lambs (*kodshei kodashim*)",
+        "Two lambs in their first year",
+        "North; two placements that make four",
+        "**Male kohanim**, in the courtyard, the day and night until midnight"
       ],
       [
         "*Todah*\n(thanksgiving)",
@@ -124,6 +145,13 @@
       [
         null,
         null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
         [
           "goat+sex-f",
           "lamb+sex-f",
@@ -135,6 +163,16 @@
         [
           "kohen+sex-m"
         ]
+      ],
+      [
+        null,
+        null,
+        [
+          "goat+sex-m",
+          "bull+sex-m"
+        ],
+        null,
+        null
       ],
       [
         null,
@@ -159,6 +197,17 @@
         [
           "man",
           "woman"
+        ]
+      ],
+      [
+        null,
+        null,
+        [
+          "lamb"
+        ],
+        null,
+        [
+          "kohen+sex-m"
         ]
       ],
       [
@@ -224,13 +273,13 @@
         "label": "*Kodshei kodashim*: slaughtered in the north, eaten in the courtyard",
         "color": "#6A4C93",
         "from": 0,
-        "to": 2
+        "to": 4
       },
       {
         "label": "*Kodashim kalim*: slaughtered anywhere in the courtyard, eaten in Jerusalem",
         "color": "#2F7F7A",
-        "from": 3,
-        "to": 7
+        "from": 5,
+        "to": 10
       }
     ],
     "tones": [
@@ -289,8 +338,30 @@
         null,
         null,
         null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null
       ]
-    ]
+    ],
+    "plain": true
   },
   "sources": [
     {
@@ -316,11 +387,23 @@
     {
       "ref": "Menachot 76a–77b",
       "note": "the todah's loaves"
+    },
+    {
+      "ref": "Leviticus 4:13–14",
+      "note": "the community's bull for an unwitting sin"
+    },
+    {
+      "ref": "Numbers 28:15; Leviticus 23:19",
+      "note": "the goats of the *musafim*; the two Shavuot lambs"
+    },
+    {
+      "ref": "Mishnah Zevachim 5:5",
+      "note": "communal *shelamim*: slaughtered in the north, eaten by male kohanim in the courtyard"
     }
   ],
   "review": [
     "Meal offerings (*menachot*) and bird offerings are left out; a second chart?",
-    "*Chatat* row is dense (several animals). Split individual / communal / burned into separate rows?",
-    "*Asham* list follows Mishnah Zevachim 5:5; *asham taluy* takes a ram."
+    "*Asham* list follows Mishnah Zevachim 5:5; *asham taluy* takes a ram.",
+    "Individual and communal now split in the *olah*, *chatat* and *shelamim* rows (author). The communal lines are from the verses and Mishnah Zevachim 5:5 cited; the communal *chatat* lists the *musaf* goats and the bull of Leviticus 4:13 only (not the goat for communal idolatry, Numbers 15:24)."
   ]
 }

@@ -295,7 +295,7 @@
     : `<span class="ado-badge ado-badge-w ado-b-${esc(t.name)}"><span>${esc(t.word)}</span></span>`;
   // in the key: icon and word
   const keyHTML = (t) => `<span class="ado-kitem">${t.art ? svgOf(t) : ""}<span>${esc(t.word)}</span></span>`;
-  function cellHTML(x, given, tag) {
+  function cellHTML(x, given, tag, plain) {
     // the outline's own marking (chart.tags, or the older chart.tones) when it has one; reading the
     // words only for outlines made before either. A cell may list several items, one per line.
     const h = md(x).replace(/\n/g, "<br>");
@@ -311,7 +311,8 @@
       return `<td${tc}><span class="ado-badges">${tag.map(badgeHTML).join("")}</span>${body}</td>`;
     }
     const tone = given !== undefined ? given : cellTone(h);
-    return tone ? `<td class="ado-cell-${tone}">${h}</td>` : `<td>${rulings(h)}</td>`;
+    // plain (chart.plain, the overview charts): only the chart's own tags color it, no word is read
+    return tone ? `<td class="ado-cell-${tone}">${h}</td>` : `<td>${plain ? h : rulings(h)}</td>`;
   }
 
   // Small drawings from the page's sprite (outline/sprite.svg), sized by each symbol's own proportions;
@@ -374,7 +375,7 @@
         if (!i) return `<th scope="row"${rs}${sayAttr(sayJoin(x))}>${p}${md(x)}</th>`;
         const t = tags ? tagsOf((tags[ri] || [])[i], he) : null;
         if (t) t.forEach((x) => used.set(x.name, x));
-        const cell = cellHTML(x, tones ? ((tones[ri] || [])[i] ?? null) : (tags ? null : undefined), t);
+        const cell = cellHTML(x, c.plain ? null : tones ? ((tones[ri] || [])[i] ?? null) : (tags ? null : undefined), t, c.plain);
         const colSay = (c.columns || [])[i] ? sayText(c.columns[i]).replace(/([^?.!:])$/, "$1:") : "";
         // a clicked cell says its row, its column and itself; Read all has said the row already (its heading
         // cell), so each cell there says only its column and itself (data-say-seq)
