@@ -116,6 +116,8 @@ Each box's `line` is the line where the Gemara says that step: the question wher
 
 ## How to write a box
 
+Give every number its noun, above all at the start of a heading, row label or sentence: "Two people holding a garment", never "Two holding a garment"; "One who says *heilakh*" is fine, a bare "Two riding" is not. A listener hears a leading number as the start of a list, and a reader needs the noun too. Likewise set a participial phrase off with a comma when a verb follows it, so it doesn't read as one noun phrase: "the Mishnah has two people holding a garment, swear and split it" (or recast: "the Mishnah has two people swear and split a garment they both hold"), not "two people holding a garment swear and split it". Charts and diagrams are read aloud, so write cells and boxes to be heard. 
+
 The boxes are short (one to three sentences), but they must stand on their own. Say what each side holds in plain terms, with the numbers and the facts of the case, and give the context the argument needs. Do not echo the Gemara's idiom or rhetorical form ("All the more so...!", "Granted... but...", "What is there to say?", "Come and hear", "If so", rhetorical questions that only make sense against the Aramaic). State the claim and the reason.
 
 {AMERICAN}
