@@ -92,3 +92,25 @@ iMishna's other badges (keeps, no claim, returns, holds, follows, pays what it b
 in our sprite, in the same frame. Not used here: iMishna's clay badges and clay scenes (the avot nezikin scenes bk1-1a..d,
 the melakhot pictures): they are photographic in style and would clash with the flat sprite drawings. The author
 chose to keep the charts flat (2026-12-07), and approved the one-share tag and the crossed-out exempt icon.
+
+## Overview charts on the site: plan (proposed 2026-12-07, awaiting the author's OK)
+
+All five pilot charts are reviewed (author, 2026-12-07). The plan:
+
+1. **Data.** A chart ships only once its JSON says `"status": "approved"`. A full build writes them to
+   `site/data/overview_charts.json`, each with its `scope` (masechet, perakim).
+2. **Where a reader finds them.** The book menu (`#refMenu`) gets "Overview charts" when the masechet being read has
+   any, matched by `scope.tractate`. It lists that masechet's charts, with the ones for the current perek first and
+   marked "this perek". A chart opens in a window like Sages or Measures (movable, resizable, closes on Esc), drawn
+   by the shared renderer: title, intro, chart, key, and the sources folded.
+3. **A page of its own.** `/charts`, like `/reference`: every approved chart, grouped by masechet, linkable
+   (`/charts#avot-nezikin`) and printable. It also covers masechtot the site doesn't carry yet (Bava Kamma's avot
+   nezikin).
+4. **Settings → Study tools: "Pictures in charts"** (`prefs.chartPics`, on by default). Off adds `ado-nopics`, which
+   hides the drawings in the overview charts and in the outlines' charts. The colored groups stay.
+5. **Not in the first step:** read aloud for the charts (ElevenLabs; character count first), Hebrew (English only,
+   hidden in the Hebrew interface, as with Measures), the phone apps, and a line in the help and tour.
+
+On today's site this shows the shomrim in Bava Metzia, korbanot and tumah in Bekhorot, the melakhot in Shabbat, and
+tumah in Chagigah, Niddah and Hullin. None of the site's dafim are in the charts' own perakim yet, so all show under
+the masechet.
