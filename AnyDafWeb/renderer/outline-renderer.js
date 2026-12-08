@@ -298,7 +298,11 @@
   function cellHTML(x, given, tag, plain) {
     // the outline's own marking (chart.tags, or the older chart.tones) when it has one; reading the
     // words only for outlines made before either. A cell may list several items, one per line.
-    const h = md(x).replace(/\n/g, "<br>");
+    // a cell whose lines all start "- " is a bulleted list (a long list of unlike items); otherwise lines break
+    const lines = String(x == null ? "" : x).split("\n");
+    const h = lines.length > 1 && lines.every((l) => /^\s*- /.test(l))
+      ? `<ul class="ado-cl">${lines.map((l) => `<li>${md(l.replace(/^\s*- /, ""))}</li>`).join("")}</ul>`
+      : md(x).replace(/\n/g, "<br>");
     if (tag && tag.length) {
       // the ruling's own words (**…** in the cell) a little larger, in the outcome's color
       const lead = tag.find((x) => x.tone === "ok" || x.tone === "no") || tag.find((x) => x.pair) || tag[0];
@@ -338,7 +342,7 @@
   // Charts and pictures carry a title and a number the page assigns in order ("Chart 2", "Illustration 3").
   // what a chart cell or a diagram box says when read aloud (data-say; daf-processor/say_audio.py makes the audio
   // from exactly these strings, so change them only together with a new audio run)
-  const sayText = (x) => String(x == null ? "" : x).replace(/<[^>]+>/g, " ").replace(/\*\*|\*|__|`/g, "")
+  const sayText = (x) => String(x == null ? "" : x).replace(/(^|\n)\s*- /g, "$1").replace(/<[^>]+>/g, " ").replace(/\*\*|\*|__|`/g, "")
     .replace(/\s*[·•]\s*/g, ", ").replace(/\s*\n\s*/g, ", ").replace(/\s+/g, " ").replace(/\s+([,.;:])/g, "$1").trim();
   const sayJoin = (...parts) => parts.map(sayText).filter(Boolean).map((t, i, a) => i < a.length - 1 && !/[.:?!]$/.test(t) ? t + "." : t).join(" ");
   // esc() leaves double quotes alone, which cut a data-say at the first quotation mark (BM 2: say "I found it");
