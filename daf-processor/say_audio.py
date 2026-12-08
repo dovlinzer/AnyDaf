@@ -21,7 +21,7 @@ OUT = DP / "outline" / "say_audio"
 ENV = DP.parent.parent / "AnyYCTorah" / "scripts" / "content_index" / ".env"
 MODEL, FORMAT = "eleven_v4_turbo", "mp3_44100_64"            # as YCT_TL_Read_Aloud on the YCT site
 VOICES = {"eve": "UQHKaPIsnu6XebhUDDKk", "adam": "TLHd3XWAGqpJNKv8pGt3"}
-V = "v2"
+V = "v3"
 PREFIX = f"italmud-say/{V}/"
 RAV = {"Ashi", "Papa", "Pappa", "Huna", "Hisda", "Chisda", "Nachman", "Nahman", "Sheshet", "Kahana", "Hamnuna",
        "Safra", "Zevid", "Zebid", "Amram", "Ada", "Dimi", "Idi", "Yeimar", "Ravina", "Mesharsheya"}
@@ -39,14 +39,18 @@ def sha(text):
 # Transliterated terms the voice mispronounces, sent to it as pointed Hebrew instead (the hash stays that of the
 # displayed string, so adding a term re-voices only the strings that contain it). Longest phrases first.
 HEBREW = {"modeh be'miktzat": "מוֹדֶה בְּמִקְצָת", "mah ha'tzad": "מַה הַצַּד", "gilgul shevuah": "גִּלְגּוּל שְׁבוּעָה",
-          "modeh": "מוֹדֶה", "kenas": "קְנָס", "korban": "קָרְבָּן", "asham": "אָשָׁם", "kafran": "כּוֹפֵר",
+          "modeh": "מוֹדֶה", "kenas": "קְנָס", "korban": "קֹרְבָּן", "asham": "אָשָׁם", "kafran": "כַּפְרָן",
           "hazamah": "הַזָּמָה"}
+NUM = {str(i + 1): w for i, w in enumerate("One Two Three Four Five Six Seven Eight Nine".split())}
 _HEB = re.compile(r"\b(" + "|".join(sorted(map(re.escape, HEBREW), key=len, reverse=True)) + r")\b", re.I)
 
 
 def spoken(text):
     """The displayed string as the voice should get it (ported from class-read-aloud.php's English rules)."""
-    text = _HEB.sub(lambda m: HEBREW[m.group(1).lower()], re.sub(r"[׳‘’′]", "'", text))
+    text = re.sub(r"[׳‘’′]", "'", text)
+    if _HEB.search(text):    # in Hebrew mode the voice reads a leading "1." as "Rishon": say the numeral in English
+        text = re.sub(r"(^|\n)(\d+)\.\s+", lambda m: m.group(1) + NUM.get(m.group(2), m.group(2)) + ": ", text)
+    text = _HEB.sub(lambda m: HEBREW[m.group(1).lower()], text)
     t = re.sub(r"[״“”″„]", '"', text)
     t = re.sub(r"[׳‘’′]", "'", t)
     t = re.sub(r"\bs\.\s?v\.,?", "dibbur ha'matchil", t)
@@ -109,9 +113,9 @@ def main():
     todo = []
     for v in voices:
         (OUT / v).mkdir(parents=True, exist_ok=True)
-        have = stored(s3, v) | {p.stem for p in (OUT / v).glob("*.mp3")}
+        have = stored(s3, v)    # local files not yet in this version's R2 folder are uploaded, not re-made
         todo += [(v, t) for t in texts if sha(t) not in have]
-    chars = sum(len(spoken(t)) for _, t in todo)
+    chars = sum(len(spoken(t)) for v, t in todo if not (OUT / v / f"{sha(t)}.mp3").exists())
     print(f"{len(keys)} dafim, {len(texts)} strings, voices {voices}: {len(todo)} to make, {chars:,} characters")
     if a.dry_run:
         return
