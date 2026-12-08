@@ -5,6 +5,9 @@ and some that serve several masechtot (kinyanim, the four death penalties, *kare
 not content: each chart is drafted from the Mishnah, Gemara and Rambam it cites and reviewed before it ships
 (format and wording rules: `RESOURCES.md`, "Overview charts").
 
+Names: the topics below are descriptions; each chart's own name is short, in title case, with no "The" and no
+parentheses ("39 Melakhot", "4 Shomrim"; RESOURCES.md, "Chart names").
+
 **Tier 1** (about 30): a topic that runs through a whole masechet or several, where a chart saves real confusion.
 **Tier 2**: useful for one perek or a recurring sugya. ✓ = drafted and on the site.
 
@@ -22,7 +25,7 @@ Also named: the masechtot each chart is listed under in the book menu (`scope`).
 
 | Masechet | Chart | Tier |
 |---|---|---|
-| Shabbat | The 39 *avot melakhah* ✓ | 1 |
+| Shabbat | 39 Melakhot ✓ | 1 |
 | Shabbat, Eiruvin | The four domains of Shabbat (*reshut ha'yachid*, *reshut ha'rabim*, *karmelit*, *makom petur*) and carrying between them | 1 |
 | Shabbat, Beitzah | The kinds of *muktzeh* | 1 |
 | Shabbat | Keeping food hot: leaving on the fire (*shehiyah*), returning (*chazarah*), insulating (*hatmanah*) | 2 |
@@ -45,7 +48,7 @@ Also named: the masechtot each chart is listed under in the book menu (`scope`).
 | Megillah | The Torah readings: how many are called up on which days | 1 |
 | Mo'ed Katan | Work on *chol ha'mo'ed*: what is permitted and why | 2 |
 | Mo'ed Katan | Mourning: the stages (*aninut*, *shiv'ah*, *sheloshim*, the year) and what each forbids | 1 |
-| Chagigah, Niddah, Hullin, Bekhorot | Levels of *tumah* ✓ | 1 |
+| Chagigah, Niddah, Hullin, Bekhorot | Ladder of Tumah ✓ | 1 |
 | Chagigah | Levels of care for *chullin*, *terumah*, *kodesh* and *chatat* | 2 |
 
 ## Nashim
@@ -73,10 +76,10 @@ Also named: the masechtot each chart is listed under in the book menu (`scope`).
 
 | Masechet | Chart | Tier |
 |---|---|---|
-| Bava Kamma | The four *avot nezikin* ✓ | 1 |
+| Bava Kamma | 4 Avot Nezikin ✓ | 1 |
 | Bava Kamma | The five payments for injuring a person (*nezek*, *tza'ar*, *ripui*, *shevet*, *boshet*) | 1 |
 | Bava Kamma | Theft and robbery: the principal, double, four and five, the added fifth | 1 |
-| Bava Metzia, Shevuot | The four *shomrim* ✓ | 1 |
+| Bava Metzia, Shevuot | 4 Shomrim ✓ | 1 |
 | Bava Metzia | Lost objects: what must be announced, what may be kept (*simanim*, *yi'ush*) | 1 |
 | Bava Metzia | Overcharging (*ona'ah*) and interest (*ribbit*): Torah law and rabbinic | 1 |
 | Bava Metzia | Workers, employers and renters: what each owes | 2 |
@@ -98,7 +101,7 @@ Also named: the masechtot each chart is listed under in the book menu (`scope`).
 
 | Masechet | Chart | Tier |
 |---|---|---|
-| Zevachim, Menachot, Bekhorot | The animal *korbanot* ✓ | 1 |
+| Zevachim, Menachot, Bekhorot | Types of Korbanot ✓ | 1 |
 | Zevachim | What invalidates an offering: wrong intent (*pigul*, outside its place or time), *notar*, *tamei* | 1 |
 | Menachot | The meal offerings: which take oil and frankincense, which are baked, which the kohen takes a handful from | 1 |
 | Hullin | *Shechitah*: the five things that invalidate it; the kinds of *treifah* | 1 |
