@@ -93,6 +93,8 @@ in our sprite, in the same frame. Not used here: iMishna's clay badges and clay 
 the melakhot pictures): they are photographic in style and would clash with the flat sprite drawings. The author
 chose to keep the charts flat (2026-12-07), and approved the one-share tag and the crossed-out exempt icon.
 
+The list of charts for all of Shas (82, in two tiers): `OVERVIEW_CHARTS.md`.
+
 ## Overview charts on the site (built 2026-12-07, author's plan)
 
 All five pilot charts are reviewed and approved (author, 2026-12-07). As built:
