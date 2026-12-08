@@ -48,6 +48,7 @@ section.ov{{padding:28px 0;border-bottom:1px solid var(--line)}}
 .pt{{margin-inline-start:auto;display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-weight:500;cursor:pointer}}
 .draft{{display:inline-block;font:600 11px/1 Inter,sans-serif;padding:4px 8px;border-radius:99px;background:#fff3dc;color:var(--amber);vertical-align:middle;margin-inline-start:8px}}
 .ado .ado-node{{border:0}}
+.ado-chart caption{{display:none}}
 </style>
 <style>{(R / "outline-renderer.css").read_text()}</style>
 </head><body>

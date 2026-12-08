@@ -72,6 +72,11 @@ over a *tam* row and a *mu'ad* row. `tags` and `pics` keep the rows' shape (null
 line individual, the lower communal (author). Overview charts set `"plain": true`: no word in a cell is colored by
 reading it (the outlines' `rulings` turned "betrothed" green in the *asham* row); only the chart's own tags color.
 
+**Chart names (author, 2026-12-07).** Short, in title case, no "The", no parentheses: "39 Melakhot", "Ladder of
+Tumah", "4 Avot Nezikin", "4 Shomrim", "Types of Korbanot". A number is a numeral. `title` and `chart.title` carry the
+same name; the overview views (window, /charts, print, review page) hide the chart's caption so it shows once. Still
+open (author): a consistent rule for when to translate a term and which of the two comes first.
+
 **Wording in the cells (author, 2026-12-07).** The marked words (`**…**`) are the halakhic category itself, enough to
 stand without context: "**Exempt for people** (killed) **and vessels** (damaged)", "**exempt for *tamun*** (things
 hidden in the stack)", never a bare "**Exempt**"; glosses in parentheses stay unmarked. Technical terms come first,

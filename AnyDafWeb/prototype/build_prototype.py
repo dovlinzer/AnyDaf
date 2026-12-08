@@ -786,7 +786,7 @@ def charts_page(html):
             ".ovp .top{display:flex;gap:10px 18px;align-items:center;flex-wrap:wrap;margin-bottom:6px}.ovp .top a{color:var(--link)}"
             ".ovp nav{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;margin:6px 0 4px}.ovp nav a{color:var(--link);text-decoration:none}"
             ".ovp h2.tr{font:600 1.25rem/1.2 var(--serif);margin:30px 0 4px;color:var(--ink);border-bottom:1px solid var(--line);padding-bottom:4px}"
-            ".ovp section{margin:18px 0 30px}.ovp .src{font-size:14px;color:var(--muted)}.ovp .src summary{cursor:pointer}"
+            ".ovp .ado-chart caption{display:none}.ovp section{margin:18px 0 30px}.ovp .src{font-size:14px;color:var(--muted)}.ovp .src summary{cursor:pointer}"
             ".ovp .src ul{margin:6px 0;padding-inline-start:18px}.ovp .pt{display:inline-flex;gap:6px;align-items:center}"
             "@media print{.ovp .top,.ovp nav{display:none}.ovp section{break-inside:avoid-page}}"
             "\n</style>" + sprite +
