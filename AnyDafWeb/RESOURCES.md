@@ -74,7 +74,9 @@ over a *tam* row and a *mu'ad* row. `tags` and `pics` keep the rows' shape (null
 stand without context: "**Exempt for people** (killed) **and vessels** (damaged)", "**exempt for *tamun*** (things
 hidden in the stack)", never a bare "**Exempt**"; glosses in parentheses stay unmarked. Technical terms come first,
 italic, with the translation in parentheses (*tamun* (things hidden in the stack), *tzerorot* (pebbles kicked up));
-words that are clear and short in English (public domain, people, vessels) stay English. A tagged cell with no marked
+words that are clear and short in English (public domain, people, vessels) stay English. Column headers are the
+exception: English first, the term in parentheses ("Negligence (*peshi'ah*)", "Guarding (*shemirah*)"), so a header
+row of Hebrew terms doesn't put readers off. A tagged cell with no marked
 words takes its outcome's color whole, so every tagged cell marks its ruling words.
 
 **Badges from iMishna (2026-12-07).** Several shares ("divides:1/2,1/2") are drawn as iMishna's pill: the icon and the
