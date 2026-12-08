@@ -746,6 +746,69 @@ def sages_page(html):
             "AnySages.chart(document.getElementById('sghost'))})()</script></body></html>")
 
 
+OVERVIEW = DP / "outline" / "overview_charts"
+OV_ORDER = ["arba_shomrim", "avot_nezikin", "korbanot", "tumah_levels", "lamed_tet_melakhot"]
+OV_NAMES = {"Eruvin": "Eiruvin"}   # Sefaria's name for a masechet -> the site's (tractates())
+
+
+def write_overview_charts(out):
+    """data/overview_charts.json: the overview charts the author approved (outline/overview_charts/*.json,
+    "status": "approved"), each scope with its perakim's daf ranges (perakim.json, from overview_perakim.py), so
+    the page can list a masechet's charts in the book menu and mark those of the current perek. Written on every
+    build, page-only too (a few KB)."""
+    per = json.loads((OVERVIEW / "perakim.json").read_text(encoding="utf-8"))
+    files = sorted(OVERVIEW.glob("*.json"), key=lambda f: (OV_ORDER.index(f.stem) if f.stem in OV_ORDER else 99, f.stem))
+    charts = []
+    for f in files:
+        if f.name == "perakim.json":
+            continue
+        c = json.loads(f.read_text(encoding="utf-8"))
+        if c.get("status") != "approved":
+            continue
+        for s in c.get("scope", []):
+            r = per.get(s["tractate"], [])
+            s["dafim"] = [r[p - 1] for p in (s.get("perakim") or []) if 0 < p <= len(r)]
+            s["tractate"] = OV_NAMES.get(s["tractate"], s["tractate"])
+        charts.append({k: c[k] for k in ("id", "title", "intro", "scope", "chart", "sources") if k in c})
+    (out / "data").mkdir(exist_ok=True)
+    (out / "data" / "overview_charts.json").write_text(json.dumps(charts, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    return charts
+
+
+def charts_page(html):
+    """charts.html (/charts): every approved overview chart on a page of its own, by masechet, linkable
+    (/charts#avot-nezikin) and printable; drawn by the shared renderer from data/overview_charts.json."""
+    head = re.sub(r"<title>.*?</title>", "<title>Overview Charts</title>", html[:html.index("</style>")], count=1)
+    sprite = (DP / "outline" / "sprite.svg").read_text(encoding="utf-8")
+    js = (HERE.parent / "renderer" / "outline-renderer.js").read_text(encoding="utf-8")
+    return (head + "\nbody{overflow:auto}.ovp{max-width:1100px;margin:0 auto;padding:16px 18px 60px}"
+            ".ovp h1{font:600 1.7rem/1.2 var(--serif);color:var(--blue);margin:8px 0 4px}.ovp .sub{color:var(--muted);margin:0 0 8px}"
+            ".ovp .top{display:flex;gap:10px 18px;align-items:center;flex-wrap:wrap;margin-bottom:6px}.ovp .top a{color:var(--link)}"
+            ".ovp nav{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;margin:6px 0 4px}.ovp nav a{color:var(--link);text-decoration:none}"
+            ".ovp h2.tr{font:600 1.25rem/1.2 var(--serif);margin:30px 0 4px;color:var(--ink);border-bottom:1px solid var(--line);padding-bottom:4px}"
+            ".ovp section{margin:18px 0 30px}.ovp .src{font-size:14px;color:var(--muted)}.ovp .src summary{cursor:pointer}"
+            ".ovp .src ul{margin:6px 0;padding-inline-start:18px}.ovp .pt{display:inline-flex;gap:6px;align-items:center}"
+            "@media print{.ovp .top,.ovp nav{display:none}.ovp section{break-inside:avoid-page}}"
+            "\n</style>" + sprite +
+            '<div class="ovp"><div class="top"><h1>Overview charts</h1><a href="./">Back to the Illustrated Talmud</a>'
+            '<label class="pt"><input type="checkbox" id="picTog"> Pictures</label></div>'
+            '<p class="sub">Topics that run through a whole masechet or perek, side by side. Every cell comes from the sources listed under its chart.</p>'
+            '<nav id="ovnav"></nav><div id="ovlist"></div></div>'
+            "<script>" + js + "</script>"
+            "<script>(async function(){var p={};try{p=JSON.parse(localStorage.getItem('adw')||'{}')}catch(e){}"
+            "var O=window.AnyDafOutline,list=document.getElementById('ovlist'),t=document.getElementById('picTog');"
+            "t.checked=p.chartPics!==false;var pics=function(){document.body.classList.toggle('ado-nopics',!t.checked)};pics();"
+            "t.onchange=function(){p.chartPics=t.checked;try{localStorage.setItem('adw',JSON.stringify(p))}catch(e){}pics()};"
+            "var C=await fetch('data/overview_charts.json').then(function(r){return r.json()});"
+            "var by=new Map();C.forEach(function(c){var tr=c.scope[0].tractate;if(!by.has(tr))by.set(tr,[]);by.get(tr).push(c)});"
+            "var id=function(c){return c.id.replace(/_/g,'-')},plain=function(s){return String(s).replace(/[*]/g,'')};"
+            "document.getElementById('ovnav').innerHTML=C.map(function(c){return '<a href=\"#'+id(c)+'\">'+O.esc(plain(c.chart.title))+'</a>'}).join('');"
+            "var h='';by.forEach(function(cs,tr){h+='<h2 class=\"tr\">'+O.esc(tr)+'</h2>'+cs.map(function(c){return '<section id=\"'+id(c)+'\"><div class=\"ch\"></div>"
+            "<details class=\"src\"><summary>Sources</summary><ul>'+c.sources.map(function(s){return '<li><b>'+O.esc(s.ref)+'</b>'+(s.note?': '+O.md(s.note):'')+'</li>'}).join('')+'</ul></details></section>'}).join('')});"
+            "list.innerHTML=h;C.forEach(function(c){O.render(document.querySelector('#'+id(c)+' .ch'),{outline:{sections:[{id:c.id,title:c.title,gist:c.intro,chart:c.chart}]},glance:false})});"
+            "if(location.hash){var e=document.querySelector(location.hash);if(e)e.scrollIntoView()}})()</script></body></html>")
+
+
 def check_scripts(html: str, name: str):
     """Stop the build if any inline script on the page fails to parse (node --check). A single syntax error, such
     as an unescaped apostrophe in a quoted string, silently stops that whole script in the browser: on 2026-12-03
@@ -861,6 +924,8 @@ def main():
     (out / "reference.html").write_text(reference_page(html), encoding="utf-8")
     (out / "sages.html").write_text(sages_page(html), encoding="utf-8")
     (out / "about.html").write_text(about_page(html), encoding="utf-8")
+    write_overview_charts(out)
+    (out / "charts.html").write_text(charts_page(html), encoding="utf-8")
     html = html.replace("__MEASURES__", measures_embed())
     # the Help panel: the user's guide (AnyDafWeb/guide/guide.md) and its screenshots
     sys.path.insert(0, str(HERE.parent / "guide"))
@@ -887,7 +952,7 @@ def main():
         (out / "voices" / f.name).write_bytes(f.read_bytes())
     check_scripts(html, "index.html")
     (out / "index.html").write_text(html, encoding="utf-8")
-    for extra in ("reference.html", "sages.html", "about.html"):
+    for extra in ("reference.html", "sages.html", "about.html", "charts.html"):
         if (out / extra).exists():
             check_scripts((out / extra).read_text(encoding="utf-8"), extra)
     size = sum(f.stat().st_size for f in out.rglob("*") if f.is_file())

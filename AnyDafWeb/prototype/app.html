@@ -40,6 +40,15 @@ __SAGES_CSS__
 .mu:hover,.mu:focus-visible{border-bottom-style:solid}
 #pwin{width:min(640px,calc(100vw - 32px));height:min(640px,calc(100% - 120px));inset-inline-end:72px;top:96px}
 #pwin .adg{flex:1}
+/* overview charts (book menu): a masechet's charts, one at a time */
+#cwin{width:min(980px,calc(100vw - 32px));height:min(720px,calc(100% - 110px));inset-inline-end:40px;top:90px}
+#cwin .cwpick{display:flex;flex-wrap:wrap;gap:6px;padding:8px 14px;border-bottom:1px solid var(--line)}
+#cwin .cwpick button{font:500 13px var(--sans);border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:99px;padding:4px 11px;cursor:pointer}
+#cwin .cwpick button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--panel)}
+#cwin .cwpick .cwhere{font-size:11px;font-weight:600;margin-inline-start:6px;opacity:.8}
+#cwin .cwbody{overflow:auto;flex:1;padding:4px 14px 16px}
+#cwin .cwsrc{font-size:14px;color:var(--muted);margin-top:8px}#cwin .cwsrc summary{cursor:pointer}#cwin .cwsrc ul{margin:6px 0;padding-inline-start:18px}
+#cwin header a{font:500 12px var(--sans);color:var(--link);white-space:nowrap}
 #pwin.pwide{width:min(1280px,calc(100vw - 32px));height:calc(100% - 110px);inset-inline-end:16px;top:86px}
 .bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--panel)}
 .bar h1{font:600 1.25rem/1.2 var(--serif);margin:0;margin-inline-end:8px;white-space:nowrap}
@@ -941,6 +950,8 @@ __SPRITE__
     <p class="sh">Headings only, each opening with its arrow. Off: the whole outline at once.</p>
     <label class="tog" id="foldOpenOpt" title="Off: each daf opens with every section folded, headings only"><input type="checkbox" id="optFoldOpen"> Start with sections open</label>
     <label class="tog" title="Off: a diagram keeps its columns side by side and scrolls sideways when the panel is narrow"><input type="checkbox" id="dgStackTog"> Stack diagram columns on narrow screens</label>
+    <label class="tog"><input type="checkbox" id="chartPicsTog" checked> Pictures in charts</label>
+    <p class="sh">The drawings in charts (animals, people, objects). Off: the words alone; colored groups stay.</p>
    </div>
    <div class="grp"><span class="gl">Quizzes &amp; Games</span>
     <label class="tog"><input type="checkbox" id="gameMotionTog"> Follow my device’s “reduce motion” setting</label>
@@ -1094,6 +1105,11 @@ __SPRITE__
  <div class="stl" id="stl"></div>
  <div class="sgrip" id="sgrip" role="separator" aria-orientation="horizontal" aria-label="Resize the timeline" title="Drag to show more or less of the timeline · double-click to reset"></div>
  <div class="slist" id="slist"></div>
+</div>
+<div class="gwin" id="cwin" hidden role="dialog" aria-labelledby="cwinTitle">
+ <header id="cwinBar"><h2 id="cwinTitle">Overview charts</h2><a id="cwinPage" href="charts" target="_blank" rel="noopener" title="Every overview chart, on a page of its own">All charts</a><button type="button" id="cwinClose" aria-label="Close overview charts">×</button></header>
+ <div class="cwpick" id="cwpick" role="group" aria-label="Charts"></div>
+ <div class="cwbody" id="cwbody"></div>
 </div>
 <div class="gwin" id="pwin" hidden role="dialog" aria-labelledby="pwinTitle">
  <header id="pwinBar"><h2 id="pwinTitle">Practice</h2><button type="button" id="pwinClose" aria-label="Close practice">×</button></header>
@@ -2884,6 +2900,23 @@ function applyGameMotion(){$('gameMotionTog').checked=!!prefs.gameCalm;$('pgames
 $('gameMotionTog').onchange=()=>{prefs.gameCalm=$('gameMotionTog').checked;savePrefs();applyGameMotion()};matchMedia('(prefers-reduced-motion:reduce)').addEventListener('change',applyGameMotion);applyGameMotion();
 function applyDgStack(){document.body.classList.toggle('ado-stack',!!prefs.dgStack);$('dgStackTog').checked=!!prefs.dgStack}
 $('dgStackTog').onchange=()=>{prefs.dgStack=$('dgStackTog').checked;savePrefs();applyDgStack()};applyDgStack();
+function applyChartPics(){const on=prefs.chartPics!==false;document.body.classList.toggle('ado-nopics',!on);$('chartPicsTog').checked=on}
+$('chartPicsTog').onchange=()=>{prefs.chartPics=$('chartPicsTog').checked;savePrefs();applyChartPics()};applyChartPics();
+// Overview charts (data/overview_charts.json, the author's approved charts): the book menu lists the masechet's
+// charts, the current perek's first; one opens in #cwin, drawn by the shared renderer. English only for now.
+let OVC=[];fetch('data/overview_charts.json').then(r=>r.ok?r.json():[]).then(c=>{OVC=c||[]}).catch(()=>{});
+function chartsHere(){if(RTL||!navAt)return [];const t=navAt.t,n=navAt.n;
+ return OVC.map(c=>{const s=c.scope.filter(x=>x.tractate===t);if(!s.length)return null;
+  return {c,here:s.some(x=>(x.dafim||[]).some(([a,b])=>n>=a&&n<=b))}}).filter(Boolean).sort((a,b)=>b.here-a.here)}
+function openCharts(id){const L=chartsHere();if(!L.length)return;const w=$('cwin'),was=w.hidden;w.hidden=false;if(was)toOutlineSide(w);front(w,true);
+ const cur=L.find(x=>x.c.id===id)||L[0];
+ $('cwpick').hidden=L.length<2;$('cwpick').innerHTML=L.map(x=>`<button type="button" data-c="${esc(x.c.id)}" aria-pressed="${x===cur}">${esc(String(x.c.chart.title).replace(/[*]/g,''))}${x.here?'<span class="cwhere">this perek</span>':''}</button>`).join('');
+ const c=cur.c,b=$('cwbody');b.innerHTML='<div class="cwch"></div><details class="cwsrc"><summary>Sources</summary><ul>'+c.sources.map(s=>`<li><b>${esc(s.ref)}</b>${s.note?': '+AnyDafOutline.md(s.note):''}</li>`).join('')+'</ul></details>';
+ AnyDafOutline.render(b.querySelector('.cwch'),{outline:{sections:[{id:c.id,title:c.title,gist:c.intro,chart:c.chart}]},glance:false});b.scrollTop=0;
+ $('cwinPage').href='charts#'+c.id.replace(/_/g,'-')}
+$('cwpick').onclick=e=>{const b=e.target.closest('[data-c]');if(b)openCharts(b.dataset.c)};
+$('cwinClose').onclick=()=>{$('cwin').hidden=true};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('cwin').hidden&&$('cwin').contains(document.activeElement)){$('cwin').hidden=true}});
 function applySecPills(){document.body.classList.toggle('secpills',!!prefs.secPills);$('secPillsTog').checked=!!prefs.secPills}
 $('secPillsTog').onchange=()=>{prefs.secPills=$('secPillsTog').checked;savePrefs();applySecPills()};applySecPills();
 // the Reference menu: key terms, sages, measures and resources, from one button on the bar
@@ -2891,7 +2924,7 @@ $('secPillsTog').onchange=()=>{prefs.secPills=$('secPillsTog').checked;savePrefs
  const item=(k,t,d)=>`<button type="button" role="menuitem" data-r="${k}"><b>${esc(tr(t))}</b><span>${esc(tr(d))}</span></button>`;
  const set=open=>{M.hidden=!open;B.setAttribute('aria-expanded',String(open));if(!open)return;
   M.innerHTML=($('practiceBtn').hidden?'':item('games','Quizzes & Games','A quiz and games on this daf'))+item('terms','Key terms','The glossary of this daf')+item('sages','Sages','Who is who on this daf, and all the sages')
-   +(RTL?'':item('measures','Measures','Weights, measures and money'))+item('res','Resources','Articles, teshuvot and shiurim from the YCT Torah Library');
+   +(RTL?'':item('measures','Measures','Weights, measures and money'))+(chartsHere().length?item('charts','Overview charts','Charts for topics across '+navAt.t):'')+item('res','Resources','Articles, teshuvot and shiurim from the YCT Torah Library');
   const r=B.getBoundingClientRect();M.style.top=r.bottom+8+'px';M.style.right='auto';M.style.left=Math.max(8,Math.min(r.right,innerWidth-8)-M.offsetWidth)+'px'};
  B.onclick=e=>{e.stopPropagation();set(M.hidden)};
  M.onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;e.stopPropagation();set(false);const k=b.dataset.r;
@@ -2899,6 +2932,7 @@ $('secPillsTog').onchange=()=>{prefs.secPills=$('secPillsTog').checked;savePrefs
   else if(k==='terms')openGloss(null);
   else if(k==='sages'){if(D&&(D.sages||[]).length)openSage(null);else $('sagesBtn').click()}
   else if(k==='measures')setTimeout(()=>window.openRef?openRef('volume'):$('refBtn').click(),0);
+  else if(k==='charts')openCharts();
   else if(k==='res')$('resBtn').click()};
  document.addEventListener('pointerdown',e=>{if(!M.hidden&&!e.target.closest('#refMenu,#refMenuBtn'))set(false)},true);
  addEventListener('keydown',e=>{if(e.key==='Escape'&&!M.hidden)set(false)})}
@@ -2921,10 +2955,10 @@ function decoratePlay(){
  const g=$('gwinPlay');g.hidden=!(games&&games.can('match'));if(!g.hidden&&!g.innerHTML)g.replaceWith(Object.assign(playBtn('match'),{id:'gwinPlay'}));
  document.querySelectorAll('.ado-play[data-id]:not(.saybtn)').forEach(b=>{if(!games)b.remove()});if(!games)return;
  const secOf=x=>x.closest('[data-id]');
- document.querySelectorAll('figure.ado-diagram').forEach(f=>{if(f.closest('.adg,#pwin')||f.querySelector('.ado-play:not(.saybtn)'))return;const sec=secOf(f);if(!sec)return;
+ document.querySelectorAll('figure.ado-diagram').forEach(f=>{if(f.closest('.adg,#pwin,#cwin')||f.querySelector('.ado-play:not(.saybtn)'))return;const sec=secOf(f);if(!sec)return;
   const k=[...sec.querySelectorAll('figure.ado-diagram')].filter(x=>secOf(x)===sec).indexOf(f),h=f.querySelector('.ado-dhead');
   if(h&&games.can('dg',{id:sec.dataset.id,k}))h.insertBefore(playBtn('dg',sec.dataset.id,k),h.querySelector('.ado-dall'))});
- document.querySelectorAll('.ado-chartw').forEach(c=>{if(c.closest('.adg,#pwin')||c.querySelector('.ado-play:not(.saybtn)'))return;const sec=secOf(c),cap=c.querySelector('caption');
+ document.querySelectorAll('.ado-chartw').forEach(c=>{if(c.closest('.adg,#pwin,#cwin')||c.querySelector('.ado-play:not(.saybtn)'))return;const sec=secOf(c),cap=c.querySelector('caption');
   if(sec&&cap&&games.can('chart',{id:sec.dataset.id}))cap.appendChild(playBtn('chart',sec.dataset.id))});
  if(games.can('match'))document.querySelectorAll('.ado-sumsec').forEach(x=>{const h=x.querySelector(':scope>h3');if(h&&x.querySelector('.ado-sumterms')&&!h.querySelector('.ado-play'))h.appendChild(playBtn('match'))});
 }
@@ -2950,7 +2984,7 @@ function sayBtns(){const l=document.createElement('button');l.type='button';l.cl
  l.title=tr('Listen: click a cell or box to hear it read');l.setAttribute('aria-label',l.title);l.innerHTML=SPK+'<span>'+tr('Listen')+'</span>';
  const a=document.createElement('button');a.type='button';a.className='ado-play saybtn sayall';a.setAttribute('aria-pressed','false');a.title=tr('Read the whole chart or diagram aloud');a.setAttribute('aria-label',a.title);a.innerHTML=PLAYI+'<span>'+tr('Read all')+'</span>';return[l,a]}
 function decorateSay(){const on=!RTL&&sayVoices().length;if(sayEl&&!sayEl.isConnected)sayStop();document.querySelectorAll('.saybtn').forEach(b=>{if(!on)b.remove()});$('sayGrp').hidden=!on;if(!on)return;
- document.querySelectorAll('.ado-chartw caption, figure.ado-diagram .ado-dhead').forEach(h=>{if(h.closest('.adg,#pwin')||h.querySelector('.saybtn'))return;
+ document.querySelectorAll('.ado-chartw caption, figure.ado-diagram .ado-dhead').forEach(h=>{if(h.closest('.adg,#pwin,#cwin')||h.querySelector('.saybtn'))return;
   const[l,a]=sayBtns();const at=h.querySelector('.ado-dall');if(at){h.insertBefore(l,at);h.insertBefore(a,at)}else{h.append(l,a)}})}
 function setSayOn(v){prefs.sayOn=v;savePrefs();document.body.classList.toggle('saying',v);document.querySelectorAll('.saylisten').forEach(b=>b.setAttribute('aria-pressed',String(v)));if(!v)sayStop()}
 document.addEventListener('click',e=>{
@@ -2961,11 +2995,11 @@ document.addEventListener('click',e=>{
   sayStop();const box=b.closest('.ado-chartw,figure.ado-diagram');sayQ=[...box.querySelectorAll('[data-say]')];if(!sayQ.length)return;
   sayAllBtn=b;b.setAttribute('aria-pressed','true');b.innerHTML=STOPI+'<span>'+tr('Stop')+'</span>';b.title=b.ariaLabel=tr('Stop reading');sayNext();return}
  if(!prefs.sayOn)return;const el=e.target.closest('.ado-chartw [data-say], figure.ado-diagram [data-say]');
- if(el&&!e.target.closest('button,a')&&!el.closest('.adg,#pwin')){sayStop();sayPlay(el)}},true);
+ if(el&&!e.target.closest('button,a')&&!el.closest('.adg,#pwin,#cwin')){sayStop();sayPlay(el)}},true);
 document.addEventListener('pointerover',e=>{if(!prefs.sayOn||prefs.sayHover===false||e.pointerType!=='mouse')return;
  const el=e.target.closest('.ado-chartw [data-say], figure.ado-diagram [data-say]');clearTimeout(sayHoverT);
  // while a cell or box is being read, pointing at another does nothing (a nudged mouse used to cut it off); a click still moves on
- if(!el||el===sayEl||sayAllBtn||sayBusy()||el.closest('.adg,#pwin'))return;sayHoverT=setTimeout(()=>{if(sayBusy())return;sayStop();sayPlay(el)},700)});
+ if(!el||el===sayEl||sayAllBtn||sayBusy()||el.closest('.adg,#pwin,#cwin'))return;sayHoverT=setTimeout(()=>{if(sayBusy())return;sayStop();sayPlay(el)},700)});
 document.addEventListener('pointerout',e=>{if(e.target.closest&&e.target.closest('[data-say]'))clearTimeout(sayHoverT)});
 document.addEventListener('pointerdown',e=>{if(e.target.closest('.saybtn'))e.stopPropagation()},true);
 function applySayPrefs(){document.querySelectorAll('[data-voice]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.voice===(prefs.sayVoice||'eve'))));$('sayHoverTog').checked=prefs.sayHover!==false;document.body.classList.toggle('saying',!!prefs.sayOn)}
@@ -2994,7 +3028,7 @@ $('gq').oninput=e=>gloss&&gloss.filter(e.target.value);
 function setGOrder(o){prefs.gOrder=o;savePrefs();document.querySelectorAll('#gOrder button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.o===o)));gloss&&gloss.setOrder(o)}
 $('gOrder').onclick=e=>{const b=e.target.closest('[data-o]');if(b)setGOrder(b.dataset.o)};
 if(prefs.gOrder)document.querySelectorAll('#gOrder button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.o===prefs.gOrder)));
-[['gwin','gwinBar'],['swin','swinBar'],['rwin','rwinBar'],['pwin','pwinBar']].forEach(([wid,hid])=>{const w=$(wid),h=$(hid);let s=null;
+[['gwin','gwinBar'],['swin','swinBar'],['rwin','rwinBar'],['pwin','pwinBar'],['cwin','cwinBar']].forEach(([wid,hid])=>{const w=$(wid),h=$(hid);let s=null;
  h.addEventListener('pointerdown',e=>{if(e.target.closest('button')||matchMedia('(max-width:860px),(max-height:500px) and (pointer:coarse)').matches)return;const r=w.getBoundingClientRect();s={x:e.clientX-r.left,y:e.clientY-r.top};h.setPointerCapture(e.pointerId)});
  h.addEventListener('pointermove',e=>{if(!s)return;w.dataset.moved='1';w.style.left=Math.max(0,Math.min(innerWidth-80,e.clientX-s.x))+'px';w.style.top=Math.max(0,Math.min(innerHeight-40,e.clientY-s.y))+'px';w.style.right='auto'});
  h.addEventListener('pointerup',()=>s=null)});
@@ -3113,7 +3147,7 @@ $('sagesAllTog').onchange=()=>{prefs.sagesAll=$('sagesAllTog').checked;savePrefs
 // popup). It starts above all their fixed layers; the Settings panel and the sources box are menus and stay above it.
 // open=true (a window just opened): it also takes keyboard focus, so Esc and the arrow keys go to it
 function front(w,open){if(!w)return;w.style.zIndex=++zTop;if(open){if(!w.hasAttribute('tabindex'))w.tabIndex=-1;w.focus({preventScroll:true})}}
-['gwin','swin','pwin','helpPanel'].forEach(id=>$(id)&&$(id).addEventListener('pointerdown',()=>front($(id))));
+['gwin','swin','pwin','cwin','helpPanel'].forEach(id=>$(id)&&$(id).addEventListener('pointerdown',()=>front($(id))));
 new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1&&n.matches('.sgx,.sgc-wrap,.mpop')){front(n,!n.matches('.mpop'));
  if(!n._fr){n._fr=1;n.addEventListener('pointerdown',()=>front(n))}}}))).observe(document.body,{childList:true});
 
@@ -4453,7 +4487,7 @@ async function stage(o={}){if(o.layout&&!narrow.matches&&prefs.layout!==o.layout
  if(o.visPanel!=null&&!!prefs.visPanel!==o.visPanel){prefs.visPanel=o.visPanel;ch=true}
  if(ch){savePrefs();applyTools()}
  if(o.pane){needText();if(mode!==o.pane)setPane(o.pane)}await sleep(ch||o.pane?450:120)}
-function closeBoxes(){['gwin','swin'].forEach(i=>{$(i).hidden=true});if(typeof xrPopClose==='function')xrPopClose();
+function closeBoxes(){['gwin','swin','cwin'].forEach(i=>{$(i).hidden=true});if(typeof xrPopClose==='function')xrPopClose();
  document.querySelectorAll('dialog.xsrc[open]').forEach(d=>{d.classList.remove('tourshow');d.close()});
  const mp=document.querySelector('.mpop');if(mp&&window.openRef)mp.remove()}
 const inSet=(tab,el)=>async()=>{setMore(true);setSTab(tab);await sleep(200);const e=typeof el==='string'?(el.startsWith('#')?$(el.slice(1)):null):el();
