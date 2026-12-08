@@ -30,6 +30,18 @@ module.exports = async function buildDocx(model, shots, { paper = "Letter", land
     return new Paragraph({ children: runsOf(rs, extra), bidirectional: rtl || undefined, ...o });
   };
 
+  // a chart cell's drawings and outcome icons (print.html marks them, api/pdf.js photographs them): small pictures
+  // in a line above the cell's text, at their size on screen, narrower if the cell is
+  const cellArt = (c, wTw) => {
+    const xs = (c.img || []).map((id) => shots[id]).filter(Boolean);
+    if (!xs.length) return [];
+    const room = Math.max(20, Math.floor(wTw / 15) - 14);
+    return [new Paragraph({ spacing: { after: 40 }, children: xs.flatMap((s, i) => {
+      const k = Math.min(0.85, room / s.w);
+      return [...(i ? [new TextRun({ text: " " })] : []), new ImageRun({ type: "png", data: s.data,
+        transformation: { width: Math.round(s.w * k), height: Math.round(s.h * k) } })];
+    }) })];
+  };
   const secs = [{ land: landscape, kids: [] }];
   const body = { push: (...xs) => secs[secs.length - 1].kids.push(...xs) };
   const turn = (l) => { const last = secs[secs.length - 1]; if (last.land === l) return;
@@ -94,7 +106,7 @@ module.exports = async function buildDocx(model, shots, { paper = "Letter", land
             width: { size: r.length === 1 ? w * cols : w, type: WidthType.DXA }, columnSpan: r.length === 1 && cols > 1 ? cols : undefined,
             shading: ri === 0 ? { type: ShadingType.CLEAR, color: "auto", fill: "EEF0F4" } : ci === 0 ? { type: ShadingType.CLEAR, color: "auto", fill: "F7F8FA" } : undefined,
             margins: { top: 60, bottom: 60, left: 90, right: 90 },
-            children: [para(c.r, {}, { size: ri === 0 ? 17 : 19, color: ri === 0 ? MUTED : undefined })] })) })) }));
+            children: [...cellArt(c, r.length === 1 ? w * cols : w), para(c.r, {}, { size: ri === 0 ? 17 : 19, color: ri === 0 ? MUTED : undefined })] })) })) }));
         body.push(new Paragraph({ spacing: { after: 120 }, children: [] }));
         break;
       }

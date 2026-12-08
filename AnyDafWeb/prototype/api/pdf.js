@@ -88,12 +88,14 @@ module.exports = async (req, res) => {
       // diagram photographed at twice the size; charts go in as real tables
       const model = await page.evaluate("window.__model()");
       const shots = {};
-      for (const b of model.blocks) {
-        if (b.t !== "img") continue;
-        const el = await page.$(`[data-shot="${b.shot}"]`);
+      // pictures and diagrams, and (Word only) each chart cell's drawings and outcome icons
+      const ids = model.blocks.flatMap((b) => b.t === "img" ? [b.shot]
+        : b.t === "table" && fmt === "docx" ? b.rows.flat().flatMap((c) => c.img || []) : []);
+      for (const id of ids) {
+        const el = await page.$(`[data-shot="${id}"]`);
         const box = el && await el.boundingBox();
         if (!box) continue;
-        shots[b.shot] = { data: Buffer.from(await el.screenshot({ type: "png" })), w: box.width, h: box.height };
+        shots[id] = { data: Buffer.from(await el.screenshot({ type: "png", omitBackground: true })), w: box.width, h: box.height };
       }
       const logoUrl = await logo(base);
       const logoBuf = logoUrl ? Buffer.from(logoUrl.split(",")[1], "base64") : null;

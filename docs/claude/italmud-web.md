@@ -247,7 +247,9 @@ PRINT_PATH=/print.html` and call the handler from node (python's server has no c
 `window.__model()` (print.html: blocks of text runs with bold, italic and color as shown, skipping whatever is
 hidden; charts as table cells; pictures and diagrams marked `data-shot` on the drawing / diagram body), photographs
 each picture and diagram at 2x, and builds the file with `prototype/lib/export-docx.js` (`docx`: real headings,
-bullets, charts as Word tables, Gemara as a two-column table, Hebrew paragraphs and tables right to left, logo in
+bullets, charts as Word tables (each cell's drawings, `.ado-pics`, and outcome icons, `.ado-badges`, photographed
+too and set in a line above the cell's text, at most 0.85 of their screen size; 2026-12-07. PowerPoint tables can't
+hold pictures, so there they stay text), Gemara as a two-column table, Hebrew paragraphs and tables right to left, logo in
 the header, page numbers) or `prototype/lib/export-pptx.js` (`pptxgenjs`, required as CommonJS: its ES build fails
 on Vercel; 16:9, a master with the logo, a slide per daf, outline sections split at ~1,000 characters a slide,
 charts as PowerPoint tables (autoPage), each picture and diagram on its own slide, a question to a slide, answers at

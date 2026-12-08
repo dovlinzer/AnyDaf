@@ -367,7 +367,9 @@ window.__model=function(){
    // a cell spanning rows (rowspan) leaves an empty cell in its place below, so the columns line up in Word
    const rows=[],carry=[];
    [...tb.querySelectorAll('tr')].forEach(tr=>{const row=[];let ci=0;const take=()=>{while(carry[ci]>0){carry[ci]--;row.push({r:[],h:false});ci++}};
-    [...tr.children].forEach(c=>{take();row.push({r:runs(c),h:c.tagName==='TH'});const rs=+c.getAttribute('rowspan')||1;if(rs>1)carry[ci]=rs-1;ci++});
+    // a cell's drawings (.ado-pics) and outcome icons (.ado-badges) go into Word as small pictures above its text
+    const art=c=>[...c.querySelectorAll(':scope>.ado-pics,:scope>.ado-badges')].filter(x=>!hidden(x)&&x.getBoundingClientRect().width>0).map(x=>{x.dataset.shot=String(++shot);return shot});
+    [...tr.children].forEach(c=>{take();const im=art(c);row.push({r:runs(c),h:c.tagName==='TH',img:im.length?im:undefined});const rs=+c.getAttribute('rowspan')||1;if(rs>1)carry[ci]=rs-1;ci++});
     take();rows.push(row)});
    out.push({t:'table',flip:el.dataset.flip==='1'||undefined,num:text(cap&&cap.querySelector('.ado-num')),title:cap?text(cap).replace(text(cap.querySelector('.ado-num')),'').trim():'',rows});
    el.querySelectorAll('.ado-cnote').forEach(n=>out.push({t:'note',r:runs(n)}));return}
