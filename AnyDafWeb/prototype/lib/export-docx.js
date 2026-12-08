@@ -89,8 +89,9 @@ module.exports = async function buildDocx(model, shots, { paper = "Letter", land
         const w = Math.floor(contentTw / cols);
         const rtlT = isHeb(b.rows.flat().map((c) => plain(c.r)).join(" "));
         body.push(new Table({ width: { size: contentTw, type: WidthType.DXA }, columnWidths: Array(cols).fill(w), visuallyRightToLeft: rtlT || undefined,
+          // a row of one cell in a wider table (an overview chart's group band) spans it
           rows: b.rows.map((r, ri) => new TableRow({ tableHeader: ri === 0 || undefined, cantSplit: true, children: r.map((c, ci) => new TableCell({
-            width: { size: w, type: WidthType.DXA },
+            width: { size: r.length === 1 ? w * cols : w, type: WidthType.DXA }, columnSpan: r.length === 1 && cols > 1 ? cols : undefined,
             shading: ri === 0 ? { type: ShadingType.CLEAR, color: "auto", fill: "EEF0F4" } : ci === 0 ? { type: ShadingType.CLEAR, color: "auto", fill: "F7F8FA" } : undefined,
             margins: { top: 60, bottom: 60, left: 90, right: 90 },
             children: [para(c.r, {}, { size: ri === 0 ? 17 : 19, color: ri === 0 ? MUTED : undefined })] })) })) }));

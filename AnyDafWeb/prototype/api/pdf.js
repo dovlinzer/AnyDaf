@@ -6,7 +6,8 @@
 // Query: k=key[,key,key] (data files, at most 3), amud=11a, vis=after (visuals after the outline), grp=type, inc=outline,charts,ills,diagrams,summary,
 // terms,gemara,quiz, level=1..3, shiur=0|1, paper=letter|a4, orient=portrait|landscape,
 // fmt=pdf|png|docx|pptx (Word and PowerPoint: lib/export-docx.js, lib/export-pptx.js), only=charts:2
-// (one visual, png or pdf), name=file name.
+// (one visual, png or pdf), name=file name. Overview charts: ov=id[,id...] (data/overview_charts.json, at most
+// 100) in place of k; with fmt=png, the first chart alone (only=charts:0).
 // Locally (tests): CHROME_PATH=<a Chrome binary> PRINT_BASE=http://localhost:7830 PRINT_PATH=/print.html
 const KINDS = new Set(["outline", "charts", "ills", "diagrams", "summary", "terms", "gemara", "shiur", "quiz"]);
 
@@ -41,14 +42,16 @@ const escHtml = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<":
 module.exports = async (req, res) => {
   const q = req.query || {};
   const keys = String(q.k || "").split(",").filter((k) => /^[a-z0-9_]{3,60}$/i.test(k));
-  if (!keys.length || keys.length > 3) {
+  const ov = String(q.ov || "").split(",").filter((k) => /^[a-z0-9_]{2,60}$/.test(k)).slice(0, 100);
+  if (!ov.length && (!keys.length || keys.length > 3)) {
     res.status(400).json({ error: "Choose one to three dafim" });
     return;
   }
   const inc = String(q.inc || "outline,charts,ills,diagrams,summary").split(",").filter((x) => KINDS.has(x));
   const amud = /^\d{1,3}[ab]$/.test(String(q.amud || "")) ? String(q.amud) : "";
-  const only = /^(charts|ills|diagrams):\d{1,3}$/.test(String(q.only || "")) ? String(q.only) : "";
+  let only = /^(charts|ills|diagrams):\d{1,3}$/.test(String(q.only || "")) ? String(q.only) : "";
   const fmt = ["png", "docx", "pptx"].includes(q.fmt) ? q.fmt : "pdf";
+  if (ov.length && fmt === "png") only = "charts:0";
   const paper = q.paper === "a4" ? "A4" : "Letter";
   const landscape = q.orient === "landscape";
   const level = Math.min(3, Math.max(1, parseInt(q.level, 10) || 2));
@@ -56,7 +59,8 @@ module.exports = async (req, res) => {
 
   const proto = (req.headers["x-forwarded-proto"] || "https").split(",")[0];
   const base = process.env.PRINT_BASE || `${proto}://${req.headers.host}`;
-  const params = new URLSearchParams({ k: keys.join(","), inc: inc.join(","), level: String(level), shiur: q.shiur === "0" ? "0" : "1" });
+  const params = ov.length ? new URLSearchParams({ ov: ov.join(",") })
+    : new URLSearchParams({ k: keys.join(","), inc: inc.join(","), level: String(level), shiur: q.shiur === "0" ? "0" : "1" });
   params.set("paper", paper === "A4" ? "a4" : "letter");
   if (landscape) params.set("orient", "landscape");
   if (q.vis === "after") params.set("vis", "after");

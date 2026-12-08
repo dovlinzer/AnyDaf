@@ -315,7 +315,8 @@ Reference charts for topics across a masechet (shomrim, avot nezikin, korbanot, 
 `daf-processor/outline/overview_charts/*.json`; only `"status": "approved"` ships. The build writes
 `data/overview_charts.json` and `charts.html` (/charts) on every build; the book menu shows "Overview charts" when
 the masechet has any (`chartsHere`/`openCharts`, window `#cwin`); Settings → Study tools "Pictures in charts"
-(`prefs.chartPics`, body class `ado-nopics`). Format, wording rules and the review page: `AnyDafWeb/RESOURCES.md`
+(`prefs.chartPics`, body class `ado-nopics`). The window: the masechet's charts as buttons, "All charts" (all of Shas by
+seder, tick to download several), Print and Download through `api/pdf.js?ov=id,id` (print.html overview mode). Format, wording rules and the review page: `AnyDafWeb/RESOURCES.md`
 ("Overview charts").
 
 #### Reference: weights, measures, money (from Illustrated Mishna, 2026-10-28)

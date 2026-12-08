@@ -114,6 +114,12 @@ All five pilot charts are reviewed and approved (author, 2026-12-07). As built:
 4. **Settings → Study tools: "Pictures in charts"** (`prefs.chartPics`, `#chartPicsTog`, on by default; /charts has
    its own switch on the same pref). Off adds `ado-nopics`, which
    hides the drawings in the overview charts and in the outlines' charts. The colored groups stay.
+4b. **The chart window (author, 2026-12-07).** Above a chart: a button for each of the masechet's charts, "All
+   charts" (the list for all of Shas, by seder and masechet, each with a box to tick), Print (a PDF laid out for paper,
+   opened in a new tab) and Download (PDF, Word with real tables a teacher can edit, PowerPoint, or one chart as an
+   image). Files come from `api/pdf.js` with `ov=id,id` (print.html's overview mode: each chart on its own page with
+   its intro and sources). In Word, a merged cell leaves an empty cell below it and a group band spans the table.
+   The author expects to want our own PDF layout for charts later.
 5. **Not in the first step:** read aloud for the charts (the chart window is left out of read aloud's buttons,
    `.adg,#pwin,#cwin`) (ElevenLabs; character count first), Hebrew (English only,
    hidden in the Hebrew interface, as with Measures), the phone apps, and a line in the help and tour.

@@ -118,7 +118,8 @@ module.exports = async function buildPptx(model, shots, { logo = null } = {}) {
         const rows = b.rows.map((r, ri) => r.map((c, ci) => ({
           text: (c.r.length ? c.r : [{ t: "" }]).map((x) => tr(x)),
           options: { fill: { color: ri === 0 ? "EEF0F4" : ci === 0 ? "F7F8FA" : "FFFFFF" }, bold: ri === 0 || ci === 0 || undefined,
-                     color: ri === 0 ? MUTED : INK, fontSize: ri === 0 ? 11 : 12, valign: "top", margin: 0.06 } })));
+                     color: ri === 0 ? MUTED : INK, fontSize: ri === 0 ? 11 : 12, valign: "top", margin: 0.06,
+                     colspan: r.length === 1 && cols > 1 ? cols : undefined } })));   // a group band spans the table
         s.addTable(rows, { x: X, y: ty, w: CW, colW: [first, ...Array(cols - 1).fill(rest)], fontFace: SANS,
                            border: { type: "solid", pt: 0.75, color: "DCE0EA" }, autoPage: true, autoPageRepeatHeader: true,
                            autoPageHeaderRows: 1, newSlideStartY: TOP + 0.05, masterName: "IT" });

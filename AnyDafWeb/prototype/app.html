@@ -42,13 +42,27 @@ __SAGES_CSS__
 #pwin .adg{flex:1}
 /* overview charts (book menu): a masechet's charts, one at a time */
 #cwin{width:min(980px,calc(100vw - 32px));height:min(720px,calc(100% - 110px));inset-inline-end:40px;top:90px}
-#cwin .cwpick{display:flex;flex-wrap:wrap;gap:6px;padding:8px 14px;border-bottom:1px solid var(--line)}
-#cwin .cwpick button{font:500 13px var(--sans);border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:99px;padding:4px 11px;cursor:pointer}
-#cwin .cwpick button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--panel)}
-#cwin .cwpick .cwhere{font-size:11px;font-weight:600;margin-inline-start:6px;opacity:.8}
+#cwin .cwtools{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:7px 14px;border-bottom:1px solid var(--line);font:500 13px var(--sans)}
+#cwin .cwtools .lk{border:0;background:none;color:var(--link);font:inherit;padding:2px 0;cursor:pointer}
+#cwin .cwtools .lk:hover{text-decoration:underline}
+#cwin .cwtools .sp{flex:1}
+#cwin .cwtools .pill{font:500 13px var(--sans);border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:99px;padding:4px 11px;cursor:pointer}
+#cwin .cwtools .pill[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--panel)}
+#cwin .cwtools .pill .cwhere{font-size:11px;font-weight:600;margin-inline-start:6px;opacity:.85}
+#cwin .cwtools .row{display:flex;flex-wrap:wrap;gap:6px;width:100%}
+#cwin .cwtools .bt{font:500 13px var(--sans);border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:6px;padding:4px 10px;cursor:pointer}
+#cwin .cwtools .bt:hover{background:var(--grey-soft)}
+#cwin .cwtools select{font:13px var(--sans);padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:var(--ground);color:var(--ink)}
 #cwin .cwbody{overflow:auto;flex:1;padding:4px 14px 16px}
 #cwin .cwsrc{font-size:14px;color:var(--muted);margin-top:8px}#cwin .cwsrc summary{cursor:pointer}#cwin .cwsrc ul{margin:6px 0;padding-inline-start:18px}
-#cwin header a{font:500 12px var(--sans);color:var(--link);white-space:nowrap}
+#cwin .cwlist h3{font:600 12px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:16px 0 4px}
+#cwin .cwlist h4{font:600 15px var(--serif);color:var(--ink);margin:10px 0 2px}
+#cwin .cwlist label{display:flex;align-items:baseline;gap:8px;padding:3px 0;font:14px var(--sans)}
+#cwin .cwlist input{width:auto;flex:none;margin:0}
+#cwin .cwlist label button{border:0;background:none;padding:0;color:var(--link);font:inherit;text-align:start;cursor:pointer}
+#cwin .cwlist label button:hover{text-decoration:underline}
+#cwin .cwlist .cwhere{font:600 11px var(--sans);color:var(--teal,#2C6A6E)}
+#cwin .cwlist .none{color:var(--muted);font-style:italic}
 #pwin.pwide{width:min(1280px,calc(100vw - 32px));height:calc(100% - 110px);inset-inline-end:16px;top:86px}
 .bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--panel)}
 .bar h1{font:600 1.25rem/1.2 var(--serif);margin:0;margin-inline-end:8px;white-space:nowrap}
@@ -1107,8 +1121,8 @@ __SPRITE__
  <div class="slist" id="slist"></div>
 </div>
 <div class="gwin" id="cwin" hidden role="dialog" aria-labelledby="cwinTitle">
- <header id="cwinBar"><h2 id="cwinTitle">Overview charts</h2><a id="cwinPage" href="charts" target="_blank" rel="noopener" title="Every overview chart, on a page of its own">All charts</a><button type="button" id="cwinClose" aria-label="Close overview charts">×</button></header>
- <div class="cwpick" id="cwpick" role="group" aria-label="Charts"></div>
+ <header id="cwinBar"><h2 id="cwinTitle">Overview charts</h2><button type="button" id="cwinClose" aria-label="Close overview charts">×</button></header>
+ <div class="cwtools" id="cwtools"></div>
  <div class="cwbody" id="cwbody"></div>
 </div>
 <div class="gwin" id="pwin" hidden role="dialog" aria-labelledby="pwinTitle">
@@ -2902,19 +2916,64 @@ function applyDgStack(){document.body.classList.toggle('ado-stack',!!prefs.dgSta
 $('dgStackTog').onchange=()=>{prefs.dgStack=$('dgStackTog').checked;savePrefs();applyDgStack()};applyDgStack();
 function applyChartPics(){const on=prefs.chartPics!==false;document.body.classList.toggle('ado-nopics',!on);$('chartPicsTog').checked=on}
 $('chartPicsTog').onchange=()=>{prefs.chartPics=$('chartPicsTog').checked;savePrefs();applyChartPics()};applyChartPics();
-// Overview charts (data/overview_charts.json, the author's approved charts): the book menu lists the masechet's
-// charts, the current perek's first; one opens in #cwin, drawn by the shared renderer. English only for now.
+// Overview charts (data/overview_charts.json, the author's approved charts). The book menu opens #cwin: the masechet's
+// chart (the current perek's first), or the list of all charts when the masechet has none. Above a chart: a button for
+// each of the masechet's charts (when there are more), and "All charts", the list for all of Shas grouped by seder
+// and masechet (a chart is filed under the first masechet of its scope). Each chart prints and downloads (PDF, Word, PowerPoint,
+// image) through api/pdf.js (print.html ov=...); a list downloads the charts ticked. English only for now.
 let OVC=[];fetch('data/overview_charts.json').then(r=>r.ok?r.json():[]).then(c=>{OVC=c||[]}).catch(()=>{});
+const SEDARIM=[['Berakhot','Zera’im'],['Shabbat','Mo’ed'],['Yevamot','Nashim'],['Bava Kamma','Nezikin'],['Zevachim','Kodashim'],['Niddah','Taharot']];
+const ovHome=c=>c.scope[0].tractate,ovTitle=c=>String(c.chart.title||c.title).replace(/[*]/g,'');
 function chartsHere(){if(RTL||!navAt)return [];const t=navAt.t,n=navAt.n;
  return OVC.map(c=>{const s=c.scope.filter(x=>x.tractate===t);if(!s.length)return null;
   return {c,here:s.some(x=>(x.dafim||[]).some(([a,b])=>n>=a&&n<=b))}}).filter(Boolean).sort((a,b)=>b.here-a.here)}
-function openCharts(id){const L=chartsHere();if(!L.length)return;const w=$('cwin'),was=w.hidden;w.hidden=false;if(was)toOutlineSide(w);front(w,true);
- const cur=L.find(x=>x.c.id===id)||L[0];
- $('cwpick').hidden=L.length<2;$('cwpick').innerHTML=L.map(x=>`<button type="button" data-c="${esc(x.c.id)}" aria-pressed="${x===cur}">${esc(String(x.c.chart.title).replace(/[*]/g,''))}${x.here?'<span class="cwhere">this perek</span>':''}</button>`).join('');
- const c=cur.c,b=$('cwbody');b.innerHTML='<div class="cwch"></div><details class="cwsrc"><summary>Sources</summary><ul>'+c.sources.map(s=>`<li><b>${esc(s.ref)}</b>${s.note?': '+AnyDafOutline.md(s.note):''}</li>`).join('')+'</ul></details>';
+function ovOpen(){const w=$('cwin'),was=w.hidden;w.hidden=false;if(was)toOutlineSide(w);front(w,true)}
+const OVFMT='<select id="cwFmt" aria-label="File format"><option value="pdf">PDF</option><option value="docx">Word (editable)</option><option value="pptx">PowerPoint</option><option value="png">Image (PNG)</option></select>';
+function openCharts(id){if(RTL)return;const L=chartsHere();
+ const c=OVC.find(x=>x.id===id)||(L[0]&&L[0].c);if(!c){chartList();return}ovOpen();
+ const tr=navAt&&c.scope.some(x=>x.tractate===navAt.t)?navAt.t:ovHome(c),sib=OVC.filter(x=>x.scope.some(s=>s.tractate===tr));
+ const here=new Set(chartsHere().filter(x=>x.here).map(x=>x.c.id));
+ $('cwinTitle').textContent=`Overview charts: ${tr}`;
+ $('cwtools').innerHTML=(sib.length>1?`<div class="row" role="group" aria-label="Charts for ${esc(tr)}">${sib.map(x=>`<button type="button" class="pill" data-c="${esc(x.id)}" aria-pressed="${x===c}">${esc(ovTitle(x))}${here.has(x.id)?'<span class="cwhere">this perek</span>':''}</button>`).join('')}</div>`:'')
+  +`<button type="button" class="lk" data-list="">All charts</button><span class="sp"></span>`
+  +`<button type="button" class="bt" id="cwPrint" title="A PDF laid out for paper, to print">Print</button>${OVFMT}<button type="button" class="bt" id="cwDl">Download</button>`;
+ const b=$('cwbody');b.innerHTML='<div class="cwch"></div><details class="cwsrc"><summary>Sources</summary><ul>'+c.sources.map(s=>`<li><b>${esc(s.ref)}</b>${s.note?': '+AnyDafOutline.md(s.note):''}</li>`).join('')+'</ul></details>';
  AnyDafOutline.render(b.querySelector('.cwch'),{outline:{sections:[{id:c.id,title:c.title,gist:c.intro,chart:c.chart}]},glance:false});b.scrollTop=0;
- $('cwinPage').href='charts#'+c.id.replace(/_/g,'-')}
-$('cwpick').onclick=e=>{const b=e.target.closest('[data-c]');if(b)openCharts(b.dataset.c)};
+ $('cwPrint').onclick=()=>ovFile([c.id],'pdf',true);$('cwDl').onclick=()=>ovFile([c.id],$('cwFmt').value)}
+// the list: one masechet's charts, or all of them by seder and masechet, each with a box to tick for download
+function chartList(tr){ovOpen();
+ const cs=tr?OVC.filter(c=>c.scope.some(s=>s.tractate===tr)):OVC;
+ $('cwinTitle').textContent=tr?`Overview charts: ${tr}`:'Overview charts: all of Shas';
+ $('cwtools').innerHTML=(tr?'<button type="button" class="lk" data-list="">All charts</button>':'')
+  +'<button type="button" class="lk" id="cwAll">Select all</button><span class="sp"></span>'
+  +`${OVFMT}<button type="button" class="bt" id="cwDl">Download selected</button>`;
+ const here=new Set(chartsHere().filter(x=>x.here).map(x=>x.c.id));
+ const row=c=>`<label><input type="checkbox" value="${esc(c.id)}"><button type="button" data-c="${esc(c.id)}">${esc(ovTitle(c))}</button>${here.has(c.id)?'<span class="cwhere">this perek</span>':''}</label>`;
+ let h='';
+ if(tr)h=cs.map(row).join('');
+ else{const order=TRACTATES.map(t=>t.name),seder=t=>{const i=order.indexOf(t);let s='';for(const [f,n] of SEDARIM)if(i>=order.indexOf(f))s=n;return s};
+  const byT=new Map();cs.forEach(c=>{const t=ovHome(c);if(!byT.has(t))byT.set(t,[]);byT.get(t).push(c)});
+  const ts=[...byT.keys()].sort((a,b)=>order.indexOf(a)-order.indexOf(b));let last='';
+  for(const t of ts){const sd=seder(t);if(sd!==last){h+=`<h3>${esc(sd)}</h3>`;last=sd}h+=`<h4>${esc(t)}</h4>`+byT.get(t).map(row).join('')}}
+ $('cwbody').innerHTML=`<div class="cwlist">${h||'<p class="none">No charts yet.</p>'}</div>`;$('cwbody').scrollTop=0;
+ const boxes=()=>[...$('cwbody').querySelectorAll('input[type=checkbox]')];
+ $('cwAll').onclick=()=>{const all=boxes().every(x=>x.checked);boxes().forEach(x=>x.checked=!all)};
+ $('cwDl').onclick=()=>{const ids=boxes().filter(x=>x.checked).map(x=>x.value);
+  if(!ids.length){alert('Tick the charts to download.');return}
+  if($('cwFmt').value==='png'&&ids.length>1){alert('An image holds one chart: choose PDF, Word or PowerPoint for several.');return}
+  ovFile(ids,$('cwFmt').value)}}
+// the file, made on the server from print.html; Print opens the PDF in a new tab to print from there
+async function ovFile(ids,fmt,print){const one=ids.length===1&&OVC.find(c=>c.id===ids[0]);
+ const name=fileSlug('Illustrated Talmud '+(one?ovTitle(one):'Overview charts'))||'overview-charts';
+ const tab=print?window.open('','_blank'):null;
+ busy(print?'Preparing to print':`Preparing your ${{pdf:'PDF',docx:'Word file',pptx:'PowerPoint',png:'image'}[fmt]}`,ids.length>3?'This can take up to half a minute.':'This takes a few seconds.');
+ try{if(print){const r=await fetch(`${PDF_API}?${new URLSearchParams({ov:ids.join(','),fmt:'pdf',name})}`);
+   if(!r.ok){let m=r.status+'';try{m=(await r.json()).error||m}catch{}throw new Error(m)}
+   const u=URL.createObjectURL(await r.blob());if(tab)tab.location=u;else window.open(u,'_blank');busy.done('Ready to print')}
+  else{await fetchFile({ov:ids.join(','),fmt,name},`${name}.${fmt}`);busy.done('Downloaded')}}
+ catch(err){if(tab)tab.close();busy.fail(err.message)}}
+$('cwtools').onclick=e=>{const l=e.target.closest('[data-list]');if(l)chartList(l.dataset.list||null);const p=e.target.closest('button[data-c]');if(p)openCharts(p.dataset.c)};
+$('cwbody').onclick=e=>{const b=e.target.closest('button[data-c]');if(b)openCharts(b.dataset.c)};
 $('cwinClose').onclick=()=>{$('cwin').hidden=true};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('cwin').hidden&&$('cwin').contains(document.activeElement)){$('cwin').hidden=true}});
 function applySecPills(){document.body.classList.toggle('secpills',!!prefs.secPills);$('secPillsTog').checked=!!prefs.secPills}
@@ -2924,7 +2983,7 @@ $('secPillsTog').onchange=()=>{prefs.secPills=$('secPillsTog').checked;savePrefs
  const item=(k,t,d)=>`<button type="button" role="menuitem" data-r="${k}"><b>${esc(tr(t))}</b><span>${esc(tr(d))}</span></button>`;
  const set=open=>{M.hidden=!open;B.setAttribute('aria-expanded',String(open));if(!open)return;
   M.innerHTML=($('practiceBtn').hidden?'':item('games','Quizzes & Games','A quiz and games on this daf'))+item('terms','Key terms','The glossary of this daf')+item('sages','Sages','Who is who on this daf, and all the sages')
-   +(RTL?'':item('measures','Measures','Weights, measures and money'))+(chartsHere().length?item('charts','Overview charts','Charts for topics across '+navAt.t):'')+item('res','Resources','Articles, teshuvot and shiurim from the YCT Torah Library');
+   +(RTL?'':item('measures','Measures','Weights, measures and money'))+(RTL?'':item('charts','Overview charts',chartsHere().length?'Charts for topics across '+navAt.t:'Charts for topics across a masechet, for all of Shas'))+item('res','Resources','Articles, teshuvot and shiurim from the YCT Torah Library');
   const r=B.getBoundingClientRect();M.style.top=r.bottom+8+'px';M.style.right='auto';M.style.left=Math.max(8,Math.min(r.right,innerWidth-8)-M.offsetWidth)+'px'};
  B.onclick=e=>{e.stopPropagation();set(M.hidden)};
  M.onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;e.stopPropagation();set(false);const k=b.dataset.r;
