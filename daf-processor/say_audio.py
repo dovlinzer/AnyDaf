@@ -36,21 +36,16 @@ def sha(text):
     return hashlib.sha1(text.encode("utf-8")).hexdigest()
 
 
-# Transliterated terms the voice mispronounces, sent to it as pointed Hebrew instead (the hash stays that of the
-# displayed string, so adding a term re-voices only the strings that contain it). Longest phrases first.
-HEBREW = {"modeh be'miktzat": "מוֹדֶה בְּמִקְצָת", "mah ha'tzad": "מַה הַצַּד", "gilgul shevuah": "גִּלְגּוּל שְׁבוּעָה",
-          "modeh": "מוֹדֶה", "kenas": "קְנָס", "korban": "קֹרְבָּן", "asham": "אָשָׁם", "kafran": "כַּפְרָן",
-          "hazamah": "הַזָּמָה"}
-NUM = {str(i + 1): w for i, w in enumerate("One Two Three Four Five Six Seven Eight Nine".split())}
-_HEB = re.compile(r"\b(" + "|".join(sorted(map(re.escape, HEBREW), key=len, reverse=True)) + r")\b", re.I)
+# Words the voice misreads, sent to it respelled (the hash stays that of the displayed string, so a new entry re-voices
+# only the strings that contain it, and only when they are next made). No general rule: add a word when it is heard
+# wrong. Tried and dropped: pointed Hebrew (switches the voice to an Israeli accent and, for a leading "1.", to "Rishon").
+RESPELL = {"modeh": "moh-deh"}
+_RESP = re.compile(r"\b(" + "|".join(sorted(map(re.escape, RESPELL), key=len, reverse=True)) + r")\b", re.I)
 
 
 def spoken(text):
     """The displayed string as the voice should get it (ported from class-read-aloud.php's English rules)."""
-    text = re.sub(r"[׳‘’′]", "'", text)
-    if _HEB.search(text):    # in Hebrew mode the voice reads a leading "1." as "Rishon": say the numeral in English
-        text = re.sub(r"(^|\n)(\d+)\.\s+", lambda m: m.group(1) + NUM.get(m.group(2), m.group(2)) + ": ", text)
-    text = _HEB.sub(lambda m: HEBREW[m.group(1).lower()], text)
+    text = _RESP.sub(lambda m: RESPELL[m.group(1).lower()], re.sub(r"[׳‘’′]", "'", text))
     t = re.sub(r"[״“”″„]", '"', text)
     t = re.sub(r"[׳‘’′]", "'", t)
     t = re.sub(r"\bs\.\s?v\.,?", "dibbur ha'matchil", t)
