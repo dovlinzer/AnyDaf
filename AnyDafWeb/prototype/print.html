@@ -89,6 +89,7 @@ h2.part.np{break-before:page;margin-top:0}
 .ovs h1{font:600 16pt/1.25 var(--serif)}
 .ovs .ovsrc{font-size:9pt;color:var(--muted);margin:2px 0}
 .ovs .ovsrc b{color:var(--ink);font-weight:600}
+.ovs .ovsrcs{break-inside:avoid}
 /* one visual alone, for an image download */
 body.single{padding:16px;width:max-content;max-width:1400px}
 body.single .ado{width:max-content;max-width:1400px}
@@ -231,18 +232,21 @@ function fitVisuals(root){
  for(const f of figs){
   const k=kindOf(f),indent=Math.max(0,f.getBoundingClientRect().left-docLeft);
   f.style.marginInlineStart='0';f.style.maxWidth='none';
-  const opts=G.map((g,i)=>{const W=g.W-indent,m=measure(f,W);const sw=Math.min(1,W/m.w),s=Math.min(sw,g.H/m.h);
+  // data-above: what sits above it on its page and must stay with it (an overview chart's title and intro). A daf's
+  // visual turned the other way gets a page of its own; an overview chart (data-whole) takes its section with it
+  const whole=!!f.dataset.whole;
+  const opts=G.map((g,i)=>{const W=g.W-indent,m=measure(f,W),H=g.H-(i===0||whole?(+f.dataset.above||0):0);const sw=Math.min(1,W/m.w),s=Math.min(sw,H/m.h);
    // a little too tall for one page at the floor: shrink a bit more rather than carry a sliver onto the next page
-   const floor=m.h*Math.min(sw,MIN[k])/g.H<1.2?MIN[k]*0.85:MIN[k];
-   const scale=s>=floor?s:Math.min(sw,MIN[k]);return {i,g,W,scale,pages:Math.max(1,Math.ceil(m.h*scale/g.H-0.02))}});
+   const floor=m.h*Math.min(sw,MIN[k])/H<1.2?MIN[k]*0.85:MIN[k];
+   const scale=s>=floor?s:Math.min(sw,MIN[k]);return {i,g,W,H,scale,pages:Math.max(1,Math.ceil(m.h*scale/H-0.02))}});
   let b=opts[0];const o=opts[1];
   if(o.pages<b.pages||(o.pages===b.pages&&o.scale>b.scale+0.12))b=o;
   if(b.i===1)f.dataset.flip='1';
   if(!fitOn){f.style.width='';f.style.marginInlineStart='';f.style.maxWidth='';continue}
   // laid out wider and shrunk back with zoom, so the result is exactly the page's width at most
   let sc=b.scale;const set=()=>{f.style.width=(b.W/sc)+'px';f.style.zoom=String(sc)};set();
-  if(b.pages===1)for(let n=0;n<4;n++){const h=f.getBoundingClientRect().height;if(h<=b.g.H*0.98)break;if(sc*b.g.H*0.97/h<MIN[k]*0.85){b.pages=2;break}sc*=b.g.H*0.97/h;set()}
-  if(b.i===1)f.classList.add('pg-flip');
+  if(b.pages===1)for(let n=0;n<4;n++){const h=f.getBoundingClientRect().height;if(h<=b.H*0.98)break;if(sc*b.H*0.97/h<MIN[k]*0.85){b.pages=2;break}sc*=b.H*0.97/h;set()}
+  if(b.i===1)(whole?f.closest('section'):f).classList.add('pg-flip');
   if(b.pages>1){if(k==='diagrams')sliceDiagram(f,b.g.H*0.96);else f.classList.add('cbreak')}
  }
 }
@@ -283,9 +287,10 @@ async function overview(){
 @page flip{size:${pn} ${land?'portrait':'landscape'};margin:.75in .55in .6in}.pg-flip{page:flip}</style>`);
  for(const c of cs){const sec=document.createElement('section');sec.className='daf ovs';
   sec.innerHTML=`<h1>${esc(String(c.title).replace(/[*]/g,''))}</h1>${c.intro?`<p class="sum">${md(c.intro)}</p>`:''}`;
-  sec.appendChild(ovChart(c));
-  sec.insertAdjacentHTML('beforeend',`<h2 class="part">Sources</h2>`+(c.sources||[]).map(x=>`<p class="ovsrc"><b>${esc(x.ref)}</b>${x.note?': '+md(x.note):''}</p>`).join(''));
-  doc.appendChild(sec)}
+  const box=ovChart(c);sec.appendChild(box);doc.appendChild(sec);
+  // the chart starts on the page with its title and intro: the fitter leaves room for them (data-above)
+  const cw=box.querySelector('.ado-chartw');if(cw){const top=(sec.previousElementSibling&&sec.previousElementSibling.matches('header.cover')?doc:sec).getBoundingClientRect().top;cw.dataset.above=String(Math.ceil(cw.getBoundingClientRect().top-top)+8);cw.dataset.whole='1'}
+  sec.insertAdjacentHTML('beforeend',`<div class="ovsrcs"><h2 class="part">Sources</h2>`+(c.sources||[]).map(x=>`<p class="ovsrc"><b>${esc(x.ref)}</b>${x.note?': '+md(x.note):''}</p>`).join('')+'</div>')}
 }
 try{
  const data=OV.length?[]:await Promise.all(keys.map(k=>fetch(`data/${k}.json`).then(r=>{if(!r.ok)throw new Error(k+': '+r.status);return r.json()})));

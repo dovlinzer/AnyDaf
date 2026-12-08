@@ -2935,18 +2935,20 @@ function openCharts(id){if(RTL)return;const L=chartsHere();
  const here=new Set(chartsHere().filter(x=>x.here).map(x=>x.c.id));
  $('cwinTitle').textContent=`Overview charts: ${tr}`;
  $('cwtools').innerHTML=(sib.length>1?`<div class="row" role="group" aria-label="Charts for ${esc(tr)}">${sib.map(x=>`<button type="button" class="pill" data-c="${esc(x.id)}" aria-pressed="${x===c}">${esc(ovTitle(x))}${here.has(x.id)?'<span class="cwhere">this perek</span>':''}</button>`).join('')}</div>`:'')
-  +`<button type="button" class="lk" data-list="">All charts</button><span class="sp"></span>`
-  +`<button type="button" class="bt" id="cwPrint" title="A PDF laid out for paper, to print">Print</button>${OVFMT}<button type="button" class="bt" id="cwDl">Download</button>`;
+  +`<button type="button" class="lk" data-list="" data-from="${esc(c.id)}">All charts</button><span class="sp"></span>`
+  +`<button type="button" class="bt" id="cwPrint" title="A PDF laid out for paper, to print">Print</button><button type="button" class="bt" id="cwDl">Download</button>${OVFMT}`;
  const b=$('cwbody');b.innerHTML='<div class="cwch"></div><details class="cwsrc"><summary>Sources</summary><ul>'+c.sources.map(s=>`<li><b>${esc(s.ref)}</b>${s.note?': '+AnyDafOutline.md(s.note):''}</li>`).join('')+'</ul></details>';
  AnyDafOutline.render(b.querySelector('.cwch'),{outline:{sections:[{id:c.id,title:c.title,gist:c.intro,chart:c.chart}]},glance:false});b.scrollTop=0;
  $('cwPrint').onclick=()=>ovFile([c.id],'pdf',true);$('cwDl').onclick=()=>ovFile([c.id],$('cwFmt').value)}
 // the list: one masechet's charts, or all of them by seder and masechet, each with a box to tick for download
-function chartList(tr){ovOpen();
+// from: the chart the reader came from, offered as the way back
+function chartList(tr,from){ovOpen();const back=from&&OVC.find(c=>c.id===from);
  const cs=tr?OVC.filter(c=>c.scope.some(s=>s.tractate===tr)):OVC;
  $('cwinTitle').textContent=tr?`Overview charts: ${tr}`:'Overview charts: all of Shas';
- $('cwtools').innerHTML=(tr?'<button type="button" class="lk" data-list="">All charts</button>':'')
+ $('cwtools').innerHTML=(back?`<button type="button" class="lk" data-c="${esc(back.id)}">‹ Back to ${esc(ovTitle(back))}</button>`:'')
+  +(tr?'<button type="button" class="lk" data-list="">All charts</button>':'')
   +'<button type="button" class="lk" id="cwAll">Select all</button><span class="sp"></span>'
-  +`${OVFMT}<button type="button" class="bt" id="cwDl">Download selected</button>`;
+  +`<button type="button" class="bt" id="cwDl">Download selected</button>${OVFMT}`;
  const here=new Set(chartsHere().filter(x=>x.here).map(x=>x.c.id));
  const row=c=>`<label><input type="checkbox" value="${esc(c.id)}"><button type="button" data-c="${esc(c.id)}">${esc(ovTitle(c))}</button>${here.has(c.id)?'<span class="cwhere">this perek</span>':''}</label>`;
  let h='';
@@ -2972,7 +2974,7 @@ async function ovFile(ids,fmt,print){const one=ids.length===1&&OVC.find(c=>c.id=
    const u=URL.createObjectURL(await r.blob());if(tab)tab.location=u;else window.open(u,'_blank');busy.done('Ready to print')}
   else{await fetchFile({ov:ids.join(','),fmt,name},`${name}.${fmt}`);busy.done('Downloaded')}}
  catch(err){if(tab)tab.close();busy.fail(err.message)}}
-$('cwtools').onclick=e=>{const l=e.target.closest('[data-list]');if(l)chartList(l.dataset.list||null);const p=e.target.closest('button[data-c]');if(p)openCharts(p.dataset.c)};
+$('cwtools').onclick=e=>{const l=e.target.closest('[data-list]');if(l)chartList(l.dataset.list||null,l.dataset.from);const p=e.target.closest('button[data-c]');if(p)openCharts(p.dataset.c)};
 $('cwbody').onclick=e=>{const b=e.target.closest('button[data-c]');if(b)openCharts(b.dataset.c)};
 $('cwinClose').onclick=()=>{$('cwin').hidden=true};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('cwin').hidden&&$('cwin').contains(document.activeElement)){$('cwin').hidden=true}});
