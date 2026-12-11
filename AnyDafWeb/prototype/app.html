@@ -364,6 +364,13 @@ body.xr-off .pagewrap{--xrw:0px}
 .flipcard .ff.back .en b,.flipcard .ff.back .en strong{color:var(--blue);font-weight:600}
 .flipcard .ff.back .he{margin:0 0 8px;font:400 1.22rem/1.7 var(--hebrew);text-align:right;direction:rtl;color:var(--ink)}
 .flipcard .fbody[data-l="en"] .he{display:none}
+.tfix{text-decoration:underline dotted color-mix(in srgb,var(--teal,#0f766e) 75%,transparent);text-decoration-thickness:1.5px;text-underline-offset:3px;cursor:help}
+.tfix:hover,.tfix:focus-visible{text-decoration-style:solid;outline:none}
+.tfixpop{position:fixed;max-height:calc(100vh - 24px);overflow:auto;z-index:1000;background:var(--panel,#fff);color:var(--ink,#222);border:1px solid var(--line,#ccc);border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.22);padding:12px 14px;font:400 14px/1.5 var(--sans)}
+.tfixpop p{margin:0 0 8px}.tfixpop p:last-child{margin:0}
+.tfixpop .tfh{font:600 11.5px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--teal,#0f766e);padding-right:24px}
+.tfixpop .tfo{font-style:italic;color:var(--muted,#555)}
+.tfixpop .tfx{position:absolute;top:8px;right:8px;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:6px;width:24px;height:22px;cursor:pointer}
 .flipcard .fbh .seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;letter-spacing:0;text-transform:none}
 .flipcard .ff.back .fbh .seg button{border:0;border-radius:0;width:auto;min-width:30px;padding:0 6px;font:600 12.5px var(--hebrew),var(--sans)}
 .flipcard .ff.back .fbh .seg button[aria-pressed="true"]{background:var(--range);color:var(--blue)}
@@ -1350,10 +1357,38 @@ const firstAmud=s=>(s.from&&String(s.from).split('.')[0])||(String(s.amud||'').m
 // A daf with a Hebrew outline is the Israeli version: the Gemara with Steinsaltz's Hebrew
 // explanation in place of the English, and no English shiur (text or audio).
 let HE=false;
-const hxOf=(it,en)=>HE&&it.hx?`<p class="en hx" lang="he" dir="rtl">${md(it.hx)}</p>`:`<p class="en">${en??sl(mu(md(it.en),it.he))}</p>`;
+// Our wording in Davidson's English (daf-processor/term_fixes.py, applied to the saved text): שוטה is "a person with
+// psychosis", not "imbecile" (or "insane"); a fool where the Gemara insults; of an animal, "disoriented". The changed
+// words are underlined, and a click says what the translation has and why (tfixOpen), as its CC BY-NC license asks.
+const TF_HE=/(^|[^א-ת])[והלבמשכד]{0,3}(שוט(ה|ים|ות|ית)|נשת?טה|נשתטית|נשתטו|שטיא|שוטא|שטותא)(?![א-ת])/;
+const TF_RE=/\b(?:(?:an?|the|this|that)\s+)?(?:person|people|man|woman|partner|priest|wife|husband|son|daughter|girl|boy|slave)s?\s+with\s+psychosis\b|\b(?:develop(?:ed|s)?|(?:in\s+)?a\s+state\s+of)\s+psychosis\b|\bpsychosis\b/gi;
+const TF_RE2=/\b(?:disoriented|[Ff]ools?)\b/g;
+function tf(html,he,l){if(!html||RTL)return html;const shoteh=TF_HE.test((he||'').replace(/[֑-ׇ]/g,''));
+ if(!/psychosis/i.test(html)&&!shoteh)return html;
+ const wrap=m=>`<span class="tfix" role="button" tabindex="0" data-tl="${esc(l||'')}">${m}</span>`;
+ return html.replace(/(<[^>]+>)|([^<]+)/g,(m,tag,txt)=>tag||txt.replace(TF_RE,wrap).replace(shoteh?TF_RE2:/$^/,wrap))}
+let tfPop=null;
+function tfixClose(){if(tfPop){tfPop.remove();tfPop=null}}
+function tfixOpen(b){tfixClose();const l=b.dataset.tl,T=TR[navAt.t],book=T&&(T.text||T.name),[am,n]=(l||'').split('.'),ref=book&&am&&n?`${book} ${am}:${n}`:null;
+ const p=document.createElement('div');p.className='tfixpop';p.setAttribute('role','dialog');
+ p.innerHTML=`<button type="button" class="tfx" aria-label="${esc(tr('Close'))}">×</button><p class="tfh">${esc(tr('Our wording'))}</p>`
+  +`<p>${esc(tr('The William Davidson translation renders שוטה (shoteh) as “imbecile” (in a few places “insane”). That word is both offensive and imprecise, so we say “a person with psychosis”; where the Gemara uses the word as an insult, “fool”; of an animal, “disoriented.” The rest of the translation is as Sefaria publishes it.'))}</p>`
+  +(ref?`<p class="tfo"></p><p><a href="${xrUrl(ref)}" target="_blank" rel="noopener">${esc(tr('The original on Sefaria'))} →</a></p>`:'');
+ document.body.append(p);tfPop=p;const r=b.getBoundingClientRect(),W=Math.min(340,innerWidth-24);p.style.width=W+'px';
+ p.style.left=Math.max(12,Math.min(innerWidth-W-12,r.left))+'px';
+ const place=()=>{const H=p.offsetHeight;p.style.top=(r.bottom+8+H<innerHeight?r.bottom+8:r.top-H-8>12?r.top-H-8:Math.max(12,innerHeight-H-12))+'px'};place();
+ p.querySelector('.tfx').onclick=tfixClose;
+ // the translation's own words for this line, from Sefaria
+ if(ref)xrApi(ref,0).then(d=>{if(tfPop!==p)return;const en=xrFlat(d.text).join(' ').replace(/<[^>]+>/g,''),o=p.querySelector('.tfo');
+  const hits=[...en.matchAll(/(?:[^\s.;:!?]+\s+){0,6}(?:imbecil\w*|insan\w*|mentally incompetent|crazy)\b(?:,?\s+[^\s.;:!?]+){0,5}/gi)].map(m=>'“…'+m[0].trim()+'…”');
+  if(hits.length)o.innerHTML=`${esc(tr('Here it reads:'))} ${hits.slice(0,3).map(esc).join(' ')}`;else o.remove();place()}).catch(()=>{p.querySelector('.tfo')?.remove()})}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.tfix');if(b){e.stopPropagation();e.preventDefault();tfixOpen(b);return}
+ if(tfPop&&!e.target.closest('.tfixpop'))tfixClose()},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')tfixClose();else if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('tfix')){e.preventDefault();tfixOpen(e.target)}});
+const hxOf=(it,en)=>HE&&it.hx?`<p class="en hx" lang="he" dir="rtl">${md(it.hx)}</p>`:`<p class="en">${en??tf(sl(mu(md(it.en),it.he)),it.he,it.l)}</p>`;
 const LINKS=()=>!!prefs.textLinks&&!RTL;
 // one Gemara line's Hebrew and English, with the links when they're on
-function lineHtml(it){const en=HE&&it.hx?null:sl(mu(md(it.en),it.he)),h=LINKS()&&en?heLinks(it.he,en):null;
+function lineHtml(it){const en=HE&&it.hx?null:tf(sl(mu(md(it.en),it.he)),it.he,it.l),h=LINKS()&&en?heLinks(it.he,en):null;
  if(h&&h.marks.length)HL[it.l]=h.marks;return{he:h?h.html:esc(it.he),en:hxOf(it,en)}}
 function renderDaf(d){
  D=d;current=null;
@@ -2722,7 +2757,7 @@ function flipOpen(l,px,py){const L=layOf(amudShown),it=D&&(D.items||[]).find(x=>
  const pad=.004,fx=Math.max(0,x0-pad),fy=Math.max(0,y0-pad),fw=Math.min(1,x1+pad)-fx,fh=Math.min(1,y1+pad)-fy;
  const ox=ir.left-wr.left,oy=ir.top-wr.top,home={left:ox+fx*ir.width+'px',top:oy+fy*ir.height+'px',width:fw*ir.width+'px',height:fh*ir.height+'px'};
  const el=document.createElement('div');el.className='flipcard';el.dataset.l=l;Object.assign(el.style,home);
- el.innerHTML=`<div class="flipin"><div class="ff front"></div><div class="ff back"><div class="fbh"><span>${esc(amudName(D,l.split('.')[0]))}</span><span class="seg" role="group" aria-label="${esc(tr('Language'))}"><button type="button" data-fl="both" aria-label="${esc(tr('Hebrew and English'))}">אA</button><button type="button" data-fl="en" aria-label="${esc(tr('English only'))}">A</button></span><button type="button" class="fx" aria-label="${esc(tr('Close'))}" title="${esc(tr('Put it back'))}">×</button></div><div class="fbody" data-l="${prefs.flipLang==='en'?'en':'both'}"><p class="he" lang="he">${esc(ph?ph.he:it.he)}</p>${ph?`<p class="en">${md(ph.en)}</p>`:(hxOf(it,HE&&it.hx?null:md(it.en))||'')}</div></div></div>`;
+ el.innerHTML=`<div class="flipin"><div class="ff front"></div><div class="ff back"><div class="fbh"><span>${esc(amudName(D,l.split('.')[0]))}</span><span class="seg" role="group" aria-label="${esc(tr('Language'))}"><button type="button" data-fl="both" aria-label="${esc(tr('Hebrew and English'))}">אA</button><button type="button" data-fl="en" aria-label="${esc(tr('English only'))}">A</button></span><button type="button" class="fx" aria-label="${esc(tr('Close'))}" title="${esc(tr('Put it back'))}">×</button></div><div class="fbody" data-l="${prefs.flipLang==='en'?'en':'both'}"><p class="he" lang="he">${esc(ph?ph.he:it.he)}</p>${ph?`<p class="en">${tf(md(ph.en),it.he,l)}</p>`:(hxOf(it,HE&&it.hx?null:tf(md(it.en),it.he,l))||'')}</div></div></div>`;
  const fr=el.querySelector('.front');   // the scan, cut out at the line's place
  Object.assign(fr.style,{backgroundImage:`url("${img.currentSrc||img.src}")`,backgroundSize:`${100/fw}% ${100/fh}%`,
   backgroundPosition:`${fw<1?fx/(1-fw)*100:0}% ${fh<1?fy/(1-fh)*100:0}%`});
