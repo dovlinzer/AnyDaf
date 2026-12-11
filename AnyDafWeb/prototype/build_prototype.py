@@ -689,7 +689,7 @@ ABOUT_BODY = """
 </div>
 
 <h2>Sources and thanks</h2>
-<p>The Gemara&rsquo;s text and English translation come from Sefaria (the William Davidson Edition, Koren Publishers, CC BY-NC), as does Rabbi Adin Steinsaltz&rsquo;s Hebrew explanation. The dictionaries are Jastrow, Klein and Brown-Driver-Briggs, via Sefaria. We are grateful to all of them; the Illustrated Talmud stands on their shoulders.</p>
+<p>The Gemara&rsquo;s text and English translation come from Sefaria (the William Davidson Edition, Koren Publishers, CC BY-NC), as does Rabbi Adin Steinsaltz&rsquo;s Hebrew explanation. The dictionaries are Jastrow, Klein and Brown-Driver-Briggs, via Sefaria; a verse word is matched to its BDB entry with the Translators Amalgamated Hebrew OT (TAHOT) from <a href="https://www.stepbible.org">STEPBible</a> (Tyndale House, Cambridge, CC BY 4.0). We are grateful to all of them; the Illustrated Talmud stands on their shoulders.</p>
 
 <hr>
 
