@@ -1372,7 +1372,7 @@ function tfixClose(){if(tfPop){tfPop.remove();tfPop=null}}
 function tfixOpen(b){tfixClose();const l=b.dataset.tl,T=TR[navAt.t],book=T&&(T.text||T.name),[am,n]=(l||'').split('.'),ref=book&&am&&n?`${book} ${am}:${n}`:null;
  const p=document.createElement('div');p.className='tfixpop';p.setAttribute('role','dialog');
  p.innerHTML=`<button type="button" class="tfx" aria-label="${esc(tr('Close'))}">×</button><p class="tfh">${esc(tr('Our wording'))}</p>`
-  +`<p>${esc(tr('The William Davidson translation renders שוטה (shoteh) as “imbecile” (in a few places “insane”). That word is both offensive and imprecise, so we say “a person with psychosis”; where the Gemara uses the word as an insult, “fool”; of an animal, “disoriented.” The rest of the translation is as Sefaria publishes it.'))}</p>`
+  +`<p>${esc(tr('The William Davidson translation renders שוטה (shoteh) as “imbecile” (in a few places “insane”). That word is both offensive and imprecise, so we translate this term as “a person with psychosis”; where the Gemara uses the word as an insult, “fool”; of an animal, “disoriented.” The rest of the translation is as Sefaria publishes it.'))}</p>`
   +(ref?`<p class="tfo"></p><p><a href="${xrUrl(ref)}" target="_blank" rel="noopener">${esc(tr('The original on Sefaria'))} →</a></p>`:'');
  document.body.append(p);tfPop=p;const r=b.getBoundingClientRect(),W=Math.min(340,innerWidth-24);p.style.width=W+'px';
  p.style.left=Math.max(12,Math.min(innerWidth-W-12,r.left))+'px';

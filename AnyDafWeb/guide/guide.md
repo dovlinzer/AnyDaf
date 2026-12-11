@@ -189,7 +189,7 @@ The text side shows one of three views, chosen in its header, and stays in step 
 
 ![The Gemara view: Hebrew/Aramaic and English, with section pills and margin sources](img/gemara.png)
 
-**About the translation.** The English is the William Davidson translation (Koren Publishers), as Sefaria publishes it, with one change. Davidson translates *shoteh* (שוטה) as “imbecile” (in a few places “insane”), a word that is both offensive and imprecise. We say “a person with psychosis” instead; where the Gemara uses the word as an insult, “fool”; and of an animal, “disoriented.” Each changed word is underlined with dots: click it to see the original wording and a link to the line on Sefaria.
+**About the translation.** The English is the William Davidson translation (Koren Publishers), as Sefaria publishes it, with one change. Davidson translates *shoteh* (שוטה) as “imbecile” (in a few places “insane”), a word that is both offensive and imprecise. We translate this term as “a person with psychosis” instead; where the Gemara uses the word as an insult, “fool”; and of an animal, “disoriented.” Each changed word is underlined with dots: click it to see the original wording and a link to the line on Sefaria.
 
 **Staying in step.** Scroll the outline and the text follows to the section you are reading. Click a Gemara line, a shiur quote or a line on the daf page, and the outline jumps to its section. *Follow the outline* in Settings turns the first direction off.
 
