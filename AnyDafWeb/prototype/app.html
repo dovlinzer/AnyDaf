@@ -2709,7 +2709,8 @@ function flipClose(){const c=flipCur;flipCur=null;if(!c)return;const el=c.el;el.
  Object.assign(el.style,c.home);setTimeout(()=>el.classList.remove('lift'),450);setTimeout(()=>el.remove(),700)}
 // the back's height at width W, measured flat on a hidden copy (up to 70% of the view)
 function flipH(el,W,vh){const ms=el.querySelector('.back').cloneNode(true);
- Object.assign(ms.style,{position:'absolute',visibility:'hidden',transform:'none',inset:'auto',left:'-9999px',top:'0',width:W+'px',height:'auto'});el.append(ms);
+ // border-box: the real back is the card's width with its padding inside, so the copy must wrap at the same width
+ Object.assign(ms.style,{position:'absolute',visibility:'hidden',transform:'none',inset:'auto',left:'-9999px',top:'0',width:W+'px',height:'auto',boxSizing:'border-box'});el.append(ms);
  const H=Math.min(ms.offsetHeight+2,vh*.7);ms.remove();return H}
 function flipFit(el){const pi=$('pageImg'),vh=pi.getBoundingClientRect().height,W=parseFloat(el.style.width),H=flipH(el,W,vh);
  let T=parseFloat(el.style.top);T=Math.max(pi.scrollTop+8,Math.min(T,pi.scrollTop+vh-H-8));Object.assign(el.style,{height:H+'px',top:T+'px'})}
@@ -2739,8 +2740,10 @@ function flipOpen(l,px,py){const L=layOf(amudShown),it=D&&(D.items||[]).find(x=>
  el.getBoundingClientRect();el.classList.add('lift');
  requestAnimationFrame(()=>requestAnimationFrame(()=>{if(flipCur&&flipCur.el===el){el.classList.add('open');Object.assign(el.style,{left:L0+'px',top:T0+'px',width:W+'px',height:H+'px'})}}));
  // once open, grow to what the text really needs (a phone's font boosting can make it taller than the measured copy)
- setTimeout(()=>{if(!flipCur||flipCur.el!==el)return;const bk=el.querySelector('.back'),extra=bk.scrollHeight-bk.clientHeight;
-  if(extra>0){const vh=$('pageImg').getBoundingClientRect().height;el.style.height=Math.min(parseFloat(el.style.height)+extra+2,vh*.7)+'px';flipFit2(el)}},650)}
+ // checked when the card has finished resizing (and again later, in case that event is missed)
+ const grow=()=>{if(!flipCur||flipCur.el!==el||!el.classList.contains('open'))return;const bk=el.querySelector('.back'),extra=bk.scrollHeight-bk.clientHeight;
+  if(extra>1){const vh=$('pageImg').getBoundingClientRect().height,H=Math.min(parseFloat(el.style.height)+extra+2,vh*.7);if(H>parseFloat(el.style.height)+1){el.style.height=H+'px';flipFit2(el)}}};
+ el.addEventListener('transitionend',e=>{if(e.target===el&&e.propertyName==='height')grow()});setTimeout(grow,700);setTimeout(grow,1300)}
 function flipFit2(el){const pi=$('pageImg'),vh=pi.getBoundingClientRect().height,H=parseFloat(el.style.height);let T=parseFloat(el.style.top);
  T=Math.max(pi.scrollTop+8,Math.min(T,pi.scrollTop+vh-H-8));el.style.top=T+'px'}
 $('pageImg').addEventListener('dblclick',e=>{if(!prefs.flipEn||Date.now()-flipTapAt<800||e.target.closest('.flipcard,#pageMg,.pgtog,.pgdot'))return;   // a double-tap already did it
